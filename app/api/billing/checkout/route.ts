@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
-import { getStripe } from '@/lib/stripe'
+import { getRazorpay, PLANS, type PlanKey } from '@/lib/razorpay'
 
 export async function POST(request: NextRequest) {
   const supabase = await createClient()
@@ -20,22 +20,31 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Profile not found' }, { status: 404 })
   }
 
-  const { priceId } = await request.json()
+  const { planKey } = await request.json() as { planKey: PlanKey }
 
-  const session = await getStripe().checkout.sessions.create({
-    mode: 'subscription',
-    payment_method_types: ['card'],
-    line_items: [{ price: priceId, quantity: 1 }],
-    success_url: `${process.env.NEXT_PUBLIC_APP_URL}/settings?billing=success`,
-    cancel_url: `${process.env.NEXT_PUBLIC_APP_URL}/settings?billing=cancelled`,
-    customer_email: user.email,
-    metadata: {
+  if (!PLANS[planKey]) {
+    return NextResponse.json({ error: 'Invalid plan' }, { status: 400 })
+  }
+
+  const planId = process.env[`RAZORPAY_PLAN_ID_${planKey.toUpperCase()}`]
+  if (!planId) {
+    return NextResponse.json({ error: 'Plan not configured' }, { status: 500 })
+  }
+
+  const subscription = await getRazorpay().subscriptions.create({
+    plan_id: planId,
+    total_count: 12,
+    quantity: 1,
+    notes: {
       company_id: profile.company_id,
-    },
-    subscription_data: {
-      trial_period_days: 30,
+      plan_key: planKey,
     },
   })
 
-  return NextResponse.json({ url: session.url })
+  return NextResponse.json({
+    subscriptionId: subscription.id,
+    keyId: process.env.RAZORPAY_KEY_ID,
+    planName: PLANS[planKey].name,
+    amount: PLANS[planKey].price,
+  })
 }

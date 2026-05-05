@@ -1,8 +1,8 @@
-import { NextResponse } from 'next/server'
+import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
-import { getStripe } from '@/lib/stripe'
+import { getRazorpay } from '@/lib/razorpay'
 
-export async function POST() {
+export async function POST(request: NextRequest) {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
 
@@ -22,18 +22,32 @@ export async function POST() {
 
   const { data: company } = await supabase
     .from('companies')
-    .select('stripe_customer_id')
+    .select('razorpay_subscription_id')
     .eq('id', profile.company_id)
     .single()
 
-  if (!company?.stripe_customer_id) {
-    return NextResponse.json({ error: 'No billing account found' }, { status: 404 })
+  if (!company?.razorpay_subscription_id) {
+    return NextResponse.json({ error: 'No subscription found' }, { status: 404 })
   }
 
-  const session = await getStripe().billingPortal.sessions.create({
-    customer: company.stripe_customer_id,
-    return_url: `${process.env.NEXT_PUBLIC_APP_URL}/settings`,
-  })
+  const { action } = await request.json()
 
-  return NextResponse.json({ url: session.url })
+  if (action === 'cancel') {
+    await getRazorpay().subscriptions.cancel(company.razorpay_subscription_id)
+    await supabase
+      .from('companies')
+      .update({ plan_tier: 'trial', razorpay_subscription_id: null })
+      .eq('id', profile.company_id)
+    return NextResponse.json({ cancelled: true })
+  }
+
+  const subscription = await getRazorpay().subscriptions.fetch(
+    company.razorpay_subscription_id
+  )
+
+  return NextResponse.json({
+    status: subscription.status,
+    current_end: subscription.current_end,
+    plan_id: subscription.plan_id,
+  })
 }

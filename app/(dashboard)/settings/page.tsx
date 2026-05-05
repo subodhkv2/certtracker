@@ -2,16 +2,23 @@
 
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
+import Script from 'next/script'
 import { createClient } from '@/lib/supabase/client'
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
-import { Building, CreditCard, User, Shield } from 'lucide-react'
+import { Building, CreditCard } from 'lucide-react'
 import { type Company, type Profile } from '@/types'
+
+declare global {
+  interface Window {
+    Razorpay: new (options: Record<string, unknown>) => { open: () => void }
+  }
+}
 
 export default function SettingsPage() {
   const [company, setCompany] = useState<Company | null>(null)
@@ -61,33 +68,54 @@ export default function SettingsPage() {
     router.refresh()
   }
 
-  async function handleManageBilling() {
+  async function handleCancelSubscription() {
+    if (!confirm('Are you sure you want to cancel your subscription? You will be downgraded to the trial plan.')) return
     setBillingLoading(true)
     try {
-      const res = await window.fetch('/api/billing/portal', { method: 'POST' })
+      const res = await window.fetch('/api/billing/portal', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'cancel' }),
+      })
       const data = await res.json()
-      if (data.url) {
-        window.location.href = data.url
+      if (data.cancelled) {
+        alert('Subscription cancelled. You have been downgraded to the trial plan.')
+        window.location.reload()
       } else {
-        alert('No billing account found. Subscribe to a plan first.')
+        alert(data.error || 'Failed to cancel subscription.')
       }
     } catch {
-      alert('Failed to open billing portal.')
+      alert('Failed to cancel subscription.')
     }
     setBillingLoading(false)
   }
 
-  async function handleUpgrade(priceId: string) {
+  async function handleUpgrade(planKey: string) {
     setBillingLoading(true)
     try {
       const res = await window.fetch('/api/billing/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ priceId }),
+        body: JSON.stringify({ planKey }),
       })
       const data = await res.json()
-      if (data.url) {
-        window.location.href = data.url
+
+      if (data.subscriptionId) {
+        const options = {
+          key: data.keyId,
+          subscription_id: data.subscriptionId,
+          name: 'CertTracker',
+          description: `${data.planName} Plan - Monthly`,
+          handler: function () {
+            window.location.href = '/settings?billing=success'
+          },
+          prefill: { email: profile?.email },
+          theme: { color: '#2563eb' },
+        }
+        const rzp = new window.Razorpay(options)
+        rzp.open()
+      } else {
+        alert(data.error || 'Failed to start checkout.')
       }
     } catch {
       alert('Failed to start checkout.')
@@ -103,6 +131,8 @@ export default function SettingsPage() {
 
   return (
     <div className="space-y-6 max-w-2xl">
+      <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
+
       <div>
         <h1 className="text-2xl font-bold text-gray-900">Settings</h1>
         <p className="text-gray-500">Manage your account and company settings</p>
@@ -173,9 +203,9 @@ export default function SettingsPage() {
             </div>
           </div>
 
-          {company.stripe_customer_id ? (
-            <Button variant="outline" onClick={handleManageBilling} disabled={billingLoading}>
-              {billingLoading ? 'Loading...' : 'Manage Billing'}
+          {company.razorpay_subscription_id ? (
+            <Button variant="outline" onClick={handleCancelSubscription} disabled={billingLoading} className="text-red-600 hover:text-red-700">
+              {billingLoading ? 'Loading...' : 'Cancel Subscription'}
             </Button>
           ) : (
             <div className="space-y-3">
@@ -186,14 +216,14 @@ export default function SettingsPage() {
                 <Button
                   size="sm"
                   variant="outline"
-                  onClick={() => handleUpgrade('price_1TTq2t1dt9tHcpkMNYhaeNKi')}
+                  onClick={() => handleUpgrade('starter')}
                   disabled={billingLoading}
                 >
                   Starter $49/mo
                 </Button>
                 <Button
                   size="sm"
-                  onClick={() => handleUpgrade('price_1TTq3d1dt9tHcpkM8cXWSYxe')}
+                  onClick={() => handleUpgrade('pro')}
                   disabled={billingLoading}
                 >
                   Pro $99/mo
@@ -201,7 +231,7 @@ export default function SettingsPage() {
                 <Button
                   size="sm"
                   variant="outline"
-                  onClick={() => handleUpgrade('price_1TTq401dt9tHcpkMJYUBMrjN')}
+                  onClick={() => handleUpgrade('business')}
                   disabled={billingLoading}
                 >
                   Business $149/mo

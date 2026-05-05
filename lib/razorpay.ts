@@ -1,15 +1,15 @@
-import Stripe from 'stripe'
+import Razorpay from 'razorpay'
 
-let _stripe: Stripe | null = null
+let _razorpay: InstanceType<typeof Razorpay> | null = null
 
-export function getStripe() {
-  if (!_stripe) {
-    _stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
-      apiVersion: '2026-04-22.dahlia',
-      typescript: true,
+export function getRazorpay() {
+  if (!_razorpay) {
+    _razorpay = new Razorpay({
+      key_id: process.env.RAZORPAY_KEY_ID!,
+      key_secret: process.env.RAZORPAY_KEY_SECRET!,
     })
   }
-  return _stripe
+  return _razorpay
 }
 
 export const PLANS = {
@@ -32,3 +32,5 @@ export const PLANS = {
     features: ['Up to 200 employees', 'Email + SMS reminders', 'Advanced audit reports', 'Employee self-upload portal', 'Multi-location support', 'Priority support'],
   },
 } as const
+
+export type PlanKey = keyof typeof PLANS
