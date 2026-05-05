@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
-import { getRazorpay, PLANS, type PlanKey } from '@/lib/razorpay'
+import { initLemonSqueezy, PLANS, type PlanKey } from '@/lib/lemonsqueezy'
+import { createCheckout } from '@lemonsqueezy/lemonsqueezy.js'
 
 export async function POST(request: NextRequest) {
   const supabase = await createClient()
@@ -26,25 +27,33 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Invalid plan' }, { status: 400 })
   }
 
-  const planId = process.env[`RAZORPAY_PLAN_ID_${planKey.toUpperCase()}`]
-  if (!planId) {
+  const variantId = process.env[`LEMONSQUEEZY_VARIANT_ID_${planKey.toUpperCase()}`]
+  if (!variantId) {
     return NextResponse.json({ error: 'Plan not configured' }, { status: 500 })
   }
 
-  const subscription = await getRazorpay().subscriptions.create({
-    plan_id: planId,
-    total_count: 12,
-    quantity: 1,
-    notes: {
-      company_id: profile.company_id,
-      plan_key: planKey,
-    },
-  })
+  initLemonSqueezy()
 
-  return NextResponse.json({
-    subscriptionId: subscription.id,
-    keyId: process.env.RAZORPAY_KEY_ID,
-    planName: PLANS[planKey].name,
-    amount: PLANS[planKey].price,
-  })
+  const { data, error } = await createCheckout(
+    process.env.LEMONSQUEEZY_STORE_ID!,
+    variantId,
+    {
+      checkoutData: {
+        email: user.email ?? undefined,
+        custom: {
+          company_id: profile.company_id,
+          plan_key: planKey,
+        },
+      },
+      productOptions: {
+        redirectUrl: `${process.env.NEXT_PUBLIC_APP_URL}/settings?billing=success`,
+      },
+    }
+  )
+
+  if (error) {
+    return NextResponse.json({ error: error.message }, { status: 500 })
+  }
+
+  return NextResponse.json({ url: data?.data.attributes.url })
 }

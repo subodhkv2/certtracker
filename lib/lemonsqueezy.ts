@@ -1,15 +1,12 @@
-import Razorpay from 'razorpay'
+import { lemonSqueezySetup } from '@lemonsqueezy/lemonsqueezy.js'
 
-let _razorpay: InstanceType<typeof Razorpay> | null = null
+let _initialized = false
 
-export function getRazorpay() {
-  if (!_razorpay) {
-    _razorpay = new Razorpay({
-      key_id: process.env.RAZORPAY_KEY_ID!,
-      key_secret: process.env.RAZORPAY_KEY_SECRET!,
-    })
+export function initLemonSqueezy() {
+  if (!_initialized) {
+    lemonSqueezySetup({ apiKey: process.env.LEMONSQUEEZY_API_KEY! })
+    _initialized = true
   }
-  return _razorpay
 }
 
 export const PLANS = {

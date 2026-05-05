@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import Script from 'next/script'
 import { createClient } from '@/lib/supabase/client'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
@@ -13,12 +12,6 @@ import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
 import { Building, CreditCard } from 'lucide-react'
 import { type Company, type Profile } from '@/types'
-
-declare global {
-  interface Window {
-    Razorpay: new (options: Record<string, unknown>) => { open: () => void }
-  }
-}
 
 export default function SettingsPage() {
   const [company, setCompany] = useState<Company | null>(null)
@@ -99,21 +92,8 @@ export default function SettingsPage() {
         body: JSON.stringify({ planKey }),
       })
       const data = await res.json()
-
-      if (data.subscriptionId) {
-        const options = {
-          key: data.keyId,
-          subscription_id: data.subscriptionId,
-          name: 'CertTracker',
-          description: `${data.planName} Plan - Monthly`,
-          handler: function () {
-            window.location.href = '/settings?billing=success'
-          },
-          prefill: { email: profile?.email },
-          theme: { color: '#2563eb' },
-        }
-        const rzp = new window.Razorpay(options)
-        rzp.open()
+      if (data.url) {
+        window.location.href = data.url
       } else {
         alert(data.error || 'Failed to start checkout.')
       }
@@ -131,8 +111,6 @@ export default function SettingsPage() {
 
   return (
     <div className="space-y-6 max-w-2xl">
-      <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
-
       <div>
         <h1 className="text-2xl font-bold text-gray-900">Settings</h1>
         <p className="text-gray-500">Manage your account and company settings</p>
@@ -203,7 +181,7 @@ export default function SettingsPage() {
             </div>
           </div>
 
-          {company.razorpay_subscription_id ? (
+          {company.ls_subscription_id ? (
             <Button variant="outline" onClick={handleCancelSubscription} disabled={billingLoading} className="text-red-600 hover:text-red-700">
               {billingLoading ? 'Loading...' : 'Cancel Subscription'}
             </Button>
