@@ -186,14 +186,14 @@ export default function SettingsPage() {
                 <Button
                   size="sm"
                   variant="outline"
-                  onClick={() => handleUpgrade(process.env.NEXT_PUBLIC_STRIPE_STARTER_PRICE_ID || '')}
+                  onClick={() => handleUpgrade('price_1TTq2t1dt9tHcpkMNYhaeNKi')}
                   disabled={billingLoading}
                 >
                   Starter $49/mo
                 </Button>
                 <Button
                   size="sm"
-                  onClick={() => handleUpgrade(process.env.NEXT_PUBLIC_STRIPE_PRO_PRICE_ID || '')}
+                  onClick={() => handleUpgrade('price_1TTq3d1dt9tHcpkM8cXWSYxe')}
                   disabled={billingLoading}
                 >
                   Pro $99/mo
@@ -201,7 +201,7 @@ export default function SettingsPage() {
                 <Button
                   size="sm"
                   variant="outline"
-                  onClick={() => handleUpgrade(process.env.NEXT_PUBLIC_STRIPE_BUSINESS_PRICE_ID || '')}
+                  onClick={() => handleUpgrade('price_1TTq401dt9tHcpkMJYUBMrjN')}
                   disabled={billingLoading}
                 >
                   Business $149/mo
