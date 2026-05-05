@@ -1,0 +1,43 @@
+import Link from 'next/link'
+import { Shield } from 'lucide-react'
+
+export function Footer() {
+  return (
+    <footer className="bg-gray-900 text-gray-400">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="grid md:grid-cols-4 gap-8">
+          <div className="md:col-span-2">
+            <div className="flex items-center gap-2 mb-4">
+              <Shield className="h-6 w-6 text-blue-400" />
+              <span className="text-xl font-bold text-white">CertTracker</span>
+            </div>
+            <p className="text-sm max-w-md">
+              Simple certification tracking for regulated businesses.
+              Never get fined for an expired certification again.
+            </p>
+          </div>
+          <div>
+            <h3 className="text-white font-semibold mb-3">Product</h3>
+            <ul className="space-y-2 text-sm">
+              <li><Link href="#how-it-works" className="hover:text-white transition-colors">How It Works</Link></li>
+              <li><Link href="#pricing" className="hover:text-white transition-colors">Pricing</Link></li>
+              <li><Link href="/signup" className="hover:text-white transition-colors">Free Trial</Link></li>
+            </ul>
+          </div>
+          <div>
+            <h3 className="text-white font-semibold mb-3">Industries</h3>
+            <ul className="space-y-2 text-sm">
+              <li><span className="hover:text-white transition-colors">Trucking</span></li>
+              <li><span className="hover:text-white transition-colors">Construction</span></li>
+              <li><span className="hover:text-white transition-colors">Healthcare</span></li>
+              <li><span className="hover:text-white transition-colors">Food Service</span></li>
+            </ul>
+          </div>
+        </div>
+        <div className="border-t border-gray-800 mt-8 pt-8 text-sm text-center">
+          &copy; {new Date().getFullYear()} CertTracker. All rights reserved.
+        </div>
+      </div>
+    </footer>
+  )
+}

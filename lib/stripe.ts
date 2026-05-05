@@ -1,0 +1,34 @@
+import Stripe from 'stripe'
+
+let _stripe: Stripe | null = null
+
+export function getStripe() {
+  if (!_stripe) {
+    _stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
+      apiVersion: '2026-04-22.dahlia',
+      typescript: true,
+    })
+  }
+  return _stripe
+}
+
+export const PLANS = {
+  starter: {
+    name: 'Starter',
+    price: 4900,
+    employeeLimit: 25,
+    features: ['Up to 25 employees', 'Email reminders', 'Basic audit reports', 'Email support'],
+  },
+  pro: {
+    name: 'Pro',
+    price: 9900,
+    employeeLimit: 75,
+    features: ['Up to 75 employees', 'Email + SMS reminders', 'Advanced audit reports', 'Employee self-upload portal', 'Email + chat support'],
+  },
+  business: {
+    name: 'Business',
+    price: 14900,
+    employeeLimit: 200,
+    features: ['Up to 200 employees', 'Email + SMS reminders', 'Advanced audit reports', 'Employee self-upload portal', 'Multi-location support', 'Priority support'],
+  },
+} as const
