@@ -15,6 +15,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "CertTracker - Employee Certification Tracking for Regulated Industries",
   description: "Simple certification tracking for trucking, construction, healthcare, and food service. Never get fined for an expired certification again. Start your free trial.",
+  viewport: "width=device-width, initial-scale=1",
 };
 
 export default function RootLayout({

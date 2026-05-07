@@ -28,11 +28,16 @@ export async function updateSession(request: NextRequest) {
   const { data: { user } } = await supabase.auth.getUser()
 
   const isAuthPage = request.nextUrl.pathname.startsWith('/login') || request.nextUrl.pathname.startsWith('/signup')
+  const isPublicPage = request.nextUrl.pathname.startsWith('/upload')
   const isDashboardPage = request.nextUrl.pathname.startsWith('/dashboard') ||
     request.nextUrl.pathname.startsWith('/employees') ||
     request.nextUrl.pathname.startsWith('/certifications') ||
     request.nextUrl.pathname.startsWith('/reports') ||
     request.nextUrl.pathname.startsWith('/settings')
+
+  if (isPublicPage) {
+    return supabaseResponse
+  }
 
   if (!user && isDashboardPage) {
     const url = request.nextUrl.clone()

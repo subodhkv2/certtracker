@@ -20,10 +20,12 @@ export function EmployeeTable({ employees }: EmployeeTableProps) {
   const router = useRouter()
 
   const filtered = employees.filter((emp) => {
+    const q = search.toLowerCase()
     const name = `${emp.first_name} ${emp.last_name}`.toLowerCase()
-    return name.includes(search.toLowerCase()) ||
-      emp.email?.toLowerCase().includes(search.toLowerCase()) ||
-      emp.job_title?.toLowerCase().includes(search.toLowerCase())
+    return name.includes(q) ||
+      emp.email?.toLowerCase().includes(q) ||
+      emp.job_title?.toLowerCase().includes(q) ||
+      emp.employee_code?.toLowerCase().includes(q)
   })
 
   async function handleDeactivate(id: string) {
@@ -56,14 +58,15 @@ export function EmployeeTable({ employees }: EmployeeTableProps) {
           <p className="text-sm mt-1">Add your first employee to get started.</p>
         </div>
       ) : (
-        <div className="border rounded-lg overflow-hidden">
+        <div className="border rounded-lg overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow>
+                <TableHead className="w-24">ID</TableHead>
                 <TableHead>Name</TableHead>
-                <TableHead>Job Title</TableHead>
-                <TableHead>Email</TableHead>
-                <TableHead>Phone</TableHead>
+                <TableHead className="hidden sm:table-cell">Job Title</TableHead>
+                <TableHead className="hidden md:table-cell">Location</TableHead>
+                <TableHead className="hidden lg:table-cell">Email</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead className="text-right">Actions</TableHead>
               </TableRow>
@@ -71,12 +74,18 @@ export function EmployeeTable({ employees }: EmployeeTableProps) {
             <TableBody>
               {filtered.map((emp) => (
                 <TableRow key={emp.id}>
+                  <TableCell className="text-xs font-mono text-gray-500">{emp.employee_code || '-'}</TableCell>
                   <TableCell className="font-medium">
-                    {emp.first_name} {emp.last_name}
+                    <div>
+                      {emp.first_name} {emp.last_name}
+                      {emp.job_title && (
+                        <p className="text-xs text-gray-500 sm:hidden">{emp.job_title}</p>
+                      )}
+                    </div>
                   </TableCell>
-                  <TableCell>{emp.job_title || '-'}</TableCell>
-                  <TableCell>{emp.email || '-'}</TableCell>
-                  <TableCell>{emp.phone || '-'}</TableCell>
+                  <TableCell className="hidden sm:table-cell">{emp.job_title || '-'}</TableCell>
+                  <TableCell className="hidden md:table-cell">{emp.location || '-'}</TableCell>
+                  <TableCell className="hidden lg:table-cell">{emp.email || '-'}</TableCell>
                   <TableCell>
                     <Badge
                       className={emp.status === 'active'

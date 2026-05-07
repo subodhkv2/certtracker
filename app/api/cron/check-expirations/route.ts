@@ -1,10 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServerClient } from '@supabase/ssr'
 import { Resend } from 'resend'
+import twilio from 'twilio'
 
 function getResend() {
   return new Resend(process.env.RESEND_API_KEY)
 }
+
+function getTwilioClient() {
+  return twilio(process.env.TWILIO_ACCOUNT_SID, process.env.TWILIO_AUTH_TOKEN)
+}
+
+const SMS_ELIGIBLE_PLANS = ['pro', 'business', 'enterprise']
 
 const REMINDER_DAYS = [90, 60, 30, 7]
 
@@ -31,10 +38,10 @@ export async function GET(request: NextRequest) {
     const { data: certs } = await supabase
       .from('certifications')
       .select(`
-        id, expiry_date, custom_name,
+        id, expiry_date, custom_name, company_id,
         cert_type:cert_types(name),
-        employee:employees(first_name, last_name, email),
-        company:companies(name)
+        employee:employees(first_name, last_name, email, phone),
+        company:companies(name, plan_tier)
       `)
       .eq('expiry_date', dateStr)
 
@@ -51,11 +58,11 @@ export async function GET(request: NextRequest) {
       if (existingLog) continue
 
       const employeeRaw = cert.employee as unknown
-      const employee = Array.isArray(employeeRaw) ? employeeRaw[0] as { first_name: string; last_name: string; email: string | null } | undefined : employeeRaw as { first_name: string; last_name: string; email: string | null } | null
+      const employee = Array.isArray(employeeRaw) ? employeeRaw[0] as { first_name: string; last_name: string; email: string | null; phone: string | null } | undefined : employeeRaw as { first_name: string; last_name: string; email: string | null; phone: string | null } | null
       const certTypeRaw = cert.cert_type as unknown
       const certType = Array.isArray(certTypeRaw) ? certTypeRaw[0] as { name: string } | undefined : certTypeRaw as { name: string } | null
       const companyRaw = cert.company as unknown
-      const company = Array.isArray(companyRaw) ? companyRaw[0] as { name: string } | undefined : companyRaw as { name: string } | null
+      const company = Array.isArray(companyRaw) ? companyRaw[0] as { name: string; plan_tier: string } | undefined : companyRaw as { name: string; plan_tier: string } | null
       const certName = certType?.name || cert.custom_name || 'Unknown Certification'
       const empName = employee ? `${employee.first_name} ${employee.last_name}` : 'Unknown'
 
@@ -129,7 +136,32 @@ export async function GET(request: NextRequest) {
 
         totalSent++
       } catch (err) {
-        console.error(`Failed to send reminder for cert ${cert.id}:`, err)
+        console.error(`Failed to send email for cert ${cert.id}:`, err)
+      }
+
+      if (
+        SMS_ELIGIBLE_PLANS.includes(company?.plan_tier || '') &&
+        employee?.phone &&
+        process.env.TWILIO_ACCOUNT_SID &&
+        process.env.TWILIO_PHONE_NUMBER
+      ) {
+        try {
+          const smsBody = `[CertTracker] ${certName} for ${empName} expires in ${days} days. Renew now to stay compliant.`
+          await getTwilioClient().messages.create({
+            body: smsBody,
+            from: process.env.TWILIO_PHONE_NUMBER,
+            to: employee.phone,
+          })
+
+          await supabase.from('reminder_logs').insert({
+            certification_id: cert.id,
+            reminder_type: days,
+            channel: 'sms',
+            recipient_email: employee.phone,
+          })
+        } catch (err) {
+          console.error(`Failed to send SMS for cert ${cert.id}:`, err)
+        }
       }
     }
   }

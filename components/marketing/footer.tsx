@@ -1,11 +1,11 @@
 import Link from 'next/link'
-import { Shield } from 'lucide-react'
+import { Shield, Mail } from 'lucide-react'
 
 export function Footer() {
   return (
     <footer className="bg-gray-900 text-gray-400">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid md:grid-cols-4 gap-8">
+        <div className="grid md:grid-cols-5 gap-8">
           <div className="md:col-span-2">
             <div className="flex items-center gap-2 mb-4">
               <Shield className="h-6 w-6 text-blue-400" />
@@ -31,6 +31,17 @@ export function Footer() {
               <li><span className="hover:text-white transition-colors">Construction</span></li>
               <li><span className="hover:text-white transition-colors">Healthcare</span></li>
               <li><span className="hover:text-white transition-colors">Food Service</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3 className="text-white font-semibold mb-3">Contact</h3>
+            <ul className="space-y-2 text-sm">
+              <li>
+                <a href="mailto:support@getcerttracker.com" className="flex items-center gap-2 hover:text-white transition-colors">
+                  <Mail className="h-4 w-4" />
+                  support@getcerttracker.com
+                </a>
+              </li>
             </ul>
           </div>
         </div>

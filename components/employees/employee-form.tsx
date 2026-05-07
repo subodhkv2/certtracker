@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import { Button } from '@/components/ui/button'
@@ -20,9 +20,35 @@ export function EmployeeForm({ companyId, employee, onClose }: EmployeeFormProps
   const [email, setEmail] = useState(employee?.email || '')
   const [phone, setPhone] = useState(employee?.phone || '')
   const [jobTitle, setJobTitle] = useState(employee?.job_title || '')
+  const [location, setLocation] = useState(employee?.location || '')
+  const [employeeCode, setEmployeeCode] = useState(employee?.employee_code || '')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const router = useRouter()
+
+  useEffect(() => {
+    if (employee) return
+    async function fetchNextCode() {
+      const supabase = createClient()
+      const { data: existing } = await supabase
+        .from('employees')
+        .select('employee_code')
+        .eq('company_id', companyId)
+        .not('employee_code', 'is', null)
+        .order('employee_code', { ascending: false })
+        .limit(1)
+
+      let nextCode = 'EMP-001'
+      if (existing && existing.length > 0 && existing[0].employee_code) {
+        const match = existing[0].employee_code.match(/(\d+)$/)
+        if (match) {
+          nextCode = `EMP-${String(parseInt(match[1], 10) + 1).padStart(3, '0')}`
+        }
+      }
+      setEmployeeCode(nextCode)
+    }
+    fetchNextCode()
+  }, [companyId, employee])
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -37,12 +63,15 @@ export function EmployeeForm({ companyId, employee, onClose }: EmployeeFormProps
       email: email || null,
       phone: phone || null,
       job_title: jobTitle || null,
+      location: location || null,
     }
+
+    const fullData = { ...data, employee_code: employeeCode || null }
 
     if (employee) {
       const { error } = await supabase
         .from('employees')
-        .update(data)
+        .update(fullData)
         .eq('id', employee.id)
 
       if (error) {
@@ -53,7 +82,7 @@ export function EmployeeForm({ companyId, employee, onClose }: EmployeeFormProps
     } else {
       const { error } = await supabase
         .from('employees')
-        .insert(data)
+        .insert(fullData)
 
       if (error) {
         setError(error.message)
@@ -73,6 +102,15 @@ export function EmployeeForm({ companyId, employee, onClose }: EmployeeFormProps
           {error}
         </div>
       )}
+      <div className="space-y-2">
+        <Label htmlFor="employeeCode">Employee ID</Label>
+        <Input
+          id="employeeCode"
+          placeholder="e.g. EMP-001, DRV-042"
+          value={employeeCode}
+          onChange={(e) => setEmployeeCode(e.target.value)}
+        />
+      </div>
       <div className="grid grid-cols-2 gap-4">
         <div className="space-y-2">
           <Label htmlFor="firstName">First Name *</Label>
@@ -117,6 +155,15 @@ export function EmployeeForm({ companyId, employee, onClose }: EmployeeFormProps
           placeholder="e.g. CDL Driver, Electrician, RN"
           value={jobTitle}
           onChange={(e) => setJobTitle(e.target.value)}
+        />
+      </div>
+      <div className="space-y-2">
+        <Label htmlFor="location">Location</Label>
+        <Input
+          id="location"
+          placeholder="e.g. Dallas Warehouse, NYC Office"
+          value={location}
+          onChange={(e) => setLocation(e.target.value)}
         />
       </div>
       <div className="flex gap-3 pt-2">

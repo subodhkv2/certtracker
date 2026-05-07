@@ -10,7 +10,7 @@ import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
-import { Building, CreditCard } from 'lucide-react'
+import { Building, CreditCard, CheckCircle } from 'lucide-react'
 import { type Company, type Profile } from '@/types'
 
 export default function SettingsPage() {
@@ -186,34 +186,66 @@ export default function SettingsPage() {
               {billingLoading ? 'Loading...' : 'Cancel Subscription'}
             </Button>
           ) : (
-            <div className="space-y-3">
+            <div className="space-y-4">
               <p className="text-sm text-gray-600">
                 Upgrade to keep access after your trial ends.
               </p>
-              <div className="flex gap-3">
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() => handleUpgrade('starter')}
-                  disabled={billingLoading}
-                >
-                  Starter $49/mo
-                </Button>
-                <Button
-                  size="sm"
-                  onClick={() => handleUpgrade('pro')}
-                  disabled={billingLoading}
-                >
-                  Pro $99/mo
-                </Button>
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() => handleUpgrade('business')}
-                  disabled={billingLoading}
-                >
-                  Business $149/mo
-                </Button>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                {[
+                  {
+                    key: 'starter',
+                    name: 'Starter',
+                    price: '$49',
+                    features: ['Up to 25 employees', 'Email reminders', 'Basic audit reports', 'Document upload', 'Cert templates'],
+                  },
+                  {
+                    key: 'pro',
+                    name: 'Pro',
+                    price: '$99',
+                    popular: true,
+                    features: ['Up to 75 employees', 'Email + SMS reminders', 'Advanced reports + CSV', 'Self-upload portal', 'Cert templates'],
+                  },
+                  {
+                    key: 'business',
+                    name: 'Business',
+                    price: '$149',
+                    features: ['Up to 200 employees', 'Email + SMS reminders', 'Advanced reports + CSV', 'Self-upload portal', 'Multi-location'],
+                  },
+                ].map((plan) => (
+                  <div
+                    key={plan.key}
+                    className={`relative rounded-lg border p-4 space-y-3 ${
+                      plan.popular ? 'border-blue-500 border-2 shadow-md' : 'border-gray-200'
+                    } ${company.plan_tier === plan.key ? 'bg-blue-50' : ''}`}
+                  >
+                    {plan.popular && (
+                      <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-blue-600 text-white text-[10px] font-semibold px-2 py-0.5 rounded-full">
+                        Most Popular
+                      </span>
+                    )}
+                    <div className="text-center">
+                      <p className="text-sm font-semibold text-gray-700">{plan.name}</p>
+                      <p className="text-2xl font-bold text-gray-900">{plan.price}<span className="text-sm font-normal text-gray-500">/mo</span></p>
+                    </div>
+                    <ul className="space-y-1.5">
+                      {plan.features.map((f) => (
+                        <li key={f} className="flex items-start gap-1.5 text-xs text-gray-600">
+                          <CheckCircle className="h-3.5 w-3.5 text-green-500 shrink-0 mt-0.5" />
+                          {f}
+                        </li>
+                      ))}
+                    </ul>
+                    <Button
+                      size="sm"
+                      variant={plan.popular ? 'default' : 'outline'}
+                      className="w-full"
+                      onClick={() => handleUpgrade(plan.key)}
+                      disabled={billingLoading || company.plan_tier === plan.key}
+                    >
+                      {company.plan_tier === plan.key ? 'Current Plan' : 'Upgrade'}
+                    </Button>
+                  </div>
+                ))}
               </div>
             </div>
           )}

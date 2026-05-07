@@ -35,6 +35,8 @@ export interface Employee {
   email: string | null
   phone: string | null
   job_title: string | null
+  location: string | null
+  employee_code: string | null
   status: EmployeeStatus
   created_at: string
 }

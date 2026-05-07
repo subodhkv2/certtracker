@@ -65,7 +65,7 @@ export default function CertificationsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Certifications</h1>
           <p className="text-gray-500">{certs.length} total certifications</p>
@@ -85,7 +85,7 @@ export default function CertificationsPage() {
         </Dialog>
       </div>
 
-      <div className="flex gap-4">
+      <div className="flex flex-col sm:flex-row gap-4">
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
           <Input
@@ -96,7 +96,7 @@ export default function CertificationsPage() {
           />
         </div>
         <Select value={statusFilter} onValueChange={(v) => setStatusFilter(v ?? 'all')}>
-          <SelectTrigger className="w-40">
+          <SelectTrigger className="w-full sm:w-40">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -116,16 +116,16 @@ export default function CertificationsPage() {
           </CardContent>
         </Card>
       ) : (
-        <div className="border rounded-lg overflow-hidden">
+        <div className="border rounded-lg overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow>
                 <TableHead>Certification</TableHead>
                 <TableHead>Employee</TableHead>
-                <TableHead>Issue Date</TableHead>
+                <TableHead className="hidden md:table-cell">Issue Date</TableHead>
                 <TableHead>Expiry Date</TableHead>
                 <TableHead>Status</TableHead>
-                <TableHead>Document</TableHead>
+                <TableHead className="hidden sm:table-cell">Document</TableHead>
                 <TableHead className="text-right">Actions</TableHead>
               </TableRow>
             </TableHeader>
@@ -142,12 +142,12 @@ export default function CertificationsPage() {
                         ? `${cert.employee.first_name} ${cert.employee.last_name}`
                         : '-'}
                     </TableCell>
-                    <TableCell>{format(new Date(cert.issue_date), 'MMM d, yyyy')}</TableCell>
+                    <TableCell className="hidden md:table-cell">{format(new Date(cert.issue_date), 'MMM d, yyyy')}</TableCell>
                     <TableCell>{format(new Date(cert.expiry_date), 'MMM d, yyyy')}</TableCell>
                     <TableCell>
                       <CertStatusBadge status={status} expiryDate={cert.expiry_date} />
                     </TableCell>
-                    <TableCell>
+                    <TableCell className="hidden sm:table-cell">
                       {cert.document_url ? (
                         <Button
                           variant="ghost"

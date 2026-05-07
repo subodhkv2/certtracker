@@ -8,7 +8,8 @@ import { CertStatusBadge } from '@/components/dashboard/cert-status-badge'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
-import { ArrowLeft, Award, Edit, User } from 'lucide-react'
+import { Input } from '@/components/ui/input'
+import { ArrowLeft, Award, Edit, Link2, Copy, User } from 'lucide-react'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { getCertStatus, type Employee, type Certification, type CertType } from '@/types'
 import { format } from 'date-fns'
@@ -20,6 +21,12 @@ export default function EmployeeDetailPage() {
   const [employee, setEmployee] = useState<Employee | null>(null)
   const [certs, setCerts] = useState<(Certification & { cert_type: CertType | null })[]>([])
   const [editOpen, setEditOpen] = useState(false)
+  const [linkOpen, setLinkOpen] = useState(false)
+  const [uploadLink, setUploadLink] = useState('')
+  const [linkLoading, setLinkLoading] = useState(false)
+  const [linkError, setLinkError] = useState('')
+  const [copied, setCopied] = useState(false)
+  const [planTier, setPlanTier] = useState('')
   const [loading, setLoading] = useState(true)
 
   async function fetchData() {
@@ -32,6 +39,13 @@ export default function EmployeeDetailPage() {
 
     if (emp) {
       setEmployee(emp)
+      const { data: company } = await supabase
+        .from('companies')
+        .select('plan_tier')
+        .eq('id', emp.company_id)
+        .single()
+      if (company) setPlanTier(company.plan_tier)
+
       const { data: certData } = await supabase
         .from('certifications')
         .select('*, cert_type:cert_types(*)')
@@ -47,6 +61,35 @@ export default function EmployeeDetailPage() {
     fetchData()
   }, [params.id])
 
+  async function generateUploadLink() {
+    setLinkLoading(true)
+    setLinkError('')
+    setUploadLink('')
+    setCopied(false)
+    try {
+      const res = await fetch('/api/upload-token', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ employeeId: employee!.id }),
+      })
+      const data = await res.json()
+      if (!res.ok) {
+        setLinkError(data.error || 'Failed to generate link')
+      } else {
+        setUploadLink(data.url)
+      }
+    } catch {
+      setLinkError('Failed to generate link')
+    }
+    setLinkLoading(false)
+  }
+
+  function copyLink() {
+    navigator.clipboard.writeText(uploadLink)
+    setCopied(true)
+    setTimeout(() => setCopied(false), 2000)
+  }
+
   if (loading) return <div className="p-8 text-gray-500">Loading...</div>
   if (!employee) return <div className="p-8 text-red-500">Employee not found</div>
 
@@ -58,39 +101,79 @@ export default function EmployeeDetailPage() {
         </Button>
       </div>
 
-      <div className="flex items-start justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
         <div className="flex items-center gap-4">
-          <div className="bg-blue-100 p-3 rounded-full">
+          <div className="bg-blue-100 p-3 rounded-full shrink-0">
             <User className="h-8 w-8 text-blue-600" />
           </div>
-          <div>
-            <h1 className="text-2xl font-bold text-gray-900">
+          <div className="min-w-0">
+            <h1 className="text-2xl font-bold text-gray-900 truncate">
               {employee.first_name} {employee.last_name}
             </h1>
+            {employee.employee_code && (
+              <span className="text-xs font-mono text-gray-400">{employee.employee_code}</span>
+            )}
             <p className="text-gray-500">{employee.job_title || 'No title'}</p>
-            <div className="flex gap-4 mt-1 text-sm text-gray-500">
-              {employee.email && <span>{employee.email}</span>}
+            {employee.location && (
+              <p className="text-sm text-gray-500">{employee.location}</p>
+            )}
+            <div className="flex flex-wrap gap-x-4 gap-y-1 mt-1 text-sm text-gray-500">
+              {employee.email && <span className="truncate">{employee.email}</span>}
               {employee.phone && <span>{employee.phone}</span>}
             </div>
           </div>
         </div>
-        <Dialog open={editOpen} onOpenChange={setEditOpen}>
-          <DialogTrigger
-            className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium border border-input bg-background shadow-xs hover:bg-accent hover:text-accent-foreground h-8 px-3"
-          >
-            <Edit className="h-4 w-4 mr-1" /> Edit
-          </DialogTrigger>
-          <DialogContent>
-            <DialogHeader>
-              <DialogTitle>Edit Employee</DialogTitle>
-            </DialogHeader>
-            <EmployeeForm
-              companyId={employee.company_id}
-              employee={employee}
-              onClose={() => { setEditOpen(false); fetchData() }}
-            />
-          </DialogContent>
-        </Dialog>
+        <div className="flex gap-2 shrink-0">
+          {['pro', 'business', 'enterprise'].includes(planTier) && (
+            <Dialog open={linkOpen} onOpenChange={setLinkOpen}>
+              <DialogTrigger
+                className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium border border-input bg-background shadow-xs hover:bg-accent hover:text-accent-foreground h-8 px-3"
+                onClick={() => { if (!uploadLink) generateUploadLink() }}
+              >
+                <Link2 className="h-4 w-4 mr-1" /> Upload Link
+              </DialogTrigger>
+              <DialogContent>
+                <DialogHeader>
+                  <DialogTitle>Employee Upload Link</DialogTitle>
+                </DialogHeader>
+                <div className="space-y-4">
+                  <p className="text-sm text-gray-500">
+                    Share this link with {employee.first_name} so they can upload their certifications directly. The link expires in 7 days.
+                  </p>
+                  {linkLoading && <p className="text-sm text-gray-400">Generating link...</p>}
+                  {linkError && <p className="text-sm text-red-600">{linkError}</p>}
+                  {uploadLink && (
+                    <div className="flex gap-2">
+                      <Input value={uploadLink} readOnly className="text-xs bg-gray-50" />
+                      <Button size="sm" variant="outline" onClick={copyLink}>
+                        <Copy className="h-4 w-4" />
+                        {copied ? 'Copied!' : 'Copy'}
+                      </Button>
+                    </div>
+                  )}
+                </div>
+              </DialogContent>
+            </Dialog>
+          )}
+
+          <Dialog open={editOpen} onOpenChange={setEditOpen}>
+            <DialogTrigger
+              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium border border-input bg-background shadow-xs hover:bg-accent hover:text-accent-foreground h-8 px-3"
+            >
+              <Edit className="h-4 w-4 mr-1" /> Edit
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>Edit Employee</DialogTitle>
+              </DialogHeader>
+              <EmployeeForm
+                companyId={employee.company_id}
+                employee={employee}
+                onClose={() => { setEditOpen(false); fetchData() }}
+              />
+            </DialogContent>
+          </Dialog>
+        </div>
       </div>
 
       <Card>
