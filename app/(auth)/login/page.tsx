@@ -80,6 +80,11 @@ export default function LoginPage() {
             <Button type="submit" className="w-full" disabled={loading}>
               {loading ? 'Signing in...' : 'Sign In'}
             </Button>
+            <div className="text-right">
+              <Link href="/forgot-password" className="text-xs text-blue-600 hover:underline">
+                Forgot your password?
+              </Link>
+            </div>
           </form>
           <div className="mt-4 text-center text-sm text-gray-500">
             Don&apos;t have an account?{' '}

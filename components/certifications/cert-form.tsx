@@ -130,7 +130,12 @@ export function CertForm({ companyId, certification, onClose }: CertFormProps) {
         <Label>Employee *</Label>
         <Select value={employeeId} onValueChange={(v) => setEmployeeId(v ?? '')} required>
           <SelectTrigger>
-            <SelectValue placeholder="Select employee" />
+            <SelectValue placeholder="Select employee">
+              {(value: string) => {
+                const emp = employees.find(e => e.id === value)
+                return emp ? `${emp.first_name} ${emp.last_name}${emp.job_title ? ` (${emp.job_title})` : ''}` : 'Select employee'
+              }}
+            </SelectValue>
           </SelectTrigger>
           <SelectContent>
             {employees.map((emp) => (
@@ -146,7 +151,13 @@ export function CertForm({ companyId, certification, onClose }: CertFormProps) {
         <Label>Certification Type *</Label>
         <Select value={certTypeId} onValueChange={(v) => handleCertTypeChange(v ?? 'custom')}>
           <SelectTrigger>
-            <SelectValue placeholder="Select cert type" />
+            <SelectValue placeholder="Select cert type">
+              {(value: string) => {
+                if (value === 'custom') return 'Custom (enter name below)'
+                const ct = certTypes.find(c => c.id === value)
+                return ct ? `[${ct.industry}] ${ct.name}` : 'Select cert type'
+              }}
+            </SelectValue>
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="custom">Custom (enter name below)</SelectItem>

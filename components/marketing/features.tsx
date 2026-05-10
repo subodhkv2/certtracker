@@ -6,23 +6,27 @@ import {
 const problems = [
   {
     industry: 'Trucking',
-    fine: '$16,000',
-    description: 'One expired CDL medical card costs $16,000 per FMCSA incident',
+    fine: '$16,000+',
+    description: 'An expired CDL medical card can cost up to $16,864 per FMCSA violation',
+    source: 'Source: FMCSA penalty schedule (2025)',
   },
   {
     industry: 'Construction',
-    fine: '$161,323',
-    description: 'OSHA willful violation fines can reach $161,323 per incident',
+    fine: '$165,514',
+    description: 'OSHA willful violation fines can reach $165,514 per incident',
+    source: 'Source: OSHA penalty schedule (2025)',
   },
   {
     industry: 'Healthcare',
     fine: '$1.5M/yr',
     description: 'HIPAA violations can cost up to $1.5 million per year',
+    source: 'Source: HHS enforcement',
   },
   {
     industry: 'Food Service',
     fine: 'Shut Down',
     description: 'One expired food handler permit can close your restaurant same day',
+    source: 'Source: State health dept regulations',
   },
 ]
 
@@ -107,6 +111,7 @@ export function ProblemSection() {
                 {problem.industry}
               </div>
               <p className="text-sm text-gray-600">{problem.description}</p>
+              <p className="text-[10px] text-gray-400 mt-2">{problem.source}</p>
             </div>
           ))}
         </div>

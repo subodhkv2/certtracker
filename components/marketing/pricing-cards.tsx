@@ -1,3 +1,6 @@
+'use client'
+
+import { useState } from 'react'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -5,6 +8,7 @@ import { CheckCircle } from 'lucide-react'
 
 const plans = [
   {
+    key: 'starter',
     name: 'Starter',
     price: '$49',
     period: '/month',
@@ -21,6 +25,7 @@ const plans = [
     popular: false,
   },
   {
+    key: 'pro',
     name: 'Pro',
     price: '$99',
     period: '/month',
@@ -38,6 +43,7 @@ const plans = [
     popular: true,
   },
   {
+    key: 'business',
     name: 'Business',
     price: '$149',
     period: '/month',
@@ -58,6 +64,8 @@ const plans = [
 ]
 
 export function PricingCards() {
+  const [selectedPlan, setSelectedPlan] = useState('pro')
+
   return (
     <section id="pricing" className="py-16 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -66,17 +74,22 @@ export function PricingCards() {
             Simple, Transparent Pricing
           </h2>
           <p className="mt-4 text-lg text-gray-600">
-            Pay $49/month or risk a $16,000 fine. The math is simple.
+            Starting at $49/month — a fraction of one compliance fine.
           </p>
           <p className="mt-2 text-sm text-gray-500">
-            All plans include a 30-day free trial. No credit card required.
+            All plans include a 14-day free trial. No credit card required.
           </p>
         </div>
         <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
           {plans.map((plan) => (
             <Card
-              key={plan.name}
-              className={`relative ${plan.popular ? 'border-blue-500 border-2 shadow-lg' : ''}`}
+              key={plan.key}
+              role="button"
+              tabIndex={0}
+              aria-pressed={selectedPlan === plan.key}
+              onClick={() => setSelectedPlan(plan.key)}
+              onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedPlan(plan.key) } }}
+              className={`relative overflow-visible cursor-pointer transition-all ${selectedPlan === plan.key ? 'border-blue-500 border-2 shadow-lg' : ''}`}
             >
               {plan.popular && (
                 <div className="absolute -top-3 left-1/2 -translate-x-1/2">
@@ -105,7 +118,7 @@ export function PricingCards() {
                 <Link href="/signup">
                   <Button
                     className="w-full"
-                    variant={plan.popular ? 'default' : 'outline'}
+                    variant={selectedPlan === plan.key ? 'default' : 'outline'}
                   >
                     {plan.cta}
                   </Button>

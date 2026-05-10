@@ -33,7 +33,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <>
       <div className="p-6 border-b border-gray-100">
-        <Link href="/dashboard" className="flex items-center gap-2" onClick={onNavigate}>
+        <Link href="/" className="flex items-center gap-2" onClick={onNavigate}>
           <Shield className="h-7 w-7 text-blue-600" />
           <span className="text-xl font-bold text-gray-900">CertTracker</span>
         </Link>
@@ -89,7 +89,7 @@ export function Sidebar() {
     <>
       {/* Mobile header bar */}
       <div className="lg:hidden fixed top-0 left-0 right-0 z-40 bg-white border-b border-gray-200 flex items-center justify-between px-4 h-14">
-        <Link href="/dashboard" className="flex items-center gap-2">
+        <Link href="/" className="flex items-center gap-2">
           <Shield className="h-6 w-6 text-blue-600" />
           <span className="text-lg font-bold text-gray-900">CertTracker</span>
         </Link>

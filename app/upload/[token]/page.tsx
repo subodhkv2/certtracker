@@ -190,7 +190,13 @@ export default function UploadPage() {
                 <Label>Certification Type *</Label>
                 <Select value={certTypeId} onValueChange={(v) => handleCertTypeChange(v ?? 'custom')}>
                   <SelectTrigger>
-                    <SelectValue placeholder="Select type" />
+                    <SelectValue placeholder="Select type">
+                      {(value: string) => {
+                        if (value === 'custom') return 'Custom (enter name below)'
+                        const ct = certTypes.find(c => c.id === value)
+                        return ct ? ct.name : 'Select type'
+                      }}
+                    </SelectValue>
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="custom">Custom (enter name below)</SelectItem>

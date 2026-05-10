@@ -13,7 +13,7 @@ CREATE TABLE companies (
   plan_tier TEXT NOT NULL DEFAULT 'trial' CHECK (plan_tier IN ('trial', 'starter', 'pro', 'business', 'enterprise')),
   stripe_customer_id TEXT,
   stripe_subscription_id TEXT,
-  trial_ends_at TIMESTAMPTZ NOT NULL DEFAULT (NOW() + INTERVAL '30 days'),
+  trial_ends_at TIMESTAMPTZ NOT NULL DEFAULT (NOW() + INTERVAL '14 days'),
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 

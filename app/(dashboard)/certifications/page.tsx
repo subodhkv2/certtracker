@@ -21,6 +21,8 @@ export default function CertificationsPage() {
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState('all')
   const [loading, setLoading] = useState(true)
+  const [page, setPage] = useState(1)
+  const PAGE_SIZE = 25
 
   async function fetchData() {
     const supabase = createClient()
@@ -47,7 +49,7 @@ export default function CertificationsPage() {
   async function handleDelete(id: string) {
     if (!confirm('Are you sure you want to delete this certification?')) return
     const supabase = createClient()
-    await supabase.from('certifications').delete().eq('id', id)
+    await supabase.from('certifications').delete().eq('id', id).eq('company_id', companyId)
     fetchData()
   }
 
@@ -60,6 +62,11 @@ export default function CertificationsPage() {
     const matchesStatus = statusFilter === 'all' || status === statusFilter
     return matchesSearch && matchesStatus
   })
+
+  const totalPages = Math.ceil(filtered.length / PAGE_SIZE)
+  const paginated = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
+
+  useEffect(() => { setPage(1) }, [search, statusFilter])
 
   if (loading) return <div className="p-8 text-gray-500">Loading...</div>
 
@@ -130,7 +137,7 @@ export default function CertificationsPage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {filtered.map((cert) => {
+              {paginated.map((cert) => {
                 const status = getCertStatus(cert.expiry_date)
                 return (
                   <TableRow key={cert.id}>
@@ -192,6 +199,22 @@ export default function CertificationsPage() {
               })}
             </TableBody>
           </Table>
+        </div>
+      )}
+
+      {totalPages > 1 && (
+        <div className="flex items-center justify-between pt-2">
+          <p className="text-sm text-gray-500">
+            Showing {(page - 1) * PAGE_SIZE + 1}–{Math.min(page * PAGE_SIZE, filtered.length)} of {filtered.length}
+          </p>
+          <div className="flex gap-2">
+            <Button variant="outline" size="sm" disabled={page === 1} onClick={() => setPage(page - 1)}>
+              Previous
+            </Button>
+            <Button variant="outline" size="sm" disabled={page === totalPages} onClick={() => setPage(page + 1)}>
+              Next
+            </Button>
+          </div>
         </div>
       )}
     </div>

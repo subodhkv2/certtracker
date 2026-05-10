@@ -15,6 +15,15 @@ const SMS_ELIGIBLE_PLANS = ['pro', 'business', 'enterprise']
 
 const REMINDER_DAYS = [90, 60, 30, 7]
 
+function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+}
+
 export async function GET(request: NextRequest) {
   const authHeader = request.headers.get('authorization')
   if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
@@ -63,8 +72,9 @@ export async function GET(request: NextRequest) {
       const certType = Array.isArray(certTypeRaw) ? certTypeRaw[0] as { name: string } | undefined : certTypeRaw as { name: string } | null
       const companyRaw = cert.company as unknown
       const company = Array.isArray(companyRaw) ? companyRaw[0] as { name: string; plan_tier: string } | undefined : companyRaw as { name: string; plan_tier: string } | null
-      const certName = certType?.name || cert.custom_name || 'Unknown Certification'
-      const empName = employee ? `${employee.first_name} ${employee.last_name}` : 'Unknown'
+      const certName = escapeHtml(certType?.name || cert.custom_name || 'Unknown Certification')
+      const empName = escapeHtml(employee ? `${employee.first_name} ${employee.last_name}` : 'Unknown')
+      const companyName = escapeHtml(company?.name || 'N/A')
 
       const { data: profiles } = await supabase
         .from('profiles')
@@ -105,7 +115,7 @@ export async function GET(request: NextRequest) {
                   </tr>
                   <tr>
                     <td style="padding: 8px 0; color: #666;">Company:</td>
-                    <td style="padding: 8px 0;">${company?.name || 'N/A'}</td>
+                    <td style="padding: 8px 0;">${companyName}</td>
                   </tr>
                 </table>
                 <div style="margin-top: 20px; padding: 15px; background: ${days <= 30 ? '#fef2f2' : '#fffbeb'}; border-radius: 8px;">

@@ -79,7 +79,7 @@ export function getCertStatus(expiryDate: string): CertStatus {
   const expiry = new Date(expiryDate)
   const diffDays = Math.ceil((expiry.getTime() - today.getTime()) / (1000 * 60 * 60 * 24))
 
-  if (diffDays < 0) return 'expired'
+  if (diffDays <= 0) return 'expired'
   if (diffDays <= 90) return 'expiring_soon'
   return 'valid'
 }

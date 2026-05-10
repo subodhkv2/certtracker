@@ -22,11 +22,21 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: 'Profile not found' }, { status: 404 })
   }
 
+  const { data: planData } = await supabase
+    .from('companies')
+    .select('plan_tier')
+    .eq('id', profile.company_id)
+    .single()
+
+  const planTier = planData?.plan_tier || 'trial'
+  const isAdvanced = ['pro', 'business', 'enterprise'].includes(planTier)
+  const isBusiness = ['business', 'enterprise'].includes(planTier)
+
   const { searchParams } = new URL(request.url)
-  const statusFilter = searchParams.get('status') || 'all'
-  const fromDate = searchParams.get('from') || ''
-  const toDate = searchParams.get('to') || ''
-  const locationFilter = searchParams.get('location') || ''
+  const statusFilter = isAdvanced ? (searchParams.get('status') || 'all') : 'all'
+  const fromDate = isAdvanced ? (searchParams.get('from') || '') : ''
+  const toDate = isAdvanced ? (searchParams.get('to') || '') : ''
+  const locationFilter = isBusiness ? (searchParams.get('location') || '') : ''
 
   const [companyRes, certsRes] = await Promise.all([
     supabase.from('companies').select('name, industry').eq('id', profile.company_id).single(),

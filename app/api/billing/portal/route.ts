@@ -13,12 +13,16 @@ export async function POST(request: NextRequest) {
 
   const { data: profile } = await supabase
     .from('profiles')
-    .select('company_id')
+    .select('company_id, role')
     .eq('id', user.id)
     .single()
 
   if (!profile) {
     return NextResponse.json({ error: 'Profile not found' }, { status: 404 })
+  }
+
+  if (profile.role !== 'admin') {
+    return NextResponse.json({ error: 'Only admins can manage billing' }, { status: 403 })
   }
 
   const { data: company } = await supabase

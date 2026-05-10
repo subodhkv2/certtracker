@@ -9,7 +9,7 @@ export function Hero() {
         <div className="flex justify-center mb-6">
           <span className="inline-flex items-center gap-2 bg-blue-100 text-blue-700 px-4 py-1.5 rounded-full text-sm font-medium">
             <Shield className="h-4 w-4" />
-            Trusted by 500+ regulated businesses
+            Built for regulated businesses
           </span>
         </div>
 
@@ -40,7 +40,7 @@ export function Hero() {
         </div>
 
         <p className="mt-4 text-sm text-gray-500">
-          30-day free trial. No credit card required.
+          14-day free trial. No credit card required.
         </p>
 
         <div className="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-8 max-w-3xl mx-auto">
@@ -48,7 +48,7 @@ export function Hero() {
             { value: '$16,000+', label: 'Avg fine per violation' },
             { value: '90 days', label: 'Advance warning' },
             { value: '15 min', label: 'Setup time' },
-            { value: '99.9%', label: 'Uptime SLA' },
+            { value: '99.9%', label: 'Uptime target' },
           ].map((stat) => (
             <div key={stat.label}>
               <div className="text-2xl font-bold text-blue-600">{stat.value}</div>

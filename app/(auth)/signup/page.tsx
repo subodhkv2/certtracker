@@ -90,7 +90,7 @@ export default function SignupPage() {
             </div>
           </div>
           <CardTitle className="text-xl">Start your free trial</CardTitle>
-          <CardDescription>30 days free. No credit card required.</CardDescription>
+          <CardDescription>14 days free. No credit card required.</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSignup} className="space-y-4">
@@ -150,10 +150,10 @@ export default function SignupPage() {
               <Input
                 id="password"
                 type="password"
-                placeholder="At least 6 characters"
+                placeholder="At least 8 characters"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                minLength={6}
+                minLength={8}
                 required
               />
             </div>
@@ -161,7 +161,10 @@ export default function SignupPage() {
               {loading ? 'Creating account...' : 'Start Free Trial'}
             </Button>
             <p className="text-xs text-gray-500 text-center">
-              By signing up, you agree to our Terms of Service and Privacy Policy.
+              By signing up, you agree to our{' '}
+              <Link href="/terms" className="text-blue-600 hover:underline">Terms of Service</Link>
+              {' '}and{' '}
+              <Link href="/privacy" className="text-blue-600 hover:underline">Privacy Policy</Link>.
             </p>
           </form>
           <div className="mt-4 text-center text-sm text-gray-500">

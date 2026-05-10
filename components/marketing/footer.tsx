@@ -5,7 +5,7 @@ export function Footer() {
   return (
     <footer className="bg-gray-900 text-gray-400">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid md:grid-cols-5 gap-8">
+        <div className="grid md:grid-cols-6 gap-8">
           <div className="md:col-span-2">
             <div className="flex items-center gap-2 mb-4">
               <Shield className="h-6 w-6 text-blue-400" />
@@ -27,10 +27,17 @@ export function Footer() {
           <div>
             <h3 className="text-white font-semibold mb-3">Industries</h3>
             <ul className="space-y-2 text-sm">
-              <li><span className="hover:text-white transition-colors">Trucking</span></li>
-              <li><span className="hover:text-white transition-colors">Construction</span></li>
-              <li><span className="hover:text-white transition-colors">Healthcare</span></li>
-              <li><span className="hover:text-white transition-colors">Food Service</span></li>
+              <li>Trucking</li>
+              <li>Construction</li>
+              <li>Healthcare</li>
+              <li>Food Service</li>
+            </ul>
+          </div>
+          <div>
+            <h3 className="text-white font-semibold mb-3">Legal</h3>
+            <ul className="space-y-2 text-sm">
+              <li><Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link></li>
+              <li><Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link></li>
             </ul>
           </div>
           <div>
@@ -46,7 +53,8 @@ export function Footer() {
           </div>
         </div>
         <div className="border-t border-gray-800 mt-8 pt-8 text-sm text-center">
-          &copy; {new Date().getFullYear()} CertTracker. All rights reserved.
+          <p>&copy; {new Date().getFullYear()} CertTracker. All rights reserved.</p>
+          <p className="mt-1 text-xs text-gray-500">CertTracker is based in California, USA.</p>
         </div>
       </div>
     </footer>

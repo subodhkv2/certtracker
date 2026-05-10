@@ -179,7 +179,10 @@ export function CsvImport({ companyId, currentCount, onClose }: CsvImportProps) 
 
     let nextNum = 1
     if (existing && existing.length > 0 && existing[0].employee_code) {
-      nextNum = parseInt(existing[0].employee_code.replace('EMP-', ''), 10) + 1
+      const match = existing[0].employee_code.match(/(\d+)$/)
+      if (match) {
+        nextNum = parseInt(match[1], 10) + 1
+      }
     }
 
     const insertData = validRows.map((r, i) => ({

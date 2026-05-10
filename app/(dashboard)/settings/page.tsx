@@ -21,6 +21,9 @@ export default function SettingsPage() {
   const [fullName, setFullName] = useState('')
   const [saving, setSaving] = useState(false)
   const [billingLoading, setBillingLoading] = useState(false)
+  const [saveError, setSaveError] = useState('')
+  const [saveSuccess, setSaveSuccess] = useState(false)
+  const [selectedPlan, setSelectedPlan] = useState('pro')
   const router = useRouter()
 
   useEffect(() => {
@@ -47,17 +50,45 @@ export default function SettingsPage() {
 
   async function handleSaveCompany(e: React.FormEvent) {
     e.preventDefault()
+    setSaveError('')
+    setSaveSuccess(false)
+
+    if (!companyName.trim()) {
+      setSaveError('Company name is required.')
+      return
+    }
+    if (!fullName.trim()) {
+      setSaveError('Your name is required.')
+      return
+    }
+
     setSaving(true)
     const supabase = createClient()
-    await supabase
+    const { error: companyError } = await supabase
       .from('companies')
-      .update({ name: companyName, industry })
+      .update({ name: companyName.trim(), industry })
       .eq('id', company!.id)
-    await supabase
+
+    if (companyError) {
+      setSaveError(companyError.message)
+      setSaving(false)
+      return
+    }
+
+    const { error: profileError } = await supabase
       .from('profiles')
-      .update({ full_name: fullName })
+      .update({ full_name: fullName.trim() })
       .eq('id', profile!.id)
+
+    if (profileError) {
+      setSaveError(profileError.message)
+      setSaving(false)
+      return
+    }
+
     setSaving(false)
+    setSaveSuccess(true)
+    setTimeout(() => setSaveSuccess(false), 3000)
     router.refresh()
   }
 
@@ -151,6 +182,16 @@ export default function SettingsPage() {
               <Label>Email</Label>
               <Input value={profile.email} disabled className="bg-gray-50" />
             </div>
+            {saveError && (
+              <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded text-sm">
+                {saveError}
+              </div>
+            )}
+            {saveSuccess && (
+              <div className="bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded text-sm">
+                Settings saved successfully.
+              </div>
+            )}
             <Button type="submit" disabled={saving}>
               {saving ? 'Saving...' : 'Save Changes'}
             </Button>
@@ -190,7 +231,7 @@ export default function SettingsPage() {
               <p className="text-sm text-gray-600">
                 Upgrade to keep access after your trial ends.
               </p>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4">
                 {[
                   {
                     key: 'starter',
@@ -214,9 +255,10 @@ export default function SettingsPage() {
                 ].map((plan) => (
                   <div
                     key={plan.key}
-                    className={`relative rounded-lg border p-4 space-y-3 ${
-                      plan.popular ? 'border-blue-500 border-2 shadow-md' : 'border-gray-200'
-                    } ${company.plan_tier === plan.key ? 'bg-blue-50' : ''}`}
+                    onClick={() => setSelectedPlan(plan.key)}
+                    className={`relative overflow-visible rounded-lg border p-4 space-y-3 cursor-pointer transition-all ${
+                      selectedPlan === plan.key ? 'border-blue-500 border-2 shadow-md bg-blue-50' : 'border-gray-200'
+                    }`}
                   >
                     {plan.popular && (
                       <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-blue-600 text-white text-[10px] font-semibold px-2 py-0.5 rounded-full">
@@ -237,7 +279,7 @@ export default function SettingsPage() {
                     </ul>
                     <Button
                       size="sm"
-                      variant={plan.popular ? 'default' : 'outline'}
+                      variant={selectedPlan === plan.key ? 'default' : 'outline'}
                       className="w-full"
                       onClick={() => handleUpgrade(plan.key)}
                       disabled={billingLoading || company.plan_tier === plan.key}

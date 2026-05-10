@@ -6,7 +6,7 @@ import { createClient } from '@/lib/supabase/client'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { type Employee } from '@/types'
+import { type Employee, type PlanTier, PLAN_LIMITS } from '@/types'
 
 interface EmployeeFormProps {
   companyId: string
@@ -80,6 +80,26 @@ export function EmployeeForm({ companyId, employee, onClose }: EmployeeFormProps
         return
       }
     } else {
+      const { data: company } = await supabase
+        .from('companies')
+        .select('plan_tier')
+        .eq('id', companyId)
+        .single()
+
+      if (company) {
+        const limit = PLAN_LIMITS[company.plan_tier as PlanTier]
+        const { count } = await supabase
+          .from('employees')
+          .select('id', { count: 'exact', head: true })
+          .eq('company_id', companyId)
+
+        if ((count ?? 0) >= limit) {
+          setError(`Your ${company.plan_tier} plan allows up to ${limit} employees. Please upgrade to add more.`)
+          setLoading(false)
+          return
+        }
+      }
+
       const { error } = await supabase
         .from('employees')
         .insert(fullData)

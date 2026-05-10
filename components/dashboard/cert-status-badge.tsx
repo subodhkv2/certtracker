@@ -10,9 +10,10 @@ export function CertStatusBadge({ status, expiryDate }: CertStatusBadgeProps) {
   const days = getDaysUntilExpiry(expiryDate)
 
   if (status === 'expired') {
+    const absDays = Math.abs(days)
     return (
       <Badge variant="destructive">
-        Expired {Math.abs(days)} days ago
+        {absDays === 0 ? 'Expired today' : `Expired ${absDays} ${absDays === 1 ? 'day' : 'days'} ago`}
       </Badge>
     )
   }
@@ -20,14 +21,14 @@ export function CertStatusBadge({ status, expiryDate }: CertStatusBadgeProps) {
   if (status === 'expiring_soon') {
     return (
       <Badge className="bg-yellow-100 text-yellow-800 hover:bg-yellow-100">
-        Expires in {days} days
+        {days === 0 ? 'Expires today' : `Expires in ${days} ${days === 1 ? 'day' : 'days'}`}
       </Badge>
     )
   }
 
   return (
     <Badge className="bg-green-100 text-green-800 hover:bg-green-100">
-      Valid ({days} days)
+      Valid ({days} {days === 1 ? 'day' : 'days'})
     </Badge>
   )
 }

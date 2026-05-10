@@ -31,10 +31,21 @@ export default function EmployeeDetailPage() {
 
   async function fetchData() {
     const supabase = createClient()
+    const { data: { user } } = await supabase.auth.getUser()
+    if (!user) { setLoading(false); return }
+
+    const { data: userProfile } = await supabase
+      .from('profiles')
+      .select('company_id')
+      .eq('id', user.id)
+      .single()
+    if (!userProfile) { setLoading(false); return }
+
     const { data: emp } = await supabase
       .from('employees')
       .select('*')
       .eq('id', params.id)
+      .eq('company_id', userProfile.company_id)
       .single()
 
     if (emp) {

@@ -4,7 +4,11 @@ import crypto from 'crypto'
 
 function verifySignature(body: string, signature: string, secret: string): boolean {
   const hmac = crypto.createHmac('sha256', secret).update(body).digest('hex')
-  return hmac === signature
+  try {
+    return crypto.timingSafeEqual(Buffer.from(hmac), Buffer.from(signature))
+  } catch {
+    return false
+  }
 }
 
 export async function POST(request: NextRequest) {

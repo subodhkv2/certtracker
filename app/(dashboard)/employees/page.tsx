@@ -10,7 +10,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Plus, Upload, Users, MapPin } from 'lucide-react'
-import { type Employee } from '@/types'
+import { type Employee, type PlanTier, PLAN_LIMITS } from '@/types'
 
 export default function EmployeesPage() {
   const [employees, setEmployees] = useState<Employee[]>([])
@@ -32,8 +32,6 @@ export default function EmployeesPage() {
       .eq('id', user.id)
       .single()
 
-    console.log('Profile fetch:', { profile, profileError, userId: user.id })
-
     if (profile) {
       setCompanyId(profile.company_id)
       const { data: company } = await supabase
@@ -47,6 +45,7 @@ export default function EmployeesPage() {
         .from('employees')
         .select('*')
         .eq('company_id', profile.company_id)
+        .eq('status', 'active')
         .order('created_at', { ascending: false })
 
       setEmployees(data || [])
@@ -75,7 +74,9 @@ export default function EmployeesPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Employees</h1>
-          <p className="text-gray-500">{employees.length} total employees</p>
+          <p className="text-gray-500">
+            {employees.length} / {PLAN_LIMITS[planTier as PlanTier] || 10} employees
+          </p>
         </div>
         <div className="flex gap-2">
           <Dialog open={csvOpen} onOpenChange={setCsvOpen}>
