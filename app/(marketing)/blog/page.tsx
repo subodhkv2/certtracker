@@ -1,0 +1,82 @@
+import Link from 'next/link'
+import type { Metadata } from 'next'
+import { Navbar } from '@/components/marketing/navbar'
+import { Footer } from '@/components/marketing/footer'
+import { blogPosts } from '@/lib/blog-data'
+import { Badge } from '@/components/ui/badge'
+import { Card, CardContent } from '@/components/ui/card'
+import { Clock, ArrowRight } from 'lucide-react'
+
+export const metadata: Metadata = {
+  title: 'Compliance Blog | CertTracker',
+  description: 'Expert guides on CDL compliance, OSHA certifications, DOT regulations, and certification tracking for regulated industries.',
+  alternates: {
+    canonical: 'https://getcerttracker.com/blog',
+  },
+}
+
+const categoryColors: Record<string, string> = {
+  Trucking: 'bg-blue-100 text-blue-800',
+  Construction: 'bg-orange-100 text-orange-800',
+  Healthcare: 'bg-green-100 text-green-800',
+  'Food Service': 'bg-purple-100 text-purple-800',
+  General: 'bg-gray-100 text-gray-800',
+}
+
+export default function BlogPage() {
+  return (
+    <>
+      <Navbar />
+      <main className="py-16 bg-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h1 className="text-4xl font-bold text-gray-900">Compliance Blog</h1>
+            <p className="mt-4 text-lg text-gray-600">
+              Expert guides to help you stay compliant and avoid costly fines.
+            </p>
+          </div>
+
+          <div className="space-y-6">
+            {blogPosts.map((post) => (
+              <Link key={post.slug} href={`/blog/${post.slug}`}>
+                <Card className="hover:shadow-lg transition-shadow cursor-pointer">
+                  <CardContent className="p-6">
+                    <div className="flex items-center gap-3 mb-3">
+                      <Badge className={categoryColors[post.category] || categoryColors.General}>
+                        {post.category}
+                      </Badge>
+                      <span className="flex items-center gap-1 text-sm text-gray-500">
+                        <Clock className="h-3.5 w-3.5" />
+                        {post.readTime}
+                      </span>
+                      <span className="text-sm text-gray-400">{post.date}</span>
+                    </div>
+                    <h2 className="text-xl font-bold text-gray-900 mb-2">{post.title}</h2>
+                    <p className="text-gray-600 mb-4">{post.description}</p>
+                    <span className="inline-flex items-center text-sm font-medium text-blue-600">
+                      Read article <ArrowRight className="h-4 w-4 ml-1" />
+                    </span>
+                  </CardContent>
+                </Card>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://getcerttracker.com' },
+              { '@type': 'ListItem', position: 2, name: 'Compliance Blog' },
+            ],
+          }),
+        }}
+      />
+      <Footer />
+    </>
+  )
+}

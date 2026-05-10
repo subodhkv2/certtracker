@@ -1,6 +1,15 @@
 import Link from 'next/link'
+import type { Metadata } from 'next'
 import { Shield } from 'lucide-react'
 import { Footer } from '@/components/marketing/footer'
+
+export const metadata: Metadata = {
+  title: 'Terms of Service | CertTracker',
+  description: 'CertTracker terms of service. 14-day free trial, 30-day money-back guarantee, cancel anytime.',
+  alternates: {
+    canonical: 'https://getcerttracker.com/terms',
+  },
+}
 
 export default function TermsPage() {
   return (

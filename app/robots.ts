@@ -5,7 +5,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/dashboard', '/employees', '/certifications', '/reports', '/settings', '/api/'],
+      disallow: ['/dashboard', '/employees', '/certifications', '/reports', '/calendar', '/settings', '/admin', '/api/'],
     },
     sitemap: 'https://getcerttracker.com/sitemap.xml',
   }

@@ -12,6 +12,7 @@ import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
 import { Building, CreditCard, CheckCircle } from 'lucide-react'
 import { type Company, type Profile } from '@/types'
+import { PLANS, type PlanKey } from '@/lib/lemonsqueezy'
 
 export default function SettingsPage() {
   const [company, setCompany] = useState<Company | null>(null)
@@ -23,7 +24,8 @@ export default function SettingsPage() {
   const [billingLoading, setBillingLoading] = useState(false)
   const [saveError, setSaveError] = useState('')
   const [saveSuccess, setSaveSuccess] = useState(false)
-  const [selectedPlan, setSelectedPlan] = useState('pro')
+  const [selectedPlan, setSelectedPlan] = useState<PlanKey>('pro')
+  const [billingInterval, setBillingInterval] = useState<'monthly' | 'annual'>('monthly')
   const router = useRouter()
 
   useEffect(() => {
@@ -120,7 +122,7 @@ export default function SettingsPage() {
       const res = await window.fetch('/api/billing/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ planKey }),
+        body: JSON.stringify({ planKey, interval: billingInterval }),
       })
       const data = await res.json()
       if (data.url) {
@@ -231,63 +233,78 @@ export default function SettingsPage() {
               <p className="text-sm text-gray-600">
                 Upgrade to keep access after your trial ends.
               </p>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4">
-                {[
-                  {
-                    key: 'starter',
-                    name: 'Starter',
-                    price: '$49',
-                    features: ['Up to 25 employees', 'Email reminders', 'Basic audit reports', 'Document upload', 'Cert templates'],
-                  },
-                  {
-                    key: 'pro',
-                    name: 'Pro',
-                    price: '$99',
-                    popular: true,
-                    features: ['Up to 75 employees', 'Email + SMS reminders', 'Advanced reports + CSV', 'Self-upload portal', 'Cert templates'],
-                  },
-                  {
-                    key: 'business',
-                    name: 'Business',
-                    price: '$149',
-                    features: ['Up to 200 employees', 'Email + SMS reminders', 'Advanced reports + CSV', 'Self-upload portal', 'Multi-location'],
-                  },
-                ].map((plan) => (
-                  <div
-                    key={plan.key}
-                    onClick={() => setSelectedPlan(plan.key)}
-                    className={`relative overflow-visible rounded-lg border p-4 space-y-3 cursor-pointer transition-all ${
-                      selectedPlan === plan.key ? 'border-blue-500 border-2 shadow-md bg-blue-50' : 'border-gray-200'
+              <div className="flex justify-center mt-2">
+                <div className="inline-flex items-center bg-gray-200 rounded-full p-1">
+                  <button
+                    onClick={() => setBillingInterval('monthly')}
+                    className={`px-3 py-1.5 text-xs font-medium rounded-full transition-all ${
+                      billingInterval === 'monthly'
+                        ? 'bg-white text-gray-900 shadow-sm'
+                        : 'text-gray-600 hover:text-gray-900'
                     }`}
                   >
-                    {plan.popular && (
-                      <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-blue-600 text-white text-[10px] font-semibold px-2 py-0.5 rounded-full">
-                        Most Popular
-                      </span>
-                    )}
-                    <div className="text-center">
-                      <p className="text-sm font-semibold text-gray-700">{plan.name}</p>
-                      <p className="text-2xl font-bold text-gray-900">{plan.price}<span className="text-sm font-normal text-gray-500">/mo</span></p>
-                    </div>
-                    <ul className="space-y-1.5">
-                      {plan.features.map((f) => (
-                        <li key={f} className="flex items-start gap-1.5 text-xs text-gray-600">
-                          <CheckCircle className="h-3.5 w-3.5 text-green-500 shrink-0 mt-0.5" />
-                          {f}
-                        </li>
-                      ))}
-                    </ul>
-                    <Button
-                      size="sm"
-                      variant={selectedPlan === plan.key ? 'default' : 'outline'}
-                      className="w-full"
-                      onClick={() => handleUpgrade(plan.key)}
-                      disabled={billingLoading || company.plan_tier === plan.key}
+                    Monthly
+                  </button>
+                  <button
+                    onClick={() => setBillingInterval('annual')}
+                    className={`px-3 py-1.5 text-xs font-medium rounded-full transition-all ${
+                      billingInterval === 'annual'
+                        ? 'bg-white text-gray-900 shadow-sm'
+                        : 'text-gray-600 hover:text-gray-900'
+                    }`}
+                  >
+                    Annual <span className="text-green-600 font-semibold">Save 17%</span>
+                  </button>
+                </div>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4">
+                {(Object.keys(PLANS) as PlanKey[]).map((key) => {
+                  const plan = PLANS[key]
+                  const displayPrice = billingInterval === 'monthly'
+                    ? `$${plan.price / 100}`
+                    : `$${plan.annualPrice / 100}`
+                  const period = billingInterval === 'monthly' ? '/mo' : '/yr'
+
+                  return (
+                    <div
+                      key={key}
+                      onClick={() => setSelectedPlan(key)}
+                      className={`relative overflow-visible rounded-lg border p-4 space-y-3 cursor-pointer transition-all ${
+                        selectedPlan === key ? 'border-blue-500 border-2 shadow-md bg-blue-50' : 'border-gray-200'
+                      }`}
                     >
-                      {company.plan_tier === plan.key ? 'Current Plan' : 'Upgrade'}
-                    </Button>
-                  </div>
-                ))}
+                      {'popular' in plan && plan.popular && (
+                        <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-blue-600 text-white text-[10px] font-semibold px-2 py-0.5 rounded-full">
+                          Most Popular
+                        </span>
+                      )}
+                      <div className="text-center">
+                        <p className="text-sm font-semibold text-gray-700">{plan.name}</p>
+                        <p className="text-2xl font-bold text-gray-900">{displayPrice}<span className="text-sm font-normal text-gray-500">{period}</span></p>
+                        {billingInterval === 'annual' && (
+                          <p className="text-xs text-green-600 font-medium mt-0.5">Save ${plan.annualSavings / 100}/year</p>
+                        )}
+                      </div>
+                      <ul className="space-y-1.5">
+                        {plan.features.map((f) => (
+                          <li key={f} className="flex items-start gap-1.5 text-xs text-gray-600">
+                            <CheckCircle className="h-3.5 w-3.5 text-green-500 shrink-0 mt-0.5" />
+                            {f}
+                          </li>
+                        ))}
+                      </ul>
+                      <Button
+                        size="sm"
+                        variant={selectedPlan === key ? 'default' : 'outline'}
+                        className="w-full"
+                        onClick={() => handleUpgrade(key)}
+                        disabled={billingLoading || company.plan_tier === key}
+                      >
+                        {company.plan_tier === key ? 'Current Plan' : 'Upgrade'}
+                      </Button>
+                    </div>
+                  )
+                })}
               </div>
             </div>
           )}

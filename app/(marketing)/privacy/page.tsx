@@ -1,6 +1,15 @@
 import Link from 'next/link'
+import type { Metadata } from 'next'
 import { Shield } from 'lucide-react'
 import { Footer } from '@/components/marketing/footer'
+
+export const metadata: Metadata = {
+  title: 'Privacy Policy | CertTracker',
+  description: 'Learn how CertTracker collects, uses, and protects your data. CCPA compliant. 256-bit encryption. No data selling.',
+  alternates: {
+    canonical: 'https://getcerttracker.com/privacy',
+  },
+}
 
 export default function PrivacyPage() {
   return (

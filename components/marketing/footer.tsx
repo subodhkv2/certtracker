@@ -22,15 +22,16 @@ export function Footer() {
               <li><Link href="#how-it-works" className="hover:text-white transition-colors">How It Works</Link></li>
               <li><Link href="#pricing" className="hover:text-white transition-colors">Pricing</Link></li>
               <li><Link href="/signup" className="hover:text-white transition-colors">Free Trial</Link></li>
+              <li><Link href="/blog" className="hover:text-white transition-colors">Blog</Link></li>
             </ul>
           </div>
           <div>
             <h3 className="text-white font-semibold mb-3">Industries</h3>
             <ul className="space-y-2 text-sm">
-              <li>Trucking</li>
-              <li>Construction</li>
-              <li>Healthcare</li>
-              <li>Food Service</li>
+              <li><Link href="/trucking" className="hover:text-white transition-colors">Trucking</Link></li>
+              <li><Link href="/construction" className="hover:text-white transition-colors">Construction</Link></li>
+              <li><Link href="/healthcare" className="hover:text-white transition-colors">Healthcare</Link></li>
+              <li><Link href="/food-service" className="hover:text-white transition-colors">Food Service</Link></li>
             </ul>
           </div>
           <div>

@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import {
-  LayoutDashboard, Users, Award, FileText,
+  LayoutDashboard, Users, Award, FileText, Calendar,
   Settings, LogOut, Shield, Menu, X, Mail
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -16,6 +16,7 @@ const navItems = [
   { href: '/employees', label: 'Employees', icon: Users },
   { href: '/certifications', label: 'Certifications', icon: Award },
   { href: '/reports', label: 'Reports', icon: FileText },
+  { href: '/calendar', label: 'Calendar', icon: Calendar },
   { href: '/settings', label: 'Settings', icon: Settings },
 ]
 

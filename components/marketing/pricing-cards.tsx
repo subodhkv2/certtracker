@@ -5,66 +5,13 @@ import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { CheckCircle } from 'lucide-react'
-
-const plans = [
-  {
-    key: 'starter',
-    name: 'Starter',
-    price: '$49',
-    period: '/month',
-    description: 'For small teams getting started',
-    features: [
-      'Up to 25 employees',
-      'Email reminders (90/60/30/7 days)',
-      'Basic audit reports',
-      'Document upload & storage',
-      'Industry cert templates',
-      'Email support',
-    ],
-    cta: 'Start Free Trial',
-    popular: false,
-  },
-  {
-    key: 'pro',
-    name: 'Pro',
-    price: '$99',
-    period: '/month',
-    description: 'For growing companies',
-    features: [
-      'Up to 75 employees',
-      'Email + SMS reminders',
-      'Advanced audit reports',
-      'Document upload & storage',
-      'Employee self-upload portal',
-      'Industry cert templates',
-      'Email + chat support',
-    ],
-    cta: 'Start Free Trial',
-    popular: true,
-  },
-  {
-    key: 'business',
-    name: 'Business',
-    price: '$149',
-    period: '/month',
-    description: 'For larger operations',
-    features: [
-      'Up to 200 employees',
-      'Email + SMS reminders',
-      'Advanced audit reports',
-      'Document upload & storage',
-      'Employee self-upload portal',
-      'Multi-location support',
-      'Industry cert templates',
-      'Priority support',
-    ],
-    cta: 'Start Free Trial',
-    popular: false,
-  },
-]
+import { PLANS, type PlanKey } from '@/lib/lemonsqueezy'
 
 export function PricingCards() {
-  const [selectedPlan, setSelectedPlan] = useState('pro')
+  const [selectedPlan, setSelectedPlan] = useState<PlanKey>('pro')
+  const [interval, setInterval] = useState<'monthly' | 'annual'>('monthly')
+
+  const planKeys = Object.keys(PLANS) as PlanKey[]
 
   return (
     <section id="pricing" className="py-16 bg-gray-50">
@@ -79,53 +26,90 @@ export function PricingCards() {
           <p className="mt-2 text-sm text-gray-500">
             All plans include a 14-day free trial. No credit card required.
           </p>
+
+          <div className="mt-6 inline-flex items-center bg-gray-200 rounded-full p-1">
+            <button
+              onClick={() => setInterval('monthly')}
+              className={`px-4 py-2 text-sm font-medium rounded-full transition-all ${
+                interval === 'monthly'
+                  ? 'bg-white text-gray-900 shadow-sm'
+                  : 'text-gray-600 hover:text-gray-900'
+              }`}
+            >
+              Monthly
+            </button>
+            <button
+              onClick={() => setInterval('annual')}
+              className={`px-4 py-2 text-sm font-medium rounded-full transition-all ${
+                interval === 'annual'
+                  ? 'bg-white text-gray-900 shadow-sm'
+                  : 'text-gray-600 hover:text-gray-900'
+              }`}
+            >
+              Annual <span className="text-green-600 font-semibold">Save 17%</span>
+            </button>
+          </div>
         </div>
         <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-          {plans.map((plan) => (
-            <Card
-              key={plan.key}
-              role="button"
-              tabIndex={0}
-              aria-pressed={selectedPlan === plan.key}
-              onClick={() => setSelectedPlan(plan.key)}
-              onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedPlan(plan.key) } }}
-              className={`relative overflow-visible cursor-pointer transition-all ${selectedPlan === plan.key ? 'border-blue-500 border-2 shadow-lg' : ''}`}
-            >
-              {plan.popular && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                  <span className="bg-blue-600 text-white text-xs font-semibold px-3 py-1 rounded-full">
-                    Most Popular
-                  </span>
-                </div>
-              )}
-              <CardHeader className="text-center pb-2">
-                <CardTitle className="text-lg text-gray-600">{plan.name}</CardTitle>
-                <div className="mt-2">
-                  <span className="text-4xl font-extrabold text-gray-900">{plan.price}</span>
-                  <span className="text-gray-500">{plan.period}</span>
-                </div>
-                <p className="text-sm text-gray-500 mt-1">{plan.description}</p>
-              </CardHeader>
-              <CardContent>
-                <ul className="space-y-3 mb-6">
-                  {plan.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-2">
-                      <CheckCircle className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
-                      <span className="text-sm text-gray-700">{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Link href="/signup">
-                  <Button
-                    className="w-full"
-                    variant={selectedPlan === plan.key ? 'default' : 'outline'}
-                  >
-                    {plan.cta}
-                  </Button>
-                </Link>
-              </CardContent>
-            </Card>
-          ))}
+          {planKeys.map((key) => {
+            const plan = PLANS[key]
+            const price = interval === 'monthly'
+              ? `$${plan.price / 100}`
+              : `$${plan.annualPrice / 100}`
+            const period = interval === 'monthly' ? '/month' : '/year'
+            const savings = plan.annualSavings / 100
+
+            return (
+              <Card
+                key={key}
+                role="button"
+                tabIndex={0}
+                aria-pressed={selectedPlan === key}
+                onClick={() => setSelectedPlan(key)}
+                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedPlan(key) } }}
+                className={`relative overflow-visible cursor-pointer transition-all ${selectedPlan === key ? 'border-blue-500 border-2 shadow-lg' : ''}`}
+              >
+                {'popular' in plan && plan.popular && (
+                  <div className="absolute -top-3 left-1/2 -translate-x-1/2">
+                    <span className="bg-blue-600 text-white text-xs font-semibold px-3 py-1 rounded-full">
+                      Most Popular
+                    </span>
+                  </div>
+                )}
+                <CardHeader className="text-center pb-2">
+                  <CardTitle className="text-lg text-gray-600">{plan.name}</CardTitle>
+                  <div className="mt-2">
+                    <span className="text-4xl font-extrabold text-gray-900">{price}</span>
+                    <span className="text-gray-500">{period}</span>
+                  </div>
+                  <p className="text-sm text-gray-500 mt-1">{plan.description}</p>
+                  {interval === 'annual' && (
+                    <p className="text-sm text-green-600 font-medium mt-1">
+                      Save ${savings}/year
+                    </p>
+                  )}
+                </CardHeader>
+                <CardContent>
+                  <ul className="space-y-3 mb-6">
+                    {plan.features.map((feature) => (
+                      <li key={feature} className="flex items-start gap-2">
+                        <CheckCircle className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
+                        <span className="text-sm text-gray-700">{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <Link href="/signup">
+                    <Button
+                      className="w-full"
+                      variant={selectedPlan === key ? 'default' : 'outline'}
+                    >
+                      Start Free Trial
+                    </Button>
+                  </Link>
+                </CardContent>
+              </Card>
+            )
+          })}
         </div>
       </div>
     </section>

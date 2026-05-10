@@ -33,7 +33,9 @@ export async function updateSession(request: NextRequest) {
     request.nextUrl.pathname.startsWith('/employees') ||
     request.nextUrl.pathname.startsWith('/certifications') ||
     request.nextUrl.pathname.startsWith('/reports') ||
-    request.nextUrl.pathname.startsWith('/settings')
+    request.nextUrl.pathname.startsWith('/calendar') ||
+    request.nextUrl.pathname.startsWith('/settings') ||
+    request.nextUrl.pathname.startsWith('/admin')
 
   if (isPublicPage) {
     return supabaseResponse

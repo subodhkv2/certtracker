@@ -25,13 +25,14 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Only admins can manage billing' }, { status: 403 })
   }
 
-  const { planKey } = await request.json() as { planKey: PlanKey }
+  const { planKey, interval = 'monthly' } = await request.json() as { planKey: PlanKey; interval?: 'monthly' | 'annual' }
 
   if (!PLANS[planKey]) {
     return NextResponse.json({ error: 'Invalid plan' }, { status: 400 })
   }
 
-  const variantId = process.env[`LEMONSQUEEZY_VARIANT_ID_${planKey.toUpperCase()}`]
+  const envSuffix = interval === 'annual' ? `${planKey.toUpperCase()}_ANNUAL` : planKey.toUpperCase()
+  const variantId = process.env[`LEMONSQUEEZY_VARIANT_ID_${envSuffix}`]
   if (!variantId) {
     return NextResponse.json({ error: 'Plan not configured' }, { status: 500 })
   }
