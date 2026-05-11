@@ -5,8 +5,8 @@ export function Footer() {
   return (
     <footer className="bg-gray-900 text-gray-400">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid md:grid-cols-6 gap-8">
-          <div className="md:col-span-2">
+        <div className="grid md:grid-cols-2 lg:grid-cols-6 gap-8">
+          <div className="md:col-span-2 lg:col-span-2">
             <div className="flex items-center gap-2 mb-4">
               <Shield className="h-6 w-6 text-blue-400" />
               <span className="text-xl font-bold text-white">CertTracker</span>
@@ -19,23 +19,30 @@ export function Footer() {
           <div>
             <h3 className="text-white font-semibold mb-3">Product</h3>
             <ul className="space-y-2 text-sm">
-              <li><Link href="#how-it-works" className="hover:text-white transition-colors">How It Works</Link></li>
-              <li><Link href="#pricing" className="hover:text-white transition-colors">Pricing</Link></li>
+              <li><Link href="/pricing" className="hover:text-white transition-colors">Pricing</Link></li>
               <li><Link href="/signup" className="hover:text-white transition-colors">Free Trial</Link></li>
               <li><Link href="/blog" className="hover:text-white transition-colors">Blog</Link></li>
+              <li><Link href="/certification-types" className="hover:text-white transition-colors">Certifications</Link></li>
+              <li><Link href="/glossary" className="hover:text-white transition-colors">Glossary</Link></li>
             </ul>
           </div>
           <div>
             <h3 className="text-white font-semibold mb-3">Industries</h3>
             <ul className="space-y-2 text-sm">
-              <li><Link href="/trucking" className="hover:text-white transition-colors">Trucking</Link></li>
-              <li><Link href="/construction" className="hover:text-white transition-colors">Construction</Link></li>
+              <li><Link href="/trucking" className="hover:text-white transition-colors">Trucking & DOT</Link></li>
+              <li><Link href="/construction" className="hover:text-white transition-colors">Construction & OSHA</Link></li>
               <li><Link href="/healthcare" className="hover:text-white transition-colors">Healthcare</Link></li>
               <li><Link href="/food-service" className="hover:text-white transition-colors">Food Service</Link></li>
             </ul>
           </div>
           <div>
-            <h3 className="text-white font-semibold mb-3">Legal</h3>
+            <h3 className="text-white font-semibold mb-3">Compare</h3>
+            <ul className="space-y-2 text-sm">
+              <li><Link href="/compare/spreadsheets" className="hover:text-white transition-colors">vs Spreadsheets</Link></li>
+              <li><Link href="/compare/manual-tracking" className="hover:text-white transition-colors">vs Manual Tracking</Link></li>
+              <li><Link href="/compare/paper-records" className="hover:text-white transition-colors">vs Paper Records</Link></li>
+            </ul>
+            <h3 className="text-white font-semibold mb-3 mt-6">Legal</h3>
             <ul className="space-y-2 text-sm">
               <li><Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link></li>
               <li><Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link></li>

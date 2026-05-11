@@ -1,0 +1,126 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { Navbar } from '@/components/marketing/navbar'
+import { Footer } from '@/components/marketing/footer'
+import { Button } from '@/components/ui/button'
+import { ArrowRight } from 'lucide-react'
+
+export const metadata: Metadata = {
+  title: 'CertTracker vs Alternatives | Certification Tracking Comparison',
+  description:
+    'Compare CertTracker to spreadsheets, manual tracking, and paper records. See why companies switch to automated certification tracking for compliance management.',
+  alternates: {
+    canonical: 'https://getcerttracker.com/compare',
+  },
+}
+
+const comparisons = [
+  {
+    slug: 'spreadsheets',
+    title: 'CertTracker vs Spreadsheets',
+    description:
+      'Spreadsheets break when your team grows. See how CertTracker eliminates version conflicts, missed reminders, and manual data entry with purpose-built certification tracking.',
+  },
+  {
+    slug: 'manual-tracking',
+    title: 'CertTracker vs Manual Tracking',
+    description:
+      'Calendar reminders, sticky notes, and email chains leave gaps. Compare manual tracking methods to CertTracker’s automated alerts, centralized dashboard, and audit-ready reports.',
+  },
+  {
+    slug: 'paper-records',
+    title: 'CertTracker vs Paper Records',
+    description:
+      'Filing cabinets can’t send reminders or survive a flood. See how CertTracker replaces paper-based certification records with secure, searchable, always-accessible digital tracking.',
+  },
+]
+
+export default function ComparePage() {
+  return (
+    <>
+      <Navbar />
+
+      <section className="bg-white py-16 md:py-24">
+        <div className="max-w-4xl mx-auto px-4">
+          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 text-center mb-4">
+            CertTracker vs the Alternatives
+          </h1>
+          <p className="text-lg text-gray-600 text-center max-w-2xl mx-auto mb-16">
+            Still tracking certifications with spreadsheets, sticky notes, or
+            filing cabinets? See exactly how CertTracker compares to the methods
+            you’re using today.
+          </p>
+
+          <div className="grid gap-8">
+            {comparisons.map((comparison) => (
+              <Link
+                key={comparison.slug}
+                href={`/compare/${comparison.slug}`}
+                className="block border border-gray-200 rounded-lg p-8 hover:border-blue-300 hover:shadow-md transition-all group"
+              >
+                <h2 className="text-2xl font-semibold text-gray-900 mb-3 group-hover:text-blue-600 transition-colors">
+                  {comparison.title}
+                </h2>
+                <p className="text-gray-600 mb-4">{comparison.description}</p>
+                <span className="inline-flex items-center text-blue-600 font-medium">
+                  Read comparison
+                  <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-16 bg-blue-600">
+        <div className="max-w-4xl mx-auto px-4 text-center">
+          <h2 className="text-3xl font-bold text-white mb-4">
+            Ready to Upgrade Your Certification Tracking?
+          </h2>
+          <p className="text-blue-100 text-lg mb-8">
+            Join hundreds of companies that switched from spreadsheets and paper
+            to CertTracker. Set up in under 10 minutes.
+          </p>
+          <Link href="/signup">
+            <Button
+              size="lg"
+              variant="secondary"
+              className="text-lg px-8 py-6"
+            >
+              Start Your Free 14-Day Trial
+            </Button>
+          </Link>
+          <p className="mt-3 text-blue-200 text-sm">
+            No credit card required. Cancel anytime.
+          </p>
+        </div>
+      </section>
+
+      <Footer />
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              {
+                '@type': 'ListItem',
+                position: 1,
+                name: 'Home',
+                item: 'https://getcerttracker.com',
+              },
+              {
+                '@type': 'ListItem',
+                position: 2,
+                name: 'Compare',
+              },
+            ],
+          }),
+        }}
+      />
+    </>
+  )
+}

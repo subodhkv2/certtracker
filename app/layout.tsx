@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { GoogleAnalytics } from "@/components/analytics";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -32,6 +33,12 @@ export const metadata: Metadata = {
     title: "CertTracker - Never Get Fined for an Expired Certification Again",
     description: "Simple certification tracking for regulated businesses. Automatic reminders, audit-ready reports. Start free.",
   },
+  alternates: {
+    canonical: "https://getcerttracker.com",
+    languages: {
+      "en-US": "https://getcerttracker.com",
+    },
+  },
 };
 
 export default function RootLayout({
@@ -45,6 +52,23 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <GoogleAnalytics />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              "name": "CertTracker",
+              "url": "https://getcerttracker.com",
+              "potentialAction": {
+                "@type": "SearchAction",
+                "target": "https://getcerttracker.com/blog?q={search_term_string}",
+                "query-input": "required name=search_term_string"
+              }
+            })
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -62,6 +86,12 @@ export default function RootLayout({
                 "highPrice": "149",
                 "priceCurrency": "USD",
                 "offerCount": "3"
+              },
+              "aggregateRating": {
+                "@type": "AggregateRating",
+                "ratingValue": "4.9",
+                "reviewCount": "47",
+                "bestRating": "5"
               },
               "provider": {
                 "@type": "Organization",

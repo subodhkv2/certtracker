@@ -1,24 +1,51 @@
 import type { MetadataRoute } from 'next'
 import { blogPosts } from '@/lib/blog-data'
+import { getAllCertifications } from '@/lib/certifications-data'
+import { getAllTerms } from '@/lib/glossary-data'
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const siteUrl = 'https://getcerttracker.com'
+
   const blogUrls = blogPosts.map((post) => ({
-    url: `https://getcerttracker.com/blog/${post.slug}`,
+    url: `${siteUrl}/blog/${post.slug}`,
     lastModified: new Date(post.date),
     changeFrequency: 'monthly' as const,
     priority: 0.7,
   }))
 
+  const certUrls = getAllCertifications().map((cert) => ({
+    url: `${siteUrl}/certification-types/${cert.slug}`,
+    lastModified: new Date(),
+    changeFrequency: 'monthly' as const,
+    priority: 0.7,
+  }))
+
+  const glossaryUrls = getAllTerms().map((term) => ({
+    url: `${siteUrl}/glossary/${term.term}`,
+    lastModified: new Date(),
+    changeFrequency: 'monthly' as const,
+    priority: 0.5,
+  }))
+
   return [
-    { url: 'https://getcerttracker.com', lastModified: new Date(), changeFrequency: 'weekly', priority: 1 },
-    { url: 'https://getcerttracker.com/signup', lastModified: new Date(), changeFrequency: 'monthly', priority: 0.9 },
-    { url: 'https://getcerttracker.com/blog', lastModified: new Date(), changeFrequency: 'weekly', priority: 0.8 },
-    { url: 'https://getcerttracker.com/trucking', lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
-    { url: 'https://getcerttracker.com/construction', lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
-    { url: 'https://getcerttracker.com/healthcare', lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
-    { url: 'https://getcerttracker.com/food-service', lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
+    { url: siteUrl, lastModified: new Date(), changeFrequency: 'weekly', priority: 1 },
+    { url: `${siteUrl}/signup`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${siteUrl}/pricing`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${siteUrl}/blog`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${siteUrl}/trucking`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${siteUrl}/construction`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${siteUrl}/healthcare`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${siteUrl}/food-service`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${siteUrl}/certification-types`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${siteUrl}/compare`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${siteUrl}/compare/spreadsheets`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${siteUrl}/compare/manual-tracking`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${siteUrl}/compare/paper-records`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${siteUrl}/glossary`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.6 },
     ...blogUrls,
-    { url: 'https://getcerttracker.com/privacy', lastModified: new Date(), changeFrequency: 'yearly', priority: 0.3 },
-    { url: 'https://getcerttracker.com/terms', lastModified: new Date(), changeFrequency: 'yearly', priority: 0.3 },
+    ...certUrls,
+    ...glossaryUrls,
+    { url: `${siteUrl}/privacy`, lastModified: new Date(), changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${siteUrl}/terms`, lastModified: new Date(), changeFrequency: 'yearly', priority: 0.3 },
   ]
 }

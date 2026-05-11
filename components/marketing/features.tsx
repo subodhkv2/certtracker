@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import {
   Bell, FileText, Upload, BarChart3,
   Shield, Users, Clock, AlertTriangle
@@ -198,19 +199,20 @@ export function Industries() {
         </p>
         <div className="flex flex-wrap justify-center gap-4">
           {[
-            { name: 'Trucking', icon: '🚛' },
-            { name: 'Construction', icon: '🏗️' },
-            { name: 'Healthcare', icon: '🏥' },
-            { name: 'Food Service', icon: '🍽️' },
-            { name: 'Manufacturing', icon: '🏭' },
+            { name: 'Trucking', icon: '🚛', href: '/trucking' },
+            { name: 'Construction', icon: '🏗️', href: '/construction' },
+            { name: 'Healthcare', icon: '🏥', href: '/healthcare' },
+            { name: 'Food Service', icon: '🍽️', href: '/food-service' },
+            { name: 'Manufacturing', icon: '🏭', href: '/' },
           ].map((ind) => (
-            <div
+            <Link
               key={ind.name}
-              className="flex items-center gap-2 bg-gray-50 px-6 py-3 rounded-full border border-gray-200"
+              href={ind.href}
+              className="flex items-center gap-2 bg-gray-50 px-6 py-3 rounded-full border border-gray-200 hover:border-blue-300 hover:bg-blue-50 transition-colors"
             >
               <span className="text-2xl">{ind.icon}</span>
               <span className="font-medium text-gray-700">{ind.name}</span>
-            </div>
+            </Link>
           ))}
         </div>
       </div>
