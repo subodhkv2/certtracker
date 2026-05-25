@@ -6,13 +6,18 @@ import { Footer } from '@/components/marketing/footer'
 import { Button } from '@/components/ui/button'
 import { getTermBySlug, getAllTerms } from '@/lib/glossary-data'
 
-export function generateStaticParams() {
+interface Props {
+  params: Promise<{ term: string }>
+}
+
+export async function generateStaticParams() {
   return getAllTerms().map((t) => ({ term: t.term }))
 }
 
-export function generateMetadata({ params }: { params: { term: string } }): Metadata | null {
-  const term = getTermBySlug(params.term)
-  if (!term) return null
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { term: slug } = await params
+  const term = getTermBySlug(slug)
+  if (!term) return { title: 'Term Not Found' }
 
   return {
     title: `${term.title}: Definition & Compliance Guide | CertTracker`,
@@ -28,12 +33,13 @@ export function generateMetadata({ params }: { params: { term: string } }): Meta
   }
 }
 
-export default function GlossaryTermPage({ params }: { params: { term: string } }) {
-  const term = getTermBySlug(params.term)
+export default async function GlossaryTermPage({ params }: Props) {
+  const { term: slug } = await params
+  const term = getTermBySlug(slug)
   if (!term) notFound()
 
   const relatedTerms = term.relatedTerms
-    .map((slug) => getTermBySlug(slug))
+    .map((s) => getTermBySlug(s))
     .filter(Boolean)
 
   return (

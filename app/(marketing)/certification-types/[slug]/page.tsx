@@ -7,13 +7,18 @@ import { Button } from '@/components/ui/button'
 import { CheckCircle, AlertTriangle, Clock, Users } from 'lucide-react'
 import { getCertificationBySlug, getAllCertifications } from '@/lib/certifications-data'
 
-export function generateStaticParams() {
+interface Props {
+  params: Promise<{ slug: string }>
+}
+
+export async function generateStaticParams() {
   return getAllCertifications().map((cert) => ({ slug: cert.slug }))
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata | null {
-  const cert = getCertificationBySlug(params.slug)
-  if (!cert) return null
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params
+  const cert = getCertificationBySlug(slug)
+  if (!cert) return { title: 'Certification Not Found' }
 
   return {
     title: `${cert.name} Tracking | CertTracker`,
@@ -29,12 +34,13 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   }
 }
 
-export default function CertificationPage({ params }: { params: { slug: string } }) {
-  const cert = getCertificationBySlug(params.slug)
+export default async function CertificationPage({ params }: Props) {
+  const { slug } = await params
+  const cert = getCertificationBySlug(slug)
   if (!cert) notFound()
 
   const relatedCerts = cert.relatedCertifications
-    .map((slug) => getCertificationBySlug(slug))
+    .map((s) => getCertificationBySlug(s))
     .filter(Boolean)
 
   return (
@@ -165,7 +171,7 @@ export default function CertificationPage({ params }: { params: { slug: string }
               url: 'https://getcerttracker.com',
             },
             serviceType: 'Certification Tracking Software',
-            areaServed: { '@type': 'Country', name: 'US' },
+            areaServed: 'Worldwide',
             url: `https://getcerttracker.com/certification-types/${cert.slug}`,
           }),
         }}
