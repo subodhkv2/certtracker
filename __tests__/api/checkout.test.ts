@@ -47,10 +47,19 @@ describe('POST /api/billing/checkout', () => {
     expect(res.status).toBe(404)
   })
 
+  it('returns 403 when user is not admin', async () => {
+    mockCreateClient.mockResolvedValue(createMockSupabase({
+      user: { id: 'u1', email: 'test@test.com' },
+      tables: { profiles: { data: { company_id: 'c1', role: 'viewer' } } },
+    }))
+    const res = await POST(makeRequest({ planKey: 'starter' }))
+    expect(res.status).toBe(403)
+  })
+
   it('returns 400 for an invalid planKey', async () => {
     mockCreateClient.mockResolvedValue(createMockSupabase({
       user: { id: 'u1', email: 'test@test.com' },
-      tables: { profiles: { data: { company_id: 'c1' } } },
+      tables: { profiles: { data: { company_id: 'c1', role: 'admin' } } },
     }))
     const res = await POST(makeRequest({ planKey: 'invalid' }))
     expect(res.status).toBe(400)
@@ -62,7 +71,7 @@ describe('POST /api/billing/checkout', () => {
 
     mockCreateClient.mockResolvedValue(createMockSupabase({
       user: { id: 'u1', email: 'test@test.com' },
-      tables: { profiles: { data: { company_id: 'c1' } } },
+      tables: { profiles: { data: { company_id: 'c1', role: 'admin' } } },
     }))
 
     const res = await POST(makeRequest({ planKey: 'starter' }))
@@ -76,7 +85,7 @@ describe('POST /api/billing/checkout', () => {
   it('returns checkout URL on success', async () => {
     mockCreateClient.mockResolvedValue(createMockSupabase({
       user: { id: 'u1', email: 'test@test.com' },
-      tables: { profiles: { data: { company_id: 'c1' } } },
+      tables: { profiles: { data: { company_id: 'c1', role: 'admin' } } },
     }))
     mockCreateCheckout.mockResolvedValue({
       data: { data: { attributes: { url: 'https://checkout.lemonsqueezy.com/abc' } } },
@@ -92,7 +101,7 @@ describe('POST /api/billing/checkout', () => {
   it('passes correct custom data to createCheckout', async () => {
     mockCreateClient.mockResolvedValue(createMockSupabase({
       user: { id: 'u1', email: 'user@test.com' },
-      tables: { profiles: { data: { company_id: 'my-company' } } },
+      tables: { profiles: { data: { company_id: 'my-company', role: 'admin' } } },
     }))
     mockCreateCheckout.mockResolvedValue({
       data: { data: { attributes: { url: 'https://checkout.url' } } },
@@ -116,7 +125,7 @@ describe('POST /api/billing/checkout', () => {
   it('returns 500 when LemonSqueezy returns an error', async () => {
     mockCreateClient.mockResolvedValue(createMockSupabase({
       user: { id: 'u1', email: 'test@test.com' },
-      tables: { profiles: { data: { company_id: 'c1' } } },
+      tables: { profiles: { data: { company_id: 'c1', role: 'admin' } } },
     }))
     mockCreateCheckout.mockResolvedValue({
       data: null,

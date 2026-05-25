@@ -37,13 +37,15 @@ vi.mock('jspdf-autotable', () => ({ default: mockAutoTable }))
 
 import { GET } from '@/app/api/reports/generate/route'
 
-function createChainableMock(result: { data: unknown }) {
-  const chain = {
+function createChainableMock(result: { data: unknown }, opts?: { thenable?: boolean }) {
+  const chain: Record<string, unknown> = {
     select: vi.fn().mockReturnThis(),
     eq: vi.fn().mockReturnThis(),
     order: vi.fn().mockReturnThis(),
     single: vi.fn().mockResolvedValue(result),
-    then: (resolve: (v: unknown) => void) => resolve(result),
+  }
+  if (opts?.thenable) {
+    chain.then = (resolve: (v: unknown) => void) => resolve(result)
   }
   return chain
 }
@@ -84,20 +86,17 @@ describe('GET /api/reports/generate', () => {
   it('returns a PDF with correct headers', async () => {
     const callCount = { n: 0 }
     const profileChain = createChainableMock({ data: { company_id: 'c1' } })
+    const planChain = createChainableMock({ data: { plan_tier: 'trial' } })
     const companyChain = createChainableMock({ data: { name: 'Test Co', industry: 'trucking' } })
-    const certsChain = {
-      select: vi.fn().mockReturnThis(),
-      eq: vi.fn().mockReturnThis(),
-      order: vi.fn().mockReturnThis(),
-      then: (resolve: (v: unknown) => void) => resolve({ data: [] }),
-    }
+    const certsChain = createChainableMock({ data: [] }, { thenable: true })
 
     mockCreateClient.mockResolvedValue({
       auth: { getUser: vi.fn().mockResolvedValue({ data: { user: { id: 'u1' } } }) },
       from: vi.fn(() => {
         callCount.n++
         if (callCount.n === 1) return profileChain
-        if (callCount.n === 2) return companyChain
+        if (callCount.n === 2) return planChain
+        if (callCount.n === 3) return companyChain
         return certsChain
       }),
     })
@@ -113,20 +112,17 @@ describe('GET /api/reports/generate', () => {
   it('handles empty certification list', async () => {
     const callCount = { n: 0 }
     const profileChain = createChainableMock({ data: { company_id: 'c1' } })
+    const planChain = createChainableMock({ data: { plan_tier: 'trial' } })
     const companyChain = createChainableMock({ data: { name: 'Test Co', industry: 'trucking' } })
-    const certsChain = {
-      select: vi.fn().mockReturnThis(),
-      eq: vi.fn().mockReturnThis(),
-      order: vi.fn().mockReturnThis(),
-      then: (resolve: (v: unknown) => void) => resolve({ data: [] }),
-    }
+    const certsChain = createChainableMock({ data: [] }, { thenable: true })
 
     mockCreateClient.mockResolvedValue({
       auth: { getUser: vi.fn().mockResolvedValue({ data: { user: { id: 'u1' } } }) },
       from: vi.fn(() => {
         callCount.n++
         if (callCount.n === 1) return profileChain
-        if (callCount.n === 2) return companyChain
+        if (callCount.n === 2) return planChain
+        if (callCount.n === 3) return companyChain
         return certsChain
       }),
     })

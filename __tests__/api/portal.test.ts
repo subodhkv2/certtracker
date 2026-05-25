@@ -69,7 +69,7 @@ describe('POST /api/billing/portal', () => {
 
   it('returns 404 when company has no subscription', async () => {
     const callCount = { n: 0 }
-    const profileChain = createChainableMock({ data: { company_id: 'c1' } })
+    const profileChain = createChainableMock({ data: { company_id: 'c1', role: 'admin' } })
     const companyChain = createChainableMock({ data: { ls_subscription_id: null } })
 
     mockCreateClient.mockResolvedValue({
@@ -86,7 +86,7 @@ describe('POST /api/billing/portal', () => {
 
   it('cancels subscription and resets company to trial', async () => {
     const callCount = { n: 0 }
-    const profileChain = createChainableMock({ data: { company_id: 'c1' } })
+    const profileChain = createChainableMock({ data: { company_id: 'c1', role: 'admin' } })
     const companyChain = createChainableMock({ data: { ls_subscription_id: 'sub-123' } })
     const updateChain = {
       update: vi.fn().mockReturnThis(),
@@ -117,7 +117,7 @@ describe('POST /api/billing/portal', () => {
 
   it('returns subscription status for non-cancel action', async () => {
     const callCount = { n: 0 }
-    const profileChain = createChainableMock({ data: { company_id: 'c1' } })
+    const profileChain = createChainableMock({ data: { company_id: 'c1', role: 'admin' } })
     const companyChain = createChainableMock({ data: { ls_subscription_id: 'sub-123' } })
 
     mockCreateClient.mockResolvedValue({
