@@ -52,7 +52,7 @@ export default async function CertificationPage({ params }: Props) {
             <nav className="flex items-center gap-2 text-sm text-gray-500 mb-8" aria-label="Breadcrumb">
               <Link href="/" className="hover:text-blue-600">Home</Link>
               <span>/</span>
-              <Link href="/certifications" className="hover:text-blue-600">Certifications</Link>
+              <Link href="/certification-types" className="hover:text-blue-600">Certifications</Link>
               <span>/</span>
               <span className="text-gray-900">{cert.shortName}</span>
             </nav>
@@ -184,7 +184,7 @@ export default async function CertificationPage({ params }: Props) {
             '@type': 'BreadcrumbList',
             itemListElement: [
               { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://getcerttracker.com' },
-              { '@type': 'ListItem', position: 2, name: 'Certifications', item: 'https://getcerttracker.com/certifications' },
+              { '@type': 'ListItem', position: 2, name: 'Certifications', item: 'https://getcerttracker.com/certification-types' },
               { '@type': 'ListItem', position: 3, name: cert.shortName, item: `https://getcerttracker.com/certification-types/${cert.slug}` },
             ],
           }),

@@ -67,7 +67,7 @@ export function IndustryLanding({
             <Link href="/signup">
               <Button size="lg" className="text-lg px-8 py-6">Start Free 14-Day Trial</Button>
             </Link>
-            <Link href="#pricing">
+            <Link href="/pricing">
               <Button size="lg" variant="outline" className="text-lg px-8 py-6">View Pricing</Button>
             </Link>
           </div>
