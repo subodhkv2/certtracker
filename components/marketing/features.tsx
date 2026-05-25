@@ -60,7 +60,7 @@ const features = [
   {
     icon: Shield,
     title: 'Industry Templates',
-    description: 'Pre-built cert types for CDL, OSHA, HAZMAT, food handler, and more.',
+    description: 'Pre-built templates for CDL, OSHA, NEBOSH, ISO, food handler, and more — or create your own.',
   },
 ]
 
@@ -192,10 +192,10 @@ export function Industries() {
     <section className="py-16 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <h2 className="text-3xl font-bold text-gray-900 mb-4">
-          Built for Regulated Industries
+          Built for Regulated Industries Worldwide
         </h2>
         <p className="text-lg text-gray-600 mb-8">
-          Pre-loaded with certification templates for your industry
+          Pre-loaded templates for your industry — or create custom cert types for any country
         </p>
         <div className="flex flex-wrap justify-center gap-4">
           {[

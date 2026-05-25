@@ -69,7 +69,7 @@ export function Footer() {
         </div>
         <div className="border-t border-gray-800 mt-8 pt-8 text-sm text-center">
           <p>&copy; {new Date().getFullYear()} CertTracker. All rights reserved.</p>
-          <p className="mt-1 text-xs text-gray-500">CertTracker is based in California, USA.</p>
+          <p className="mt-1 text-xs text-gray-500">Available worldwide. Trusted by teams in 20+ countries.</p>
         </div>
       </div>
     </footer>

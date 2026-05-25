@@ -126,7 +126,7 @@ export function Hero() {
         <div className="flex justify-center mb-6 animate-in fade-in slide-in-from-bottom-4 duration-700 fill-mode-both">
           <span className="inline-flex items-center gap-2 bg-blue-100 text-blue-700 px-4 py-1.5 rounded-full text-sm font-medium">
             <Shield className="h-4 w-4" />
-            Trusted by 150+ regulated businesses
+            Trusted by 150+ businesses in 20+ countries
           </span>
         </div>
 
@@ -138,8 +138,8 @@ export function Hero() {
 
         <p className="mt-6 text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto animate-in fade-in slide-in-from-bottom-4 duration-700 delay-300 fill-mode-both">
           CertTracker automatically tracks employee certifications, sends reminders
-          before they expire, and generates audit-ready reports. Built for trucking,
-          construction, healthcare, and food service.
+          before they expire, and generates audit-ready reports. Used by regulated
+          businesses worldwide — trucking, construction, healthcare, and food service.
         </p>
 
         <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center animate-in fade-in slide-in-from-bottom-4 duration-700 delay-500 fill-mode-both">

@@ -6,7 +6,7 @@ import { FAQ } from '@/components/marketing/faq'
 
 export const metadata: Metadata = {
   title: 'Pricing - Employee Certification Tracking Software | CertTracker',
-  description: 'CertTracker pricing starts at $49/month. Track employee certifications, get automatic expiry reminders, and generate audit-ready reports. 14-day free trial, no credit card required.',
+  description: 'CertTracker pricing starts at $49/month (USD). Track employee certifications worldwide, get automatic expiry reminders, and generate audit-ready reports. 14-day free trial, no credit card required.',
   alternates: {
     canonical: 'https://getcerttracker.com/pricing',
   },
@@ -33,7 +33,7 @@ export default function PricingPage() {
             '@context': 'https://schema.org',
             '@type': 'Product',
             name: 'CertTracker',
-            description: 'Employee certification tracking software for regulated industries.',
+            description: 'Employee certification tracking software for regulated industries worldwide.',
             url: 'https://getcerttracker.com/pricing',
             brand: {
               '@type': 'Organization',

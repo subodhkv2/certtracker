@@ -73,7 +73,7 @@ export default function HealthcarePage() {
               url: 'https://getcerttracker.com',
             },
             serviceType: 'Certification Tracking Software',
-            areaServed: { '@type': 'Country', name: 'United States' },
+            areaServed: 'Worldwide',
             url: 'https://getcerttracker.com/healthcare',
           }),
         }}

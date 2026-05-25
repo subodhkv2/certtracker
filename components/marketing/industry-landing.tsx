@@ -100,7 +100,7 @@ export function IndustryLanding({
             Certifications We Track for {industry}
           </h2>
           <p className="text-gray-600 text-center mb-8">
-            Pre-built templates — just enter expiry dates and go.
+            Pre-built templates — or create custom cert types for your country&apos;s requirements.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             {certTypes.map((cert) => (
@@ -180,7 +180,7 @@ export function IndustryLanding({
             Ready to Simplify {industry} Compliance?
           </h2>
           <p className="text-blue-100 text-lg mb-8">
-            Join {industry.toLowerCase()} companies across the US who trust CertTracker
+            Join {industry.toLowerCase()} companies worldwide who trust CertTracker
             to keep their certifications current.
           </p>
           <Link href="/signup">

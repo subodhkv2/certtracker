@@ -6,7 +6,7 @@ import { Calculator, CalendarClock, ArrowRight } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'Free Compliance Tools | CertTracker',
-  description: 'Free tools for regulated businesses: compliance cost calculator, certification expiry date checker. Understand your risk and stay compliant.',
+  description: 'Free tools for regulated businesses worldwide: compliance cost calculator, certification expiry date checker. Understand your risk and stay compliant.',
   alternates: { canonical: 'https://getcerttracker.com/tools' },
 }
 

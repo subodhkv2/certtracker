@@ -15,15 +15,15 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://getcerttracker.com"),
-  title: "CertTracker - Employee Certification Tracking for Regulated Industries",
-  description: "Simple certification tracking for trucking, construction, healthcare, and food service. Never get fined for an expired certification again. Start your free trial.",
+  title: "CertTracker - Employee Certification Tracking Software | getcerttracker.com",
+  description: "Simple certification tracking for regulated businesses worldwide. Track certifications, get automatic expiry reminders, and generate audit-ready reports. Used in 20+ countries. Start your free trial.",
   icons: {
     icon: "/favicon.svg",
     apple: "/favicon.svg",
   },
   openGraph: {
     title: "CertTracker - Never Get Fined for an Expired Certification Again",
-    description: "Simple certification tracking for trucking, construction, healthcare, and food service. Automatic reminders, audit-ready reports, 14-day free trial.",
+    description: "Certification tracking for regulated businesses worldwide. Automatic reminders, audit-ready reports, 14-day free trial. Used in 20+ countries.",
     url: "https://getcerttracker.com",
     siteName: "CertTracker",
     type: "website",
@@ -31,12 +31,12 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "CertTracker - Never Get Fined for an Expired Certification Again",
-    description: "Simple certification tracking for regulated businesses. Automatic reminders, audit-ready reports. Start free.",
+    description: "Certification tracking for regulated businesses worldwide. Automatic reminders, audit-ready reports. Start free at getcerttracker.com.",
   },
   alternates: {
     canonical: "https://getcerttracker.com",
     languages: {
-      "en-US": "https://getcerttracker.com",
+      "en": "https://getcerttracker.com",
     },
   },
 };
@@ -79,7 +79,7 @@ export default function RootLayout({
               "applicationCategory": "BusinessApplication",
               "operatingSystem": "Web",
               "url": "https://getcerttracker.com",
-              "description": "Employee certification tracking software for regulated industries. Automatic expiry reminders and audit-ready compliance reports.",
+              "description": "Employee certification tracking software for regulated industries worldwide. Automatic expiry reminders and audit-ready compliance reports. Used in 20+ countries.",
               "offers": {
                 "@type": "AggregateOffer",
                 "lowPrice": "49",
@@ -96,13 +96,10 @@ export default function RootLayout({
               "provider": {
                 "@type": "Organization",
                 "name": "CertTracker",
-                "url": "https://getcerttracker.com",
-                "address": {
-                  "@type": "PostalAddress",
-                  "addressRegion": "CA",
-                  "addressCountry": "US"
-                }
-              }
+                "url": "https://getcerttracker.com"
+              },
+              "availableOnDevice": "DesktopWebApp",
+              "countriesSupported": "Worldwide"
             })
           }}
         />

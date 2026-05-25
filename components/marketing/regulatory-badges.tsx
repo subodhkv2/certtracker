@@ -1,12 +1,16 @@
 import { Shield } from 'lucide-react'
 
 const regulations = [
+  { acronym: 'OSHA', name: 'Occupational Safety & Health' },
   { acronym: 'FMCSA', name: 'Federal Motor Carrier Safety' },
   { acronym: 'DOT', name: 'Department of Transportation' },
-  { acronym: 'OSHA', name: 'Occupational Safety & Health' },
   { acronym: 'HIPAA', name: 'Health Insurance Portability' },
   { acronym: 'FDA', name: 'Food & Drug Administration' },
   { acronym: 'TJC', name: 'The Joint Commission' },
+  { acronym: 'ISO 45001', name: 'Occupational Health & Safety' },
+  { acronym: 'ISO 22000', name: 'Food Safety Management' },
+  { acronym: 'EU-OSHA', name: 'European Agency for Safety' },
+  { acronym: 'NEBOSH', name: 'National Examination Board' },
 ]
 
 export function RegulatoryBadges() {
@@ -16,7 +20,7 @@ export function RegulatoryBadges() {
         <div className="flex items-center justify-center gap-2 mb-6">
           <Shield className="h-5 w-5 text-blue-600" />
           <p className="text-sm font-medium text-gray-500 uppercase tracking-wider">
-            Built to help you comply with
+            Built for global compliance standards
           </p>
         </div>
         <div className="flex flex-wrap justify-center gap-3">
@@ -31,6 +35,9 @@ export function RegulatoryBadges() {
             </div>
           ))}
         </div>
+        <p className="mt-4 text-xs text-gray-400">
+          Works with any certification type in any country — add your own or use our templates.
+        </p>
       </div>
     </section>
   )

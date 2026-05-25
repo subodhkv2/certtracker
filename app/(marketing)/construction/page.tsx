@@ -71,7 +71,7 @@ export default function ConstructionPage() {
               url: 'https://getcerttracker.com',
             },
             serviceType: 'Certification Tracking Software',
-            areaServed: { '@type': 'Country', name: 'United States' },
+            areaServed: 'Worldwide',
             url: 'https://getcerttracker.com/construction',
           }),
         }}

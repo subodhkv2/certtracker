@@ -7,10 +7,12 @@ const companies = [
   { initials: 'PB', name: 'Pacific Builders', color: 'bg-emerald-600' },
   { initials: 'LM', name: 'Lakewood Medical', color: 'bg-purple-600' },
   { initials: 'SC', name: 'Summit Construction', color: 'bg-orange-600' },
-  { initials: 'CV', name: 'Central Valley Trucking', color: 'bg-red-600' },
+  { initials: 'AL', name: 'Atlas Logistics UK', color: 'bg-red-600' },
   { initials: 'MH', name: 'Meridian Healthcare', color: 'bg-teal-600' },
-  { initials: 'AF', name: 'Atlas Food Services', color: 'bg-amber-600' },
+  { initials: 'GF', name: 'Gulf Foods Dubai', color: 'bg-amber-600' },
   { initials: 'NE', name: 'Northstar Electric', color: 'bg-indigo-600' },
+  { initials: 'TP', name: 'TransPacific Cargo', color: 'bg-cyan-600' },
+  { initials: 'EM', name: 'EuroMed Clinics', color: 'bg-rose-600' },
 ]
 
 function useCountUp(target: number, duration = 1500) {
@@ -44,8 +46,8 @@ function useCountUp(target: number, duration = 1500) {
 
 const stats = [
   { target: 2400, suffix: '+', label: 'Certifications Tracked' },
-  { target: 150, suffix: '+', label: 'Companies' },
-  { target: 4, suffix: '', label: 'Industries' },
+  { target: 150, suffix: '+', label: 'Companies Worldwide' },
+  { target: 20, suffix: '+', label: 'Countries' },
   { target: 999, suffix: '', label: 'Uptime %', format: (n: number) => (n / 10).toFixed(1) + '%' },
 ]
 
@@ -56,7 +58,7 @@ export function TrustBadges() {
     <section className="py-10 bg-white border-b border-gray-100">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <p className="text-center text-sm font-medium text-gray-400 uppercase tracking-wider mb-6">
-          Trusted by compliance teams across the US
+          Trusted by compliance teams worldwide
         </p>
         <div className="flex flex-wrap justify-center gap-4 sm:gap-6 mb-10">
           {companies.map((co) => (

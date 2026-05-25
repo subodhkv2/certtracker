@@ -21,6 +21,10 @@ export const faqs = [
   },
   {
     q: 'Do you support my industry?',
-    a: 'CertTracker comes with pre-built templates for Trucking (CDL, DOT, HAZMAT), Construction (OSHA, fall protection), Healthcare (nursing, HIPAA), Food Service (handler permits, ServSafe), and Manufacturing. You can also create custom cert types for any industry.',
+    a: 'CertTracker comes with pre-built templates for Trucking (CDL, DOT, HAZMAT), Construction (OSHA, NEBOSH, ISO 45001), Healthcare (nursing, HIPAA, BLS), Food Service (handler permits, ServSafe, ISO 22000), and Manufacturing. You can also create custom cert types for any industry in any country.',
+  },
+  {
+    q: 'Does CertTracker work outside the US?',
+    a: 'Yes. CertTracker is used by businesses in 20+ countries. While we include US-specific templates (OSHA, FMCSA, HIPAA), you can create custom certification types for any regulatory framework — NEBOSH, ISO, EU-OSHA, or any local requirement. The platform works wherever certifications expire.',
   },
 ]

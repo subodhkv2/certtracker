@@ -29,12 +29,12 @@ const testimonials = [
     color: 'bg-purple-600',
   },
   {
-    quote: "Health inspectors flagged us twice for expired food handler permits. Since switching to CertTracker, we haven't missed a single renewal across all 3 locations.",
-    name: 'David Kim',
-    role: 'Operations Manager',
-    company: 'Atlas Food Services',
+    quote: "We operate across 3 countries and each has different food safety requirements. CertTracker lets us create custom cert types per region — nothing else could do this so simply.",
+    name: 'Aisha Rahman',
+    role: 'Regional Compliance Lead',
+    company: 'Gulf Foods International',
     industry: 'Food Service',
-    result: '3 locations, zero gaps',
+    result: '3 countries, 1 dashboard',
     color: 'bg-amber-600',
   },
   {
@@ -47,12 +47,12 @@ const testimonials = [
     color: 'bg-orange-600',
   },
   {
-    quote: "The CSV import saved us weeks of data entry. Uploaded all 75 employees and their certs in one afternoon. The ROI was immediate.",
-    name: 'Marcus Johnson',
-    role: 'HR Director',
-    company: 'Central Valley Trucking',
-    industry: 'Trucking',
-    result: '75 employees, 1 afternoon',
+    quote: "Our NEBOSH and ISO 45001 certs for 60 engineers across UK and Europe — all tracked in one place. The employee self-upload feature saved us weeks.",
+    name: 'James Whitfield',
+    role: 'HSE Manager',
+    company: 'Atlas Logistics UK',
+    industry: 'Logistics',
+    result: '60 engineers, 2 countries',
     color: 'bg-red-600',
   },
 ]
@@ -82,10 +82,10 @@ export function Testimonials() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <h2 className="text-3xl font-bold text-gray-900">
-            Trusted by Compliance Teams Everywhere
+            Trusted by Compliance Teams Worldwide
           </h2>
           <p className="mt-4 text-lg text-gray-600">
-            See why regulated businesses choose CertTracker
+            From small teams to multi-country operations — see why regulated businesses choose CertTracker
           </p>
         </div>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
