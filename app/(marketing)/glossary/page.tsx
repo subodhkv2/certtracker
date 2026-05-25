@@ -6,7 +6,7 @@ import { getAllTerms } from '@/lib/glossary-data'
 
 export const metadata: Metadata = {
   title: 'Compliance & Certification Glossary | CertTracker',
-  description: 'Definitions for FMCSA, OSHA, HIPAA, HACCP, CSA Score, DOT Audit, and 25+ compliance and certification terms used in trucking, construction, healthcare, and food service.',
+  description: 'Definitions for FMCSA, OSHA, NEBOSH, ISO 45001, HIPAA, HACCP, and 25+ compliance and certification terms used by regulated industries worldwide.',
   alternates: {
     canonical: 'https://getcerttracker.com/glossary',
   },

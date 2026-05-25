@@ -1032,6 +1032,206 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: 'nebosh-certification-tracking-guide',
+    title: 'NEBOSH Certification Tracking: A Complete Guide for Safety Professionals',
+    description: 'Everything you need to know about NEBOSH certifications — IGC, Construction, Fire Safety, and Environmental. How to track renewals, CPD requirements, and maintain compliance across your team.',
+    date: '2026-05-20',
+    readTime: '8 min read',
+    category: 'International',
+    content: [
+      {
+        paragraphs: [
+          'NEBOSH (National Examination Board in Occupational Safety and Health) is one of the most recognized health and safety qualifications worldwide, with over 250,000 exam entries annually across 130+ countries. Originally established in the UK, NEBOSH certifications have become the gold standard for workplace safety across the Middle East, Africa, Asia, and Europe. Employers in high-risk industries such as oil and gas, construction, and manufacturing increasingly require NEBOSH qualifications as a baseline for safety roles.',
+          'For companies employing safety professionals, tracking NEBOSH certifications and CPD (Continuing Professional Development) requirements is critical to maintaining compliance and ensuring your workforce remains competent. With multiple NEBOSH qualification levels and regional variations in how they\'re applied, a systematic approach to certification tracking is essential. This guide covers the major NEBOSH certifications, their CPD requirements, and practical strategies for keeping your team compliant.',
+        ],
+      },
+      {
+        heading: 'Types of NEBOSH Certifications',
+        paragraphs: [
+          'The NEBOSH International General Certificate (IGC) is the most widely held NEBOSH qualification, with tens of thousands of candidates sitting the exam each year. The IGC covers the fundamentals of health and safety management and is recognized by employers across every industry. While NEBOSH qualifications are technically valid indefinitely — they don\'t have a printed expiry date — employers and regulatory bodies increasingly require evidence of ongoing CPD every 3-5 years to consider the qualification current.',
+          'The NEBOSH Construction Certificate builds on the IGC with specialized knowledge for construction environments, covering topics like demolition safety, excavation hazards, and working at height. The NEBOSH Fire Safety Certificate focuses on fire risk assessment, fire prevention, and emergency planning. The NEBOSH Environmental Certificate addresses environmental management systems, pollution control, and sustainability requirements. Each of these specialist certificates has its own exam structure but shares the same CPD expectations.',
+          'At the top of the NEBOSH qualification hierarchy sits the NEBOSH National Diploma and International Diploma in Occupational Health and Safety. These are degree-level qualifications that typically take 1-2 years to complete and are required for senior safety roles such as Head of HSE or Safety Director. Diploma holders are expected to maintain a higher level of CPD activity — typically 35+ hours per year — reflecting the advanced nature of their responsibilities.',
+        ],
+      },
+      {
+        heading: 'NEBOSH CPD Requirements',
+        paragraphs: [
+          'NEBOSH recommends that all certificate and diploma holders complete at least 24 hours of CPD per year. This CPD should be a mix of formal learning (courses, conferences, webinars), self-directed learning (reading technical publications, researching regulations), and practical application (implementing safety systems, conducting risk assessments, mentoring junior colleagues). NEBOSH provides a CPD recording tool on their website, but it\'s separate from any certification tracking system your company may use.',
+          'Unlike certifications such as IOSH or OSHA cards, NEBOSH qualifications don\'t technically expire. However, the practical reality is different. Many employers — particularly in the Middle East — will not accept a NEBOSH IGC without evidence of recent CPD activity. Countries like the UAE, Saudi Arabia, and Qatar frequently mandate that HSE professionals hold a current NEBOSH qualification plus documented CPD evidence to be eligible for safety roles on major projects. A NEBOSH certificate from 2015 with no subsequent CPD will often be rejected during pre-qualification screening.',
+          'The gap between "technically valid" and "practically accepted" creates a tracking challenge for employers. You need to track not just whether an employee holds NEBOSH, but when they earned it and whether they\'ve maintained their CPD. CertTracker allows you to create custom certification types that capture the original pass date and set recurring CPD milestones, so you can see at a glance which team members are current on their professional development obligations.',
+        ],
+      },
+      {
+        heading: 'Tracking NEBOSH Across International Teams',
+        paragraphs: [
+          'When your safety team spans multiple countries — a common scenario for multinational construction, oil and gas, and manufacturing companies — NEBOSH tracking becomes significantly more complex. A safety officer in the UK might hold the NEBOSH National General Certificate (the UK-specific version), while their counterpart in Dubai holds the International General Certificate. Both are NEBOSH qualifications, but they\'re different exams with different syllabi. Your tracking system needs to distinguish between these variants.',
+          'Different countries layer additional requirements on top of NEBOSH. In Abu Dhabi, the OSHAD system requires safety professionals to hold NEBOSH plus complete OSHAD-specific training modules. In Saudi Arabia, the OSHA Saudi equivalent (GOSI and Civil Defense requirements) may apply alongside NEBOSH. In the UK, many employers require IOSH membership in addition to NEBOSH qualifications. These layered requirements mean that a simple "has NEBOSH: yes/no" field in a spreadsheet is woefully inadequate.',
+          'CertTracker lets you create custom certification types per region, so you can track the base NEBOSH qualification alongside country-specific add-on requirements. You can set different CPD hour targets for different qualification levels (24 hours for certificate holders, 35 hours for diploma holders) and track CPD hours alongside the base qualification in a single dashboard. Location-based filtering lets managers see compliance status for their specific region without wading through data from other countries.',
+        ],
+      },
+      {
+        heading: 'Best Practices for NEBOSH Compliance',
+        paragraphs: [
+          'Set up automated reminders for CPD milestones rather than relying on individual employees to self-manage their professional development. A 90-day reminder before the annual CPD deadline gives employees enough time to complete any outstanding hours. A 30-day follow-up reminder catches those who haven\'t yet acted. For employees approaching the 3-year or 5-year mark since their last NEBOSH exam, consider scheduling a formal review of their CPD portfolio to ensure it meets the standards expected by your clients and regulatory bodies.',
+          'Store digital copies of all NEBOSH certificates, exam results, and CPD records in a centralized system. When a client or regulatory body requests proof of your team\'s qualifications — which happens regularly during contract bidding, project pre-qualification, and regulatory audits — you need to produce these documents quickly. Searching through email attachments, shared drives, and filing cabinets wastes time and creates risk. CertTracker\'s document storage lets you attach certificate scans directly to each employee\'s certification record.',
+          'Use CertTracker to generate compliance reports showing which team members are current on their CPD requirements and which are falling behind. Share these reports with department heads monthly so that CPD completion is treated as a management responsibility, not just an individual one. Companies that treat NEBOSH CPD as a team metric rather than an individual obligation consistently maintain higher compliance rates and face fewer issues during audits and pre-qualification assessments.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'iso-45001-certification-management',
+    title: 'ISO 45001 Certification Management: Track Occupational Health and Safety Compliance',
+    description: 'How to track ISO 45001 training certifications, internal auditor qualifications, and safety competency records. A practical guide for companies with ISO 45001 certified management systems.',
+    date: '2026-05-15',
+    readTime: '9 min read',
+    category: 'International',
+    content: [
+      {
+        paragraphs: [
+          'ISO 45001 replaced OHSAS 18001 as the global standard for occupational health and safety management systems, and the transition deadline has long passed. Over 400,000 organizations worldwide are now certified to ISO 45001, spanning every industry from manufacturing and construction to healthcare and logistics. The standard requires organizations to ensure that workers are competent, trained, and qualified for the tasks they perform — which means tracking training certifications, auditor qualifications, and competency records is not optional but a core requirement of maintaining your certification.',
+          'For companies that have invested significant time and money in achieving ISO 45001 certification, losing it due to poor training record management would be an expensive and embarrassing failure. Yet this is exactly what happens when organizations rely on spreadsheets, paper files, or informal tracking methods. This guide covers the training certifications required under ISO 45001, how to maintain audit readiness, and practical strategies for building a training matrix that keeps your certification secure.',
+        ],
+      },
+      {
+        heading: 'Training Certifications Required Under ISO 45001',
+        paragraphs: [
+          'ISO 45001 clause 7.2 (Competence) requires organizations to determine the necessary competence of workers who affect OH&S performance, ensure workers are competent based on education, training, or experience, take actions to acquire the necessary competence, and retain documented information as evidence of competence. This translates into a substantial list of training certifications that must be tracked and kept current.',
+          'Internal auditor training is fundamental — your organization needs qualified internal auditors to conduct the regular audits required by the standard. ISO 45001:2018 Lead Auditor certification (typically a 5-day course) qualifies individuals to lead audit teams, while Internal Auditor certification (typically 2-3 days) qualifies individuals to participate in audits. These certifications are typically valid for 3 years, after which refresher training or re-certification is required. Without qualified internal auditors, you cannot conduct valid internal audits, which is a major non-conformity.',
+          'Beyond auditor qualifications, ISO 45001 requires role-specific safety training: risk assessment training for managers and supervisors, emergency response training (first aid, fire warden, evacuation coordinator) for designated responders, job-specific safety training (confined spaces, working at heights, manual handling, electrical safety) for workers exposed to these hazards, and management representative training for the person overseeing the OH&S management system. Each of these has different validity periods — typically 1-3 years for safety training and 3 years for auditor certifications.',
+        ],
+      },
+      {
+        heading: 'Audit Readiness: Why Certification Tracking Matters',
+        paragraphs: [
+          'Your ISO 45001 certification is subject to surveillance audits annually and a full recertification audit every three years. During these audits, the certification body auditor will review training records as a standard part of their assessment. They will sample employee files, check that training is current, verify that competency assessments have been completed, and confirm that records of toolbox talks, safety briefings, and induction training are maintained. A gap in any of these areas can result in a non-conformity finding.',
+          'Common non-conformities related to training records include: expired training certificates that haven\'t been renewed, missing competency evidence for workers performing high-risk tasks, no records of toolbox talks or safety briefings, incomplete induction records for new starters, and auditor qualifications that have lapsed without refresher training. A single major non-conformity can result in suspension of your ISO 45001 certification until the issue is resolved, which can take weeks or months and may affect your ability to bid on contracts.',
+          'The cost of losing ISO 45001 certification extends far beyond the recertification fees. Many clients — particularly in oil and gas, mining, and government contracting — require ISO 45001 as a pre-qualification criterion. Losing your certification means losing eligibility for these contracts. The reputational damage of having a certification suspended is also significant, as it signals to clients, regulators, and employees that your safety management system has fundamental gaps.',
+        ],
+      },
+      {
+        heading: 'Building Your ISO 45001 Training Matrix',
+        paragraphs: [
+          'A training matrix maps every role in your organization to the specific training certifications required for that role. Start by listing all roles that have OH&S responsibilities or are exposed to OH&S risks. For each role, identify the mandatory training requirements from ISO 45001, your national regulations, and your own risk assessments. Then determine the validity period and renewal requirements for each certification. This matrix becomes your master reference for what needs to be tracked.',
+          'CertTracker templates can be customized for ISO 45001 compliance. Create certification types for each training requirement — ISO 45001 Internal Auditor, First Aid Certificate, Working at Heights, Confined Space Entry, Manual Handling, Fire Warden, and so on. Assign appropriate validity periods to each cert type. Then assign the relevant cert types to each employee based on their role. CertTracker automatically calculates expiry dates and sends reminders before recertification is due, eliminating the manual tracking burden.',
+          'Review your training matrix quarterly to ensure it reflects current roles, current risk assessments, and any changes to regulatory requirements. When a new hazard is identified through your risk assessment process, update the matrix to include any additional training required. When an employee changes roles, update their certification assignments to reflect their new responsibilities. This living document approach ensures your training matrix stays current between audits rather than being updated in a panic before the auditor arrives.',
+        ],
+      },
+      {
+        heading: 'Global Compliance: ISO 45001 Across Multiple Sites',
+        paragraphs: [
+          'For organizations with operations in multiple countries, ISO 45001 training requirements may vary significantly by location. The ISO 45001 standard itself is universal, but local regulations layer additional requirements on top of the standard. In the UK, managers are typically expected to hold IOSH Managing Safely certification. In Australia, SafeWork certification and state-specific WHS requirements apply. In the US, OSHA training requirements (OSHA 10-Hour, OSHA 30-Hour) run alongside ISO 45001. In the Middle East, NEBOSH certifications are frequently required in addition to ISO 45001 internal training.',
+          'Multi-site organizations also face the challenge of maintaining consistency across locations while respecting local requirements. Your ISO 45001 certification may cover multiple sites under a single certificate (a multi-site certification) or each site may have its own certificate. Either way, the certification body will audit training records at each site, and a non-conformity at any site can affect the entire organization\'s certification status.',
+          'CertTracker handles multi-site tracking with location-based filtering and custom certification types per country. Create location tags for each site (e.g., "UK - London Office," "UAE - Abu Dhabi Site," "Australia - Melbourne Warehouse") and assign employees to their primary location. Set up country-specific cert types with the appropriate validity periods and renewal requirements. Managers can then filter by location to see compliance status for their specific site, while the head office can view a consolidated dashboard across all locations to identify gaps before the auditor does.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'international-certification-tracking-guide',
+    title: 'International Certification Tracking: Managing Compliance Across Borders',
+    description: 'How to track employee certifications across multiple countries with different regulatory requirements. Practical strategies for multinational companies managing global compliance.',
+    date: '2026-05-10',
+    readTime: '10 min read',
+    category: 'International',
+    content: [
+      {
+        paragraphs: [
+          'Managing employee certifications is complex enough within a single country. For companies operating across borders — construction firms with projects in the Middle East, healthcare staffing agencies with nurses in multiple countries, food service chains expanding internationally, or logistics companies with drivers crossing borders — the complexity multiplies. Each country has its own regulatory framework, certification requirements, and renewal cycles. Missing a single certification in any jurisdiction can mean fines, project shutdowns, or loss of operating licenses.',
+          'The cost of non-compliance varies by country, but it\'s never trivial. In the US, OSHA penalties can reach $165,514 per willful violation. In the UK, HSE prosecution can result in unlimited fines and even imprisonment for directors. In the UAE, operating without required certifications can lead to project suspension and blacklisting from future government contracts. A systematic approach to international certification tracking isn\'t just good practice — it\'s a business survival requirement for multinational companies.',
+        ],
+      },
+      {
+        heading: 'The Global Certification Landscape',
+        paragraphs: [
+          'The United States operates under a framework of federal agencies and state regulators. OSHA governs workplace safety, FMCSA regulates commercial drivers, HIPAA covers healthcare data, and the FDA oversees food safety. Each has its own certification requirements with different renewal cycles. The UK relies on the Health and Safety Executive (HSE) for workplace safety enforcement, with NEBOSH and IOSH as the primary professional qualification bodies and NVQ (National Vocational Qualifications) for trade skills. Training requirements are broadly similar to the US but the specific certifications are entirely different.',
+          'The European Union has the EU-OSHA Framework Directive as a baseline, but each member state implements it differently. A construction worker certified in Germany may not be automatically recognized in France. CE marking requirements for equipment add another layer of compliance. The Middle East is a major market for international construction and oil & gas companies, with OSHAD (Abu Dhabi), ROSPA, and NEBOSH widely required. Many Gulf states require specific municipality-issued certifications in addition to international qualifications.',
+          'Australia\'s SafeWork system and WHS (Work Health and Safety) regulations are comprehensive and strictly enforced. Canada operates under the Canadian Centre for Occupational Health and Safety (CCOHS) federally, with provincial Workers\' Compensation Board (WCB) requirements adding regional variation. The fundamental challenge for multinational companies is clear: the same job role — say, a construction site supervisor — requires completely different certifications depending on which country the site is in.',
+        ],
+      },
+      {
+        heading: 'Common Challenges in Multi-Country Tracking',
+        paragraphs: [
+          'Renewal cycles are the first major headache. In the US, an OSHA 10-Hour card is technically valid indefinitely, though many employers and clients require renewal every 3-5 years. In the UK, IOSH Managing Safely certificates are typically renewed every 3 years. First aid certifications vary from 1 year (some US states) to 3 years (UK) to 2 years (Australia). If you have employees deployed across multiple countries, each person may have certifications with 4-5 different renewal dates, all in different cycles.',
+          'Language barriers in certificate documents create verification challenges. A certification issued in Arabic in Saudi Arabia or in Mandarin in China needs to be verified by your compliance team, who may not read those languages. Some countries issue certificates only in the local language, requiring certified translations for international use. Time zone differences affect when automated reminders arrive — a reminder sent at 9 AM US Eastern time arrives at 5 PM in Dubai and 11 PM in Singapore, which affects response rates.',
+          'Mutual recognition agreements (MRAs) add another layer of complexity. Some certifications transfer between countries — a UK NEBOSH IGC is widely accepted in the Middle East, for example. But a US OSHA 30-Hour card may not be recognized in Australia, where SafeWork requires its own certification. Understanding which of your employees\' certifications are recognized in which countries, and which require local equivalents, is essential for deployment planning. Without this knowledge, you may send an employee to a foreign site only to discover their certifications aren\'t valid there.',
+        ],
+      },
+      {
+        heading: 'Strategies for Global Certification Management',
+        paragraphs: [
+          'The first and most important strategy is centralizing all certifications in a single platform rather than maintaining per-country spreadsheets. When each country manager tracks their own team\'s certifications independently, you lose visibility into the overall compliance picture. Employees who move between countries fall through the cracks. Head office has no way to generate a consolidated compliance report. A single platform eliminates data silos and provides a unified view of your global workforce\'s certification status.',
+          'Create country-specific certification types with appropriate renewal periods rather than using generic cert types. Instead of a single "First Aid" cert type, create "First Aid - US (OSHA)," "First Aid - UK (HSE)," and "First Aid - Australia (SafeWork)" with their respective validity periods. Use custom fields to note which country or jurisdiction the cert applies to, whether mutual recognition applies, and any additional local requirements. This granularity ensures that an employee deployed to the UK isn\'t showing as compliant based on a US-only certification.',
+          'Set reminders in the employee\'s local time and store digital copies of certificates in the original language plus a translation where needed. CertTracker\'s custom certification types and flexible reminder system handles international tracking naturally — you define the cert type, the validity period, and the reminder schedule, and the system manages the rest. When an employee moves to a new country, you simply assign the additional cert types required for that jurisdiction while keeping their existing certifications on record.',
+        ],
+      },
+      {
+        heading: 'Case Study: A Construction Company Across 3 Countries',
+        paragraphs: [
+          'Consider a mid-size construction company with active projects in the United States, the United Kingdom, and the United Arab Emirates. In the US, their workers need OSHA 30-Hour Construction cards, state-specific contractor licenses, first aid/CPR certifications, and equipment-specific certifications (crane operator, forklift, aerial lift). In the UK, the same company needs workers with CSCS (Construction Skills Certification Scheme) cards, NEBOSH certifications for safety officers, PASMA and IPAF certifications for scaffold and access equipment, and site-specific induction training.',
+          'In the UAE, the requirements shift again: OSHAD (Abu Dhabi Occupational Safety and Health System Framework) certifications, municipality-issued trade licenses, NEBOSH IGC for safety officers (the same NEBOSH as the UK, but the international version), and project-specific client requirements that vary by developer. Some workers are deployed across multiple countries throughout the year, meaning they need certifications valid in all three jurisdictions simultaneously.',
+          'Using CertTracker, this company creates location-specific certification types for each country, assigns workers based on their current and planned deployment locations, and tracks overlapping requirements. First aid is required in all three countries, but each country has its own accredited providers and validity periods. Rather than creating confusion with a single "First Aid" entry, they create three country-specific first aid cert types. When a worker is deployed from the US to the UAE, the system clearly shows which UAE-specific certifications they need to obtain before deployment, preventing delays and compliance gaps on site.',
+        ],
+      },
+      {
+        heading: 'Getting Started with International Tracking',
+        paragraphs: [
+          'Start with a comprehensive audit of all certifications required in every country where you operate. This means consulting local regulations, client requirements, and industry standards for each jurisdiction. Create a certification matrix that maps every role in your organization to the specific certifications required in each country. This matrix is your reference document — it tells you exactly what needs to be tracked for every employee based on their role and location.',
+          'Import your employee data into CertTracker with country and location tags, so each person is associated with their primary work location and any secondary deployment locations. Set up certification types with country-specific renewal periods and enable email reminders. For employees who travel between countries, create certification profiles that include requirements for all jurisdictions they may work in, so compliance gaps are visible before deployment rather than after arrival.',
+          'CertTracker works in any country because the platform is certification-agnostic — it doesn\'t prescribe what certifications you need to track, but rather gives you the tools to define your own cert types, validity periods, and reminder schedules. Whether you\'re tracking OSHA cards in Texas, NEBOSH certificates in Abu Dhabi, or SafeWork credentials in Sydney, the workflow is the same: define the cert type, assign it to the relevant employees, upload their certificate documents, and let the system manage renewals and reminders automatically.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'global-food-safety-certifications-haccp-iso-22000',
+    title: 'Global Food Safety Certifications: HACCP, ISO 22000, and Beyond',
+    description: 'A guide to food safety certifications worldwide — HACCP, ISO 22000, FSSC 22000, BRC, SQF, and country-specific requirements. How to track food safety compliance across international operations.',
+    date: '2026-05-05',
+    readTime: '9 min read',
+    category: 'Food Service',
+    content: [
+      {
+        paragraphs: [
+          'Food safety certifications vary dramatically around the world. While the US relies on ServSafe and state-specific food handler permits, the rest of the world operates under a patchwork of international standards (HACCP, ISO 22000), private certification schemes (BRC, SQF, FSSC 22000), and country-specific requirements. For food businesses expanding internationally — or simply operating in countries outside the US — understanding and tracking these certifications is essential to avoiding regulatory action, losing market access, or compromising consumer safety.',
+          'The global food safety certification landscape is governed by the Global Food Safety Initiative (GFSI), which benchmarks and recognizes certification schemes that meet its requirements. GFSI-recognized schemes include BRC, SQF, FSSC 22000, and IFS, among others. Major retailers and food service companies increasingly require suppliers to hold a GFSI-recognized certification. Understanding which certifications apply in which markets — and tracking them across your workforce and facilities — is a fundamental operational requirement for any food business with international ambitions.',
+        ],
+      },
+      {
+        heading: 'International Food Safety Standards',
+        paragraphs: [
+          'HACCP (Hazard Analysis Critical Control Points) is the universal foundation of food safety management worldwide. Developed originally by NASA and the Pillsbury Company in the 1960s for space food safety, HACCP is now required by law in the European Union, Canada, Australia, New Zealand, and many other countries. HACCP is not a certification in itself but a systematic approach to identifying, evaluating, and controlling food safety hazards. Most other food safety standards (ISO 22000, BRC, SQF) are built on HACCP principles, so understanding HACCP is the starting point for any global food safety program.',
+          'ISO 22000 is the international food safety management system standard, published by the International Organization for Standardization. It\'s applicable to any organization in the food chain, from farm to fork — including feed producers, primary producers, food manufacturers, transport and storage operators, retail and food service outlets, and even producers of equipment, packaging, and cleaning agents. ISO 22000 combines HACCP principles with ISO management system requirements (similar to ISO 9001 for quality), providing a comprehensive framework that can be audited and certified by third-party certification bodies.',
+          'FSSC 22000 (Food Safety System Certification 22000) builds on ISO 22000 by adding additional prerequisite programs and requirements specific to different sectors of the food chain. FSSC 22000 is recognized by GFSI, which makes it widely accepted by major retailers and food companies. BRC Global Standard for Food Safety, developed by the British Retail Consortium, is widely used in UK and European supply chains and is also GFSI-recognized. SQF (Safe Quality Food) is popular in North America and Australia and covers both food safety and quality in a single audit. Each of these schemes has its own audit cycle, certification validity period, and training requirements.',
+        ],
+      },
+      {
+        heading: 'Country-Specific Requirements',
+        paragraphs: [
+          'In the United Kingdom, the Food Safety Act 1990 requires all food handlers to be trained in food hygiene appropriate to their role. The standard training levels are Level 2 Award in Food Hygiene (basic, required for all food handlers), Level 3 Award in Food Hygiene (for supervisors and team leaders), and Level 4 Award in Food Safety Management (for managers and directors). These qualifications are offered by accredited training providers and are typically valid for 3 years, though the law requires employers to ensure training remains current and refreshed as needed.',
+          'The European Union requires food handlers to be trained in food hygiene under EC Regulation 852/2004, but specific requirements vary by member state. Germany requires a Belehrung (instruction certificate) from the local health department. France requires a HACCP training certificate for anyone handling food. Spain requires a Carnet de Manipulador de Alimentos. The lack of standardization across EU member states makes tracking certifications for a pan-European food operation particularly challenging — each country has its own certification type, validity period, and accreditation body.',
+          'In Australia, the Food Standards Code requires every food business to appoint at least one Food Safety Supervisor who holds a Food Safety Supervisor Certificate from a registered training organization. In Canada, food handler certification is regulated at the provincial level, with each province having its own requirements and accredited training providers. In the UAE and broader Middle East, municipalities issue food handler cards that require regular renewal, and HACCP certification is mandatory for food establishments. Each of these country-specific requirements adds to the tracking burden for international food businesses.',
+        ],
+      },
+      {
+        heading: 'Tracking Multi-Standard Compliance',
+        paragraphs: [
+          'Many food businesses need to maintain certifications under multiple standards simultaneously. A food manufacturer based in the UK that exports to European retailers likely needs BRC certification (required by most UK supermarkets), while also meeting local UK food hygiene training requirements for their workforce. If they also export to the US, their American retail customers may require SQF or FSSC 22000 certification. Maintaining multiple certifications means managing multiple audit schedules, multiple training requirements, and multiple sets of documentation.',
+          'Each standard has its own audit cycle and certification validity period. BRC audits are conducted annually, with the option for unannounced audits that can occur at any time within the certification period. ISO 22000 has a 3-year certification cycle with annual surveillance audits. FSSC 22000 follows the same 3-year cycle as ISO 22000 but adds additional unannounced audit requirements. SQF audits are annual. Missing any of these audit dates can result in suspension or withdrawal of your certification, cutting off access to the markets that require it.',
+          'Employee training certifications under each standard have different validity periods and requirements. A BRC-audited facility needs to demonstrate that food handlers have received appropriate training and that training records are maintained. An ISO 22000-certified facility must show competency evidence under clause 7.2. Internal auditor qualifications for each standard are separate — an ISO 22000 internal auditor certification doesn\'t automatically qualify someone to audit against BRC. Tracking all of these overlapping requirements manually is a recipe for gaps and non-conformities.',
+        ],
+      },
+      {
+        heading: 'Setting Up Global Food Safety Tracking',
+        paragraphs: [
+          'Start by creating certification types in CertTracker for each standard and country-specific requirement that applies to your operations. For organizational certifications (ISO 22000 for a facility, BRC for a production site), create cert types with the appropriate audit cycle and set reminders well in advance of audit dates — 90 days for scheduling the audit, 30 days for final preparation. For individual certifications (food handler cards, food hygiene training, internal auditor qualifications), create cert types with the specific validity period for each country.',
+          'Map which employees need which certifications based on their role and location. A food handler in your UK operation needs Level 2 Food Hygiene, while a food handler in your Australian operation needs a Food Safety Supervisor Certificate (or needs to work under someone who has one). Supervisors need higher-level qualifications. Internal auditors need standard-specific auditor training. By mapping these requirements systematically, you ensure no one falls through the cracks when audit time comes.',
+          'CertTracker lets you track both organizational certifications (the facility\'s ISO 22000 or BRC certificate) and individual certifications (each employee\'s food handler card or hygiene training certificate) in a single platform. Set up reminders aligned with each standard\'s renewal cycle, and use the compliance dashboard to see at a glance which certifications are current, which are expiring soon, and which have already lapsed. For food businesses operating across multiple countries and standards, this consolidated view is the difference between confident compliance and audit-day surprises.',
+        ],
+      },
+    ],
+  },
 ]
 
 export const categoryToIndustryPath: Record<string, { path: string; label: string }> = {
@@ -1039,6 +1239,7 @@ export const categoryToIndustryPath: Record<string, { path: string; label: strin
   'Construction': { path: '/construction', label: 'Construction' },
   'Healthcare': { path: '/healthcare', label: 'Healthcare' },
   'Food Service': { path: '/food-service', label: 'Food Service' },
+  'International': { path: '/blog', label: 'International' },
   'General': { path: '/', label: 'CertTracker' },
 }
 

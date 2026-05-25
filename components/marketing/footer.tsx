@@ -19,6 +19,7 @@ export function Footer() {
           <div>
             <h3 className="text-white font-semibold mb-3">Product</h3>
             <ul className="space-y-2 text-sm">
+              <li><Link href="/why-certtracker" className="hover:text-white transition-colors">Why CertTracker</Link></li>
               <li><Link href="/pricing" className="hover:text-white transition-colors">Pricing</Link></li>
               <li><Link href="/signup" className="hover:text-white transition-colors">Free Trial</Link></li>
               <li><Link href="/blog" className="hover:text-white transition-colors">Blog</Link></li>

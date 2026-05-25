@@ -128,6 +128,9 @@ export function Navbar() {
               </div>
             )}
           </div>
+          <Link href="/why-certtracker" className="text-sm text-gray-600 hover:text-gray-900">
+            Why CertTracker
+          </Link>
           <Link href="/pricing" className="text-sm text-gray-600 hover:text-gray-900">
             Pricing
           </Link>
@@ -180,6 +183,13 @@ export function Navbar() {
               ))}
             </div>
           ))}
+          <Link
+            href="/why-certtracker"
+            onClick={() => setMobileOpen(false)}
+            className="block py-2 text-sm text-gray-600 hover:text-gray-900"
+          >
+            Why CertTracker
+          </Link>
           <Link
             href="/pricing"
             onClick={() => setMobileOpen(false)}

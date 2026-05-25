@@ -7,7 +7,7 @@ import { getAllCertifications } from '@/lib/certifications-data'
 
 export const metadata: Metadata = {
   title: 'Certification Types We Track | CertTracker',
-  description: 'CertTracker supports 50+ certification types across trucking, construction, healthcare, and food service. CDL, OSHA, DOT Medical, ServSafe, BLS/CPR, RN License, and more.',
+  description: 'CertTracker supports 50+ certification types worldwide — CDL, OSHA, NEBOSH, ISO 45001, DOT Medical, ServSafe, BLS/CPR, RN License, and more. Create custom cert types for any country.',
   alternates: {
     canonical: 'https://getcerttracker.com/certification-types',
   },

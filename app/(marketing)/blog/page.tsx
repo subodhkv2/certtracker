@@ -9,7 +9,7 @@ import { Clock, ArrowRight } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'Compliance Blog | CertTracker',
-  description: 'Expert guides on CDL compliance, OSHA certifications, DOT regulations, and certification tracking for regulated industries.',
+  description: 'Expert guides on CDL compliance, OSHA, NEBOSH, ISO 45001, and certification tracking for regulated industries worldwide. By getcerttracker.com.',
   alternates: {
     canonical: 'https://getcerttracker.com/blog',
   },
@@ -21,6 +21,7 @@ const categoryColors: Record<string, string> = {
   Healthcare: 'bg-green-100 text-green-800',
   'Food Service': 'bg-purple-100 text-purple-800',
   General: 'bg-gray-100 text-gray-800',
+  International: 'bg-cyan-100 text-cyan-800',
 }
 
 export default function BlogPage() {
