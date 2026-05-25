@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useMemo } from 'react'
-import { PLANS } from '@/lib/stripe'
+import { PLANS } from '@/lib/plans'
 import {
   Building2, Users, Award, AlertTriangle, DollarSign, TrendingUp,
   Clock, Search, Download, ChevronDown, ChevronUp, ArrowUpDown,

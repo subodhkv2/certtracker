@@ -12,7 +12,7 @@ import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
 import { Building, CreditCard, CheckCircle } from 'lucide-react'
 import { type Company, type Profile } from '@/types'
-import { PLANS, type PlanKey } from '@/lib/stripe'
+import { PLANS, type PlanKey } from '@/lib/plans'
 
 export default function SettingsPage() {
   const [company, setCompany] = useState<Company | null>(null)
