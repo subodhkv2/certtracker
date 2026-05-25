@@ -1,24 +1,20 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { NextRequest } from 'next/server'
 
-const { mockCreateClient, mockGetSubscription, mockCancelSubscription } = vi.hoisted(() => ({
+const { mockCreateClient, mockSubscriptionsRetrieve, mockSubscriptionsUpdate } = vi.hoisted(() => ({
   mockCreateClient: vi.fn(),
-  mockGetSubscription: vi.fn(),
-  mockCancelSubscription: vi.fn(),
+  mockSubscriptionsRetrieve: vi.fn(),
+  mockSubscriptionsUpdate: vi.fn(),
 }))
 
 vi.mock('@/lib/supabase/server', () => ({
   createClient: mockCreateClient,
 }))
 
-vi.mock('@/lib/lemonsqueezy', () => ({
-  initLemonSqueezy: vi.fn(),
-}))
-
-vi.mock('@lemonsqueezy/lemonsqueezy.js', () => ({
-  lemonSqueezySetup: vi.fn(),
-  getSubscription: mockGetSubscription,
-  cancelSubscription: mockCancelSubscription,
+vi.mock('stripe', () => ({
+  default: class {
+    subscriptions = { retrieve: mockSubscriptionsRetrieve, update: mockSubscriptionsUpdate }
+  },
 }))
 
 import { POST } from '@/app/api/billing/portal/route'
@@ -44,8 +40,8 @@ function createChainableMock(result: { data: unknown }) {
 describe('POST /api/billing/portal', () => {
   beforeEach(() => {
     mockCreateClient.mockReset()
-    mockGetSubscription.mockReset()
-    mockCancelSubscription.mockReset()
+    mockSubscriptionsRetrieve.mockReset()
+    mockSubscriptionsUpdate.mockReset()
   })
 
   it('returns 401 when user is not authenticated', async () => {
@@ -70,7 +66,7 @@ describe('POST /api/billing/portal', () => {
   it('returns 404 when company has no subscription', async () => {
     const callCount = { n: 0 }
     const profileChain = createChainableMock({ data: { company_id: 'c1', role: 'admin' } })
-    const companyChain = createChainableMock({ data: { ls_subscription_id: null } })
+    const companyChain = createChainableMock({ data: { stripe_subscription_id: null } })
 
     mockCreateClient.mockResolvedValue({
       auth: { getUser: vi.fn().mockResolvedValue({ data: { user: { id: 'u1' } } }) },
@@ -87,7 +83,7 @@ describe('POST /api/billing/portal', () => {
   it('cancels subscription and resets company to trial', async () => {
     const callCount = { n: 0 }
     const profileChain = createChainableMock({ data: { company_id: 'c1', role: 'admin' } })
-    const companyChain = createChainableMock({ data: { ls_subscription_id: 'sub-123' } })
+    const companyChain = createChainableMock({ data: { stripe_subscription_id: 'sub_123', stripe_customer_id: 'cus_123' } })
     const updateChain = {
       update: vi.fn().mockReturnThis(),
       eq: vi.fn().mockResolvedValue({ data: null }),
@@ -102,23 +98,23 @@ describe('POST /api/billing/portal', () => {
         return updateChain
       }),
     })
-    mockCancelSubscription.mockResolvedValue({})
+    mockSubscriptionsUpdate.mockResolvedValue({})
 
     const res = await POST(makeRequest({ action: 'cancel' }))
     const json = await res.json()
 
     expect(json.cancelled).toBe(true)
-    expect(mockCancelSubscription).toHaveBeenCalledWith('sub-123')
+    expect(mockSubscriptionsUpdate).toHaveBeenCalledWith('sub_123', { cancel_at_period_end: true })
     expect(updateChain.update).toHaveBeenCalledWith({
       plan_tier: 'trial',
-      ls_subscription_id: null,
+      stripe_subscription_id: null,
     })
   })
 
   it('returns subscription status for non-cancel action', async () => {
     const callCount = { n: 0 }
     const profileChain = createChainableMock({ data: { company_id: 'c1', role: 'admin' } })
-    const companyChain = createChainableMock({ data: { ls_subscription_id: 'sub-123' } })
+    const companyChain = createChainableMock({ data: { stripe_subscription_id: 'sub_123', stripe_customer_id: 'cus_123' } })
 
     mockCreateClient.mockResolvedValue({
       auth: { getUser: vi.fn().mockResolvedValue({ data: { user: { id: 'u1' } } }) },
@@ -127,22 +123,15 @@ describe('POST /api/billing/portal', () => {
         return callCount.n === 1 ? profileChain : companyChain
       }),
     })
-    mockGetSubscription.mockResolvedValue({
-      data: {
-        data: {
-          attributes: {
-            status: 'active',
-            renews_at: '2025-07-15',
-            urls: { customer_portal: 'https://portal.url' },
-          },
-        },
-      },
+    mockSubscriptionsRetrieve.mockResolvedValue({
+      status: 'active',
+      items: { data: [{ current_period_end: 1752624000 }] },
     })
 
     const res = await POST(makeRequest({ action: 'status' }))
     const json = await res.json()
 
     expect(json.status).toBe('active')
-    expect(json.renewsAt).toBe('2025-07-15')
+    expect(json.currentPeriodEnd).toBeDefined()
   })
 })

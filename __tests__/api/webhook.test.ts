@@ -1,9 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { NextRequest } from 'next/server'
-import crypto from 'crypto'
 
-const { mockFrom } = vi.hoisted(() => ({
+const { mockFrom, mockConstructEvent } = vi.hoisted(() => ({
   mockFrom: vi.fn(),
+  mockConstructEvent: vi.fn(),
 }))
 
 vi.mock('@supabase/ssr', () => ({
@@ -12,47 +12,26 @@ vi.mock('@supabase/ssr', () => ({
   })),
 }))
 
-import { POST } from '@/app/api/webhooks/lemonsqueezy/route'
+vi.mock('stripe', () => ({
+  default: class {
+    webhooks = { constructEvent: mockConstructEvent }
+  },
+}))
 
-function signPayload(body: string): string {
-  return crypto
-    .createHmac('sha256', process.env.LEMONSQUEEZY_WEBHOOK_SECRET!)
-    .update(body)
-    .digest('hex')
-}
+import { POST } from '@/app/api/webhooks/stripe/route'
 
-function makeWebhookBody(eventName: string, overrides: {
-  customData?: Record<string, string>
-  status?: string
-  customerId?: number
-  subscriptionId?: number
-} = {}) {
-  return JSON.stringify({
-    meta: {
-      event_name: eventName,
-      custom_data: overrides.customData || { company_id: 'comp-123', plan_key: 'pro' },
-    },
-    data: {
-      id: overrides.subscriptionId || 999,
-      attributes: {
-        customer_id: overrides.customerId || 555,
-        status: overrides.status || 'active',
-      },
-    },
-  })
-}
-
-function makeRequest(body: string, signature?: string): NextRequest {
-  const headers: Record<string, string> = { 'Content-Type': 'application/json' }
-  if (signature) headers['x-signature'] = signature
-  return new NextRequest('http://localhost/api/webhooks/lemonsqueezy', {
+function makeRequest(body: string): NextRequest {
+  return new NextRequest('http://localhost/api/webhooks/stripe', {
     method: 'POST',
     body,
-    headers,
+    headers: {
+      'Content-Type': 'application/json',
+      'stripe-signature': 'sig_test',
+    },
   })
 }
 
-describe('POST /api/webhooks/lemonsqueezy', () => {
+describe('POST /api/webhooks/stripe', () => {
   let mockUpdateChain: { update: ReturnType<typeof vi.fn>; eq: ReturnType<typeof vi.fn> }
 
   beforeEach(() => {
@@ -63,116 +42,147 @@ describe('POST /api/webhooks/lemonsqueezy', () => {
     mockUpdateChain.update.mockReturnValue(mockUpdateChain)
     mockFrom.mockReturnValue(mockUpdateChain)
     mockFrom.mockClear()
-  })
-
-  it('returns 400 when x-signature header is missing', async () => {
-    const body = makeWebhookBody('subscription_created')
-    const res = await POST(makeRequest(body))
-    expect(res.status).toBe(400)
+    mockConstructEvent.mockReset()
   })
 
   it('returns 400 when signature is invalid', async () => {
-    const body = makeWebhookBody('subscription_created')
-    const res = await POST(makeRequest(body, 'invalid-signature'))
+    mockConstructEvent.mockImplementation(() => { throw new Error('Invalid signature') })
+    const res = await POST(makeRequest('{}'))
     expect(res.status).toBe(400)
   })
 
-  it('updates company on subscription_created with active status', async () => {
-    const body = makeWebhookBody('subscription_created', { status: 'active' })
-    const sig = signPayload(body)
-    const res = await POST(makeRequest(body, sig))
+  it('updates company on checkout.session.completed', async () => {
+    mockConstructEvent.mockReturnValue({
+      type: 'checkout.session.completed',
+      data: {
+        object: {
+          metadata: { company_id: 'comp-123', plan_key: 'pro' },
+          customer: 'cus_123',
+          subscription: 'sub_456',
+        },
+      },
+    })
+
+    const res = await POST(makeRequest('{}'))
     const json = await res.json()
 
     expect(res.status).toBe(200)
     expect(json.received).toBe(true)
     expect(mockFrom).toHaveBeenCalledWith('companies')
     expect(mockUpdateChain.update).toHaveBeenCalledWith({
-      ls_customer_id: '555',
-      ls_subscription_id: '999',
+      stripe_customer_id: 'cus_123',
+      stripe_subscription_id: 'sub_456',
       plan_tier: 'pro',
     })
   })
 
-  it('updates company on subscription_created with trialing status', async () => {
-    const body = makeWebhookBody('subscription_created', { status: 'trialing' })
-    const sig = signPayload(body)
-    await POST(makeRequest(body, sig))
+  it('updates plan on customer.subscription.updated with active status', async () => {
+    mockConstructEvent.mockReturnValue({
+      type: 'customer.subscription.updated',
+      data: {
+        object: {
+          metadata: { company_id: 'comp-123', plan_key: 'business' },
+          status: 'active',
+        },
+      },
+    })
 
-    expect(mockUpdateChain.update).toHaveBeenCalledWith(
-      expect.objectContaining({ plan_tier: 'pro' })
-    )
+    await POST(makeRequest('{}'))
+    expect(mockUpdateChain.update).toHaveBeenCalledWith({ plan_tier: 'business' })
   })
 
-  it('does NOT update company when status is past_due', async () => {
-    const body = makeWebhookBody('subscription_updated', { status: 'past_due' })
-    const sig = signPayload(body)
-    await POST(makeRequest(body, sig))
+  it('updates plan on customer.subscription.updated with trialing status', async () => {
+    mockConstructEvent.mockReturnValue({
+      type: 'customer.subscription.updated',
+      data: {
+        object: {
+          metadata: { company_id: 'comp-123', plan_key: 'pro' },
+          status: 'trialing',
+        },
+      },
+    })
 
+    await POST(makeRequest('{}'))
+    expect(mockUpdateChain.update).toHaveBeenCalledWith({ plan_tier: 'pro' })
+  })
+
+  it('does NOT update company when subscription status is past_due', async () => {
+    mockConstructEvent.mockReturnValue({
+      type: 'customer.subscription.updated',
+      data: {
+        object: {
+          metadata: { company_id: 'comp-123', plan_key: 'pro' },
+          status: 'past_due',
+        },
+      },
+    })
+
+    await POST(makeRequest('{}'))
     expect(mockUpdateChain.update).not.toHaveBeenCalled()
   })
 
-  it('resets company to trial on subscription_cancelled', async () => {
-    const body = makeWebhookBody('subscription_cancelled')
-    const sig = signPayload(body)
-    await POST(makeRequest(body, sig))
+  it('resets company to trial on customer.subscription.deleted', async () => {
+    mockConstructEvent.mockReturnValue({
+      type: 'customer.subscription.deleted',
+      data: {
+        object: {
+          metadata: { company_id: 'comp-123' },
+        },
+      },
+    })
 
+    await POST(makeRequest('{}'))
     expect(mockUpdateChain.update).toHaveBeenCalledWith({
       plan_tier: 'trial',
-      ls_subscription_id: null,
+      stripe_subscription_id: null,
     })
   })
 
-  it('resets company to trial on subscription_expired', async () => {
-    const body = makeWebhookBody('subscription_expired')
-    const sig = signPayload(body)
-    await POST(makeRequest(body, sig))
-
-    expect(mockUpdateChain.update).toHaveBeenCalledWith({
-      plan_tier: 'trial',
-      ls_subscription_id: null,
+  it('handles invoice.payment_failed without error', async () => {
+    mockConstructEvent.mockReturnValue({
+      type: 'invoice.payment_failed',
+      data: {
+        object: {
+          subscription: 'sub_123',
+        },
+      },
     })
-  })
 
-  it('handles subscription_payment_failed without error', async () => {
-    const body = makeWebhookBody('subscription_payment_failed')
-    const sig = signPayload(body)
-    const res = await POST(makeRequest(body, sig))
+    const res = await POST(makeRequest('{}'))
     expect(res.status).toBe(200)
   })
 
-  it('defaults to starter when plan_key is missing from custom_data', async () => {
-    const body = JSON.stringify({
-      meta: {
-        event_name: 'subscription_created',
-        custom_data: { company_id: 'comp-123' },
-      },
+  it('defaults to starter when plan_key is missing from metadata', async () => {
+    mockConstructEvent.mockReturnValue({
+      type: 'checkout.session.completed',
       data: {
-        id: 999,
-        attributes: { customer_id: 555, status: 'active' },
+        object: {
+          metadata: { company_id: 'comp-123' },
+          customer: 'cus_123',
+          subscription: 'sub_456',
+        },
       },
     })
-    const sig = signPayload(body)
-    await POST(makeRequest(body, sig))
 
+    await POST(makeRequest('{}'))
     expect(mockUpdateChain.update).toHaveBeenCalledWith(
       expect.objectContaining({ plan_tier: 'starter' })
     )
   })
 
-  it('does nothing when custom_data has no company_id', async () => {
-    const body = JSON.stringify({
-      meta: {
-        event_name: 'subscription_created',
-        custom_data: {},
-      },
+  it('does nothing when metadata has no company_id', async () => {
+    mockConstructEvent.mockReturnValue({
+      type: 'checkout.session.completed',
       data: {
-        id: 999,
-        attributes: { customer_id: 555, status: 'active' },
+        object: {
+          metadata: {},
+          customer: 'cus_123',
+          subscription: 'sub_456',
+        },
       },
     })
-    const sig = signPayload(body)
-    const res = await POST(makeRequest(body, sig))
 
+    const res = await POST(makeRequest('{}'))
     expect(res.status).toBe(200)
     expect(mockUpdateChain.update).not.toHaveBeenCalled()
   })

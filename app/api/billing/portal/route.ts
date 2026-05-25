@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
-import { initLemonSqueezy } from '@/lib/lemonsqueezy'
-import { getSubscription, cancelSubscription } from '@lemonsqueezy/lemonsqueezy.js'
+import { stripe } from '@/lib/stripe'
 
 export async function POST(request: NextRequest) {
   const supabase = await createClient()
@@ -27,32 +26,34 @@ export async function POST(request: NextRequest) {
 
   const { data: company } = await supabase
     .from('companies')
-    .select('ls_subscription_id')
+    .select('stripe_subscription_id, stripe_customer_id')
     .eq('id', profile.company_id)
     .single()
 
-  if (!company?.ls_subscription_id) {
+  if (!company?.stripe_subscription_id) {
     return NextResponse.json({ error: 'No subscription found' }, { status: 404 })
   }
-
-  initLemonSqueezy()
 
   const { action } = await request.json()
 
   if (action === 'cancel') {
-    await cancelSubscription(company.ls_subscription_id)
+    await stripe.subscriptions.update(company.stripe_subscription_id, {
+      cancel_at_period_end: true,
+    })
     await supabase
       .from('companies')
-      .update({ plan_tier: 'trial', ls_subscription_id: null })
+      .update({ plan_tier: 'trial', stripe_subscription_id: null })
       .eq('id', profile.company_id)
     return NextResponse.json({ cancelled: true })
   }
 
-  const { data } = await getSubscription(company.ls_subscription_id)
+  const subscription = await stripe.subscriptions.retrieve(company.stripe_subscription_id, {
+    expand: ['items'],
+  })
 
+  const periodEnd = subscription.items.data[0]?.current_period_end
   return NextResponse.json({
-    status: data?.data.attributes.status,
-    renewsAt: data?.data.attributes.renews_at,
-    urls: data?.data.attributes.urls,
+    status: subscription.status,
+    currentPeriodEnd: periodEnd ? new Date(periodEnd * 1000).toISOString() : null,
   })
 }

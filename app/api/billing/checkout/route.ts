@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
-import { initLemonSqueezy, PLANS, type PlanKey } from '@/lib/lemonsqueezy'
-import { createCheckout } from '@lemonsqueezy/lemonsqueezy.js'
+import { stripe, PLANS, getStripePriceId, type PlanKey } from '@/lib/stripe'
 
 export async function POST(request: NextRequest) {
   const supabase = await createClient()
@@ -31,34 +30,39 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Invalid plan' }, { status: 400 })
   }
 
-  const envSuffix = interval === 'annual' ? `${planKey.toUpperCase()}_ANNUAL` : planKey.toUpperCase()
-  const variantId = process.env[`LEMONSQUEEZY_VARIANT_ID_${envSuffix}`]
-  if (!variantId) {
+  const priceId = getStripePriceId(planKey, interval)
+  if (!priceId) {
     return NextResponse.json({ error: 'Plan not configured' }, { status: 500 })
   }
 
-  initLemonSqueezy()
+  const { data: company } = await supabase
+    .from('companies')
+    .select('stripe_customer_id')
+    .eq('id', profile.company_id)
+    .single()
 
-  const { data, error } = await createCheckout(
-    process.env.LEMONSQUEEZY_STORE_ID!,
-    variantId,
-    {
-      checkoutData: {
-        email: user.email ?? undefined,
-        custom: {
-          company_id: profile.company_id,
-          plan_key: planKey,
-        },
-      },
-      productOptions: {
-        redirectUrl: `${process.env.NEXT_PUBLIC_APP_URL}/settings?billing=success`,
+  try {
+    const sessionParams: Record<string, unknown> = {
+      mode: 'subscription',
+      line_items: [{ price: priceId, quantity: 1 }],
+      success_url: `${process.env.NEXT_PUBLIC_APP_URL}/settings?billing=success`,
+      cancel_url: `${process.env.NEXT_PUBLIC_APP_URL}/settings`,
+      metadata: { company_id: profile.company_id, plan_key: planKey },
+      subscription_data: {
+        metadata: { company_id: profile.company_id, plan_key: planKey },
       },
     }
-  )
 
-  if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 })
+    if (company?.stripe_customer_id) {
+      sessionParams.customer = company.stripe_customer_id
+    } else {
+      sessionParams.customer_email = user.email
+    }
+
+    const session = await stripe.checkout.sessions.create(sessionParams as Parameters<typeof stripe.checkout.sessions.create>[0])
+    return NextResponse.json({ url: session.url })
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'Checkout failed'
+    return NextResponse.json({ error: message }, { status: 500 })
   }
-
-  return NextResponse.json({ url: data?.data.attributes.url })
 }

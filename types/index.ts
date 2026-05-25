@@ -13,8 +13,8 @@ export interface Company {
   name: string
   industry: Industry
   plan_tier: PlanTier
-  ls_customer_id: string | null
-  ls_subscription_id: string | null
+  stripe_customer_id: string | null
+  stripe_subscription_id: string | null
   trial_ends_at: string
   created_at: string
 }

@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { CheckCircle } from 'lucide-react'
-import { PLANS, type PlanKey } from '@/lib/lemonsqueezy'
+import { PLANS, type PlanKey } from '@/lib/stripe'
 
 export function PricingCards() {
   const [selectedPlan, setSelectedPlan] = useState<PlanKey>('pro')

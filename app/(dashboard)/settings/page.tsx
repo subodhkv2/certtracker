@@ -12,7 +12,7 @@ import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
 import { Building, CreditCard, CheckCircle } from 'lucide-react'
 import { type Company, type Profile } from '@/types'
-import { PLANS, type PlanKey } from '@/lib/lemonsqueezy'
+import { PLANS, type PlanKey } from '@/lib/stripe'
 
 export default function SettingsPage() {
   const [company, setCompany] = useState<Company | null>(null)
@@ -224,7 +224,7 @@ export default function SettingsPage() {
             </div>
           </div>
 
-          {company.ls_subscription_id ? (
+          {company.stripe_subscription_id ? (
             <Button variant="outline" onClick={handleCancelSubscription} disabled={billingLoading} className="text-red-600 hover:text-red-700">
               {billingLoading ? 'Loading...' : 'Cancel Subscription'}
             </Button>

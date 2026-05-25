@@ -1,13 +1,6 @@
-import { lemonSqueezySetup } from '@lemonsqueezy/lemonsqueezy.js'
+import Stripe from 'stripe'
 
-let _initialized = false
-
-export function initLemonSqueezy() {
-  if (!_initialized) {
-    lemonSqueezySetup({ apiKey: process.env.LEMONSQUEEZY_API_KEY! })
-    _initialized = true
-  }
-}
+export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!)
 
 export const PLANS = {
   starter: {
@@ -41,3 +34,8 @@ export const PLANS = {
 } as const
 
 export type PlanKey = keyof typeof PLANS
+
+export function getStripePriceId(planKey: PlanKey, interval: 'monthly' | 'annual'): string | undefined {
+  const suffix = interval === 'annual' ? `${planKey.toUpperCase()}_ANNUAL` : planKey.toUpperCase()
+  return process.env[`STRIPE_PRICE_ID_${suffix}`]
+}

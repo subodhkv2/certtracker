@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useMemo } from 'react'
-import { PLANS } from '@/lib/lemonsqueezy'
+import { PLANS } from '@/lib/stripe'
 import {
   Building2, Users, Award, AlertTriangle, DollarSign, TrendingUp,
   Clock, Search, Download, ChevronDown, ChevronUp, ArrowUpDown,
@@ -15,8 +15,8 @@ type Company = {
   plan_tier: string
   trial_ends_at: string
   created_at: string
-  ls_customer_id: string | null
-  ls_subscription_id: string | null
+  stripe_customer_id: string | null
+  stripe_subscription_id: string | null
 }
 
 type Profile = {

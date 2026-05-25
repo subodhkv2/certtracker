@@ -50,7 +50,7 @@ export default function TermsPage() {
 
           <section>
             <h2 className="text-lg font-semibold text-gray-900 mt-8 mb-3">5. Subscription & Payment</h2>
-            <p>Paid plans are billed monthly. Prices are listed on our pricing page and are subject to change with 30 days&apos; notice. Payments are processed securely through Lemon Squeezy. All fees are in US Dollars (USD) and are non-refundable except as described in our Refund Policy below.</p>
+            <p>Paid plans are billed monthly. Prices are listed on our pricing page and are subject to change with 30 days&apos; notice. Payments are processed securely through Stripe. All fees are in US Dollars (USD) and are non-refundable except as described in our Refund Policy below.</p>
           </section>
 
           <section>
