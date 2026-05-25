@@ -41,6 +41,13 @@ export function Footer() {
               <li><Link href="/compare/spreadsheets" className="hover:text-white transition-colors">vs Spreadsheets</Link></li>
               <li><Link href="/compare/manual-tracking" className="hover:text-white transition-colors">vs Manual Tracking</Link></li>
               <li><Link href="/compare/paper-records" className="hover:text-white transition-colors">vs Paper Records</Link></li>
+              <li><Link href="/compare/compliance-software" className="hover:text-white transition-colors">vs Compliance Software</Link></li>
+              <li><Link href="/compare/hr-software" className="hover:text-white transition-colors">vs HR Software</Link></li>
+            </ul>
+            <h3 className="text-white font-semibold mb-3 mt-6">Free Tools</h3>
+            <ul className="space-y-2 text-sm">
+              <li><Link href="/tools/compliance-calculator" className="hover:text-white transition-colors">Compliance Calculator</Link></li>
+              <li><Link href="/tools/expiry-checker" className="hover:text-white transition-colors">Expiry Checker</Link></li>
             </ul>
             <h3 className="text-white font-semibold mb-3 mt-6">Legal</h3>
             <ul className="space-y-2 text-sm">

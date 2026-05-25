@@ -49,6 +49,13 @@ export default function TruckingPage() {
           { title: 'Driver Self-Upload Portal', description: 'Drivers can upload their own renewed certifications through a secure link — no app download needed.' },
           { title: 'Multi-Location Support', description: 'Track certifications across terminals and dispatch locations. Filter reports by location for regional compliance.' },
         ]}
+        faqs={[
+          { q: 'How often does a DOT medical card need to be renewed?', a: 'DOT medical cards (Medical Examiner\'s Certificates) must be renewed every 2 years for most drivers. Drivers with certain conditions like high blood pressure or diabetes may require annual or more frequent renewals. CertTracker tracks these individually and sends reminders 90 days before expiry.' },
+          { q: 'What happens if a driver operates with an expired CDL?', a: 'Operating a CMV with an expired CDL can result in fines up to $5,000 for the driver and $10,000 for the employer under FMCSA regulations. The driver will also be placed out of service until the CDL is renewed, causing lost revenue and route disruptions.' },
+          { q: 'Does CertTracker track HAZMAT endorsement renewals?', a: 'Yes. HAZMAT endorsements require renewal every 5 years and include a TSA security threat assessment. CertTracker tracks the endorsement expiry separately from the CDL and sends reminders in time to complete the TSA background check process.' },
+          { q: 'Can drivers upload their own renewed certifications?', a: 'Yes. CertTracker includes a Driver Self-Upload Portal. You generate a secure link for each driver — they can upload photos or scans of their renewed CDL, medical card, or other certifications from their phone without needing to download an app.' },
+          { q: 'How does CertTracker help with DOT audits?', a: 'CertTracker generates audit-ready compliance reports with one click. The report shows every driver, their certifications, current status (valid/expiring/expired), and expiry dates. Auditors can review your entire fleet\'s compliance status in seconds.' },
+        ]}
       />
       <script
         type="application/ld+json"

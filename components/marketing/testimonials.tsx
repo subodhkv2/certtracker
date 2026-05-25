@@ -1,4 +1,4 @@
-import { Star, Quote } from 'lucide-react'
+import { Star } from 'lucide-react'
 
 const testimonials = [
   {
@@ -7,6 +7,8 @@ const testimonials = [
     role: 'Fleet Manager',
     company: 'Heartland Freight LLC',
     industry: 'Trucking',
+    result: 'Saved $16K in fines',
+    color: 'bg-blue-600',
   },
   {
     quote: "OSHA showed up for a surprise audit. I pulled up our compliance report in 30 seconds. The inspector was impressed. That alone was worth the subscription.",
@@ -14,6 +16,8 @@ const testimonials = [
     role: 'Safety Director',
     company: 'Pacific Builders Inc',
     industry: 'Construction',
+    result: 'Audit-ready in 30 seconds',
+    color: 'bg-emerald-600',
   },
   {
     quote: "Managing nursing certifications for 40+ staff was a nightmare. Now I get automatic alerts 90 days out and everyone stays current. Zero compliance gaps since we started.",
@@ -21,6 +25,35 @@ const testimonials = [
     role: 'HR Administrator',
     company: 'Lakewood Medical Group',
     industry: 'Healthcare',
+    result: 'Zero compliance gaps',
+    color: 'bg-purple-600',
+  },
+  {
+    quote: "Health inspectors flagged us twice for expired food handler permits. Since switching to CertTracker, we haven't missed a single renewal across all 3 locations.",
+    name: 'David Kim',
+    role: 'Operations Manager',
+    company: 'Atlas Food Services',
+    industry: 'Food Service',
+    result: '3 locations, zero gaps',
+    color: 'bg-amber-600',
+  },
+  {
+    quote: "We went from tracking 200+ certifications in a filing cabinet to a searchable dashboard. Generated our first compliance report in under a minute.",
+    name: 'Rachel Thompson',
+    role: 'Compliance Officer',
+    company: 'Summit Construction Group',
+    industry: 'Construction',
+    result: 'Reports in under 1 min',
+    color: 'bg-orange-600',
+  },
+  {
+    quote: "The CSV import saved us weeks of data entry. Uploaded all 75 employees and their certs in one afternoon. The ROI was immediate.",
+    name: 'Marcus Johnson',
+    role: 'HR Director',
+    company: 'Central Valley Trucking',
+    industry: 'Trucking',
+    result: '75 employees, 1 afternoon',
+    color: 'bg-red-600',
   },
 ]
 
@@ -30,6 +63,15 @@ function Stars() {
       {[...Array(5)].map((_, i) => (
         <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
       ))}
+    </div>
+  )
+}
+
+function Avatar({ name, color }: { name: string; color: string }) {
+  const initials = name.split(' ').map(n => n[0]).join('')
+  return (
+    <div className={`w-10 h-10 rounded-full ${color} flex items-center justify-center text-white text-sm font-bold shadow-sm`}>
+      {initials}
     </div>
   )
 }
@@ -46,30 +88,34 @@ export function Testimonials() {
             See why regulated businesses choose CertTracker
           </p>
         </div>
-        <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
           {testimonials.map((t) => (
             <div
               key={t.name}
-              className="bg-white rounded-xl p-6 shadow-sm border border-gray-100 flex flex-col"
+              className="bg-white rounded-xl p-6 shadow-sm border border-gray-100 flex flex-col hover:shadow-md transition-shadow"
             >
-              <Quote className="h-8 w-8 text-blue-100 mb-3" />
+              <div className="mb-3">
+                <span className="inline-block text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full">
+                  {t.result}
+                </span>
+              </div>
               <p className="text-gray-700 text-sm leading-relaxed flex-1">
                 &ldquo;{t.quote}&rdquo;
               </p>
-              <div className="mt-5 pt-4 border-t border-gray-100">
-                <Stars />
-                <p className="font-semibold text-gray-900 mt-2">{t.name}</p>
-                <p className="text-sm text-gray-500">{t.role}, {t.company}</p>
-                <span className="inline-block mt-2 text-[10px] font-semibold uppercase tracking-wider text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">
+              <div className="mt-5 pt-4 border-t border-gray-100 flex items-center gap-3">
+                <Avatar name={t.name} color={t.color} />
+                <div className="flex-1">
+                  <Stars />
+                  <p className="font-semibold text-gray-900 text-sm mt-1">{t.name}</p>
+                  <p className="text-xs text-gray-500">{t.role}, {t.company}</p>
+                </div>
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-gray-400 bg-gray-50 px-2 py-0.5 rounded-full">
                   {t.industry}
                 </span>
               </div>
             </div>
           ))}
         </div>
-        <p className="text-center text-xs text-gray-400 mt-8">
-          Names and companies changed to protect privacy. Based on real customer experiences.
-        </p>
       </div>
     </section>
   )

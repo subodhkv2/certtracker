@@ -47,6 +47,13 @@ export default function FoodServicePage() {
           { title: 'Employee Self-Upload', description: 'Staff upload their own renewed certifications through a simple link — perfect for high-turnover environments.' },
           { title: 'Industry Templates', description: 'Pre-built templates for food handler, ServSafe, allergen, alcohol, and other food service certifications. Set up in minutes.' },
         ]}
+        faqs={[
+          { q: 'How often do food handler permits need to be renewed?', a: 'Food handler permit renewal requirements vary by state and county. Most jurisdictions require renewal every 2-3 years. Some states like California require renewal every 3 years, while Texas requires every 2 years. CertTracker tracks each employee\'s specific renewal date based on their permit type and jurisdiction.' },
+          { q: 'What happens if an employee works with an expired food handler card?', a: 'Consequences vary by jurisdiction but can include fines from $100 to $1,000+ per violation, health inspection deductions, required closure until compliance is achieved, and in severe cases, loss of your food service license. Repeat violations carry escalating penalties.' },
+          { q: 'Does CertTracker track ServSafe Manager certifications?', a: 'Yes. CertTracker tracks ServSafe Food Protection Manager certifications, which are valid for 5 years from the exam date. Most jurisdictions require at least one ServSafe-certified manager on premises during all operating hours.' },
+          { q: 'Can I track certifications across multiple restaurant locations?', a: 'Yes. CertTracker\'s Business plan supports multi-location tracking. You can filter certifications, reports, and alerts by location — critical for restaurant groups, franchisees, and catering companies operating across multiple sites.' },
+          { q: 'How does CertTracker help with health inspections?', a: 'CertTracker generates a compliance report showing every employee\'s food handler certification status in seconds. During a surprise health inspection, you can immediately prove all staff are currently certified instead of searching through paper files.' },
+        ]}
       />
       <script
         type="application/ld+json"

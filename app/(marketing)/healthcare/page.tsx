@@ -51,6 +51,13 @@ export default function HealthcarePage() {
           { title: 'Staff Self-Upload Portal', description: 'Staff members upload their own renewed certifications through a secure link. Reduces HR workload dramatically.' },
           { title: 'Healthcare Templates', description: 'Pre-built templates for RN, LPN, CNA, BLS, ACLS, PALS, HIPAA, and more. Your credentialing system is ready in minutes.' },
         ]}
+        faqs={[
+          { q: 'How often does BLS/CPR certification need to be renewed?', a: 'BLS (Basic Life Support) and CPR certifications from the American Heart Association must be renewed every 2 years. Many healthcare facilities require staff to complete renewal at least 30 days before expiry. CertTracker sends reminders starting 90 days out to give staff ample time.' },
+          { q: 'What are the penalties for HIPAA non-compliance?', a: 'HIPAA violations are tiered: Tier 1 (unknowing) carries fines of $100-$50,000 per violation. Tier 4 (willful neglect, not corrected) can cost $50,000 per violation up to $1.5 million per year. Criminal penalties can include up to 10 years imprisonment.' },
+          { q: 'Does CertTracker track nursing license renewals?', a: 'Yes. CertTracker tracks RN, LPN, and CNA license renewals, which vary by state (typically every 2 years). The system tracks each nurse\'s specific renewal date and state requirements, including continuing education hour requirements.' },
+          { q: 'Can CertTracker handle Joint Commission credentialing requirements?', a: 'Yes. CertTracker tracks all certifications that Joint Commission surveyors review, including clinical licenses, BLS/ACLS/PALS, infection control training, and annual competency assessments. Generate compliance reports instantly during surveys.' },
+          { q: 'How does CertTracker protect patient data?', a: 'CertTracker stores certification tracking data, not patient health information (PHI). The platform uses 256-bit SSL encryption, SOC 2 compliant infrastructure via Supabase, and role-based access controls. No PHI is collected or stored.' },
+        ]}
       />
       <script
         type="application/ld+json"

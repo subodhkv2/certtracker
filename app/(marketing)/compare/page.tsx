@@ -24,14 +24,24 @@ const comparisons = [
   {
     slug: 'manual-tracking',
     title: 'CertTracker vs Manual Tracking',
-    description:
-      'Calendar reminders, sticky notes, and email chains leave gaps. Compare manual tracking methods to CertTracker’s automated alerts, centralized dashboard, and audit-ready reports.',
+    description: 'Calendar reminders, sticky notes, and email chains leave gaps. Compare manual tracking methods to automated alerts, centralized dashboard, and audit-ready reports.',
   },
   {
     slug: 'paper-records',
     title: 'CertTracker vs Paper Records',
+    description: 'Filing cabinets cannot send reminders or survive a flood. See how CertTracker replaces paper-based certification records with secure, searchable, always-accessible digital tracking.',
+  },
+  {
+    slug: 'compliance-software',
+    title: 'CertTracker vs Enterprise Compliance Software',
     description:
-      'Filing cabinets can’t send reminders or survive a flood. See how CertTracker replaces paper-based certification records with secure, searchable, always-accessible digital tracking.',
+      'Enterprise platforms charge $5,000+/month and take months to implement. See why CertTracker delivers purpose-built certification tracking at a fraction of the cost.',
+  },
+  {
+    slug: 'hr-software',
+    title: 'CertTracker vs HR Software',
+    description:
+      'BambooHR, Gusto, and ADP track payroll — not certifications. See why regulated businesses use CertTracker alongside their HR platform for compliance-grade certification tracking.',
   },
 ]
 
@@ -48,7 +58,7 @@ export default function ComparePage() {
           <p className="text-lg text-gray-600 text-center max-w-2xl mx-auto mb-16">
             Still tracking certifications with spreadsheets, sticky notes, or
             filing cabinets? See exactly how CertTracker compares to the methods
-            you’re using today.
+            you&apos;re using today.
           </p>
 
           <div className="grid gap-8">

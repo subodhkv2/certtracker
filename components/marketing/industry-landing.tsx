@@ -4,7 +4,13 @@ import { Footer } from '@/components/marketing/footer'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent } from '@/components/ui/card'
-import { CheckCircle, AlertTriangle, Shield, Star } from 'lucide-react'
+import { CheckCircle, AlertTriangle, Shield, Star, Plus, Minus } from 'lucide-react'
+import { IndustryFAQ } from './industry-faq'
+
+export interface IndustryFAQItem {
+  q: string
+  a: string
+}
 
 interface PainPoint {
   stat: string
@@ -31,6 +37,7 @@ interface IndustryLandingProps {
   certTypes: string[]
   testimonial: Testimonial
   features: Feature[]
+  faqs?: IndustryFAQItem[]
 }
 
 export function IndustryLanding({
@@ -41,6 +48,7 @@ export function IndustryLanding({
   certTypes,
   testimonial,
   features,
+  faqs,
 }: IndustryLandingProps) {
   return (
     <>
@@ -138,6 +146,33 @@ export function IndustryLanding({
           <p className="text-gray-500">{testimonial.role}, {testimonial.company}</p>
         </div>
       </section>
+
+      {faqs && faqs.length > 0 && (
+        <>
+          <section className="py-16 bg-white">
+            <div className="max-w-3xl mx-auto px-4">
+              <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center">
+                {industry} Compliance FAQ
+              </h2>
+              <IndustryFAQ faqs={faqs} />
+            </div>
+          </section>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                '@context': 'https://schema.org',
+                '@type': 'FAQPage',
+                mainEntity: faqs.map(faq => ({
+                  '@type': 'Question',
+                  name: faq.q,
+                  acceptedAnswer: { '@type': 'Answer', text: faq.a },
+                })),
+              }),
+            }}
+          />
+        </>
+      )}
 
       <section className="py-16 bg-blue-600">
         <div className="max-w-4xl mx-auto px-4 text-center">

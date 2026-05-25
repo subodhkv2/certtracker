@@ -49,6 +49,13 @@ export default function ConstructionPage() {
           { title: 'Worker Self-Upload', description: 'Workers upload their own renewed certifications through a simple link — especially useful for subcontractors and union workers.' },
           { title: 'Industry Templates', description: 'Pre-built certification templates for all major construction training types. Set up your tracking in minutes, not hours.' },
         ]}
+        faqs={[
+          { q: 'How long is an OSHA 10-Hour card valid?', a: 'OSHA 10-Hour cards do not officially expire at the federal level, but many employers, general contractors, and state regulations require renewal every 5 years. Some states like New York require a valid card issued within the last 5 years for construction site access. CertTracker tracks your chosen renewal period and sends reminders accordingly.' },
+          { q: 'What is the maximum OSHA fine for willful violations?', a: 'As of 2025, the maximum penalty for a willful OSHA violation is $165,514 per instance. Repeat violations carry the same maximum. Even serious violations can cost up to $16,131 each. These amounts are adjusted annually for inflation.' },
+          { q: 'Does CertTracker track fall protection certifications?', a: 'Yes. CertTracker tracks fall protection training, competent person certifications, and equipment inspection records. Fall protection is the #1 most-cited OSHA violation in construction, making it critical to keep current.' },
+          { q: 'Can subcontractors upload their own certifications?', a: 'Yes. CertTracker\'s self-upload portal lets you send a secure link to any worker — including subcontractors and union workers. They upload photos or scans of their certifications from their phone without creating an account.' },
+          { q: 'How does CertTracker help during OSHA inspections?', a: 'CertTracker generates compliance reports in seconds showing every worker\'s certification status. During a surprise OSHA inspection, you can pull up proof of training for your entire crew immediately instead of searching through filing cabinets.' },
+        ]}
       />
       <script
         type="application/ld+json"

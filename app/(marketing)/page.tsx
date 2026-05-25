@@ -4,12 +4,15 @@ import { Button } from '@/components/ui/button'
 import { Navbar } from '@/components/marketing/navbar'
 import { Hero } from '@/components/marketing/hero'
 import { TrustBadges } from '@/components/marketing/trust-badges'
+import { RegulatoryBadges } from '@/components/marketing/regulatory-badges'
 import { ProblemSection, HowItWorks, FeaturesGrid, Industries } from '@/components/marketing/features'
 import { Testimonials } from '@/components/marketing/testimonials'
 import { PricingCards } from '@/components/marketing/pricing-cards'
 import { FAQ } from '@/components/marketing/faq'
+import { StickyCTA } from '@/components/marketing/sticky-cta'
 import { Footer } from '@/components/marketing/footer'
 import { faqs } from '@/lib/faq-data'
+import { ArrowRight, Shield, Clock, CreditCard } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'CertTracker - Employee Certification Tracking Software for Regulated Industries',
@@ -32,21 +35,40 @@ export const metadata: Metadata = {
 
 function CTA() {
   return (
-    <section className="py-16 bg-blue-600">
-      <div className="max-w-4xl mx-auto px-4 text-center">
-        <h2 className="text-3xl font-bold text-white mb-4">
+    <section className="py-20 bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-700 relative overflow-hidden">
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute -top-20 -right-20 w-80 h-80 bg-blue-500/20 rounded-full blur-3xl" />
+        <div className="absolute -bottom-20 -left-20 w-80 h-80 bg-indigo-500/20 rounded-full blur-3xl" />
+      </div>
+      <div className="relative max-w-4xl mx-auto px-4 text-center">
+        <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
           Stop Tracking Certifications in Spreadsheets
         </h2>
-        <p className="text-blue-100 text-lg mb-8">
-          One missed expiration could cost you $16,000 or more.
+        <p className="text-blue-100 text-lg mb-8 max-w-2xl mx-auto">
+          One missed expiration could cost you $16,000 or more in FMCSA fines,
+          $165,000+ in OSHA penalties, or put your license at risk.
           CertTracker catches it 90 days in advance.
         </p>
         <Link href="/signup">
-          <Button size="lg" variant="secondary" className="text-lg px-8 py-6">
+          <Button size="lg" variant="secondary" className="text-lg px-8 py-6 shadow-lg">
             Start Your Free 14-Day Trial
+            <ArrowRight className="ml-2 h-5 w-5" />
           </Button>
         </Link>
-        <p className="mt-3 text-blue-200 text-sm">No credit card required. Cancel anytime.</p>
+        <div className="mt-6 flex flex-wrap justify-center gap-6 text-blue-200 text-sm">
+          <span className="flex items-center gap-1.5">
+            <CreditCard className="h-4 w-4" />
+            No credit card required
+          </span>
+          <span className="flex items-center gap-1.5">
+            <Clock className="h-4 w-4" />
+            Setup in 15 minutes
+          </span>
+          <span className="flex items-center gap-1.5">
+            <Shield className="h-4 w-4" />
+            Cancel anytime
+          </span>
+        </div>
       </div>
     </section>
   )
@@ -56,8 +78,11 @@ export default function LandingPage() {
   return (
     <>
       <Navbar />
-      <Hero />
+      <div data-hero>
+        <Hero />
+      </div>
       <TrustBadges />
+      <RegulatoryBadges />
       <ProblemSection />
       <HowItWorks />
       <FeaturesGrid />
@@ -67,6 +92,7 @@ export default function LandingPage() {
       <FAQ />
       <CTA />
       <Footer />
+      <StickyCTA />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
