@@ -4,7 +4,7 @@ import { CertStatusBadge } from '@/components/dashboard/cert-status-badge'
 import { getCertStatus } from '@/types'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
-import { Plus, AlertTriangle, CheckCircle } from 'lucide-react'
+import { Plus, AlertTriangle, CheckCircle, ChevronRight } from 'lucide-react'
 import Link from 'next/link'
 import { format } from 'date-fns'
 
@@ -42,9 +42,12 @@ export default async function DashboardPage() {
           <div className="h-5 w-40 bg-gray-200 rounded animate-pulse mb-4" />
           {[...Array(3)].map((_, i) => (
             <div key={i} className="py-3 flex items-center justify-between border-b border-gray-100 last:border-0">
-              <div>
-                <div className="h-4 w-36 bg-gray-200 rounded animate-pulse" />
-                <div className="h-3 w-48 bg-gray-100 rounded animate-pulse mt-1" />
+              <div className="flex items-center gap-3">
+                <div className="h-8 w-8 rounded-full bg-gray-200 animate-pulse" />
+                <div>
+                  <div className="h-4 w-36 bg-gray-200 rounded animate-pulse" />
+                  <div className="h-3 w-48 bg-gray-100 rounded animate-pulse mt-1" />
+                </div>
               </div>
               <div className="h-5 w-24 bg-gray-100 rounded-full animate-pulse" />
             </div>
@@ -62,7 +65,7 @@ export default async function DashboardPage() {
       .eq('status', 'active'),
     supabase
       .from('certifications')
-      .select('*, employee:employees(first_name, last_name), cert_type:cert_types(name)')
+      .select('*, employee:employees(first_name, last_name, job_title), cert_type:cert_types(name)')
       .eq('company_id', profile.company_id),
     supabase
       .from('companies')
@@ -90,7 +93,7 @@ export default async function DashboardPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 animate-in fade-in slide-in-from-bottom-4 duration-500 fill-mode-both">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Welcome back, {firstName}</h1>
-          <p className="text-gray-500">{companyRes.data?.name || 'Your compliance overview'}</p>
+          <p className="text-gray-500">{format(new Date(), 'EEEE, MMMM d, yyyy')}</p>
         </div>
         <div className="flex gap-3">
           <Link href="/employees">
@@ -114,11 +117,16 @@ export default async function DashboardPage() {
       />
 
       <Card className="animate-in fade-in slide-in-from-bottom-4 duration-500 delay-300 fill-mode-both">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <AlertTriangle className="h-5 w-5 text-yellow-500" />
-            Attention Required
-          </CardTitle>
+        <CardHeader className="pb-2">
+          <div className="flex items-center justify-between">
+            <CardTitle className="flex items-center gap-2">
+              <AlertTriangle className="h-5 w-5 text-yellow-500" />
+              Attention Required
+            </CardTitle>
+            <Link href="/certifications" className="text-sm text-blue-600 font-semibold flex items-center gap-0.5 hover:text-blue-700">
+              View all <ChevronRight className="h-4 w-4" />
+            </Link>
+          </div>
         </CardHeader>
         <CardContent>
           {urgentCerts.length === 0 ? (
@@ -128,25 +136,56 @@ export default async function DashboardPage() {
               <p className="text-sm mt-1 text-gray-500">No certifications are expiring within 90 days.</p>
             </div>
           ) : (
-            <div className="divide-y">
-              {urgentCerts.map((cert) => {
-                const status = getCertStatus(cert.expiry_date)
-                const employee = cert.employee as { first_name: string; last_name: string } | null
-                const certType = cert.cert_type as { name: string } | null
-                return (
-                  <div key={cert.id} className="py-3 flex items-center justify-between hover:bg-gray-50 rounded-lg transition-colors px-2 -mx-2">
-                    <div>
-                      <p className="font-medium text-gray-900">
-                        {certType?.name || cert.custom_name}
-                      </p>
-                      <p className="text-sm text-gray-500">
-                        {employee ? `${employee.first_name} ${employee.last_name}` : 'Unknown'} &middot; Expires {format(new Date(cert.expiry_date), 'MMM d, yyyy')}
-                      </p>
-                    </div>
-                    <CertStatusBadge status={status} expiryDate={cert.expiry_date} />
-                  </div>
-                )
-              })}
+            <div className="overflow-x-auto">
+              <table className="w-full">
+                <thead>
+                  <tr className="text-left text-xs text-gray-400 border-b border-gray-100">
+                    <th className="pb-2 font-medium">Employee</th>
+                    <th className="pb-2 font-medium hidden sm:table-cell">Certification</th>
+                    <th className="pb-2 font-medium">Status</th>
+                    <th className="pb-2 font-medium text-right hidden sm:table-cell">Expiry</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {urgentCerts.map((cert) => {
+                    const status = getCertStatus(cert.expiry_date)
+                    const employee = cert.employee as { first_name: string; last_name: string; job_title?: string } | null
+                    const certType = cert.cert_type as { name: string } | null
+                    const initials = employee ? `${employee.first_name[0]}${employee.last_name[0]}` : '?'
+                    return (
+                      <tr key={cert.id} className="border-b border-gray-50 last:border-0 hover:bg-gray-50/50 transition-colors">
+                        <td className="py-3 pr-4">
+                          <div className="flex items-center gap-3">
+                            <div className="h-8 w-8 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white text-xs font-bold shrink-0 shadow-sm">
+                              {initials}
+                            </div>
+                            <div>
+                              <p className="font-medium text-gray-900 text-sm">
+                                {employee ? `${employee.first_name} ${employee.last_name}` : 'Unknown'}
+                              </p>
+                              {employee?.job_title && (
+                                <p className="text-xs text-gray-400">{employee.job_title}</p>
+                              )}
+                              <p className="text-xs text-gray-500 sm:hidden">
+                                {certType?.name || cert.custom_name}
+                              </p>
+                            </div>
+                          </div>
+                        </td>
+                        <td className="py-3 pr-4 text-sm text-gray-600 hidden sm:table-cell">
+                          {certType?.name || cert.custom_name}
+                        </td>
+                        <td className="py-3 pr-4">
+                          <CertStatusBadge status={status} expiryDate={cert.expiry_date} />
+                        </td>
+                        <td className="py-3 text-sm text-gray-500 text-right hidden sm:table-cell">
+                          {format(new Date(cert.expiry_date), 'MMM yyyy')}
+                        </td>
+                      </tr>
+                    )
+                  })}
+                </tbody>
+              </table>
             </div>
           )}
         </CardContent>

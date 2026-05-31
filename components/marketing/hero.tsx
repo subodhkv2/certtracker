@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 import {
   Shield, ArrowRight, CheckCircle, AlertTriangle, XCircle,
   CreditCard, Clock, LayoutDashboard, Users, Award, FileText,
-  Calendar, Settings, Bell, Search, ChevronRight, TrendingUp,
+  Calendar, Settings, ChevronRight, Plus,
   Mail, Download,
 } from 'lucide-react'
 
@@ -19,32 +19,17 @@ const sidebarItems = [
 ]
 
 const rows = [
-  { name: 'Mike Rodriguez', initials: 'MR', cert: 'CDL Class A', dept: 'Fleet Ops', status: 'valid' as const, expiry: 'Mar 2027', avatarBg: 'bg-blue-500', progress: 92 },
-  { name: 'Sarah Chen', initials: 'SC', cert: 'OSHA 30-Hour', dept: 'Safety', status: 'expiring' as const, expiry: 'Jul 2026', avatarBg: 'bg-violet-500', progress: 34 },
-  { name: 'James Wilson', initials: 'JW', cert: 'DOT Medical', dept: 'Fleet Ops', status: 'expired' as const, expiry: 'May 2026', avatarBg: 'bg-rose-500', progress: 0 },
-  { name: 'Lisa Park', initials: 'LP', cert: 'HAZMAT', dept: 'Logistics', status: 'valid' as const, expiry: 'Nov 2027', avatarBg: 'bg-amber-500', progress: 88 },
-  { name: 'David Kim', initials: 'DK', cert: 'First Aid/CPR', dept: 'Warehouse', status: 'valid' as const, expiry: 'Sep 2027', avatarBg: 'bg-emerald-500', progress: 76 },
+  { name: 'Mike Rodriguez', initials: 'MR', cert: 'CDL Class A', dept: 'Fleet Ops', status: 'valid' as const, expiry: 'Mar 2027' },
+  { name: 'Sarah Chen', initials: 'SC', cert: 'OSHA 30-Hour', dept: 'Safety', status: 'expiring' as const, expiry: 'Jul 2026' },
+  { name: 'James Wilson', initials: 'JW', cert: 'DOT Medical', dept: 'Fleet Ops', status: 'expired' as const, expiry: 'May 2026' },
+  { name: 'Lisa Park', initials: 'LP', cert: 'HAZMAT', dept: 'Logistics', status: 'valid' as const, expiry: 'Nov 2027' },
+  { name: 'David Kim', initials: 'DK', cert: 'First Aid/CPR', dept: 'Warehouse', status: 'valid' as const, expiry: 'Sep 2027' },
 ]
 
 const statusConfig = {
   valid: { label: 'Valid', icon: CheckCircle, className: 'text-emerald-700 bg-emerald-50 border-emerald-200' },
   expiring: { label: 'Expiring', icon: AlertTriangle, className: 'text-amber-700 bg-amber-50 border-amber-200' },
   expired: { label: 'Expired', icon: XCircle, className: 'text-red-700 bg-red-50 border-red-200' },
-}
-
-function MiniChart() {
-  const bars = [40, 65, 45, 80, 55, 90, 70, 95, 60, 85, 75, 92]
-  return (
-    <div className="flex items-end gap-[3px] h-8">
-      {bars.map((h, i) => (
-        <div
-          key={i}
-          className="w-[4px] rounded-full bg-gradient-to-t from-blue-500 to-blue-300 opacity-80"
-          style={{ height: `${h}%` }}
-        />
-      ))}
-    </div>
-  )
 }
 
 function DashboardPreview() {
@@ -120,63 +105,53 @@ function DashboardPreview() {
               {/* Top bar */}
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <h3 className="text-[13px] font-bold text-gray-800">Dashboard</h3>
-                  <p className="text-[10px] text-gray-400">Wednesday, May 28, 2026</p>
+                  <h3 className="text-[13px] font-bold text-gray-800">Welcome back, John</h3>
+                  <p className="text-[10px] text-gray-400">Saturday, May 30, 2026</p>
                 </div>
-                <div className="flex items-center gap-2">
-                  <div className="hidden sm:flex items-center gap-1.5 bg-white border border-gray-200 rounded-lg px-3 py-1.5 shadow-sm">
-                    <Search className="h-3 w-3 text-gray-300" />
-                    <span className="text-[10px] text-gray-300">Search employees...</span>
+                <div className="hidden sm:flex items-center gap-1.5">
+                  <div className="flex items-center gap-1 bg-white border border-gray-200 rounded-lg px-2.5 py-1.5 shadow-sm text-[10px] text-gray-600 font-medium">
+                    <Plus className="h-2.5 w-2.5" /> Add Employee
                   </div>
-                  <div className="relative h-8 w-8 flex items-center justify-center bg-white border border-gray-200 rounded-lg shadow-sm">
-                    <Bell className="h-3.5 w-3.5 text-gray-400" />
-                    <div className="absolute -top-1 -right-1 w-3.5 h-3.5 bg-red-500 rounded-full border-2 border-[#FAFBFC] flex items-center justify-center">
-                      <span className="text-[7px] text-white font-bold">3</span>
-                    </div>
+                  <div className="flex items-center gap-1 bg-blue-600 rounded-lg px-2.5 py-1.5 shadow-sm text-[10px] text-white font-medium">
+                    <Plus className="h-2.5 w-2.5" /> Add Certification
                   </div>
                 </div>
               </div>
 
               {/* Stat cards */}
               <div className="grid grid-cols-4 gap-2 sm:gap-3 mb-4">
-                <div className="bg-white rounded-xl p-2.5 sm:p-3 border border-gray-100 shadow-sm">
+                <div className="bg-white rounded-xl p-2.5 sm:p-3 border border-gray-100 shadow-sm hover:shadow-md hover:border-blue-200/50 transition-all duration-300">
                   <div className="flex items-center justify-between mb-1.5">
                     <div className="h-6 w-6 rounded-lg bg-blue-50 flex items-center justify-center">
                       <Users className="h-3 w-3 text-blue-600" />
                     </div>
-                    <span className="text-[8px] text-emerald-500 font-bold flex items-center gap-0.5">
-                      <TrendingUp className="h-2 w-2" />+3
-                    </span>
                   </div>
                   <div className="text-lg sm:text-xl font-extrabold text-gray-800 leading-none">47</div>
                   <div className="text-[9px] text-gray-400 mt-0.5">Employees</div>
                 </div>
-                <div className="bg-white rounded-xl p-2.5 sm:p-3 border border-gray-100 shadow-sm">
+                <div className="bg-white rounded-xl p-2.5 sm:p-3 border border-gray-100 shadow-sm hover:shadow-md hover:border-blue-200/50 transition-all duration-300">
                   <div className="flex items-center justify-between mb-1.5">
                     <div className="h-6 w-6 rounded-lg bg-emerald-50 flex items-center justify-center">
                       <Award className="h-3 w-3 text-emerald-600" />
                     </div>
-                    <MiniChart />
                   </div>
                   <div className="text-lg sm:text-xl font-extrabold text-gray-800 leading-none">124</div>
                   <div className="text-[9px] text-gray-400 mt-0.5">Active Certs</div>
                 </div>
-                <div className="bg-white rounded-xl p-2.5 sm:p-3 border border-gray-100 shadow-sm">
+                <div className="bg-white rounded-xl p-2.5 sm:p-3 border border-gray-100 shadow-sm hover:shadow-md hover:border-blue-200/50 transition-all duration-300">
                   <div className="flex items-center justify-between mb-1.5">
                     <div className="h-6 w-6 rounded-lg bg-amber-50 flex items-center justify-center">
                       <Clock className="h-3 w-3 text-amber-600" />
                     </div>
-                    <span className="text-[8px] text-amber-600 font-bold bg-amber-50 px-1.5 py-0.5 rounded-full">Action</span>
                   </div>
                   <div className="text-lg sm:text-xl font-extrabold text-gray-800 leading-none">8</div>
                   <div className="text-[9px] text-gray-400 mt-0.5">Expiring Soon</div>
                 </div>
-                <div className="bg-white rounded-xl p-2.5 sm:p-3 border border-gray-100 shadow-sm">
+                <div className="bg-white rounded-xl p-2.5 sm:p-3 border border-gray-100 shadow-sm hover:shadow-md hover:border-blue-200/50 transition-all duration-300">
                   <div className="flex items-center justify-between mb-1.5">
                     <div className="h-6 w-6 rounded-lg bg-red-50 flex items-center justify-center">
                       <AlertTriangle className="h-3 w-3 text-red-600" />
                     </div>
-                    <span className="text-[8px] text-red-600 font-bold bg-red-50 px-1.5 py-0.5 rounded-full animate-pulse">Urgent</span>
                   </div>
                   <div className="text-lg sm:text-xl font-extrabold text-gray-800 leading-none">2</div>
                   <div className="text-[9px] text-gray-400 mt-0.5">Expired</div>
@@ -186,7 +161,10 @@ function DashboardPreview() {
               {/* Table */}
               <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
                 <div className="flex items-center justify-between px-3 sm:px-4 py-2.5 border-b border-gray-100">
-                  <span className="text-[11px] font-bold text-gray-700">Certification Status</span>
+                  <span className="text-[11px] font-bold text-gray-700 flex items-center gap-1.5">
+                    <AlertTriangle className="h-3.5 w-3.5 text-yellow-500" />
+                    Attention Required
+                  </span>
                   <span className="text-[10px] text-blue-600 font-semibold flex items-center gap-0.5 cursor-default hover:text-blue-700">
                     View all <ChevronRight className="h-3 w-3" />
                   </span>
@@ -209,7 +187,7 @@ function DashboardPreview() {
                           <tr key={row.name} className={`border-b border-gray-50 last:border-0 ${i % 2 === 0 ? '' : 'bg-gray-50/30'}`}>
                             <td className="px-3 sm:px-4 py-2">
                               <div className="flex items-center gap-2.5">
-                                <div className={`w-6 h-6 rounded-full ${row.avatarBg} flex items-center justify-center text-white text-[8px] font-bold shrink-0 shadow-sm`}>
+                                <div className="w-6 h-6 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white text-[8px] font-bold shrink-0 shadow-sm">
                                   {row.initials}
                                 </div>
                                 <div>
