@@ -84,6 +84,23 @@ export default async function BlogPostPage({ params }: Props) {
             ))}
           </div>
 
+          {post.relatedLinks && post.relatedLinks.length > 0 && (
+            <div className="mt-10 p-6 bg-gray-50 rounded-xl border">
+              <h3 className="text-lg font-semibold text-gray-900 mb-3">Related Resources</h3>
+              <div className="flex flex-wrap gap-3">
+                {post.relatedLinks.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className="text-sm text-blue-600 bg-white px-4 py-2 rounded-lg border border-gray-200 hover:border-blue-300 hover:bg-blue-50 transition-colors"
+                  >
+                    {link.label} →
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
+
           {industryLink && industryLink.path !== '/' && (
             <div className="mt-8 p-4 bg-gray-50 rounded-lg border">
               <Link href={industryLink.path} className="inline-flex items-center text-sm font-medium text-blue-600 hover:text-blue-800">
@@ -169,6 +186,25 @@ export default async function BlogPostPage({ params }: Props) {
           }),
         }}
       />
+      {post.howToSteps && post.howToSteps.length > 0 && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'HowTo',
+              name: post.title,
+              description: post.description,
+              step: post.howToSteps.map((step, i) => ({
+                '@type': 'HowToStep',
+                position: i + 1,
+                name: step.name,
+                text: step.text,
+              })),
+            }),
+          }}
+        />
+      )}
       <Footer />
     </>
   )

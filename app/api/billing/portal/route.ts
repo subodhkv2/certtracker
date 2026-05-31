@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
-import { stripe } from '@/lib/stripe'
 
 export async function POST(request: NextRequest) {
   const supabase = await createClient()
@@ -26,34 +25,45 @@ export async function POST(request: NextRequest) {
 
   const { data: company } = await supabase
     .from('companies')
-    .select('stripe_subscription_id, stripe_customer_id')
+    .select('paddle_subscription_id, paddle_customer_id')
     .eq('id', profile.company_id)
     .single()
 
-  if (!company?.stripe_subscription_id) {
+  if (!company?.paddle_subscription_id) {
     return NextResponse.json({ error: 'No subscription found' }, { status: 404 })
   }
 
   const { action } = await request.json()
 
   if (action === 'cancel') {
-    await stripe.subscriptions.update(company.stripe_subscription_id, {
-      cancel_at_period_end: true,
-    })
-    await supabase
-      .from('companies')
-      .update({ plan_tier: 'trial', stripe_subscription_id: null })
-      .eq('id', profile.company_id)
-    return NextResponse.json({ cancelled: true })
+    try {
+      const res = await fetch(
+        `https://api.paddle.com/subscriptions/${company.paddle_subscription_id}/cancel`,
+        {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${process.env.PADDLE_API_KEY}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ effective_from: 'next_billing_period' }),
+        }
+      )
+
+      if (!res.ok) {
+        const err = await res.json()
+        return NextResponse.json({ error: err.error?.detail || 'Failed to cancel' }, { status: 500 })
+      }
+
+      await supabase
+        .from('companies')
+        .update({ plan_tier: 'trial', paddle_subscription_id: null })
+        .eq('id', profile.company_id)
+
+      return NextResponse.json({ cancelled: true })
+    } catch {
+      return NextResponse.json({ error: 'Failed to cancel subscription' }, { status: 500 })
+    }
   }
 
-  const subscription = await stripe.subscriptions.retrieve(company.stripe_subscription_id, {
-    expand: ['items'],
-  })
-
-  const periodEnd = subscription.items.data[0]?.current_period_end
-  return NextResponse.json({
-    status: subscription.status,
-    currentPeriodEnd: periodEnd ? new Date(periodEnd * 1000).toISOString() : null,
-  })
+  return NextResponse.json({ error: 'Unknown action' }, { status: 400 })
 }

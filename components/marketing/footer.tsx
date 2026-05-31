@@ -54,6 +54,7 @@ export function Footer() {
             <ul className="space-y-2 text-sm">
               <li><Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link></li>
               <li><Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link></li>
+              <li><Link href="/refund" className="hover:text-white transition-colors">Refund Policy</Link></li>
             </ul>
           </div>
           <div>
@@ -70,7 +71,7 @@ export function Footer() {
         </div>
         <div className="border-t border-gray-800 mt-8 pt-8 text-sm text-center">
           <p>&copy; {new Date().getFullYear()} CertTracker. All rights reserved.</p>
-          <p className="mt-1 text-xs text-gray-500">Available worldwide. Trusted by teams in 20+ countries.</p>
+          <p className="mt-1 text-xs text-gray-500">Available worldwide. Built for regulated industries.</p>
         </div>
       </div>
     </footer>

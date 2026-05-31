@@ -8,7 +8,9 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Input } from '@/components/ui/input'
-import { Eye, Trash2, Search } from 'lucide-react'
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog'
+import { EmployeeForm } from '@/components/employees/employee-form'
+import { Eye, Pencil, Trash2, Search } from 'lucide-react'
 import { type Employee } from '@/types'
 
 interface EmployeeTableProps {
@@ -20,6 +22,9 @@ const PAGE_SIZE = 25
 export function EmployeeTable({ employees }: EmployeeTableProps) {
   const [search, setSearch] = useState('')
   const [page, setPage] = useState(1)
+  const [editingEmployee, setEditingEmployee] = useState<Employee | null>(null)
+  const [deactivatingEmployee, setDeactivatingEmployee] = useState<Employee | null>(null)
+  const [deactivating, setDeactivating] = useState(false)
   const router = useRouter()
 
   const filtered = employees.filter((emp) => {
@@ -36,16 +41,17 @@ export function EmployeeTable({ employees }: EmployeeTableProps) {
 
   useEffect(() => { setPage(1) }, [search])
 
-  async function handleDeactivate(id: string, companyId: string) {
-    if (!confirm('Are you sure you want to deactivate this employee?')) return
-
+  async function handleDeactivate() {
+    if (!deactivatingEmployee) return
+    setDeactivating(true)
     const supabase = createClient()
     await supabase
       .from('employees')
       .update({ status: 'inactive' })
-      .eq('id', id)
-      .eq('company_id', companyId)
-
+      .eq('id', deactivatingEmployee.id)
+      .eq('company_id', deactivatingEmployee.company_id)
+    setDeactivating(false)
+    setDeactivatingEmployee(null)
     router.refresh()
   }
 
@@ -71,7 +77,6 @@ export function EmployeeTable({ employees }: EmployeeTableProps) {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="w-24">ID</TableHead>
                 <TableHead>Name</TableHead>
                 <TableHead className="hidden sm:table-cell">Job Title</TableHead>
                 <TableHead className="hidden md:table-cell">Location</TableHead>
@@ -83,13 +88,25 @@ export function EmployeeTable({ employees }: EmployeeTableProps) {
             <TableBody>
               {paginated.map((emp) => (
                 <TableRow key={emp.id}>
-                  <TableCell className="text-xs font-mono text-gray-500">{emp.employee_code || '-'}</TableCell>
                   <TableCell className="font-medium">
-                    <div>
-                      {emp.first_name} {emp.last_name}
-                      {emp.job_title && (
-                        <p className="text-xs text-gray-500 sm:hidden">{emp.job_title}</p>
-                      )}
+                    <div className="flex items-center gap-3">
+                      <div className="h-8 w-8 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white text-xs font-bold shrink-0 shadow-sm">
+                        {emp.first_name[0]}{emp.last_name[0]}
+                      </div>
+                      <div>
+                        {emp.first_name} {emp.last_name}
+                        {emp.employee_code && (
+                          <span className="ml-2 text-[10px] font-mono text-gray-400 bg-gray-100 px-1.5 py-0.5 rounded hidden sm:inline">
+                            {emp.employee_code}
+                          </span>
+                        )}
+                        {emp.job_title && (
+                          <p className="text-xs text-gray-500 sm:hidden">{emp.job_title}</p>
+                        )}
+                        {emp.employee_code && (
+                          <p className="text-[10px] font-mono text-gray-400 sm:hidden">{emp.employee_code}</p>
+                        )}
+                      </div>
                     </div>
                   </TableCell>
                   <TableCell className="hidden sm:table-cell">{emp.job_title || '-'}</TableCell>
@@ -108,14 +125,23 @@ export function EmployeeTable({ employees }: EmployeeTableProps) {
                   <TableCell className="text-right">
                     <div className="flex justify-end gap-2">
                       <Link href={`/employees/${emp.id}`}>
-                        <Button variant="ghost" size="sm">
+                        <Button variant="ghost" size="sm" title="View details">
                           <Eye className="h-4 w-4" />
                         </Button>
                       </Link>
                       <Button
                         variant="ghost"
                         size="sm"
-                        onClick={() => handleDeactivate(emp.id, emp.company_id)}
+                        title="Edit employee"
+                        onClick={() => setEditingEmployee(emp)}
+                      >
+                        <Pencil className="h-4 w-4" />
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        title="Deactivate employee"
+                        onClick={() => setDeactivatingEmployee(emp)}
                         className="text-red-500 hover:text-red-700"
                       >
                         <Trash2 className="h-4 w-4" />
@@ -134,16 +160,58 @@ export function EmployeeTable({ employees }: EmployeeTableProps) {
           <p className="text-sm text-gray-500">
             Showing {(page - 1) * PAGE_SIZE + 1}–{Math.min(page * PAGE_SIZE, filtered.length)} of {filtered.length}
           </p>
-          <div className="flex gap-2">
+          <div className="flex items-center gap-2">
             <Button variant="outline" size="sm" disabled={page === 1} onClick={() => setPage(page - 1)}>
               Previous
             </Button>
+            <span className="text-sm font-medium text-gray-700 px-2">{page} / {totalPages}</span>
             <Button variant="outline" size="sm" disabled={page === totalPages} onClick={() => setPage(page + 1)}>
               Next
             </Button>
           </div>
         </div>
       )}
+
+      <Dialog open={!!editingEmployee} onOpenChange={(open) => { if (!open) setEditingEmployee(null) }}>
+        <DialogContent className="max-w-lg">
+          <DialogHeader>
+            <DialogTitle>Edit Employee</DialogTitle>
+          </DialogHeader>
+          {editingEmployee && (
+            <EmployeeForm
+              companyId={editingEmployee.company_id}
+              employee={editingEmployee}
+              onClose={() => { setEditingEmployee(null); router.refresh() }}
+            />
+          )}
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={!!deactivatingEmployee} onOpenChange={(open) => { if (!open) setDeactivatingEmployee(null) }}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Deactivate Employee</DialogTitle>
+            <DialogDescription>
+              Are you sure you want to deactivate{' '}
+              <strong>{deactivatingEmployee?.first_name} {deactivatingEmployee?.last_name}</strong>?
+              They will no longer appear in active reports.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="flex gap-3 mt-4">
+            <Button variant="outline" onClick={() => setDeactivatingEmployee(null)} className="flex-1">
+              Cancel
+            </Button>
+            <Button
+              variant="destructive"
+              onClick={handleDeactivate}
+              disabled={deactivating}
+              className="flex-1"
+            >
+              {deactivating ? 'Deactivating...' : 'Deactivate'}
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   )
 }

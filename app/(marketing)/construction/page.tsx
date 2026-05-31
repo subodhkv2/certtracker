@@ -9,13 +9,6 @@ export const metadata: Metadata = {
   },
 }
 
-const testimonial = {
-  quote: 'Managing certifications for 40 workers across 6 job sites was a nightmare with spreadsheets. CertTracker lets me see who\'s current and who needs renewal in seconds.',
-  name: 'Sarah Chen',
-  role: 'Safety Director',
-  company: 'Pacific Northwest Builders',
-}
-
 export default function ConstructionPage() {
   return (
     <>
@@ -40,7 +33,6 @@ export default function ConstructionPage() {
           'First Aid/CPR',
           'Silica Awareness',
         ]}
-        testimonial={testimonial}
         features={[
           { title: 'Automatic Expiration Alerts', description: 'Get notified at 90, 60, 30, and 7 days before any certification expires. Never send an unqualified worker to a job site.' },
           { title: 'Job Site Compliance View', description: 'See certification status for every worker assigned to a project. Ensure 100% compliance before boots hit the ground.' },
@@ -73,19 +65,6 @@ export default function ConstructionPage() {
             serviceType: 'Certification Tracking Software',
             areaServed: 'Worldwide',
             url: 'https://getcerttracker.com/construction',
-          }),
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'Review',
-            reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5' },
-            author: { '@type': 'Person', name: testimonial.name, jobTitle: testimonial.role },
-            reviewBody: testimonial.quote,
-            itemReviewed: { '@type': 'SoftwareApplication', name: 'CertTracker' },
           }),
         }}
       />

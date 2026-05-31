@@ -12,6 +12,7 @@ import { Input } from '@/components/ui/input'
 import { ArrowLeft, Award, Edit, Link2, Copy, User } from 'lucide-react'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { getCertStatus, type Employee, type Certification, type CertType } from '@/types'
+import { cn } from '@/lib/utils'
 import { format } from 'date-fns'
 import Link from 'next/link'
 
@@ -101,11 +102,37 @@ export default function EmployeeDetailPage() {
     setTimeout(() => setCopied(false), 2000)
   }
 
-  if (loading) return <div className="p-8 text-gray-500">Loading...</div>
+  if (loading) return (
+    <div className="space-y-6 animate-in fade-in duration-500 fill-mode-both">
+      <div className="h-8 w-16 bg-gray-100 rounded animate-pulse" />
+      <div className="flex items-center gap-4">
+        <div className="h-16 w-16 rounded-full bg-gray-200 animate-pulse" />
+        <div>
+          <div className="h-6 w-48 bg-gray-200 rounded animate-pulse" />
+          <div className="h-4 w-32 bg-gray-100 rounded animate-pulse mt-2" />
+        </div>
+      </div>
+      <div className="rounded-xl border bg-card p-6">
+        <div className="h-5 w-40 bg-gray-200 rounded animate-pulse mb-4" />
+        {[...Array(3)].map((_, i) => (
+          <div key={i} className="py-3 flex items-center justify-between border-b border-gray-100 last:border-0">
+            <div className="flex items-center gap-3">
+              <div className="h-2 w-2 rounded-full bg-gray-200 animate-pulse" />
+              <div>
+                <div className="h-4 w-36 bg-gray-200 rounded animate-pulse" />
+                <div className="h-3 w-48 bg-gray-100 rounded animate-pulse mt-1" />
+              </div>
+            </div>
+            <div className="h-5 w-24 bg-gray-100 rounded-full animate-pulse" />
+          </div>
+        ))}
+      </div>
+    </div>
+  )
   if (!employee) return <div className="p-8 text-red-500">Employee not found</div>
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500 fill-mode-both">
       <div className="flex items-center gap-4">
         <Button variant="ghost" size="sm" onClick={() => router.back()}>
           <ArrowLeft className="h-4 w-4 mr-1" /> Back
@@ -114,8 +141,8 @@ export default function EmployeeDetailPage() {
 
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
         <div className="flex items-center gap-4">
-          <div className="bg-blue-100 p-3 rounded-full shrink-0">
-            <User className="h-8 w-8 text-blue-600" />
+          <div className="bg-gradient-to-br from-blue-100 to-indigo-100 p-4 rounded-full shrink-0 shadow-sm">
+            <User className="h-10 w-10 text-blue-600" />
           </div>
           <div className="min-w-0">
             <h1 className="text-2xl font-bold text-gray-900 truncate">
@@ -209,15 +236,23 @@ export default function EmployeeDetailPage() {
               {certs.map((cert) => {
                 const status = getCertStatus(cert.expiry_date)
                 return (
-                  <div key={cert.id} className="py-3 flex items-center justify-between">
-                    <div>
-                      <p className="font-medium text-gray-900">
-                        {cert.cert_type?.name || cert.custom_name}
-                      </p>
-                      <p className="text-sm text-gray-500">
-                        Issued: {format(new Date(cert.issue_date), 'MMM d, yyyy')} &middot;
-                        Expires: {format(new Date(cert.expiry_date), 'MMM d, yyyy')}
-                      </p>
+                  <div key={cert.id} className="py-3 flex items-center justify-between hover:bg-gray-50 rounded-lg transition-colors px-2 -mx-2">
+                    <div className="flex items-center gap-3">
+                      <div className={cn(
+                        'h-2 w-2 rounded-full shrink-0',
+                        status === 'expired' ? 'bg-red-500' :
+                        status === 'expiring_soon' ? 'bg-yellow-500' :
+                        'bg-green-500'
+                      )} />
+                      <div>
+                        <p className="font-medium text-gray-900">
+                          {cert.cert_type?.name || cert.custom_name}
+                        </p>
+                        <p className="text-sm text-gray-500">
+                          Issued: {format(new Date(cert.issue_date), 'MMM d, yyyy')} &middot;
+                          Expires: {format(new Date(cert.expiry_date), 'MMM d, yyyy')}
+                        </p>
+                      </div>
                     </div>
                     <CertStatusBadge status={status} expiryDate={cert.expiry_date} />
                   </div>

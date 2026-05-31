@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { GoogleAnalytics } from "@/components/analytics";
+import { Toaster } from "sonner";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -16,14 +17,14 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://getcerttracker.com"),
   title: "CertTracker - Employee Certification Tracking Software | getcerttracker.com",
-  description: "Simple certification tracking for regulated businesses worldwide. Track certifications, get automatic expiry reminders, and generate audit-ready reports. Used in 20+ countries. Start your free trial.",
+  description: "Simple certification tracking for regulated businesses. Track certifications, get automatic expiry reminders, and generate audit-ready reports. Try free for 14 days.",
   icons: {
-    icon: "/favicon.svg",
-    apple: "/favicon.svg",
+    icon: "/icon.svg",
+    apple: "/apple-icon",
   },
   openGraph: {
     title: "CertTracker - Never Get Fined for an Expired Certification Again",
-    description: "Certification tracking for regulated businesses worldwide. Automatic reminders, audit-ready reports, 14-day free trial. Used in 20+ countries.",
+    description: "Certification tracking for regulated businesses. Automatic reminders, audit-ready reports. Try free for 14 days.",
     url: "https://getcerttracker.com",
     siteName: "CertTracker",
     type: "website",
@@ -31,7 +32,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "CertTracker - Never Get Fined for an Expired Certification Again",
-    description: "Certification tracking for regulated businesses worldwide. Automatic reminders, audit-ready reports. Start free at getcerttracker.com.",
+    description: "Certification tracking for regulated businesses. Automatic reminders, audit-ready reports. Try free at getcerttracker.com.",
   },
   alternates: {
     canonical: "https://getcerttracker.com",
@@ -79,19 +80,13 @@ export default function RootLayout({
               "applicationCategory": "BusinessApplication",
               "operatingSystem": "Web",
               "url": "https://getcerttracker.com",
-              "description": "Employee certification tracking software for regulated industries worldwide. Automatic expiry reminders and audit-ready compliance reports. Used in 20+ countries.",
+              "description": "Employee certification tracking software for regulated industries. Automatic expiry reminders and audit-ready compliance reports.",
               "offers": {
                 "@type": "AggregateOffer",
                 "lowPrice": "49",
                 "highPrice": "149",
                 "priceCurrency": "USD",
                 "offerCount": "3"
-              },
-              "aggregateRating": {
-                "@type": "AggregateRating",
-                "ratingValue": "4.9",
-                "reviewCount": "47",
-                "bestRating": "5"
               },
               "provider": {
                 "@type": "Organization",
@@ -104,6 +99,7 @@ export default function RootLayout({
           }}
         />
         {children}
+        <Toaster richColors position="top-right" />
       </body>
     </html>
   );

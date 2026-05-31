@@ -39,7 +39,7 @@ export default function PrivacyPage() {
             <p><strong>Employee Data:</strong> You may input employee names, email addresses, phone numbers, job titles, locations, and employee IDs into the platform.</p>
             <p><strong>Certification Data:</strong> You may input certification types, issue dates, expiry dates, and upload certification documents (PDFs, images).</p>
             <p><strong>Usage Data:</strong> We automatically collect information about how you interact with our service, including IP address, browser type, pages visited, and timestamps.</p>
-            <p><strong>Payment Information:</strong> Payment processing is handled by Stripe. We do not store your credit card details on our servers.</p>
+            <p><strong>Payment Information:</strong> Payment processing is handled by Paddle. We do not store your credit card details on our servers.</p>
           </section>
 
           <section>
@@ -71,7 +71,7 @@ export default function PrivacyPage() {
             <h2 className="text-lg font-semibold text-gray-900 mt-8 mb-3">5. Data Sharing</h2>
             <p>We do not sell, trade, or rent your personal information to third parties. We may share your information only with:</p>
             <ul className="list-disc pl-6 space-y-1">
-              <li><strong>Payment Processor:</strong> Stripe processes payments on our behalf</li>
+              <li><strong>Payment Processor:</strong> Paddle processes payments on our behalf</li>
               <li><strong>Email/SMS Providers:</strong> To deliver reminder notifications</li>
               <li><strong>Legal Requirements:</strong> When required by law, subpoena, or government request</li>
             </ul>

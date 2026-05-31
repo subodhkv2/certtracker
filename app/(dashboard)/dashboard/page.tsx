@@ -1,10 +1,10 @@
 import { createClient } from '@/lib/supabase/server'
 import { StatsCards } from '@/components/dashboard/stats-cards'
 import { CertStatusBadge } from '@/components/dashboard/cert-status-badge'
-import { getCertStatus, getDaysUntilExpiry } from '@/types'
+import { getCertStatus } from '@/types'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
-import { Plus, AlertTriangle } from 'lucide-react'
+import { Plus, AlertTriangle, CheckCircle } from 'lucide-react'
 import Link from 'next/link'
 import { format } from 'date-fns'
 
@@ -17,7 +17,41 @@ export default async function DashboardPage() {
     .single()
 
   if (!profile) {
-    return <div>Loading...</div>
+    return (
+      <div className="space-y-6 animate-in fade-in duration-500 fill-mode-both">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div className="h-7 w-48 bg-gray-200 rounded-lg animate-pulse" />
+            <div className="h-4 w-32 bg-gray-100 rounded-lg animate-pulse mt-2" />
+          </div>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {[...Array(4)].map((_, i) => (
+            <div key={i} className="rounded-xl border bg-card p-5">
+              <div className="flex items-center justify-between">
+                <div>
+                  <div className="h-3 w-24 bg-gray-200 rounded animate-pulse" />
+                  <div className="h-8 w-16 bg-gray-200 rounded animate-pulse mt-2" />
+                </div>
+                <div className="h-12 w-12 bg-gray-100 rounded-lg animate-pulse" />
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="rounded-xl border bg-card p-6">
+          <div className="h-5 w-40 bg-gray-200 rounded animate-pulse mb-4" />
+          {[...Array(3)].map((_, i) => (
+            <div key={i} className="py-3 flex items-center justify-between border-b border-gray-100 last:border-0">
+              <div>
+                <div className="h-4 w-36 bg-gray-200 rounded animate-pulse" />
+                <div className="h-3 w-48 bg-gray-100 rounded animate-pulse mt-1" />
+              </div>
+              <div className="h-5 w-24 bg-gray-100 rounded-full animate-pulse" />
+            </div>
+          ))}
+        </div>
+      </div>
+    )
   }
 
   const [employeesRes, certsRes, companyRes] = await Promise.all([
@@ -49,12 +83,14 @@ export default async function DashboardPage() {
     .sort((a, b) => new Date(a.expiry_date).getTime() - new Date(b.expiry_date).getTime())
     .slice(0, 10)
 
+  const firstName = profile.full_name?.split(' ')[0] || 'there'
+
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 animate-in fade-in slide-in-from-bottom-4 duration-500 fill-mode-both">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
-          <p className="text-gray-500">Welcome back, {profile.full_name}</p>
+          <h1 className="text-2xl font-bold text-gray-900">Welcome back, {firstName}</h1>
+          <p className="text-gray-500">{companyRes.data?.name || 'Your compliance overview'}</p>
         </div>
         <div className="flex gap-3">
           <Link href="/employees">
@@ -77,7 +113,7 @@ export default async function DashboardPage() {
         expired={expired}
       />
 
-      <Card>
+      <Card className="animate-in fade-in slide-in-from-bottom-4 duration-500 delay-300 fill-mode-both">
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <AlertTriangle className="h-5 w-5 text-yellow-500" />
@@ -86,9 +122,10 @@ export default async function DashboardPage() {
         </CardHeader>
         <CardContent>
           {urgentCerts.length === 0 ? (
-            <div className="text-center py-8 text-gray-500">
-              <p className="text-lg font-medium">All certifications are up to date!</p>
-              <p className="text-sm mt-1">No certifications are expiring within 90 days.</p>
+            <div className="text-center py-8">
+              <CheckCircle className="h-10 w-10 text-green-300 mx-auto mb-3" />
+              <p className="text-lg font-medium text-green-600">All certifications are up to date!</p>
+              <p className="text-sm mt-1 text-gray-500">No certifications are expiring within 90 days.</p>
             </div>
           ) : (
             <div className="divide-y">
@@ -97,7 +134,7 @@ export default async function DashboardPage() {
                 const employee = cert.employee as { first_name: string; last_name: string } | null
                 const certType = cert.cert_type as { name: string } | null
                 return (
-                  <div key={cert.id} className="py-3 flex items-center justify-between">
+                  <div key={cert.id} className="py-3 flex items-center justify-between hover:bg-gray-50 rounded-lg transition-colors px-2 -mx-2">
                     <div>
                       <p className="font-medium text-gray-900">
                         {certType?.name || cert.custom_name}

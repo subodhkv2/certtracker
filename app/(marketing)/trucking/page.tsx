@@ -9,13 +9,6 @@ export const metadata: Metadata = {
   },
 }
 
-const testimonial = {
-  quote: 'We almost got hit with a $16K fine when a driver\'s medical card expired without anyone noticing. CertTracker would have caught it 90 days out. We signed up the next day.',
-  name: 'Mike Rodriguez',
-  role: 'Fleet Manager',
-  company: 'Southwest Express Logistics',
-}
-
 export default function TruckingPage() {
   return (
     <>
@@ -40,7 +33,6 @@ export default function TruckingPage() {
           'Passenger Endorsement',
           'Annual MVR Review',
         ]}
-        testimonial={testimonial}
         features={[
           { title: 'Automatic Expiration Alerts', description: 'Email and SMS reminders at 90, 60, 30, and 7 days before any certification expires. Drivers get notified directly.' },
           { title: 'Complete Driver Profiles', description: 'Every CDL class, endorsement, medical card, and test result in one place. No more scattered files and spreadsheets.' },
@@ -73,19 +65,6 @@ export default function TruckingPage() {
             serviceType: 'Certification Tracking Software',
             areaServed: 'Worldwide',
             url: 'https://getcerttracker.com/trucking',
-          }),
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'Review',
-            reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5' },
-            author: { '@type': 'Person', name: testimonial.name, jobTitle: testimonial.role },
-            reviewBody: testimonial.quote,
-            itemReviewed: { '@type': 'SoftwareApplication', name: 'CertTracker' },
           }),
         }}
       />

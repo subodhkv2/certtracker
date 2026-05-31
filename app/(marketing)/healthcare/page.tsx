@@ -9,13 +9,6 @@ export const metadata: Metadata = {
   },
 }
 
-const testimonial = {
-  quote: 'With 85 nurses and 10+ certification types each, we were drowning in spreadsheets. CertTracker gives me one dashboard that shows exactly who needs what renewed and when.',
-  name: 'Jennifer Walsh',
-  role: 'Director of Nursing',
-  company: 'Lakeside Medical Center',
-}
-
 export default function HealthcarePage() {
   return (
     <>
@@ -42,7 +35,6 @@ export default function HealthcarePage() {
           'Specialty Board Certifications',
           'Continuing Education Credits',
         ]}
-        testimonial={testimonial}
         features={[
           { title: 'Automatic Expiration Alerts', description: 'Email and SMS reminders at 90, 60, 30, and 7 days. No more manual calendar tracking for hundreds of credentials.' },
           { title: 'Multi-License Tracking', description: 'Track nurses with licenses in multiple states, each with different renewal dates and CE requirements.' },
@@ -75,19 +67,6 @@ export default function HealthcarePage() {
             serviceType: 'Certification Tracking Software',
             areaServed: 'Worldwide',
             url: 'https://getcerttracker.com/healthcare',
-          }),
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'Review',
-            reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5' },
-            author: { '@type': 'Person', name: testimonial.name, jobTitle: testimonial.role },
-            reviewBody: testimonial.quote,
-            itemReviewed: { '@type': 'SoftwareApplication', name: 'CertTracker' },
           }),
         }}
       />

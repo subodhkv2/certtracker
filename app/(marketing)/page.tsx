@@ -12,50 +12,65 @@ import { FAQ } from '@/components/marketing/faq'
 import { StickyCTA } from '@/components/marketing/sticky-cta'
 import { Footer } from '@/components/marketing/footer'
 import { faqs } from '@/lib/faq-data'
-import { ArrowRight, Shield, Clock, CreditCard } from 'lucide-react'
+import { ArrowRight, Shield, Clock, CreditCard, CheckCircle } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'CertTracker - Employee Certification Tracking Software | getcerttracker.com',
-  description: 'Track employee certifications, get automatic expiry reminders, and generate audit-ready compliance reports. Used by regulated businesses worldwide — trucking, construction, healthcare, and food service. Start your free 14-day trial.',
+  description: 'Track employee certifications, get automatic expiry reminders, and generate audit-ready compliance reports. Built for trucking, construction, healthcare, and food service. Try free for 14 days.',
   alternates: {
     canonical: 'https://getcerttracker.com',
   },
   openGraph: {
     title: 'CertTracker - Never Get Fined for an Expired Certification Again',
-    description: 'Automatic certification tracking, expiry reminders, and compliance reports for regulated businesses worldwide. Trusted by trucking, construction, healthcare, and food service companies in 20+ countries.',
+    description: 'Automatic certification tracking, expiry reminders, and compliance reports for regulated businesses. For trucking, construction, healthcare, and food service.',
     url: 'https://getcerttracker.com',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'CertTracker - Employee Certification Tracking Software',
-    description: 'Track certifications globally, get automatic reminders, generate audit-ready reports. Used in 20+ countries. Start your free 14-day trial.',
+    description: 'Track certifications, get automatic reminders, generate audit-ready reports. Try free for 14 days.',
   },
 }
 
 function CTA() {
   return (
-    <section className="py-20 bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-700 relative overflow-hidden">
+    <section className="py-24 relative overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800" />
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute -top-20 -right-20 w-80 h-80 bg-blue-500/20 rounded-full blur-3xl" />
-        <div className="absolute -bottom-20 -left-20 w-80 h-80 bg-indigo-500/20 rounded-full blur-3xl" />
+        <div className="absolute -top-32 -right-32 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl" />
+        <div className="absolute -bottom-32 -left-32 w-96 h-96 bg-indigo-500/20 rounded-full blur-3xl" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-blue-400/5 rounded-full" />
       </div>
       <div className="relative max-w-4xl mx-auto px-4 text-center">
-        <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-          Stop Tracking Certifications in Spreadsheets
+        <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm text-blue-100 px-4 py-1.5 rounded-full text-sm font-medium mb-6 border border-white/10">
+          <Shield className="h-4 w-4" />
+          Protect your business today
+        </div>
+        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-5">
+          Stop Tracking Certifications<br className="hidden sm:block" /> in Spreadsheets
         </h2>
-        <p className="text-blue-100 text-lg mb-8 max-w-2xl mx-auto">
-          One missed expiration could cost you $16,000 or more in FMCSA fines,
+        <p className="text-blue-100 text-lg mb-10 max-w-2xl mx-auto leading-relaxed">
+          One missed expiration could cost you $16,000+ in FMCSA fines,
           $165,000+ in OSHA penalties, or put your license at risk.
           CertTracker catches it 90 days in advance.
         </p>
-        <Link href="/signup">
-          <Button size="lg" variant="secondary" className="text-lg px-8 py-6 shadow-lg">
-            Start Your Free 14-Day Trial
-            <ArrowRight className="ml-2 h-5 w-5" />
-          </Button>
-        </Link>
-        <div className="mt-6 flex flex-wrap justify-center gap-6 text-blue-200 text-sm">
+
+        <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+          <Link href="/signup">
+            <Button size="lg" variant="secondary" className="text-lg px-8 py-6 shadow-lg hover:shadow-xl transition-shadow">
+              Start Your Free Trial
+              <ArrowRight className="ml-2 h-5 w-5" />
+            </Button>
+          </Link>
+          <Link href="/pricing">
+            <Button size="lg" variant="ghost" className="text-lg px-8 py-6 text-white border border-white/20 hover:bg-white/10">
+              View Pricing
+            </Button>
+          </Link>
+        </div>
+
+        <div className="flex flex-wrap justify-center gap-6 text-blue-200 text-sm">
           <span className="flex items-center gap-1.5">
             <CreditCard className="h-4 w-4" />
             No credit card required
@@ -65,8 +80,8 @@ function CTA() {
             Setup in 15 minutes
           </span>
           <span className="flex items-center gap-1.5">
-            <Shield className="h-4 w-4" />
-            Cancel anytime
+            <CheckCircle className="h-4 w-4" />
+            30-day money-back guarantee
           </span>
         </div>
       </div>
@@ -86,8 +101,8 @@ export default function LandingPage() {
       <ProblemSection />
       <HowItWorks />
       <FeaturesGrid />
-      <Industries />
       <Testimonials />
+      <Industries />
       <PricingCards />
       <FAQ />
       <CTA />
@@ -119,7 +134,7 @@ export default function LandingPage() {
             name: 'CertTracker',
             url: 'https://getcerttracker.com',
             logo: 'https://getcerttracker.com/favicon.svg',
-            description: 'Employee certification tracking software for regulated industries worldwide.',
+            description: 'Employee certification tracking software for regulated industries.',
             contactPoint: {
               '@type': 'ContactPoint',
               email: 'support@getcerttracker.com',
@@ -140,19 +155,13 @@ export default function LandingPage() {
             url: 'https://getcerttracker.com',
             applicationCategory: 'BusinessApplication',
             operatingSystem: 'Web',
-            description: 'Employee certification tracking software with automatic expiry reminders and audit-ready compliance reports. Used by regulated businesses in 20+ countries.',
+            description: 'Employee certification tracking software with automatic expiry reminders and audit-ready compliance reports for regulated businesses.',
             offers: {
               '@type': 'Offer',
               price: '49',
               priceCurrency: 'USD',
               priceValidUntil: '2027-12-31',
               availability: 'https://schema.org/InStock',
-            },
-            aggregateRating: {
-              '@type': 'AggregateRating',
-              ratingValue: '4.9',
-              ratingCount: '127',
-              bestRating: '5',
             },
           }),
         }}

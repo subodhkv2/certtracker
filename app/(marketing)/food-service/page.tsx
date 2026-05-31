@@ -9,13 +9,6 @@ export const metadata: Metadata = {
   },
 }
 
-const testimonial = {
-  quote: 'With 30 employees and 75% annual turnover, we were constantly scrambling to check who had valid food handler permits. CertTracker sends reminders automatically — we haven\'t had a certification gap since.',
-  name: 'David Park',
-  role: 'General Manager',
-  company: 'Urban Kitchen Group',
-}
-
 export default function FoodServicePage() {
   return (
     <>
@@ -38,7 +31,6 @@ export default function FoodServicePage() {
           'CPR/First Aid',
           'Health Department Permit',
         ]}
-        testimonial={testimonial}
         features={[
           { title: 'Automatic Expiration Alerts', description: 'Email and SMS reminders at 90, 60, 30, and 7 days before any certification expires. Never get caught in an inspection.' },
           { title: 'New Hire Onboarding', description: 'Track the 30-day window for new hires to obtain food handler permits. Know exactly who still needs certification.' },
@@ -71,19 +63,6 @@ export default function FoodServicePage() {
             serviceType: 'Certification Tracking Software',
             areaServed: 'Worldwide',
             url: 'https://getcerttracker.com/food-service',
-          }),
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'Review',
-            reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5' },
-            author: { '@type': 'Person', name: testimonial.name, jobTitle: testimonial.role },
-            reviewBody: testimonial.quote,
-            itemReviewed: { '@type': 'SoftwareApplication', name: 'CertTracker' },
           }),
         }}
       />

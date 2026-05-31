@@ -89,8 +89,8 @@ export default function ComparePage() {
             Ready to Upgrade Your Certification Tracking?
           </h2>
           <p className="text-blue-100 text-lg mb-8">
-            Join hundreds of companies worldwide that switched from spreadsheets
-            and paper to CertTracker. Set up in under 10 minutes.
+            Stop tracking certifications in spreadsheets and paper binders.
+            Switch to CertTracker — set up in under 15 minutes.
           </p>
           <Link href="/signup">
             <Button

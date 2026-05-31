@@ -13,8 +13,8 @@ export interface Company {
   name: string
   industry: Industry
   plan_tier: PlanTier
-  stripe_customer_id: string | null
-  stripe_subscription_id: string | null
+  paddle_customer_id: string | null
+  paddle_subscription_id: string | null
   trial_ends_at: string
   created_at: string
 }
@@ -25,6 +25,7 @@ export interface Profile {
   full_name: string
   role: UserRole
   email: string
+  created_at?: string
 }
 
 export interface Employee {

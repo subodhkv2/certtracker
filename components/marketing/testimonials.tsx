@@ -1,80 +1,49 @@
-import { Star } from 'lucide-react'
+import { Shield, Bell, FileText, Users, Globe, Zap } from 'lucide-react'
 
-const testimonials = [
+const reasons = [
   {
-    quote: "We used to track CDL expirations in a spreadsheet. Missed one, got hit with a $16K fine. CertTracker paid for itself the first week.",
-    name: 'Mike Rodriguez',
-    role: 'Fleet Manager',
-    company: 'Heartland Freight LLC',
-    industry: 'Trucking',
-    result: 'Saved $16K in fines',
-    color: 'bg-blue-600',
+    icon: Bell,
+    title: 'Never Miss an Expiry',
+    description: 'Automatic reminders at 90, 60, 30, and 7 days before any certification expires. Email and SMS alerts keep your entire team in the loop.',
+    highlight: '90-day advance warning',
+    color: 'bg-blue-50 text-blue-600',
   },
   {
-    quote: "OSHA showed up for a surprise audit. I pulled up our compliance report in 30 seconds. The inspector was impressed. That alone was worth the subscription.",
-    name: 'Sarah Chen',
-    role: 'Safety Director',
-    company: 'Pacific Builders Inc',
-    industry: 'Construction',
-    result: 'Audit-ready in 30 seconds',
-    color: 'bg-emerald-600',
+    icon: FileText,
+    title: 'Audit-Ready in Seconds',
+    description: 'Generate compliance reports instantly — filterable by employee, certification type, status, or location. No more scrambling before inspections.',
+    highlight: 'One-click reports',
+    color: 'bg-emerald-50 text-emerald-600',
   },
   {
-    quote: "Managing nursing certifications for 40+ staff was a nightmare. Now I get automatic alerts 90 days out and everyone stays current. Zero compliance gaps since we started.",
-    name: 'Jennifer Walsh',
-    role: 'HR Administrator',
-    company: 'Lakewood Medical Group',
-    industry: 'Healthcare',
-    result: 'Zero compliance gaps',
-    color: 'bg-purple-600',
+    icon: Shield,
+    title: 'Avoid Costly Fines',
+    description: 'FMCSA fines start at $16,000. OSHA penalties can exceed $165,000. CertTracker ensures you catch expirations before regulators do.',
+    highlight: 'Compliance protection',
+    color: 'bg-red-50 text-red-600',
   },
   {
-    quote: "We operate across 3 countries and each has different food safety requirements. CertTracker lets us create custom cert types per region — nothing else could do this so simply.",
-    name: 'Aisha Rahman',
-    role: 'Regional Compliance Lead',
-    company: 'Gulf Foods International',
-    industry: 'Food Service',
-    result: '3 countries, 1 dashboard',
-    color: 'bg-amber-600',
+    icon: Users,
+    title: 'Built for Teams',
+    description: 'Admin and viewer roles, employee self-upload portal, and multi-location support. Everyone stays on the same page without the email chains.',
+    highlight: 'Role-based access',
+    color: 'bg-purple-50 text-purple-600',
   },
   {
-    quote: "We went from tracking 200+ certifications in a filing cabinet to a searchable dashboard. Generated our first compliance report in under a minute.",
-    name: 'Rachel Thompson',
-    role: 'Compliance Officer',
-    company: 'Summit Construction Group',
-    industry: 'Construction',
-    result: 'Reports in under 1 min',
-    color: 'bg-orange-600',
+    icon: Globe,
+    title: 'Works Across Industries',
+    description: 'Pre-built templates for trucking (CDL, DOT), construction (OSHA), healthcare, and food service. Create custom certification types for any requirement.',
+    highlight: 'Industry templates',
+    color: 'bg-amber-50 text-amber-600',
   },
   {
-    quote: "Our NEBOSH and ISO 45001 certs for 60 engineers across UK and Europe — all tracked in one place. The employee self-upload feature saved us weeks.",
-    name: 'James Whitfield',
-    role: 'HSE Manager',
-    company: 'Atlas Logistics UK',
-    industry: 'Logistics',
-    result: '60 engineers, 2 countries',
-    color: 'bg-red-600',
+    icon: Zap,
+    title: 'Up and Running in Minutes',
+    description: 'No complex setup or training required. Add employees, enter certifications, and start getting reminders. Most teams are fully set up in under 15 minutes.',
+    highlight: '15-minute setup',
+    color: 'bg-indigo-50 text-indigo-600',
   },
 ]
-
-function Stars() {
-  return (
-    <div className="flex gap-0.5">
-      {[...Array(5)].map((_, i) => (
-        <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-      ))}
-    </div>
-  )
-}
-
-function Avatar({ name, color }: { name: string; color: string }) {
-  const initials = name.split(' ').map(n => n[0]).join('')
-  return (
-    <div className={`w-10 h-10 rounded-full ${color} flex items-center justify-center text-white text-sm font-bold shadow-sm`}>
-      {initials}
-    </div>
-  )
-}
 
 export function Testimonials() {
   return (
@@ -82,39 +51,35 @@ export function Testimonials() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <h2 className="text-3xl font-bold text-gray-900">
-            Trusted by Compliance Teams Worldwide
+            Why Businesses Choose CertTracker
           </h2>
-          <p className="mt-4 text-lg text-gray-600">
-            From small teams to multi-country operations — see why regulated businesses choose CertTracker
+          <p className="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">
+            Purpose-built for regulated industries that can&apos;t afford to let certifications slip
           </p>
         </div>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-          {testimonials.map((t) => (
-            <div
-              key={t.name}
-              className="bg-white rounded-xl p-6 shadow-sm border border-gray-100 flex flex-col hover:shadow-md transition-shadow"
-            >
-              <div className="mb-3">
-                <span className="inline-block text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full">
-                  {t.result}
-                </span>
-              </div>
-              <p className="text-gray-700 text-sm leading-relaxed flex-1">
-                &ldquo;{t.quote}&rdquo;
-              </p>
-              <div className="mt-5 pt-4 border-t border-gray-100 flex items-center gap-3">
-                <Avatar name={t.name} color={t.color} />
-                <div className="flex-1">
-                  <Stars />
-                  <p className="font-semibold text-gray-900 text-sm mt-1">{t.name}</p>
-                  <p className="text-xs text-gray-500">{t.role}, {t.company}</p>
+          {reasons.map((r) => {
+            const Icon = r.icon
+            return (
+              <div
+                key={r.title}
+                className="bg-white rounded-xl p-6 shadow-sm border border-gray-100 flex flex-col hover:shadow-md transition-shadow"
+              >
+                <div className="flex items-center gap-3 mb-4">
+                  <div className={`h-10 w-10 rounded-lg ${r.color} flex items-center justify-center`}>
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <span className="inline-block text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full">
+                    {r.highlight}
+                  </span>
                 </div>
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-gray-400 bg-gray-50 px-2 py-0.5 rounded-full">
-                  {t.industry}
-                </span>
+                <h3 className="text-base font-semibold text-gray-900 mb-2">{r.title}</h3>
+                <p className="text-sm text-gray-600 leading-relaxed flex-1">
+                  {r.description}
+                </p>
               </div>
-            </div>
-          ))}
+            )
+          })}
         </div>
       </div>
     </section>

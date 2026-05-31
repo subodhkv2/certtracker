@@ -3,6 +3,16 @@ export interface BlogSection {
   paragraphs: string[]
 }
 
+export interface HowToStep {
+  name: string
+  text: string
+}
+
+export interface RelatedLink {
+  label: string
+  href: string
+}
+
 export interface BlogPost {
   slug: string
   title: string
@@ -11,6 +21,8 @@ export interface BlogPost {
   readTime: string
   category: string
   content: BlogSection[]
+  howToSteps?: HowToStep[]
+  relatedLinks?: RelatedLink[]
 }
 
 export const blogPosts: BlogPost[] = [
@@ -69,6 +81,13 @@ export const blogPosts: BlogPost[] = [
         ],
       },
     ],
+    relatedLinks: [
+      { label: 'CDL Certification Tracking', href: '/certification-types/cdl' },
+      { label: 'DOT Medical Card Tracking', href: '/certification-types/dot-medical-card' },
+      { label: 'HAZMAT Endorsement Tracking', href: '/certification-types/hazmat' },
+      { label: 'What is FMCSA?', href: '/glossary/fmcsa' },
+      { label: 'DOT Audit Explained', href: '/glossary/dot-audit' },
+    ],
   },
   {
     slug: 'osha-certification-requirements-construction',
@@ -126,6 +145,13 @@ export const blogPosts: BlogPost[] = [
         ],
       },
     ],
+    relatedLinks: [
+      { label: 'OSHA 10-Hour Tracking', href: '/certification-types/osha-10' },
+      { label: 'OSHA 30-Hour Tracking', href: '/certification-types/osha-30' },
+      { label: 'Fall Protection Training', href: '/certification-types/fall-protection' },
+      { label: 'Crane Operator Certification', href: '/certification-types/crane-operator' },
+      { label: 'What is a Competent Person?', href: '/glossary/competent-person' },
+    ],
   },
   {
     slug: 'avoid-dot-fines-fleet-managers',
@@ -180,6 +206,12 @@ export const blogPosts: BlogPost[] = [
         ],
       },
     ],
+    relatedLinks: [
+      { label: 'CDL Certification Tracking', href: '/certification-types/cdl' },
+      { label: 'DOT Medical Card Tracking', href: '/certification-types/dot-medical-card' },
+      { label: 'What is a CSA Score?', href: '/glossary/csa-score' },
+      { label: 'FMCSA Explained', href: '/glossary/fmcsa' },
+    ],
   },
   {
     slug: 'certification-tracking-spreadsheets-vs-software',
@@ -230,6 +262,11 @@ export const blogPosts: BlogPost[] = [
           'The companies that make this switch consistently say the same thing: "We should have done this sooner." The time savings, compliance confidence, and audit readiness make the ROI obvious within the first month.',
         ],
       },
+    ],
+    relatedLinks: [
+      { label: 'What is Certification Tracking?', href: '/glossary/certification-tracking' },
+      { label: 'Compare: CertTracker vs Spreadsheets', href: '/compare/spreadsheets' },
+      { label: 'What is a Compliance Audit?', href: '/glossary/compliance-audit' },
     ],
   },
   {
@@ -287,6 +324,13 @@ export const blogPosts: BlogPost[] = [
           'Investing in a systematic approach to certification tracking isn\'t just a regulatory requirement — it\'s a commitment to the standard of care your patients deserve.',
         ],
       },
+    ],
+    relatedLinks: [
+      { label: 'RN License Tracking', href: '/certification-types/rn-license' },
+      { label: 'BLS/CPR Certification', href: '/certification-types/bls-cpr' },
+      { label: 'HIPAA Training Tracking', href: '/certification-types/hipaa' },
+      { label: 'What is Credentialing?', href: '/glossary/credentialing' },
+      { label: 'CMS Conditions of Participation', href: '/glossary/cms-conditions-of-participation' },
     ],
   },
   {
@@ -353,6 +397,13 @@ export const blogPosts: BlogPost[] = [
           'Start your free 14-day trial with CertTracker and have your entire team\'s certification status visible in minutes. Your next health inspection will go a lot smoother.',
         ],
       },
+    ],
+    relatedLinks: [
+      { label: 'ServSafe Certification Tracking', href: '/certification-types/servsafe' },
+      { label: 'Food Handler Permit Tracking', href: '/certification-types/food-handler' },
+      { label: 'What is HACCP?', href: '/glossary/haccp' },
+      { label: 'Food Code Explained', href: '/glossary/food-code' },
+      { label: 'Time-Temperature Abuse', href: '/glossary/time-temperature-abuse' },
     ],
   },
   {
@@ -421,6 +472,12 @@ export const blogPosts: BlogPost[] = [
           'The right certification tracking software should make compliance feel effortless. If you find yourself fighting the tool instead of focusing on your business, it\'s the wrong choice. The best systems disappear into your workflow — you set them up, and they quietly ensure nothing falls through the cracks.',
         ],
       },
+    ],
+    relatedLinks: [
+      { label: 'What is Certification Tracking?', href: '/glossary/certification-tracking' },
+      { label: 'What is Regulatory Compliance?', href: '/glossary/regulatory-compliance' },
+      { label: 'Compare: CertTracker vs Spreadsheets', href: '/compare/spreadsheets' },
+      { label: 'Compare: CertTracker vs HR Software', href: '/compare/hr-software' },
     ],
   },
   {
@@ -491,6 +548,11 @@ export const blogPosts: BlogPost[] = [
         ],
       },
     ],
+    relatedLinks: [
+      { label: 'What is Regulatory Compliance?', href: '/glossary/regulatory-compliance' },
+      { label: 'What is a Compliance Audit?', href: '/glossary/compliance-audit' },
+      { label: 'Compliance Cost Calculator', href: '/tools/compliance-calculator' },
+    ],
   },
   {
     slug: 'certification-tracking-best-practices-2026',
@@ -556,6 +618,19 @@ export const blogPosts: BlogPost[] = [
           'Use compliance data to identify patterns. If the same certification type consistently causes problems — perhaps OSHA 30-Hour renewals are always late — investigate why. Maybe the training is hard to schedule, or employees don\'t understand when it\'s needed. Address root causes rather than chasing individual expirations.',
         ],
       },
+    ],
+    howToSteps: [
+      { name: 'Centralize all certification data', text: 'Consolidate every employee certification — CDL, OSHA, medical cards, drug testing — into one system or dashboard accessible to all compliance stakeholders.' },
+      { name: 'Automate reminders at 90, 60, 30, and 7 days', text: 'Set up automated multi-channel alerts (email, SMS) at multiple intervals before each certification expires, notifying both the employee and their supervisor.' },
+      { name: 'Build audit readiness into daily operations', text: 'Store digital copies of all certificates, enable one-click report generation, and conduct quarterly internal audits on a random sample of employees.' },
+      { name: 'Enable employee self-service uploads', text: 'Let employees photograph and upload renewed certifications from their phones, with a supervisor approval workflow before records are officially updated.' },
+      { name: 'Create location-specific certification templates', text: 'For multi-location organizations, set up templates that automatically flag jurisdiction-specific requirements when employees are assigned to different locations.' },
+      { name: 'Track compliance metrics and improve continuously', text: 'Monitor average days-to-renewal, compliance percentage, and expired certification incidents monthly. Target above 99% compliance and investigate recurring patterns.' },
+    ],
+    relatedLinks: [
+      { label: 'What is Certification Tracking?', href: '/glossary/certification-tracking' },
+      { label: 'What is a Compliance Audit?', href: '/glossary/compliance-audit' },
+      { label: 'Compliance Cost Calculator', href: '/tools/compliance-calculator' },
     ],
   },
   {
@@ -625,6 +700,20 @@ export const blogPosts: BlogPost[] = [
         ],
       },
     ],
+    howToSteps: [
+      { name: 'Obtain your USDOT Number and MC Authority', text: 'Register with FMCSA through the Unified Registration System, pay the filing fee, and obtain your operating authority before hauling any freight.' },
+      { name: 'Secure required insurance coverage', text: 'Obtain minimum liability coverage ($750K for general freight, $1M for hazmat, $5M for passengers) and file proof with FMCSA via Form BMC-91 or BMC-34.' },
+      { name: 'Build compliant driver qualification files', text: 'For each driver, collect and maintain: CDL with correct class and endorsements, DOT medical certificate, MVR from every state, employment application, road test certificate, and annual review.' },
+      { name: 'Implement a drug and alcohol testing program', text: 'Establish a DOT-compliant testing program covering pre-employment, random, post-accident, reasonable suspicion, return-to-duty, and follow-up testing with a certified lab.' },
+      { name: 'Establish a vehicle maintenance program', text: 'Create systematic inspection, repair, and maintenance procedures for every vehicle, including annual DOT inspections, pre-trip and post-trip inspection documentation.' },
+      { name: 'Set up your compliance tracking system', text: 'Deploy a certification tracking tool from day one to monitor all driver qualifications, vehicle inspections, and testing requirements with automated expiration alerts.' },
+    ],
+    relatedLinks: [
+      { label: 'CDL Certification Tracking', href: '/certification-types/cdl' },
+      { label: 'DOT Medical Card Tracking', href: '/certification-types/dot-medical-card' },
+      { label: 'FMCSA Explained', href: '/glossary/fmcsa' },
+      { label: 'Driver Qualification File', href: '/glossary/driver-qualification-file' },
+    ],
   },
   {
     slug: 'construction-safety-certification-requirements-by-state',
@@ -690,6 +779,12 @@ export const blogPosts: BlogPost[] = [
           'The construction companies that thrive across state lines are the ones that treat multi-state compliance as a competitive advantage rather than a burden. When you can mobilize a fully compliant workforce to any state on short notice, you win projects that competitors can\'t staff. Certification tracking is the foundation of that capability.',
         ],
       },
+    ],
+    relatedLinks: [
+      { label: 'OSHA 10-Hour Tracking', href: '/certification-types/osha-10' },
+      { label: 'OSHA 30-Hour Tracking', href: '/certification-types/osha-30' },
+      { label: 'What is a Competent Person?', href: '/glossary/competent-person' },
+      { label: 'OSHA Recordkeeping', href: '/glossary/osha-recordkeeping' },
     ],
   },
   {
@@ -759,6 +854,13 @@ export const blogPosts: BlogPost[] = [
         ],
       },
     ],
+    relatedLinks: [
+      { label: 'RN License Tracking', href: '/certification-types/rn-license' },
+      { label: 'BLS/CPR Certification', href: '/certification-types/bls-cpr' },
+      { label: 'HIPAA Training Tracking', href: '/certification-types/hipaa' },
+      { label: 'Joint Commission Accreditation', href: '/glossary/joint-commission-accreditation' },
+      { label: 'What is Credentialing?', href: '/glossary/credentialing' },
+    ],
   },
   {
     slug: 'food-handler-certification-requirements-all-50-states',
@@ -825,6 +927,12 @@ export const blogPosts: BlogPost[] = [
           'Health inspectors will ask for proof of food handler certifications during every routine inspection. Having a digital system that produces a complete compliance report for your location in seconds — showing every employee\'s certification status, expiration date, and stored certificate — demonstrates professionalism and makes inspections significantly smoother.',
         ],
       },
+    ],
+    relatedLinks: [
+      { label: 'Food Handler Permit Tracking', href: '/certification-types/food-handler' },
+      { label: 'ServSafe Certification Tracking', href: '/certification-types/servsafe' },
+      { label: 'Food Code Explained', href: '/glossary/food-code' },
+      { label: 'What is HACCP?', href: '/glossary/haccp' },
     ],
   },
   {
@@ -894,6 +1002,21 @@ export const blogPosts: BlogPost[] = [
         ],
       },
     ],
+    howToSteps: [
+      { name: 'Understand the types of DOT audits', text: 'Learn the difference between New Entrant Safety Audits, Compliance Reviews, and Complaint Investigations so you know what to expect and how each is triggered.' },
+      { name: 'Build a complete audit checklist', text: 'Prepare all required documents: driver qualification files, vehicle maintenance records, hours-of-service logs, drug/alcohol testing records, insurance certificates, and accident register.' },
+      { name: 'Organize documents before the audit', text: 'Ensure every record is current, digitally stored, and accessible within minutes. Cross-reference each driver file against FMCSA requirements to close any gaps.' },
+      { name: 'Fix common audit failure points', text: 'Address the most frequent failures: expired DOT medical cards, incomplete DQ files, gaps in drug testing records, and missing vehicle inspection documentation.' },
+      { name: 'Use tracking software to stay audit-ready', text: 'Deploy a certification tracking system that provides real-time dashboards, automated expiration alerts, and one-click audit report generation.' },
+      { name: 'Respond professionally during and after the audit', text: 'Cooperate with auditors, provide documents promptly, take parallel notes, and use audit findings as a roadmap for compliance improvements.' },
+    ],
+    relatedLinks: [
+      { label: 'CDL Certification Tracking', href: '/certification-types/cdl' },
+      { label: 'DOT Medical Card Tracking', href: '/certification-types/dot-medical-card' },
+      { label: 'DOT Audit Explained', href: '/glossary/dot-audit' },
+      { label: 'Driver Qualification File', href: '/glossary/driver-qualification-file' },
+      { label: 'FMCSA Explained', href: '/glossary/fmcsa' },
+    ],
   },
   {
     slug: 'osha-inspection-survival-guide-construction',
@@ -961,6 +1084,21 @@ export const blogPosts: BlogPost[] = [
           'After the closing conference, you\'ll receive any citations by mail, typically within six months. You have 15 working days from receipt to contest citations or negotiate an informal settlement. If you disagree with a citation, consult with a safety attorney who specializes in OSHA law before the contest deadline expires.',
         ],
       },
+    ],
+    howToSteps: [
+      { name: 'Learn the types of OSHA inspections', text: 'Understand imminent danger, fatality/catastrophe, complaint/referral, programmed, and follow-up inspections so you can anticipate what triggers each type.' },
+      { name: 'Review the top 10 most cited violations', text: 'Audit your site against OSHA\'s most frequently cited construction standards: fall protection, scaffolding, ladders, hazard communication, respiratory protection, lockout/tagout, and electrical safety.' },
+      { name: 'Verify all employee certifications are current', text: 'Confirm every worker has valid OSHA 10/30-Hour cards, fall protection training, scaffolding competent person certification, crane operator certification, and any specialty training required for their tasks.' },
+      { name: 'Prepare your construction site documentation', text: 'Organize safety data sheets, written safety programs, training records, toolbox talk logs, equipment inspection logs, and incident reports for immediate access.' },
+      { name: 'Conduct a pre-inspection site walkthrough', text: 'Walk the entire site checking guardrails, PPE usage, housekeeping, electrical safety, trench protection, and signage. Correct any visible hazards before they become citations.' },
+      { name: 'Know what to do when the inspector arrives', text: 'Verify credentials, participate in the opening conference, accompany the inspector during the walkaround, take parallel photos and notes, and respond professionally during the closing conference.' },
+    ],
+    relatedLinks: [
+      { label: 'OSHA 10-Hour Tracking', href: '/certification-types/osha-10' },
+      { label: 'OSHA 30-Hour Tracking', href: '/certification-types/osha-30' },
+      { label: 'Fall Protection Training', href: '/certification-types/fall-protection' },
+      { label: 'What is a Competent Person?', href: '/glossary/competent-person' },
+      { label: 'Lockout/Tagout Explained', href: '/glossary/lockout-tagout' },
     ],
   },
   {
@@ -1031,6 +1169,21 @@ export const blogPosts: BlogPost[] = [
         ],
       },
     ],
+    howToSteps: [
+      { name: 'Understand critical vs. non-critical violations', text: 'Learn which violations can shut down your restaurant immediately (critical) vs. those that require correction by the next inspection (non-critical). Focus prevention efforts on critical items first.' },
+      { name: 'Implement temperature control procedures', text: 'Set up twice-daily temperature logging for all coolers, freezers, and hot-holding equipment. Keep cold food below 41°F, hot food above 135°F, and document the danger zone (41°F–135°F) compliance.' },
+      { name: 'Verify all food handler certifications', text: 'Confirm a certified food protection manager is on duty during all operating hours and that every food handler has a valid permit. Track expiration dates and schedule renewals 90 days in advance.' },
+      { name: 'Enforce hygiene and food handling practices', text: 'Train staff on proper handwashing (20 seconds with soap), glove usage, bare-hand contact avoidance, and illness reporting policies. Post handwashing reminders at every station.' },
+      { name: 'Organize food storage and prevent cross-contamination', text: 'Store raw meats below ready-to-eat foods, label and date all prepared items, use separate cutting boards and utensils for raw and cooked foods, and maintain proper chemical storage.' },
+      { name: 'Run a daily inspection-readiness checklist', text: 'Assign a manager to verify temperatures, certifications, handwashing stations, food labeling, pest control measures, and restroom supplies at the start of every shift.' },
+    ],
+    relatedLinks: [
+      { label: 'ServSafe Certification Tracking', href: '/certification-types/servsafe' },
+      { label: 'Food Handler Permit Tracking', href: '/certification-types/food-handler' },
+      { label: 'What is HACCP?', href: '/glossary/haccp' },
+      { label: 'Time-Temperature Abuse', href: '/glossary/time-temperature-abuse' },
+      { label: 'Critical Control Point', href: '/glossary/critical-control-point' },
+    ],
   },
   {
     slug: 'nebosh-certification-tracking-guide',
@@ -1079,6 +1232,11 @@ export const blogPosts: BlogPost[] = [
         ],
       },
     ],
+    relatedLinks: [
+      { label: 'What is Certification Tracking?', href: '/glossary/certification-tracking' },
+      { label: 'What is a Compliance Audit?', href: '/glossary/compliance-audit' },
+      { label: 'CertTracker for Construction', href: '/construction' },
+    ],
   },
   {
     slug: 'iso-45001-certification-management',
@@ -1126,6 +1284,12 @@ export const blogPosts: BlogPost[] = [
           'CertTracker handles multi-site tracking with location-based filtering and custom certification types per country. Create location tags for each site (e.g., "UK - London Office," "UAE - Abu Dhabi Site," "Australia - Melbourne Warehouse") and assign employees to their primary location. Set up country-specific cert types with the appropriate validity periods and renewal requirements. Managers can then filter by location to see compliance status for their specific site, while the head office can view a consolidated dashboard across all locations to identify gaps before the auditor does.',
         ],
       },
+    ],
+    relatedLinks: [
+      { label: 'OSHA 10-Hour Tracking', href: '/certification-types/osha-10' },
+      { label: 'OSHA 30-Hour Tracking', href: '/certification-types/osha-30' },
+      { label: 'What is Regulatory Compliance?', href: '/glossary/regulatory-compliance' },
+      { label: 'What is a Compliance Audit?', href: '/glossary/compliance-audit' },
     ],
   },
   {
@@ -1183,6 +1347,11 @@ export const blogPosts: BlogPost[] = [
         ],
       },
     ],
+    relatedLinks: [
+      { label: 'What is Certification Tracking?', href: '/glossary/certification-tracking' },
+      { label: 'What is Regulatory Compliance?', href: '/glossary/regulatory-compliance' },
+      { label: 'Why CertTracker', href: '/why-certtracker' },
+    ],
   },
   {
     slug: 'global-food-safety-certifications-haccp-iso-22000',
@@ -1230,6 +1399,12 @@ export const blogPosts: BlogPost[] = [
           'CertTracker lets you track both organizational certifications (the facility\'s ISO 22000 or BRC certificate) and individual certifications (each employee\'s food handler card or hygiene training certificate) in a single platform. Set up reminders aligned with each standard\'s renewal cycle, and use the compliance dashboard to see at a glance which certifications are current, which are expiring soon, and which have already lapsed. For food businesses operating across multiple countries and standards, this consolidated view is the difference between confident compliance and audit-day surprises.',
         ],
       },
+    ],
+    relatedLinks: [
+      { label: 'What is HACCP?', href: '/glossary/haccp' },
+      { label: 'Food Handler Permit Tracking', href: '/certification-types/food-handler' },
+      { label: 'ServSafe Certification Tracking', href: '/certification-types/servsafe' },
+      { label: 'CertTracker for Food Service', href: '/food-service' },
     ],
   },
 ]

@@ -6,6 +6,7 @@ import { EmployeeTable } from '@/components/employees/employee-table'
 import { EmployeeForm } from '@/components/employees/employee-form'
 import { CsvImport } from '@/components/employees/csv-import'
 import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
@@ -67,13 +68,42 @@ export default function EmployeesPage() {
     fetchData()
   }
 
-  if (loading) return <div className="p-8 text-gray-500">Loading...</div>
-
-  return (
-    <div className="space-y-6">
+  if (loading) return (
+    <div className="space-y-6 animate-in fade-in duration-500 fill-mode-both">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Employees</h1>
+          <div className="h-7 w-36 bg-gray-200 rounded-lg animate-pulse" />
+          <div className="h-4 w-28 bg-gray-100 rounded-lg animate-pulse mt-2" />
+        </div>
+        <div className="flex gap-2">
+          <div className="h-9 w-28 bg-gray-100 rounded-lg animate-pulse" />
+          <div className="h-9 w-32 bg-gray-200 rounded-lg animate-pulse" />
+        </div>
+      </div>
+      <div className="h-10 w-full bg-gray-100 rounded-lg animate-pulse" />
+      <div className="border rounded-lg overflow-hidden">
+        {[...Array(5)].map((_, i) => (
+          <div key={i} className="flex items-center gap-4 px-4 py-3 border-b border-gray-100 last:border-0">
+            <div className="h-8 w-8 rounded-full bg-gray-200 animate-pulse" />
+            <div className="flex-1">
+              <div className="h-4 w-32 bg-gray-200 rounded animate-pulse" />
+              <div className="h-3 w-24 bg-gray-100 rounded animate-pulse mt-1" />
+            </div>
+            <div className="h-5 w-16 bg-gray-100 rounded-full animate-pulse" />
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+
+  return (
+    <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500 fill-mode-both">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
+            Employees
+            <Badge className="bg-blue-100 text-blue-700 hover:bg-blue-100 text-sm font-semibold">{employees.length}</Badge>
+          </h1>
           <p className="text-gray-500">
             {employees.length} / {PLAN_LIMITS[planTier as PlanTier] || 10} employees
           </p>

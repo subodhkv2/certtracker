@@ -1,0 +1,109 @@
+'use client'
+
+import { useState, useEffect } from 'react'
+import { Dialog, DialogContent } from '@/components/ui/dialog'
+import { Button } from '@/components/ui/button'
+import { CheckCircle, X, AlertTriangle, Zap } from 'lucide-react'
+
+const POPUP_INTERVAL = 10 * 60 * 1000
+
+export function TrialExpiredNotice() {
+  const [showPopup, setShowPopup] = useState(false)
+  const [bannerDismissed, setBannerDismissed] = useState(false)
+
+  useEffect(() => {
+    const lastDismissed = sessionStorage.getItem('certtracker_trial_popup')
+    if (!lastDismissed || Date.now() - parseInt(lastDismissed) > POPUP_INTERVAL) {
+      setShowPopup(true)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (showPopup) return
+    const timer = setInterval(() => {
+      const lastDismissed = sessionStorage.getItem('certtracker_trial_popup')
+      if (!lastDismissed || Date.now() - parseInt(lastDismissed) > POPUP_INTERVAL) {
+        setShowPopup(true)
+      }
+    }, 60_000)
+    return () => clearInterval(timer)
+  }, [showPopup])
+
+  function dismissPopup() {
+    setShowPopup(false)
+    sessionStorage.setItem('certtracker_trial_popup', Date.now().toString())
+  }
+
+  return (
+    <>
+      {!showPopup && !bannerDismissed && (
+        <div className="mb-4 flex items-center gap-3 rounded-lg bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 px-4 py-3 relative">
+          <AlertTriangle className="h-5 w-5 text-amber-500 shrink-0" />
+          <p className="text-sm text-amber-900 flex-1">
+            Your Starter trial has expired.{' '}
+            <a
+              href="/settings#billing"
+              className="font-semibold text-amber-700 underline underline-offset-2 hover:text-amber-900"
+            >
+              Choose a plan
+            </a>{' '}
+            to keep tracking certifications.
+          </p>
+          <button
+            onClick={() => setBannerDismissed(true)}
+            className="p-1 hover:bg-amber-100 rounded text-amber-500 shrink-0"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+      )}
+
+      <Dialog open={showPopup} onOpenChange={(open) => { if (!open) dismissPopup() }}>
+        <DialogContent className="max-w-md p-0 overflow-hidden">
+          <div className="bg-gradient-to-br from-blue-600 to-indigo-700 px-6 py-8 text-white text-center">
+            <div className="h-14 w-14 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-4">
+              <Zap className="h-7 w-7 text-white" />
+            </div>
+            <h2 className="text-xl font-bold">Your Starter Trial Has Ended</h2>
+            <p className="text-blue-100 text-sm mt-2">
+              Choose a plan to keep your team compliant and never miss a certification renewal.
+            </p>
+          </div>
+
+          <div className="px-6 py-5 space-y-3">
+            <p className="text-sm font-medium text-gray-700">What you get with a paid plan:</p>
+            {[
+              'Unlimited certification tracking',
+              'Email & SMS expiry reminders',
+              'Compliance reports & audit exports',
+              'Team collaboration & role management',
+            ].map((item) => (
+              <div key={item} className="flex items-center gap-2.5 text-sm text-gray-600">
+                <CheckCircle className="h-4 w-4 text-green-500 shrink-0" />
+                {item}
+              </div>
+            ))}
+          </div>
+
+          <div className="px-6 pb-6 space-y-3">
+            <a
+              href="/settings#billing"
+              className="flex items-center justify-center w-full rounded-lg bg-blue-600 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-700 transition-colors"
+            >
+              View Plans & Upgrade
+            </a>
+            <button
+              onClick={dismissPopup}
+              className="w-full text-center text-sm text-gray-500 hover:text-gray-700 py-1"
+            >
+              Maybe later
+            </button>
+            <p className="text-xs text-center text-gray-400">
+              30-day money-back guarantee on all plans
+            </p>
+          </div>
+        </DialogContent>
+      </Dialog>
+    </>
+  )
+}

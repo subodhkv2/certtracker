@@ -25,7 +25,7 @@ export function StickyCTA() {
     <div className="fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-t border-gray-200 shadow-lg animate-in slide-in-from-bottom-4 duration-300">
       <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
         <p className="text-sm text-gray-600 hidden sm:block">
-          <span className="font-semibold text-gray-900">Start your free 14-day trial.</span>{' '}
+          <span className="font-semibold text-gray-900">Try CertTracker free for 14 days.</span>{' '}
           No credit card required.
         </p>
         <div className="flex items-center gap-3 flex-1 sm:flex-none justify-end">

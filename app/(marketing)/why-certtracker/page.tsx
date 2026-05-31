@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Why CertTracker? — Simple Certification Tracking for Any Industry, Any Country',
     description:
-      'Purpose-built certification tracking at getcerttracker.com. Automatic expiry reminders, audit-ready reports, custom cert types for any country. Used by 150+ companies in 20+ countries.',
+      'Purpose-built certification tracking at getcerttracker.com. Automatic expiry reminders, audit-ready reports, custom cert types for any country.',
   },
 }
 
@@ -231,8 +231,8 @@ export default function WhyCertTrackerPage() {
             Try CertTracker Free for 14 Days
           </h2>
           <p className="text-blue-100 text-lg mb-8 max-w-2xl mx-auto">
-            Join 150+ companies in 20+ countries who trust getcerttracker.com
-            to keep their certifications current. Setup takes 15 minutes.
+            Stop tracking certifications in spreadsheets. CertTracker handles
+            reminders, reports, and compliance — setup takes 15 minutes.
           </p>
           <Link href="/signup">
             <Button size="lg" variant="secondary" className="text-lg px-8 py-6 shadow-lg">

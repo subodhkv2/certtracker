@@ -7,7 +7,8 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { FileText, Download, Loader2, Table2 } from 'lucide-react'
+import { FileText, Download, Loader2, Table2, Lock } from 'lucide-react'
+import { toast } from 'sonner'
 
 export default function ReportsPage() {
   const [pdfLoading, setPdfLoading] = useState(false)
@@ -71,7 +72,7 @@ export default function ReportsPage() {
       a.click()
       URL.revokeObjectURL(url)
     } catch {
-      alert('Failed to generate report. Please try again.')
+      toast.error('Failed to generate report. Please try again.')
     } finally {
       setPdfLoading(false)
     }
@@ -90,7 +91,7 @@ export default function ReportsPage() {
       a.click()
       URL.revokeObjectURL(url)
     } catch {
-      alert('Failed to generate report. Please try again.')
+      toast.error('Failed to generate report. Please try again.')
     } finally {
       setExpiringLoading(false)
     }
@@ -109,14 +110,14 @@ export default function ReportsPage() {
       a.click()
       URL.revokeObjectURL(url)
     } catch {
-      alert('Failed to export CSV. Please try again.')
+      toast.error('Failed to export CSV. Please try again.')
     } finally {
       setCsvLoading(false)
     }
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500 fill-mode-both">
       <div>
         <h1 className="text-2xl font-bold text-gray-900">Reports</h1>
         <p className="text-gray-500">Generate compliance reports for audits and inspections</p>
@@ -169,7 +170,7 @@ export default function ReportsPage() {
       )}
 
       <div className="grid md:grid-cols-2 gap-6">
-        <Card>
+        <Card className="hover:shadow-md transition-shadow duration-300 animate-in fade-in slide-in-from-bottom-4 duration-500 fill-mode-both">
           <CardHeader>
             <div className="flex items-center gap-3">
               <div className="bg-blue-50 p-2 rounded-lg">
@@ -208,7 +209,7 @@ export default function ReportsPage() {
           </CardContent>
         </Card>
 
-        <Card className={isAdvanced ? '' : 'opacity-60'}>
+        <Card className={`hover:shadow-md transition-shadow duration-300 animate-in fade-in slide-in-from-bottom-4 duration-500 delay-150 fill-mode-both ${isAdvanced ? '' : 'opacity-60'}`}>
           <CardHeader>
             <div className="flex items-center gap-3">
               <div className={`${isAdvanced ? 'bg-yellow-50' : 'bg-gray-50'} p-2 rounded-lg`}>
@@ -235,7 +236,7 @@ export default function ReportsPage() {
               </Button>
             ) : (
               <Button disabled variant="outline">
-                Pro Plan Required
+                <Lock className="h-4 w-4 mr-2" /> Pro Plan Required
               </Button>
             )}
           </CardContent>

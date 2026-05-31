@@ -15,8 +15,8 @@ type Company = {
   plan_tier: string
   trial_ends_at: string
   created_at: string
-  stripe_customer_id: string | null
-  stripe_subscription_id: string | null
+  paddle_customer_id: string | null
+  paddle_subscription_id: string | null
 }
 
 type Profile = {

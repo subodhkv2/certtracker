@@ -92,10 +92,29 @@ export default function CalendarPage() {
     ? certsByDate.get(format(selectedDate, 'yyyy-MM-dd')) || []
     : []
 
-  if (loading) return <div className="p-8 text-gray-500">Loading...</div>
+  if (loading) return (
+    <div className="space-y-6 animate-in fade-in duration-500 fill-mode-both">
+      <div>
+        <div className="h-7 w-52 bg-gray-200 rounded-lg animate-pulse" />
+        <div className="h-4 w-64 bg-gray-100 rounded-lg animate-pulse mt-2" />
+      </div>
+      <div className="flex gap-4">
+        <div className="h-9 w-56 bg-gray-100 rounded-lg animate-pulse" />
+        <div className="h-9 w-56 bg-gray-100 rounded-lg animate-pulse" />
+      </div>
+      <div className="rounded-xl border bg-card p-6">
+        <div className="h-6 w-40 bg-gray-200 rounded animate-pulse mb-4" />
+        <div className="grid grid-cols-7 gap-1">
+          {[...Array(35)].map((_, i) => (
+            <div key={i} className="h-[72px] bg-gray-50 rounded animate-pulse" />
+          ))}
+        </div>
+      </div>
+    </div>
+  )
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500 fill-mode-both">
       <div>
         <h1 className="text-2xl font-bold text-gray-900">Compliance Calendar</h1>
         <p className="text-gray-500">Visual overview of certification expirations</p>
@@ -177,19 +196,19 @@ export default function CalendarPage() {
                   key={dateKey}
                   onClick={() => setSelectedDate(day)}
                   className={`
-                    relative border-r border-b p-2 min-h-[72px] text-left transition-colors
+                    relative border-r border-b p-2 min-h-[72px] text-left transition-all duration-150
                     ${inMonth ? 'bg-white' : 'bg-gray-50'}
                     ${isSelected ? 'ring-2 ring-blue-500 ring-inset' : ''}
-                    ${today ? 'bg-blue-50' : ''}
-                    hover:bg-gray-100
+                    ${today ? 'bg-blue-50 ring-2 ring-blue-400 ring-inset' : ''}
+                    hover:bg-blue-50/50 hover:shadow-sm
                   `}
                 >
-                  <span className={`text-sm ${inMonth ? 'text-gray-900' : 'text-gray-400'} ${today ? 'font-bold text-blue-600' : ''}`}>
+                  <span className={`text-sm ${inMonth ? 'text-gray-900' : 'text-gray-400'} ${today ? 'font-bold text-white bg-blue-600 inline-flex items-center justify-center w-6 h-6 rounded-full text-xs' : ''}`}>
                     {format(day, 'd')}
                   </span>
                   {dayCerts.length > 0 && (
                     <div className="mt-1 flex items-center gap-1">
-                      <span className={`inline-block w-2 h-2 rounded-full ${
+                      <span className={`inline-block w-2.5 h-2.5 rounded-full ${
                         worstStatus === 'expired' ? 'bg-red-500' :
                         worstStatus === 'expiring_soon' ? 'bg-yellow-500' :
                         'bg-green-500'
@@ -202,16 +221,16 @@ export default function CalendarPage() {
             })}
           </div>
 
-          <div className="flex items-center gap-6 mt-4 text-xs text-gray-500">
-            <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-red-500" /> Expired</span>
-            <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-yellow-500" /> Expiring Soon</span>
-            <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-green-500" /> Valid</span>
+          <div className="flex items-center justify-center gap-6 mt-4 py-3 px-4 bg-gray-50 rounded-lg text-xs text-gray-600">
+            <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-red-500" /> Expired</span>
+            <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-yellow-500" /> Expiring Soon</span>
+            <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-green-500" /> Valid</span>
           </div>
         </CardContent>
       </Card>
 
       {selectedDate && (
-        <Card>
+        <Card className="animate-in fade-in slide-in-from-bottom-4 duration-300 fill-mode-both">
           <CardHeader>
             <CardTitle className="text-lg">
               {format(selectedDate, 'EEEE, MMMM d, yyyy')}
@@ -230,7 +249,7 @@ export default function CalendarPage() {
                 {selectedDateCerts.map((cert) => {
                   const status = getCertStatus(cert.expiry_date)
                   return (
-                    <div key={cert.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                    <div key={cert.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
                       <div>
                         <p className="font-medium text-gray-900">
                           {cert.cert_type?.name || cert.custom_name}
