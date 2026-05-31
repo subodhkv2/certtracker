@@ -36,7 +36,7 @@ export function DataExportSection({ company }: Props) {
     setExportError(null)
     try {
       const endpoint = type === 'pdf' ? '/api/reports/generate' : '/api/reports/csv'
-      const res = await window.fetch(endpoint, { method: 'POST' })
+      const res = await window.fetch(endpoint)
       if (res.ok) {
         const blob = await res.blob()
         const url = URL.createObjectURL(blob)

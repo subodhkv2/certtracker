@@ -112,15 +112,15 @@ export function NotificationSection({ company, profileEmail }: Props) {
         </CardContent>
       </Card>
 
-      <Card className="bg-blue-50 border-blue-200">
+      <Card className="bg-amber-50 border-amber-200">
         <CardContent className="py-4">
           <div className="flex gap-3">
-            <Info className="h-5 w-5 text-blue-600 shrink-0 mt-0.5" />
+            <Info className="h-5 w-5 text-amber-600 shrink-0 mt-0.5" />
             <div>
-              <p className="text-sm font-medium text-blue-900">How reminders work</p>
-              <p className="text-xs text-blue-700 mt-1">
-                CertTracker checks all certifications daily and sends automatic email reminders at your selected intervals.
-                SMS reminders (Pro+) are sent for 30-day and 7-day alerts to employees with phone numbers on file.
+              <p className="text-sm font-medium text-amber-900">Preference customization coming soon</p>
+              <p className="text-xs text-amber-700 mt-1">
+                CertTracker currently sends automatic email reminders at 90, 60, 30, and 7 days before expiry for all certifications.
+                Custom reminder schedules are coming soon. SMS reminders (Pro+) are sent for 30-day and 7-day alerts to employees with phone numbers on file.
               </p>
             </div>
           </div>

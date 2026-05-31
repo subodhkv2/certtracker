@@ -1,13 +1,46 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServerClient } from '@supabase/ssr'
+import { createHmac, timingSafeEqual } from 'crypto'
 
 interface PaddleEvent {
   event_type: string
   data: Record<string, unknown>
 }
 
+function verifyPaddleSignature(rawBody: string, signature: string | null, secret: string): boolean {
+  if (!signature || !secret) return false
+
+  const parts: Record<string, string> = {}
+  for (const part of signature.split(';')) {
+    const [key, val] = part.split('=')
+    if (key && val) parts[key] = val
+  }
+
+  const ts = parts['ts']
+  const h1 = parts['h1']
+  if (!ts || !h1) return false
+
+  const age = Math.abs(Date.now() / 1000 - parseInt(ts, 10))
+  if (age > 300) return false
+
+  const signedPayload = `${ts}:${rawBody}`
+  const computed = createHmac('sha256', secret).update(signedPayload).digest('hex')
+
+  try {
+    return timingSafeEqual(Buffer.from(computed), Buffer.from(h1))
+  } catch {
+    return false
+  }
+}
+
 export async function POST(request: NextRequest) {
   const body = await request.text()
+  const signature = request.headers.get('paddle-signature')
+  const webhookSecret = process.env.PADDLE_WEBHOOK_SECRET
+
+  if (webhookSecret && !verifyPaddleSignature(body, signature, webhookSecret)) {
+    return NextResponse.json({ error: 'Invalid signature' }, { status: 401 })
+  }
 
   let event: PaddleEvent
   try {
