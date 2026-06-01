@@ -31,43 +31,27 @@ export default function PricingPage() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             '@context': 'https://schema.org',
-            '@type': 'Product',
+            '@type': 'SoftwareApplication',
             name: 'CertTracker',
             description: 'Employee certification tracking software for regulated industries worldwide.',
             url: 'https://getcerttracker.com/pricing',
-            brand: {
+            applicationCategory: 'BusinessApplication',
+            operatingSystem: 'Web',
+            image: 'https://getcerttracker.com/email-logo.png',
+            provider: {
               '@type': 'Organization',
               name: 'CertTracker',
+              url: 'https://getcerttracker.com',
             },
-            offers: [
-              {
-                '@type': 'Offer',
-                name: 'Starter',
-                price: '49',
-                priceCurrency: 'USD',
-                priceValidUntil: '2027-12-31',
-                availability: 'https://schema.org/InStock',
-                url: 'https://getcerttracker.com/signup',
-              },
-              {
-                '@type': 'Offer',
-                name: 'Pro',
-                price: '99',
-                priceCurrency: 'USD',
-                priceValidUntil: '2027-12-31',
-                availability: 'https://schema.org/InStock',
-                url: 'https://getcerttracker.com/signup',
-              },
-              {
-                '@type': 'Offer',
-                name: 'Business',
-                price: '149',
-                priceCurrency: 'USD',
-                priceValidUntil: '2027-12-31',
-                availability: 'https://schema.org/InStock',
-                url: 'https://getcerttracker.com/signup',
-              },
-            ],
+            offers: {
+              '@type': 'AggregateOffer',
+              lowPrice: '49',
+              highPrice: '149',
+              priceCurrency: 'USD',
+              offerCount: '3',
+              availability: 'https://schema.org/InStock',
+              url: 'https://getcerttracker.com/signup',
+            },
           }),
         }}
       />
