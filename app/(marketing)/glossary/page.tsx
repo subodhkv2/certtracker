@@ -22,7 +22,7 @@ const industryColors: Record<string, string> = {
   Construction: 'text-orange-600 bg-orange-50',
   Healthcare: 'text-green-600 bg-green-50',
   'Food Service': 'text-purple-600 bg-purple-50',
-  General: 'text-gray-600 bg-gray-100',
+  General: 'text-gray-600 bg-gray-100 dark:text-gray-300 dark:bg-slate-800',
 }
 
 export default function GlossaryPage() {
@@ -34,13 +34,13 @@ export default function GlossaryPage() {
     <>
       <Navbar />
       <main>
-        <section className="py-16 bg-white">
+        <section className="py-16 bg-white dark:bg-slate-900">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
-              <h1 className="text-4xl font-bold text-gray-900 mb-4">
+              <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">
                 Compliance & Certification Glossary
               </h1>
-              <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
                 Definitions for key terms in regulatory compliance, certification tracking,
                 and workplace safety across regulated US industries.
               </p>
@@ -51,7 +51,7 @@ export default function GlossaryPage() {
                 <a
                   key={letter}
                   href={`#letter-${letter}`}
-                  className="w-9 h-9 flex items-center justify-center rounded-lg bg-gray-100 text-sm font-semibold text-gray-700 hover:bg-blue-100 hover:text-blue-700 transition-colors"
+                  className="w-9 h-9 flex items-center justify-center rounded-lg bg-gray-100 dark:bg-slate-800 text-sm font-semibold text-gray-700 dark:text-gray-200 hover:bg-blue-100 hover:text-blue-700 transition-colors"
                 >
                   {letter}
                 </a>
@@ -64,7 +64,7 @@ export default function GlossaryPage() {
               )
               return (
                 <div key={letter} id={`letter-${letter}`} className="mb-10">
-                  <h2 className="text-2xl font-bold text-gray-900 border-b border-gray-200 pb-2 mb-4">
+                  <h2 className="text-2xl font-bold text-gray-900 dark:text-white border-b border-gray-200 dark:border-white/10 pb-2 mb-4">
                     {letter}
                   </h2>
                   <div className="space-y-4">
@@ -72,17 +72,17 @@ export default function GlossaryPage() {
                       <Link
                         key={term.term}
                         href={`/glossary/${term.term}`}
-                        className="block p-4 rounded-lg border border-gray-200 hover:border-blue-300 hover:shadow-sm transition-all"
+                        className="block p-4 rounded-lg border border-gray-200 dark:border-white/10 hover:border-blue-300 hover:shadow-sm transition-all"
                       >
                         <div className="flex items-center justify-between mb-2">
-                          <h3 className="text-lg font-semibold text-gray-900">
+                          <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
                             {term.title}
                           </h3>
                           <span className={`text-xs font-semibold px-2.5 py-1 rounded-full ${industryColors[term.industry] || industryColors.General}`}>
                             {term.industry}
                           </span>
                         </div>
-                        <p className="text-sm text-gray-600">{term.definition}</p>
+                        <p className="text-sm text-gray-600 dark:text-gray-300">{term.definition}</p>
                       </Link>
                     ))}
                   </div>

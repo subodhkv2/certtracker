@@ -13,10 +13,10 @@ export default function NotFound() {
   return (
     <>
       <Navbar />
-      <main className="flex-1 flex items-center justify-center py-24 bg-gray-50">
+      <main className="flex-1 flex items-center justify-center py-24 bg-gray-50 dark:bg-slate-800/50">
 
         <div className="max-w-2xl mx-auto px-4 text-center animate-in fade-in slide-in-from-bottom-6 duration-700 fill-mode-both">
-          <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-blue-50 mb-6 animate-in zoom-in-75 duration-500 fill-mode-both">
+          <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-blue-50 dark:bg-blue-500/10 mb-6 animate-in zoom-in-75 duration-500 fill-mode-both">
             <Shield className="h-10 w-10 text-blue-600" />
           </div>
 
@@ -24,10 +24,10 @@ export default function NotFound() {
             404
           </h1>
 
-          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-4 animate-in fade-in slide-in-from-bottom-4 duration-500 delay-150 fill-mode-both">
+          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-4 animate-in fade-in slide-in-from-bottom-4 duration-500 delay-150 fill-mode-both">
             Page Not Found
           </h2>
-          <p className="text-lg text-gray-600 mb-8 max-w-md mx-auto animate-in fade-in slide-in-from-bottom-4 duration-500 delay-200 fill-mode-both">
+          <p className="text-lg text-gray-600 dark:text-gray-300 mb-8 max-w-md mx-auto animate-in fade-in slide-in-from-bottom-4 duration-500 delay-200 fill-mode-both">
             The page you&apos;re looking for doesn&apos;t exist or has been moved.
           </p>
 
@@ -39,26 +39,26 @@ export default function NotFound() {
             </Link>
           </div>
 
-          <div className="text-left bg-white rounded-2xl p-8 border border-gray-200 shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-500 delay-[400ms] fill-mode-both">
-            <h2 className="text-lg font-semibold text-gray-900 mb-4">
+          <div className="text-left bg-white dark:bg-slate-900 rounded-2xl p-8 border border-gray-200 dark:border-white/10 shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-500 delay-[400ms] fill-mode-both">
+            <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
               Looking for certification tracking? Try these:
             </h2>
             <div className="grid sm:grid-cols-2 gap-3">
-              <Link href="/trucking" className="flex items-center gap-3 p-3.5 bg-white rounded-xl border border-gray-200 hover:border-blue-200 hover:shadow-md transition-all duration-200">
+              <Link href="/trucking" className="flex items-center gap-3 p-3.5 bg-white dark:bg-slate-900 rounded-xl border border-gray-200 dark:border-white/10 hover:border-blue-200 dark:hover:border-blue-500/30 hover:shadow-md transition-all duration-200">
                 <span className="text-xl">🚛</span>
-                <span className="font-medium text-gray-700">Trucking &amp; DOT</span>
+                <span className="font-medium text-gray-700 dark:text-gray-200">Trucking &amp; DOT</span>
               </Link>
-              <Link href="/construction" className="flex items-center gap-3 p-3.5 bg-white rounded-xl border border-gray-200 hover:border-blue-200 hover:shadow-md transition-all duration-200">
+              <Link href="/construction" className="flex items-center gap-3 p-3.5 bg-white dark:bg-slate-900 rounded-xl border border-gray-200 dark:border-white/10 hover:border-blue-200 dark:hover:border-blue-500/30 hover:shadow-md transition-all duration-200">
                 <span className="text-xl">🏗️</span>
-                <span className="font-medium text-gray-700">Construction &amp; OSHA</span>
+                <span className="font-medium text-gray-700 dark:text-gray-200">Construction &amp; OSHA</span>
               </Link>
-              <Link href="/healthcare" className="flex items-center gap-3 p-3.5 bg-white rounded-xl border border-gray-200 hover:border-blue-200 hover:shadow-md transition-all duration-200">
+              <Link href="/healthcare" className="flex items-center gap-3 p-3.5 bg-white dark:bg-slate-900 rounded-xl border border-gray-200 dark:border-white/10 hover:border-blue-200 dark:hover:border-blue-500/30 hover:shadow-md transition-all duration-200">
                 <span className="text-xl">🏥</span>
-                <span className="font-medium text-gray-700">Healthcare</span>
+                <span className="font-medium text-gray-700 dark:text-gray-200">Healthcare</span>
               </Link>
-              <Link href="/food-service" className="flex items-center gap-3 p-3.5 bg-white rounded-xl border border-gray-200 hover:border-blue-200 hover:shadow-md transition-all duration-200">
+              <Link href="/food-service" className="flex items-center gap-3 p-3.5 bg-white dark:bg-slate-900 rounded-xl border border-gray-200 dark:border-white/10 hover:border-blue-200 dark:hover:border-blue-500/30 hover:shadow-md transition-all duration-200">
                 <span className="text-xl">🍽️</span>
-                <span className="font-medium text-gray-700">Food Service</span>
+                <span className="font-medium text-gray-700 dark:text-gray-200">Food Service</span>
               </Link>
             </div>
             <div className="mt-5 flex gap-4 text-sm">

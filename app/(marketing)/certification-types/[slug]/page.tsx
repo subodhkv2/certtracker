@@ -47,14 +47,14 @@ export default async function CertificationPage({ params }: Props) {
     <>
       <Navbar />
       <main>
-        <section className="py-16 bg-white">
+        <section className="py-16 bg-white dark:bg-slate-900">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <nav className="flex items-center gap-2 text-sm text-gray-500 mb-8" aria-label="Breadcrumb">
+            <nav className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mb-8" aria-label="Breadcrumb">
               <Link href="/" className="hover:text-blue-600">Home</Link>
               <span>/</span>
               <Link href="/certification-types" className="hover:text-blue-600">Certifications</Link>
               <span>/</span>
-              <span className="text-gray-900">{cert.shortName}</span>
+              <span className="text-gray-900 dark:text-white">{cert.shortName}</span>
             </nav>
 
             <div className="flex items-center gap-3 mb-4">
@@ -64,55 +64,55 @@ export default async function CertificationPage({ params }: Props) {
               >
                 {cert.industry}
               </Link>
-              <div className="flex items-center gap-1 text-sm text-gray-500">
+              <div className="flex items-center gap-1 text-sm text-gray-500 dark:text-gray-400">
                 <Clock className="h-4 w-4" />
                 <span>Renewal: {cert.renewalFrequency}</span>
               </div>
             </div>
 
-            <h1 className="text-4xl font-bold text-gray-900 mb-4">{cert.name}</h1>
-            <p className="text-lg text-gray-600 mb-8">{cert.description}</p>
+            <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">{cert.name}</h1>
+            <p className="text-lg text-gray-600 dark:text-gray-300 mb-8">{cert.description}</p>
 
             <div className="grid md:grid-cols-2 gap-6 mb-12">
-              <div className="bg-gray-50 rounded-lg p-6 border border-gray-200">
+              <div className="bg-gray-50 dark:bg-slate-800/50 rounded-lg p-6 border border-gray-200 dark:border-white/10">
                 <div className="flex items-center gap-2 mb-4">
                   <Users className="h-5 w-5 text-blue-600" />
-                  <h2 className="text-lg font-semibold text-gray-900">Who Needs This</h2>
+                  <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Who Needs This</h2>
                 </div>
-                <p className="text-gray-600">{cert.whoNeeds}</p>
+                <p className="text-gray-600 dark:text-gray-300">{cert.whoNeeds}</p>
               </div>
               <div className="bg-red-50 rounded-lg p-6 border border-red-200">
                 <div className="flex items-center gap-2 mb-4">
                   <AlertTriangle className="h-5 w-5 text-red-600" />
-                  <h2 className="text-lg font-semibold text-gray-900">Penalties for Non-Compliance</h2>
+                  <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Penalties for Non-Compliance</h2>
                 </div>
-                <p className="text-gray-700">{cert.penalties}</p>
+                <p className="text-gray-700 dark:text-gray-200">{cert.penalties}</p>
               </div>
             </div>
 
             <div className="mb-12">
-              <h2 className="text-2xl font-bold text-gray-900 mb-6">Key Requirements</h2>
+              <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Key Requirements</h2>
               <div className="space-y-3">
                 {cert.requirements.map((req, i) => (
-                  <div key={i} className="flex items-start gap-3 bg-gray-50 p-4 rounded-lg">
+                  <div key={i} className="flex items-start gap-3 bg-gray-50 dark:bg-slate-800/50 p-4 rounded-lg">
                     <div className="w-7 h-7 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0 mt-0.5">
                       {i + 1}
                     </div>
-                    <p className="text-gray-700">{req}</p>
+                    <p className="text-gray-700 dark:text-gray-200">{req}</p>
                   </div>
                 ))}
               </div>
             </div>
 
             <div className="mb-12 bg-blue-50 rounded-lg p-8 border border-blue-200">
-              <h2 className="text-2xl font-bold text-gray-900 mb-6">
+              <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">
                 How CertTracker Automates {cert.shortName} Tracking
               </h2>
               <div className="space-y-4">
                 {cert.howCertTrackerHelps.map((help, i) => (
                   <div key={i} className="flex items-start gap-3">
                     <CheckCircle className="h-5 w-5 text-green-600 flex-shrink-0 mt-0.5" />
-                    <p className="text-gray-700">{help}</p>
+                    <p className="text-gray-700 dark:text-gray-200">{help}</p>
                   </div>
                 ))}
               </div>
@@ -120,17 +120,17 @@ export default async function CertificationPage({ params }: Props) {
 
             {relatedCerts.length > 0 && (
               <div className="mb-12">
-                <h2 className="text-2xl font-bold text-gray-900 mb-6">Related Certifications</h2>
+                <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Related Certifications</h2>
                 <div className="grid md:grid-cols-3 gap-4">
                   {relatedCerts.map((related) => related && (
                     <Link
                       key={related.slug}
                       href={`/certification-types/${related.slug}`}
-                      className="block p-4 bg-gray-50 rounded-lg border border-gray-200 hover:border-blue-300 transition-colors"
+                      className="block p-4 bg-gray-50 dark:bg-slate-800/50 rounded-lg border border-gray-200 dark:border-white/10 hover:border-blue-300 transition-colors"
                     >
                       <div className="text-xs text-blue-600 font-semibold mb-1">{related.industry}</div>
-                      <div className="font-semibold text-gray-900 mb-1">{related.shortName}</div>
-                      <div className="text-sm text-gray-500">Renewal: {related.renewalFrequency}</div>
+                      <div className="font-semibold text-gray-900 dark:text-white mb-1">{related.shortName}</div>
+                      <div className="text-sm text-gray-500 dark:text-gray-400">Renewal: {related.renewalFrequency}</div>
                     </Link>
                   ))}
                 </div>

@@ -16,14 +16,14 @@ const tools = [
     description: 'Estimate your annual financial risk from non-compliance based on your industry, team size, and current tracking method.',
     href: '/tools/compliance-calculator',
     icon: Calculator,
-    color: 'bg-blue-50 text-blue-600',
+    color: 'bg-blue-50 dark:bg-blue-500/10 text-blue-600',
   },
   {
     name: 'Certification Expiry Checker',
     description: 'Enter a certification type and issue date to find out when it expires and when to start the renewal process.',
     href: '/tools/expiry-checker',
     icon: CalendarClock,
-    color: 'bg-emerald-50 text-emerald-600',
+    color: 'bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600',
   },
 ]
 
@@ -31,11 +31,11 @@ export default function ToolsPage() {
   return (
     <>
       <Navbar />
-      <main className="py-16 bg-white">
+      <main className="py-16 bg-white dark:bg-slate-900">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h1 className="text-4xl font-bold text-gray-900">Free Compliance Tools</h1>
-            <p className="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">
+            <h1 className="text-4xl font-bold text-gray-900 dark:text-white">Free Compliance Tools</h1>
+            <p className="mt-4 text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
               Understand your compliance risk and certification timelines with our free tools.
               No signup required.
             </p>
@@ -45,15 +45,15 @@ export default function ToolsPage() {
               <Link
                 key={tool.href}
                 href={tool.href}
-                className="group bg-white border border-gray-200 rounded-xl p-6 hover:shadow-lg hover:border-blue-200 transition-all"
+                className="group bg-white dark:bg-slate-900 border border-gray-200 dark:border-white/10 rounded-xl p-6 hover:shadow-lg hover:border-blue-200 dark:hover:border-blue-500/50 transition-all"
               >
                 <div className={`inline-flex p-3 rounded-lg ${tool.color} mb-4`}>
                   <tool.icon className="h-6 w-6" />
                 </div>
-                <h2 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors">
+                <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-blue-600 transition-colors">
                   {tool.name}
                 </h2>
-                <p className="text-gray-600 text-sm mb-4">{tool.description}</p>
+                <p className="text-gray-600 dark:text-gray-300 text-sm mb-4">{tool.description}</p>
                 <span className="inline-flex items-center text-sm font-medium text-blue-600">
                   Try it free <ArrowRight className="ml-1 h-4 w-4" />
                 </span>

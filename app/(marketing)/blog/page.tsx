@@ -20,7 +20,7 @@ const categoryColors: Record<string, string> = {
   Construction: 'bg-orange-100 text-orange-800',
   Healthcare: 'bg-green-100 text-green-800',
   'Food Service': 'bg-purple-100 text-purple-800',
-  General: 'bg-gray-100 text-gray-800',
+  General: 'bg-gray-100 text-gray-800 dark:bg-slate-800 dark:text-gray-200',
   International: 'bg-cyan-100 text-cyan-800',
 }
 
@@ -28,11 +28,11 @@ export default function BlogPage() {
   return (
     <>
       <Navbar />
-      <main className="py-16 bg-white">
+      <main className="py-16 bg-white dark:bg-slate-900">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h1 className="text-4xl font-bold text-gray-900">Compliance Blog</h1>
-            <p className="mt-4 text-lg text-gray-600">
+            <h1 className="text-4xl font-bold text-gray-900 dark:text-white">Compliance Blog</h1>
+            <p className="mt-4 text-lg text-gray-600 dark:text-gray-300">
               Expert guides to help you stay compliant and avoid costly fines.
             </p>
           </div>
@@ -46,14 +46,14 @@ export default function BlogPage() {
                       <Badge className={categoryColors[post.category] || categoryColors.General}>
                         {post.category}
                       </Badge>
-                      <span className="flex items-center gap-1 text-sm text-gray-500">
+                      <span className="flex items-center gap-1 text-sm text-gray-500 dark:text-gray-400">
                         <Clock className="h-3.5 w-3.5" />
                         {post.readTime}
                       </span>
-                      <span className="text-sm text-gray-400">{post.date}</span>
+                      <span className="text-sm text-gray-400 dark:text-gray-500">{post.date}</span>
                     </div>
-                    <h2 className="text-xl font-bold text-gray-900 mb-2">{post.title}</h2>
-                    <p className="text-gray-600 mb-4">{post.description}</p>
+                    <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-2">{post.title}</h2>
+                    <p className="text-gray-600 dark:text-gray-300 mb-4">{post.description}</p>
                     <span className="inline-flex items-center text-sm font-medium text-blue-600">
                       Read article <ArrowRight className="h-4 w-4 ml-1" />
                     </span>

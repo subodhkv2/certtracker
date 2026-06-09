@@ -84,23 +84,23 @@ export default function WhyCertTrackerPage() {
     <>
       <Navbar />
 
-      <section className="py-20 bg-gradient-to-br from-blue-50 via-white to-indigo-50 relative overflow-hidden">
+      <section className="py-20 bg-gradient-to-br from-blue-50 via-white to-indigo-50 dark:from-blue-950/30 dark:via-slate-900 dark:to-indigo-950/30 relative overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute -top-40 -right-40 w-96 h-96 bg-blue-100/40 rounded-full blur-3xl" />
-          <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-indigo-100/30 rounded-full blur-3xl" />
+          <div className="absolute -top-40 -right-40 w-96 h-96 bg-blue-100/40 dark:bg-blue-500/10 rounded-full blur-3xl" />
+          <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-indigo-100/30 dark:bg-indigo-500/10 rounded-full blur-3xl" />
         </div>
         <div className="relative max-w-4xl mx-auto px-4 text-center">
-          <div className="inline-flex items-center gap-2 bg-blue-100 text-blue-700 px-4 py-1.5 rounded-full text-sm font-medium mb-6">
+          <div className="inline-flex items-center gap-2 bg-blue-100 dark:bg-blue-500/10 text-blue-700 dark:text-blue-300 px-4 py-1.5 rounded-full text-sm font-medium mb-6">
             <Globe className="h-4 w-4" />
             getcerttracker.com
           </div>
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-6 leading-tight">
+          <h1 className="text-4xl sm:text-5xl font-extrabold text-gray-900 dark:text-white mb-6 leading-tight">
             The Simplest Way to Track Certifications.{' '}
             <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
               Anywhere in the World.
             </span>
           </h1>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto mb-8">
+          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-8">
             CertTracker is purpose-built certification tracking software for regulated
             businesses. Not an HR add-on. Not an enterprise platform. Just simple,
             reliable cert tracking that works in any country, any industry.
@@ -121,13 +121,13 @@ export default function WhyCertTrackerPage() {
         </div>
       </section>
 
-      <section className="py-16 bg-white">
+      <section className="py-16 bg-white dark:bg-slate-900">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900">
+            <h2 className="text-3xl font-bold text-gray-900 dark:text-white">
               What Makes CertTracker Different
             </h2>
-            <p className="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">
+            <p className="mt-4 text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
               We built CertTracker because existing solutions were either too complex,
               too expensive, or not designed for certification tracking.
             </p>
@@ -136,41 +136,41 @@ export default function WhyCertTrackerPage() {
             {differentiators.map((d) => (
               <div
                 key={d.title}
-                className="bg-gray-50 rounded-xl p-6 border border-gray-100 hover:shadow-md hover:border-blue-200 transition-all"
+                className="bg-gray-50 dark:bg-slate-800/50 rounded-xl p-6 border border-gray-100 dark:border-white/10 hover:shadow-md hover:border-blue-200 dark:hover:border-blue-500/30 transition-all"
               >
-                <div className="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-blue-100 text-blue-600 mb-4">
+                <div className="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-blue-100 dark:bg-blue-500/10 text-blue-600 mb-4">
                   <d.icon className="h-6 w-6" />
                 </div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">{d.title}</h3>
-                <p className="text-gray-600 text-sm">{d.description}</p>
+                <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">{d.title}</h3>
+                <p className="text-gray-600 dark:text-gray-300 text-sm">{d.description}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="py-16 bg-gray-50">
+      <section className="py-16 bg-gray-50 dark:bg-slate-800/50">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900">
+            <h2 className="text-3xl font-bold text-gray-900 dark:text-white">
               CertTracker vs the Alternatives
             </h2>
-            <p className="mt-4 text-lg text-gray-600">
+            <p className="mt-4 text-lg text-gray-600 dark:text-gray-300">
               See exactly why teams switch to getcerttracker.com
             </p>
           </div>
           <div className="grid lg:grid-cols-3 gap-8">
             {vsOthers.map((vs) => (
-              <div key={vs.category} className="bg-white rounded-xl border border-gray-200 overflow-hidden">
-                <div className="p-6 border-b border-gray-100">
-                  <h3 className="text-lg font-bold text-gray-900">vs {vs.category}</h3>
+              <div key={vs.category} className="bg-white dark:bg-slate-900 rounded-xl border border-gray-200 dark:border-white/10 overflow-hidden">
+                <div className="p-6 border-b border-gray-100 dark:border-white/10">
+                  <h3 className="text-lg font-bold text-gray-900 dark:text-white">vs {vs.category}</h3>
                 </div>
                 <div className="p-6">
                   <div className="mb-6">
                     <p className="text-xs font-semibold uppercase tracking-wider text-red-500 mb-3">Their problems</p>
                     <ul className="space-y-2">
                       {vs.problems.map((p) => (
-                        <li key={p} className="flex items-start gap-2 text-sm text-gray-600">
+                        <li key={p} className="flex items-start gap-2 text-sm text-gray-600 dark:text-gray-300">
                           <span className="text-red-400 mt-0.5">&#x2717;</span>
                           {p}
                         </li>
@@ -181,7 +181,7 @@ export default function WhyCertTrackerPage() {
                     <p className="text-xs font-semibold uppercase tracking-wider text-green-600 mb-3">CertTracker</p>
                     <ul className="space-y-2">
                       {vs.certtracker.map((c) => (
-                        <li key={c} className="flex items-start gap-2 text-sm text-gray-700">
+                        <li key={c} className="flex items-start gap-2 text-sm text-gray-700 dark:text-gray-200">
                           <CheckCircle className="h-4 w-4 text-green-500 flex-shrink-0 mt-0.5" />
                           {c}
                         </li>
@@ -195,10 +195,10 @@ export default function WhyCertTrackerPage() {
         </div>
       </section>
 
-      <section className="py-16 bg-white">
+      <section className="py-16 bg-white dark:bg-slate-900">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900">
+            <h2 className="text-3xl font-bold text-gray-900 dark:text-white">
               Who Uses CertTracker?
             </h2>
           </div>
@@ -209,11 +209,11 @@ export default function WhyCertTrackerPage() {
               { icon: Users, title: 'High-Turnover Industries', desc: 'Restaurants, staffing agencies, and seasonal businesses where employees come and go — the self-upload portal keeps certs current.' },
               { icon: Smartphone, title: 'Mobile & Field Teams', desc: 'Truck drivers, construction crews, and field technicians whose certifications need tracking but who rarely visit an office.' },
             ].map((item) => (
-              <div key={item.title} className="flex gap-4 p-5 bg-gray-50 rounded-lg border border-gray-100">
+              <div key={item.title} className="flex gap-4 p-5 bg-gray-50 dark:bg-slate-800/50 rounded-lg border border-gray-100 dark:border-white/10">
                 <item.icon className="h-8 w-8 text-blue-600 flex-shrink-0" />
                 <div>
-                  <h3 className="font-semibold text-gray-900 mb-1">{item.title}</h3>
-                  <p className="text-sm text-gray-600">{item.desc}</p>
+                  <h3 className="font-semibold text-gray-900 dark:text-white mb-1">{item.title}</h3>
+                  <p className="text-sm text-gray-600 dark:text-gray-300">{item.desc}</p>
                 </div>
               </div>
             ))}

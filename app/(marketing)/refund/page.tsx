@@ -16,12 +16,12 @@ export default function RefundPage() {
     <>
       <Navbar />
       <main className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <h1 className="text-3xl font-bold text-gray-900 mb-2">Refund Policy</h1>
-        <p className="text-sm text-gray-500 mb-8">Last updated: May 31, 2026</p>
+        <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">Refund Policy</h1>
+        <p className="text-sm text-gray-500 dark:text-gray-400 mb-8">Last updated: May 31, 2026</p>
 
-        <div className="prose prose-gray max-w-none space-y-6 text-gray-700 text-sm leading-relaxed">
+        <div className="prose prose-gray dark:prose-invert max-w-none space-y-6 text-gray-700 dark:text-gray-200 text-sm leading-relaxed">
           <section>
-            <h2 className="text-lg font-semibold text-gray-900 mt-8 mb-3">30-Day Money-Back Guarantee</h2>
+            <h2 className="text-lg font-semibold text-gray-900 dark:text-white mt-8 mb-3">30-Day Money-Back Guarantee</h2>
             <p>
               We offer a <strong>30-day money-back guarantee</strong> on all paid plans. If you are not satisfied
               with CertTracker for any reason within the first 30 days of your paid subscription, contact us
@@ -30,10 +30,10 @@ export default function RefundPage() {
           </section>
 
           <section>
-            <h2 className="text-lg font-semibold text-gray-900 mt-8 mb-3">How to Request a Refund</h2>
+            <h2 className="text-lg font-semibold text-gray-900 dark:text-white mt-8 mb-3">How to Request a Refund</h2>
             <p>To request a refund, simply email us at:</p>
             <p className="mt-2">
-              <a href="mailto:support@getcerttracker.com" className="text-blue-600 underline">
+              <a href="mailto:support@getcerttracker.com" className="text-blue-600 dark:text-blue-400 underline">
                 support@getcerttracker.com
               </a>
             </p>
@@ -45,7 +45,7 @@ export default function RefundPage() {
           </section>
 
           <section>
-            <h2 className="text-lg font-semibold text-gray-900 mt-8 mb-3">Eligibility</h2>
+            <h2 className="text-lg font-semibold text-gray-900 dark:text-white mt-8 mb-3">Eligibility</h2>
             <ul className="list-disc pl-5 space-y-2">
               <li>Refund requests must be made within 30 days of your first paid subscription payment.</li>
               <li>The 30-day guarantee applies to new subscriptions only. Renewals and subsequent billing cycles are not eligible for a refund under this policy.</li>
@@ -54,7 +54,7 @@ export default function RefundPage() {
           </section>
 
           <section>
-            <h2 className="text-lg font-semibold text-gray-900 mt-8 mb-3">Free Trial</h2>
+            <h2 className="text-lg font-semibold text-gray-900 dark:text-white mt-8 mb-3">Free Trial</h2>
             <p>
               CertTracker offers a <strong>14-day free trial</strong> on all plans. No credit card is required
               to start your trial. You will not be charged unless you voluntarily upgrade to a paid plan.
@@ -63,10 +63,10 @@ export default function RefundPage() {
           </section>
 
           <section>
-            <h2 className="text-lg font-semibold text-gray-900 mt-8 mb-3">Cancellation</h2>
+            <h2 className="text-lg font-semibold text-gray-900 dark:text-white mt-8 mb-3">Cancellation</h2>
             <p>
               You can cancel your subscription at any time from your{' '}
-              <Link href="/settings#billing" className="text-blue-600 underline">account settings</Link>.
+              <Link href="/settings#billing" className="text-blue-600 dark:text-blue-400 underline">account settings</Link>.
               Upon cancellation:
             </p>
             <ul className="list-disc pl-5 space-y-2 mt-2">
@@ -77,7 +77,7 @@ export default function RefundPage() {
           </section>
 
           <section>
-            <h2 className="text-lg font-semibold text-gray-900 mt-8 mb-3">Annual Plans</h2>
+            <h2 className="text-lg font-semibold text-gray-900 dark:text-white mt-8 mb-3">Annual Plans</h2>
             <p>
               For annual subscriptions, the 30-day money-back guarantee applies from the date of purchase.
               If you request a refund within the first 30 days, you will receive a full refund of the annual
@@ -86,19 +86,19 @@ export default function RefundPage() {
           </section>
 
           <section>
-            <h2 className="text-lg font-semibold text-gray-900 mt-8 mb-3">Exceptions</h2>
+            <h2 className="text-lg font-semibold text-gray-900 dark:text-white mt-8 mb-3">Exceptions</h2>
             <p>
               Refunds may be denied in cases of abuse, including but not limited to creating multiple accounts
               to repeatedly claim the money-back guarantee, or using the service in violation of our{' '}
-              <Link href="/terms" className="text-blue-600 underline">Terms of Service</Link>.
+              <Link href="/terms" className="text-blue-600 dark:text-blue-400 underline">Terms of Service</Link>.
             </p>
           </section>
 
           <section>
-            <h2 className="text-lg font-semibold text-gray-900 mt-8 mb-3">Contact Us</h2>
+            <h2 className="text-lg font-semibold text-gray-900 dark:text-white mt-8 mb-3">Contact Us</h2>
             <p>
               If you have any questions about our refund policy, please contact us at{' '}
-              <a href="mailto:support@getcerttracker.com" className="text-blue-600 underline">
+              <a href="mailto:support@getcerttracker.com" className="text-blue-600 dark:text-blue-400 underline">
                 support@getcerttracker.com
               </a>.
             </p>

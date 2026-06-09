@@ -37,13 +37,13 @@ export default function CertificationsPage() {
     <>
       <Navbar />
       <main>
-        <section className="py-16 bg-white">
+        <section className="py-16 bg-white dark:bg-slate-900">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
-              <h1 className="text-4xl font-bold text-gray-900 mb-4">
+              <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">
                 Certification Types We Track
               </h1>
-              <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+              <p className="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
                 CertTracker comes with pre-built templates for 50+ certification types across regulated industries.
                 Set up tracking in minutes — no manual configuration needed.
               </p>
@@ -54,7 +54,7 @@ export default function CertificationsPage() {
               return (
                 <div key={industry} className="mb-12">
                   <div className="flex items-center gap-3 mb-6">
-                    <h2 className="text-2xl font-bold text-gray-900">{industry}</h2>
+                    <h2 className="text-2xl font-bold text-gray-900 dark:text-white">{industry}</h2>
                     <Link
                       href={industryCerts[0].industryPath}
                       className="text-sm text-blue-600 hover:underline"
@@ -72,11 +72,11 @@ export default function CertificationsPage() {
                         <div className={`text-xs font-semibold uppercase tracking-wider ${colors.text} mb-2`}>
                           {cert.industry}
                         </div>
-                        <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                        <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
                           {cert.name}
                         </h3>
-                        <p className="text-sm text-gray-600 mb-3">{cert.description}</p>
-                        <div className="flex items-center justify-between text-xs text-gray-500">
+                        <p className="text-sm text-gray-600 dark:text-gray-300 mb-3">{cert.description}</p>
+                        <div className="flex items-center justify-between text-xs text-gray-500 dark:text-gray-400">
                           <span>Renewal: {cert.renewalFrequency}</span>
                           <span className={`font-medium ${colors.text}`}>Learn more →</span>
                         </div>

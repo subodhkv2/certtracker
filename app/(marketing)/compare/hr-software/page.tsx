@@ -87,13 +87,13 @@ export default function HRSoftwarePage() {
     <>
       <Navbar />
 
-      <section className="bg-white py-16 md:py-24">
+      <section className="bg-white dark:bg-slate-900 py-16 md:py-24">
         <div className="max-w-4xl mx-auto px-4">
           <p className="text-blue-600 font-medium mb-3">Comparison</p>
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6">
             CertTracker vs HR Software for Certification Tracking
           </h1>
-          <p className="text-lg text-gray-600 max-w-3xl">
+          <p className="text-lg text-gray-600 dark:text-gray-300 max-w-3xl">
             BambooHR, Gusto, and ADP are great HR platforms — but tracking employee
             certifications in custom fields isn't the same as purpose-built compliance
             management. Here's why regulated businesses use CertTracker alongside their HR software.
@@ -101,15 +101,15 @@ export default function HRSoftwarePage() {
         </div>
       </section>
 
-      <section className="bg-gray-50 py-16">
+      <section className="bg-gray-50 dark:bg-slate-800/50 py-16">
         <div className="max-w-4xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center">
+          <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-8 text-center">
             Feature Comparison
           </h2>
           <div className="overflow-x-auto">
-            <table className="w-full border-collapse bg-white rounded-lg shadow-sm overflow-hidden">
+            <table className="w-full border-collapse bg-white dark:bg-slate-900 rounded-lg shadow-sm overflow-hidden">
               <thead>
-                <tr className="bg-gray-900 text-white">
+                <tr className="bg-gray-900 dark:bg-slate-800 text-white">
                   <th className="text-left py-4 px-6 font-semibold">Feature</th>
                   <th className="text-left py-4 px-6 font-semibold">HR Software</th>
                   <th className="text-left py-4 px-6 font-semibold">CertTracker</th>
@@ -117,18 +117,18 @@ export default function HRSoftwarePage() {
               </thead>
               <tbody>
                 {comparisonRows.map((row, i) => (
-                  <tr key={row.feature} className={i % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
-                    <td className="py-4 px-6 font-medium text-gray-900">{row.feature}</td>
+                  <tr key={row.feature} className={i % 2 === 0 ? 'bg-white dark:bg-slate-900' : 'bg-gray-50 dark:bg-slate-800/50'}>
+                    <td className="py-4 px-6 font-medium text-gray-900 dark:text-white">{row.feature}</td>
                     <td className="py-4 px-6">
                       <div className="flex items-start gap-2">
                         <XCircle className="h-5 w-5 text-red-500 flex-shrink-0 mt-0.5" />
-                        <span className="text-gray-600">{row.competitor}</span>
+                        <span className="text-gray-600 dark:text-gray-300">{row.competitor}</span>
                       </div>
                     </td>
                     <td className="py-4 px-6">
                       <div className="flex items-start gap-2">
                         <CheckCircle className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
-                        <span className="text-gray-900">{row.certtracker}</span>
+                        <span className="text-gray-900 dark:text-white">{row.certtracker}</span>
                       </div>
                     </td>
                   </tr>
@@ -139,16 +139,16 @@ export default function HRSoftwarePage() {
         </div>
       </section>
 
-      <section className="bg-white py-16">
+      <section className="bg-white dark:bg-slate-900 py-16">
         <div className="max-w-4xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center">
+          <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-8 text-center">
             Why HR Software Falls Short for Compliance
           </h2>
           <div className="grid md:grid-cols-2 gap-6">
             {painPoints.map((point) => (
-              <div key={point.title} className="bg-gray-50 rounded-lg p-6 border border-gray-100">
-                <h3 className="font-semibold text-gray-900 mb-2">{point.title}</h3>
-                <p className="text-sm text-gray-600">{point.description}</p>
+              <div key={point.title} className="bg-gray-50 dark:bg-slate-800/50 rounded-lg p-6 border border-gray-100 dark:border-white/10">
+                <h3 className="font-semibold text-gray-900 dark:text-white mb-2">{point.title}</h3>
+                <p className="text-sm text-gray-600 dark:text-gray-300">{point.description}</p>
               </div>
             ))}
           </div>

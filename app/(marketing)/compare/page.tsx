@@ -50,12 +50,12 @@ export default function ComparePage() {
     <>
       <Navbar />
 
-      <section className="bg-white py-16 md:py-24">
+      <section className="bg-white dark:bg-slate-900 py-16 md:py-24">
         <div className="max-w-4xl mx-auto px-4">
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 text-center mb-4">
+          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white text-center mb-4">
             CertTracker vs the Alternatives
           </h1>
-          <p className="text-lg text-gray-600 text-center max-w-2xl mx-auto mb-16">
+          <p className="text-lg text-gray-600 dark:text-gray-300 text-center max-w-2xl mx-auto mb-16">
             Still tracking certifications with spreadsheets, sticky notes, or
             filing cabinets? See exactly how CertTracker compares to the methods
             you&apos;re using today.
@@ -66,12 +66,12 @@ export default function ComparePage() {
               <Link
                 key={comparison.slug}
                 href={`/compare/${comparison.slug}`}
-                className="block border border-gray-200 rounded-lg p-8 hover:border-blue-300 hover:shadow-md transition-all group"
+                className="block border border-gray-200 dark:border-white/10 rounded-lg p-8 hover:border-blue-300 dark:hover:border-blue-500/50 hover:shadow-md transition-all group"
               >
-                <h2 className="text-2xl font-semibold text-gray-900 mb-3 group-hover:text-blue-600 transition-colors">
+                <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-3 group-hover:text-blue-600 transition-colors">
                   {comparison.title}
                 </h2>
-                <p className="text-gray-600 mb-4">{comparison.description}</p>
+                <p className="text-gray-600 dark:text-gray-300 mb-4">{comparison.description}</p>
                 <span className="inline-flex items-center text-blue-600 font-medium">
                   Read comparison
                   <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
