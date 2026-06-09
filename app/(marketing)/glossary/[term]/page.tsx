@@ -57,14 +57,14 @@ export default async function GlossaryTermPage({ params }: Props) {
             </nav>
 
             <div className="mb-3">
-              <span className="text-xs font-semibold uppercase tracking-wider text-blue-600 bg-blue-50 px-3 py-1 rounded-full">
+              <span className="text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50 px-3 py-1 rounded-full">
                 {term.industry}
               </span>
             </div>
 
             <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-6">{term.title}</h1>
 
-            <div className="bg-blue-50 border border-blue-200 rounded-lg p-6 mb-8">
+            <div className="bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800 rounded-lg p-6 mb-8">
               <p className="text-lg text-gray-800 dark:text-gray-100 font-medium">{term.definition}</p>
             </div>
 
@@ -82,7 +82,7 @@ export default async function GlossaryTermPage({ params }: Props) {
                     <Link
                       key={link.href}
                       href={link.href}
-                      className="text-sm text-blue-600 bg-blue-50 px-4 py-2 rounded-lg hover:bg-blue-100 transition-colors"
+                      className="text-sm text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50 px-4 py-2 rounded-lg hover:bg-blue-100 dark:hover:bg-blue-900/50 transition-colors"
                     >
                       {link.label} →
                     </Link>

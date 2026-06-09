@@ -61,7 +61,7 @@ export default async function BlogPostPage({ params }: Props) {
           </nav>
 
           <div className="flex items-center gap-3 mb-4">
-            <Badge className="bg-blue-100 text-blue-800">{post.category}</Badge>
+            <Badge className="bg-blue-100 dark:bg-blue-900/50 text-blue-800 dark:text-blue-200">{post.category}</Badge>
             <span className="flex items-center gap-1 text-sm text-gray-500 dark:text-gray-400">
               <Clock className="h-3.5 w-3.5" />
               {post.readTime}
@@ -109,7 +109,7 @@ export default async function BlogPostPage({ params }: Props) {
             </div>
           )}
 
-          <div className="mt-12 p-8 bg-blue-50 rounded-xl text-center">
+          <div className="mt-12 p-8 bg-blue-50 dark:bg-blue-950/50 rounded-xl text-center border border-transparent dark:border-blue-900/30">
             <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-3">
               Stop Tracking Certifications in Spreadsheets
             </h3>
@@ -128,7 +128,7 @@ export default async function BlogPostPage({ params }: Props) {
               <div className="grid sm:grid-cols-2 gap-6">
                 {relatedPosts.map(related => (
                   <Link key={related.slug} href={`/blog/${related.slug}`} className="group block p-5 border dark:border-white/10 rounded-xl hover:shadow-md transition-shadow">
-                    <Badge className="bg-blue-100 text-blue-800 mb-2">{related.category}</Badge>
+                    <Badge className="bg-blue-100 dark:bg-blue-900/50 text-blue-800 dark:text-blue-200 mb-2">{related.category}</Badge>
                     <h4 className="font-semibold text-gray-900 dark:text-white group-hover:text-blue-600 mb-2">{related.title}</h4>
                     <p className="text-sm text-gray-600 dark:text-gray-300 line-clamp-2">{related.description}</p>
                   </Link>

@@ -18,10 +18,10 @@ export const metadata: Metadata = {
 }
 
 const industryColors: Record<string, string> = {
-  Trucking: 'text-blue-600 bg-blue-50',
-  Construction: 'text-orange-600 bg-orange-50',
-  Healthcare: 'text-green-600 bg-green-50',
-  'Food Service': 'text-purple-600 bg-purple-50',
+  Trucking: 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50',
+  Construction: 'text-orange-600 dark:text-orange-400 bg-orange-50 dark:bg-orange-950/50',
+  Healthcare: 'text-green-600 dark:text-green-400 bg-green-50 dark:bg-green-950/50',
+  'Food Service': 'text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/50',
   General: 'text-gray-600 bg-gray-100 dark:text-gray-300 dark:bg-slate-800',
 }
 

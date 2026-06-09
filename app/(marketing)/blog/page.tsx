@@ -16,12 +16,12 @@ export const metadata: Metadata = {
 }
 
 const categoryColors: Record<string, string> = {
-  Trucking: 'bg-blue-100 text-blue-800',
-  Construction: 'bg-orange-100 text-orange-800',
-  Healthcare: 'bg-green-100 text-green-800',
-  'Food Service': 'bg-purple-100 text-purple-800',
+  Trucking: 'bg-blue-100 dark:bg-blue-900/50 text-blue-800 dark:text-blue-200',
+  Construction: 'bg-orange-100 dark:bg-orange-900/50 text-orange-800 dark:text-orange-200',
+  Healthcare: 'bg-green-100 dark:bg-green-900/50 text-green-800 dark:text-green-200',
+  'Food Service': 'bg-purple-100 dark:bg-purple-900/50 text-purple-800 dark:text-purple-200',
   General: 'bg-gray-100 text-gray-800 dark:bg-slate-800 dark:text-gray-200',
-  International: 'bg-cyan-100 text-cyan-800',
+  International: 'bg-cyan-100 dark:bg-cyan-900/50 text-cyan-800 dark:text-cyan-200',
 }
 
 export default function BlogPage() {

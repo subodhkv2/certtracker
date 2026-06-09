@@ -299,7 +299,7 @@ export function CsvImport({ companyId, currentCount, onClose }: CsvImportProps) 
           <div className="flex items-center gap-3 text-sm">
             <Badge className="bg-green-100 dark:bg-green-500/10 text-green-800 dark:text-green-400 hover:bg-green-100">{validCount} valid</Badge>
             {invalidCount > 0 && (
-              <Badge className="bg-red-100 text-red-800 hover:bg-red-100">{invalidCount} invalid</Badge>
+              <Badge className="bg-red-100 dark:bg-red-900/50 text-red-800 dark:text-red-200 hover:bg-red-100">{invalidCount} invalid</Badge>
             )}
           </div>
 

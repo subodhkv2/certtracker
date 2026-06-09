@@ -19,10 +19,10 @@ export const metadata: Metadata = {
 }
 
 const industryColors: Record<string, { bg: string; text: string; border: string }> = {
-  Trucking: { bg: 'bg-blue-50', text: 'text-blue-700', border: 'border-blue-200' },
-  Construction: { bg: 'bg-orange-50', text: 'text-orange-700', border: 'border-orange-200' },
-  Healthcare: { bg: 'bg-green-50', text: 'text-green-700', border: 'border-green-200' },
-  'Food Service': { bg: 'bg-purple-50', text: 'text-purple-700', border: 'border-purple-200' },
+  Trucking: { bg: 'bg-blue-50 dark:bg-blue-950/50', text: 'text-blue-700 dark:text-blue-300', border: 'border-blue-200 dark:border-blue-800' },
+  Construction: { bg: 'bg-orange-50 dark:bg-orange-950/50', text: 'text-orange-700 dark:text-orange-300', border: 'border-orange-200 dark:border-orange-800' },
+  Healthcare: { bg: 'bg-green-50 dark:bg-green-950/50', text: 'text-green-700 dark:text-green-300', border: 'border-green-200 dark:border-green-800' },
+  'Food Service': { bg: 'bg-purple-50 dark:bg-purple-950/50', text: 'text-purple-700 dark:text-purple-300', border: 'border-purple-200 dark:border-purple-800' },
 }
 
 export default function CertificationsPage() {
