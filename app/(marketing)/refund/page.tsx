@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
-import { Shield } from 'lucide-react'
+import { Navbar } from '@/components/marketing/navbar'
 import { Footer } from '@/components/marketing/footer'
 
 export const metadata: Metadata = {
@@ -14,16 +14,8 @@ export const metadata: Metadata = {
 export default function RefundPage() {
   return (
     <>
-      <nav className="bg-white border-b border-gray-100 sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
-          <Link href="/" className="flex items-center gap-2">
-            <Shield className="h-7 w-7 text-blue-600" />
-            <span className="text-xl font-bold text-gray-900">CertTracker</span>
-          </Link>
-        </div>
-      </nav>
-
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <Navbar />
+      <main className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <h1 className="text-3xl font-bold text-gray-900 mb-2">Refund Policy</h1>
         <p className="text-sm text-gray-500 mb-8">Last updated: May 31, 2026</p>
 
@@ -112,7 +104,7 @@ export default function RefundPage() {
             </p>
           </section>
         </div>
-      </div>
+      </main>
 
       <Footer />
     </>
