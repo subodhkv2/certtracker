@@ -150,7 +150,12 @@ export default function LandingPage() {
             applicationCategory: 'BusinessApplication',
             operatingSystem: 'Web',
             image: 'https://getcerttracker.com/email-logo.png',
+            screenshot: 'https://getcerttracker.com/email-logo.png',
             description: 'Employee certification tracking software with automatic expiry reminders and audit-ready compliance reports for regulated businesses.',
+            brand: {
+              '@type': 'Brand',
+              name: 'CertTracker',
+            },
             provider: {
               '@type': 'Organization',
               name: 'CertTracker',

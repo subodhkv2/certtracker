@@ -38,6 +38,11 @@ export default function PricingPage() {
             applicationCategory: 'BusinessApplication',
             operatingSystem: 'Web',
             image: 'https://getcerttracker.com/email-logo.png',
+            screenshot: 'https://getcerttracker.com/email-logo.png',
+            brand: {
+              '@type': 'Brand',
+              name: 'CertTracker',
+            },
             provider: {
               '@type': 'Organization',
               name: 'CertTracker',
