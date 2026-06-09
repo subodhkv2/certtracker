@@ -153,6 +153,22 @@ export default function UploadPage() {
             <p className="text-gray-500">
               Your certification has been submitted successfully. Your employer will be able to see it in their dashboard.
             </p>
+            <Button
+              variant="outline"
+              onClick={() => {
+                setSubmitted(false)
+                setCertTypeId('custom')
+                setCustomName('')
+                setIssueDate('')
+                setExpiryDate('')
+                setNotes('')
+                setFile(null)
+                setSubmitError('')
+              }}
+              className="w-full"
+            >
+              <Upload className="h-4 w-4 mr-2" /> Upload Another Certification
+            </Button>
           </CardContent>
         </Card>
       </div>
