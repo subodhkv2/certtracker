@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { Shield, Mail } from 'lucide-react'
+import { Shield, Mail, User, ExternalLink } from 'lucide-react'
 import { ScrollReveal, StaggerContainer, StaggerItem } from '@/components/ui/motion'
 
 function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
@@ -17,20 +17,6 @@ function FooterLink({ href, children }: { href: string; children: React.ReactNod
   )
 }
 
-function FooterMailLink({ href, children }: { href: string; children: React.ReactNode }) {
-  return (
-    <li>
-      <a
-        href={href}
-        className="group flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-all duration-300"
-      >
-        <Mail className="h-4 w-4 text-gray-500 group-hover:text-blue-400 transition-colors duration-300" />
-        {children}
-      </a>
-    </li>
-  )
-}
-
 export function Footer() {
   return (
     <footer className="bg-gray-900 text-gray-400">
@@ -39,15 +25,36 @@ export function Footer() {
           {/* Brand Section */}
           <ScrollReveal className="md:col-span-2 lg:col-span-2" variant="fade-up">
             <div className="flex items-center gap-2.5 mb-5">
-              <Shield className="h-7 w-7 text-blue-400" />
+              <div className="h-9 w-9 bg-blue-600 rounded-xl flex items-center justify-center">
+                <Shield className="h-5 w-5 text-white" />
+              </div>
               <span className="text-xl font-bold text-white">
                 CertTracker
               </span>
             </div>
-            <p className="text-sm max-w-md leading-relaxed text-gray-400">
+            <p className="text-sm max-w-md leading-relaxed text-gray-400 mb-6">
               Simple certification tracking for regulated businesses.
               Never get fined for an expired certification again.
             </p>
+            {/* Social / External Links */}
+            <div className="flex items-center gap-3">
+              <a
+                href="https://www.linkedin.com/company/getcerttracker/?viewAsMember=true"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="h-9 w-9 rounded-lg bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-blue-600 hover:text-white transition-all duration-200"
+                aria-label="LinkedIn"
+              >
+                <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              </a>
+              <a
+                href="mailto:support@getcerttracker.com"
+                className="h-9 w-9 rounded-lg bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-blue-600 hover:text-white transition-all duration-200"
+                aria-label="Email"
+              >
+                <Mail className="h-4 w-4" />
+              </a>
+            </div>
           </ScrollReveal>
 
           {/* Product */}
@@ -168,30 +175,68 @@ export function Footer() {
               Contact
             </h3>
             <StaggerContainer staggerDelay={0.05} delay={0.5}>
-              <ul className="space-y-2.5">
+              <ul className="space-y-3">
                 <StaggerItem>
-                  <FooterMailLink href="mailto:support@getcerttracker.com">
-                    support@getcerttracker.com
-                  </FooterMailLink>
+                  <li>
+                    <a
+                      href="mailto:support@getcerttracker.com"
+                      className="group flex items-center gap-2.5 text-sm text-gray-400 hover:text-white transition-all duration-200"
+                    >
+                      <span className="h-8 w-8 rounded-lg bg-gray-800 flex items-center justify-center group-hover:bg-blue-600 transition-colors duration-200">
+                        <Mail className="h-3.5 w-3.5 text-gray-400 group-hover:text-white transition-colors" />
+                      </span>
+                      support@getcerttracker.com
+                    </a>
+                  </li>
                 </StaggerItem>
                 <StaggerItem>
-                  <FooterLink href="/about">About</FooterLink>
+                  <li>
+                    <Link
+                      href="/about"
+                      className="group flex items-center gap-2.5 text-sm text-gray-400 hover:text-white transition-all duration-200"
+                    >
+                      <span className="h-8 w-8 rounded-lg bg-gray-800 flex items-center justify-center group-hover:bg-blue-600 transition-colors duration-200">
+                        <User className="h-3.5 w-3.5 text-gray-400 group-hover:text-white transition-colors" />
+                      </span>
+                      About Us
+                    </Link>
+                  </li>
+                </StaggerItem>
+                <StaggerItem>
+                  <li>
+                    <a
+                      href="https://www.linkedin.com/company/getcerttracker/?viewAsMember=true"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-center gap-2.5 text-sm text-gray-400 hover:text-white transition-all duration-200"
+                    >
+                      <span className="h-8 w-8 rounded-lg bg-gray-800 flex items-center justify-center group-hover:bg-blue-600 transition-colors duration-200">
+                        <ExternalLink className="h-3.5 w-3.5 text-gray-400 group-hover:text-white transition-colors" />
+                      </span>
+                      LinkedIn
+                    </a>
+                  </li>
                 </StaggerItem>
               </ul>
             </StaggerContainer>
           </ScrollReveal>
         </div>
 
-        {/* Gradient Divider */}
-        <div className="mt-12 mb-8">
+        {/* Divider */}
+        <div className="mt-14 mb-8">
           <div className="h-px bg-gray-800" />
         </div>
 
         {/* Copyright */}
-        <div className="text-sm text-center">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
           <p className="text-gray-500">
             &copy; {new Date().getFullYear()} CertTracker. All rights reserved.
           </p>
+          <div className="flex items-center gap-6">
+            <Link href="/privacy" className="text-gray-500 hover:text-gray-300 transition-colors">Privacy</Link>
+            <Link href="/terms" className="text-gray-500 hover:text-gray-300 transition-colors">Terms</Link>
+            <Link href="/cookies" className="text-gray-500 hover:text-gray-300 transition-colors">Cookies</Link>
+          </div>
         </div>
       </div>
     </footer>
