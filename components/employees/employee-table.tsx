@@ -89,12 +89,12 @@ export function EmployeeTable({ employees }: EmployeeTableProps) {
               {paginated.map((emp) => (
                 <TableRow key={emp.id}>
                   <TableCell className="font-medium">
-                    <div className="flex items-center gap-3">
+                    <Link href={`/employees/${emp.id}`} className="flex items-center gap-3 hover:opacity-80 transition-opacity">
                       <div className="h-8 w-8 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white text-xs font-bold shrink-0 shadow-sm">
                         {emp.first_name[0]}{emp.last_name[0]}
                       </div>
                       <div>
-                        {emp.first_name} {emp.last_name}
+                        <span className="text-blue-600 hover:underline">{emp.first_name} {emp.last_name}</span>
                         {emp.employee_code && (
                           <span className="ml-2 text-[10px] font-mono text-gray-400 bg-gray-100 px-1.5 py-0.5 rounded hidden sm:inline">
                             {emp.employee_code}
@@ -107,7 +107,7 @@ export function EmployeeTable({ employees }: EmployeeTableProps) {
                           <p className="text-[10px] font-mono text-gray-400 sm:hidden">{emp.employee_code}</p>
                         )}
                       </div>
-                    </div>
+                    </Link>
                   </TableCell>
                   <TableCell className="hidden sm:table-cell">{emp.job_title || '-'}</TableCell>
                   <TableCell className="hidden md:table-cell">{emp.location || '-'}</TableCell>
