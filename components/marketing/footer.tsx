@@ -183,7 +183,7 @@ export function Footer() {
                       className="group flex items-center gap-2.5 text-sm text-gray-400 hover:text-white transition-all duration-200"
                     >
                       <span className="h-8 w-8 rounded-lg bg-gray-800 flex items-center justify-center group-hover:bg-blue-600 transition-colors duration-200">
-                        <Mail className="h-3.5 w-3.5 text-gray-400 group-hover:text-white transition-colors" />
+                        <Mail className="h-3.5 w-3.5 text-gray-300 group-hover:text-white transition-colors" />
                       </span>
                       support@getcerttracker.com
                     </a>
@@ -196,7 +196,7 @@ export function Footer() {
                       className="group flex items-center gap-2.5 text-sm text-gray-400 hover:text-white transition-all duration-200"
                     >
                       <span className="h-8 w-8 rounded-lg bg-gray-800 flex items-center justify-center group-hover:bg-blue-600 transition-colors duration-200">
-                        <User className="h-3.5 w-3.5 text-gray-400 group-hover:text-white transition-colors" />
+                        <User className="h-3.5 w-3.5 text-gray-300 group-hover:text-white transition-colors" />
                       </span>
                       About Us
                     </Link>
@@ -211,7 +211,7 @@ export function Footer() {
                       className="group flex items-center gap-2.5 text-sm text-gray-400 hover:text-white transition-all duration-200"
                     >
                       <span className="h-8 w-8 rounded-lg bg-gray-800 flex items-center justify-center group-hover:bg-blue-600 transition-colors duration-200">
-                        <ExternalLink className="h-3.5 w-3.5 text-gray-400 group-hover:text-white transition-colors" />
+                        <ExternalLink className="h-3.5 w-3.5 text-gray-300 group-hover:text-white transition-colors" />
                       </span>
                       LinkedIn
                     </a>
