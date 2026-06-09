@@ -2,6 +2,7 @@ import { headers } from 'next/headers'
 import { createClient } from '@/lib/supabase/server'
 import { Sidebar } from '@/components/dashboard/sidebar'
 import { TrialExpiredNotice } from '@/components/dashboard/trial-expired-notice'
+import { isOwnerEmail } from '@/lib/owner'
 
 export default async function DashboardLayout({
   children,
@@ -32,7 +33,7 @@ export default async function DashboardLayout({
         .eq('id', profile.company_id)
         .single()
 
-      if (company?.plan_tier === 'trial' && new Date(company.trial_ends_at) < new Date()) {
+      if (company?.plan_tier === 'trial' && new Date(company.trial_ends_at) < new Date() && !isOwnerEmail(user.email)) {
         trialExpired = true
       }
     }
