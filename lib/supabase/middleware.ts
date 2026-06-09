@@ -28,7 +28,7 @@ export async function updateSession(request: NextRequest) {
   const { data: { user } } = await supabase.auth.getUser()
 
   const isAuthPage = request.nextUrl.pathname.startsWith('/login') || request.nextUrl.pathname.startsWith('/signup')
-  const isPublicPage = request.nextUrl.pathname.startsWith('/upload')
+  const isPublicPage = request.nextUrl.pathname.startsWith('/upload') || request.nextUrl.pathname.startsWith('/auth/callback')
   const isDashboardPage = request.nextUrl.pathname.startsWith('/dashboard') ||
     request.nextUrl.pathname.startsWith('/employees') ||
     request.nextUrl.pathname.startsWith('/certifications') ||
