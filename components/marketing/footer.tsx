@@ -75,6 +75,9 @@ export function Footer() {
                 <StaggerItem>
                   <FooterLink href="/glossary">Glossary</FooterLink>
                 </StaggerItem>
+                <StaggerItem>
+                  <FooterLink href="/about">About Us</FooterLink>
+                </StaggerItem>
               </ul>
             </StaggerContainer>
           </ScrollReveal>
