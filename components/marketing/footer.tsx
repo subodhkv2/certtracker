@@ -175,10 +175,7 @@ export function Footer() {
                   </FooterMailLink>
                 </StaggerItem>
                 <StaggerItem>
-                  <FooterLink href="/contact">Contact Us</FooterLink>
-                </StaggerItem>
-                <StaggerItem>
-                  <FooterLink href="/about">About the Founder</FooterLink>
+                  <FooterLink href="/about">About</FooterLink>
                 </StaggerItem>
               </ul>
             </StaggerContainer>
