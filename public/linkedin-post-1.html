@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { display: flex; justify-content: center; align-items: center; min-height: 100vh; background: #f3f4f6; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+  .card {
+    width: 1200px;
+    height: 627px;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 40%, #0f172a 100%);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 80px;
+  }
+  .glow-1 { position: absolute; top: -100px; right: -100px; width: 400px; height: 400px; background: radial-gradient(circle, rgba(59,130,246,0.15) 0%, transparent 70%); border-radius: 50%; }
+  .glow-2 { position: absolute; bottom: -80px; left: -80px; width: 350px; height: 350px; background: radial-gradient(circle, rgba(99,102,241,0.12) 0%, transparent 70%); border-radius: 50%; }
+  .grid-pattern { position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 30px 30px; }
+  .top-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 40px; position: relative; z-index: 1; }
+  .logo-box { width: 44px; height: 44px; background: linear-gradient(135deg, #3b82f6, #6366f1); border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+  .logo-box svg { width: 24px; height: 24px; fill: white; }
+  .brand { color: white; font-size: 22px; font-weight: 800; letter-spacing: -0.5px; }
+  .headline { font-size: 42px; font-weight: 800; color: white; line-height: 1.25; margin-bottom: 36px; position: relative; z-index: 1; max-width: 800px; }
+  .headline span { background: linear-gradient(90deg, #60a5fa, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .certs { display: flex; flex-wrap: wrap; gap: 12px; position: relative; z-index: 1; margin-bottom: 40px; }
+  .cert-tag {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 10px 18px;
+    color: #cbd5e1;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .cert-tag .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .dot-red { background: #ef4444; box-shadow: 0 0 8px rgba(239,68,68,0.5); }
+  .dot-yellow { background: #f59e0b; box-shadow: 0 0 8px rgba(245,158,11,0.5); }
+  .dot-green { background: #22c55e; box-shadow: 0 0 8px rgba(34,197,94,0.5); }
+  .bottom { display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 1; }
+  .tagline { color: #94a3b8; font-size: 16px; font-weight: 500; }
+  .url { color: #60a5fa; font-size: 18px; font-weight: 700; }
+  .stat-row { display: flex; gap: 40px; position: relative; z-index: 1; margin-bottom: 36px; }
+  .stat { text-align: left; }
+  .stat-num { font-size: 36px; font-weight: 800; color: #f87171; }
+  .stat-num.amber { color: #fbbf24; }
+  .stat-label { font-size: 13px; color: #64748b; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="glow-1"></div>
+  <div class="glow-2"></div>
+  <div class="grid-pattern"></div>
+
+  <div class="top-bar">
+    <div class="logo-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      </svg>
+    </div>
+    <span class="brand">CertTracker</span>
+  </div>
+
+  <div class="headline">
+    5 Certifications That Expire <span>Without Anyone Noticing</span>
+  </div>
+
+  <div class="certs">
+    <div class="cert-tag"><span class="dot dot-red"></span> DOT Medical Cards</div>
+    <div class="cert-tag"><span class="dot dot-yellow"></span> OSHA 10/30-Hour</div>
+    <div class="cert-tag"><span class="dot dot-red"></span> CDL / HAZMAT</div>
+    <div class="cert-tag"><span class="dot dot-yellow"></span> Food Handler Permits</div>
+    <div class="cert-tag"><span class="dot dot-green"></span> CPR / First Aid</div>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat">
+      <div class="stat-num">$16,550</div>
+      <div class="stat-label">Avg OSHA Fine</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">$16,000</div>
+      <div class="stat-label">DOT Violation</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num amber">156 hrs</div>
+      <div class="stat-label">Wasted on Spreadsheets / Year</div>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <div class="tagline">One dashboard. Automatic alerts. No spreadsheets.</div>
+    <div class="url">getcerttracker.com</div>
+  </div>
+</div>
+</body>
+</html>

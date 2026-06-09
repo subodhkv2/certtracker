@@ -4,7 +4,7 @@ import { createServerClient } from '@supabase/ssr'
 import { AdminDashboard } from './admin-dashboard'
 
 export const metadata = {
-  title: 'Owner Admin | CertTracker',
+  title: 'Admin Console | CertTracker',
   robots: { index: false, follow: false },
 }
 
@@ -29,17 +29,12 @@ export default async function AdminPage() {
     serviceClient.from('certifications').select('id, company_id, employee_id, cert_type_id, custom_name, expiry_date, created_at'),
   ])
 
-  const companies = companiesRes.data || []
-  const profiles = profilesRes.data || []
-  const employees = employeesRes.data || []
-  const certifications = certsRes.data || []
-
   return (
     <AdminDashboard
-      companies={companies}
-      profiles={profiles}
-      employees={employees}
-      certifications={certifications}
+      companies={companiesRes.data || []}
+      profiles={profilesRes.data || []}
+      employees={employeesRes.data || []}
+      certifications={certsRes.data || []}
     />
   )
 }
