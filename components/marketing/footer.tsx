@@ -75,9 +75,6 @@ export function Footer() {
                 <StaggerItem>
                   <FooterLink href="/glossary">Glossary</FooterLink>
                 </StaggerItem>
-                <StaggerItem>
-                  <FooterLink href="/about">About Us</FooterLink>
-                </StaggerItem>
               </ul>
             </StaggerContainer>
           </ScrollReveal>
@@ -176,6 +173,12 @@ export function Footer() {
                   <FooterMailLink href="mailto:support@getcerttracker.com">
                     support@getcerttracker.com
                   </FooterMailLink>
+                </StaggerItem>
+                <StaggerItem>
+                  <FooterLink href="/contact">Contact Us</FooterLink>
+                </StaggerItem>
+                <StaggerItem>
+                  <FooterLink href="/about">About the Founder</FooterLink>
                 </StaggerItem>
               </ul>
             </StaggerContainer>

@@ -68,12 +68,12 @@ export default function AboutPage() {
                   Software engineer turned entrepreneur. I built CertTracker because I saw too many good businesses get crushed by a problem that should have been solved years ago — tracking expiration dates.
                 </p>
                 <div className="flex flex-wrap items-center gap-3 justify-center lg:justify-start">
-                  <a
-                    href="mailto:subodh@getcerttracker.com"
+                  <Link
+                    href="/contact"
                     className="inline-flex items-center gap-2 bg-white text-slate-900 text-sm font-semibold px-6 py-3 rounded-xl hover:bg-slate-100 transition-colors shadow-lg"
                   >
                     <Mail className="h-4 w-4" /> Contact Me
-                  </a>
+                  </Link>
                   <a
                     href="https://www.linkedin.com/company/getcerttracker/?viewAsMember=true"
                     target="_blank"
@@ -143,21 +143,39 @@ export default function AboutPage() {
                 It started with a phone call that changed everything.
               </p>
               <p>
-                A small trucking company — 12 drivers, a family-run operation — had just been hit with a <strong className="text-gray-900">$16,000 FMCSA fine</strong>. One of their drivers had been on the road for three weeks with an expired CDL medical card. Nobody knew. The company tracked everything in a shared spreadsheet, and somewhere between a busy Monday and a missed email, the expiration slipped through the cracks.
+                A small trucking company — 12 drivers, a family-run operation built over 20 years — had just been hit with a <strong className="text-gray-900">$16,000 FMCSA fine</strong>. One of their most reliable drivers had been on the road for three weeks with an expired CDL medical card. Nobody knew. The company tracked everything in a shared spreadsheet, and somewhere between a busy Monday and a missed email, the expiration slipped through the cracks.
               </p>
               <p>
-                The fine nearly broke them. But it wasn&rsquo;t even the money that hurt the most. It was the look on the owner&rsquo;s face when he said: <em className="text-gray-900 font-medium">&ldquo;I thought I was on top of everything.&rdquo;</em>
+                The fine nearly broke them. They had to delay payroll. Two drivers almost quit. But it wasn&rsquo;t even the money that hurt the most. It was the look on the owner&rsquo;s face — a man who&rsquo;d built his business from a single truck — when he said: <em className="text-gray-900 font-medium">&ldquo;I thought I was on top of everything. I let my people down.&rdquo;</em>
               </p>
               <p>
-                I started talking to other business owners — construction foremen tracking OSHA certs on paper, healthcare clinic managers juggling nurse license renewals in email threads, restaurant owners terrified of a surprise health inspection. The story was always the same: good people, running honest businesses, buried under a compliance system designed for companies with entire legal departments.
+                That conversation kept me up at night. So I started talking to other business owners. What I heard broke my heart.
               </p>
               <p>
-                That&rsquo;s when I decided to build CertTracker. Not another bloated enterprise platform with six-month onboarding. Something a 10-person team could set up in <strong className="text-gray-900">15 minutes</strong>. Something that would simply <em>watch the dates</em> and tell you — 90 days out, 60 days out, 30 days out — so you never have to feel that pit in your stomach when the auditor walks in.
+                A <strong className="text-gray-900">construction foreman in Texas</strong> told me he kept OSHA certificates in a filing cabinet. When an inspector showed up unannounced, he spent 45 minutes frantically digging through folders while his crew stood idle. He couldn&rsquo;t find two workers&rsquo; fall protection certs. The fine was <strong className="text-gray-900">$14,000</strong>. He said: <em className="text-gray-900">&ldquo;That money was supposed to be a new truck for the crew.&rdquo;</em>
+              </p>
+              <p>
+                A <strong className="text-gray-900">healthcare clinic manager in Ohio</strong> was juggling 30 nurses&rsquo; license renewals in an Excel file and email reminders she set on her personal phone. One nurse&rsquo;s BLS certification lapsed for 11 days before anyone noticed. The clinic could have lost its accreditation. She told me: <em className="text-gray-900">&ldquo;I stay up at night worrying about what I might have missed.&rdquo;</em>
+              </p>
+              <p>
+                A <strong className="text-gray-900">restaurant owner in Florida</strong> had his food establishment shut down for 3 days because two employees&rsquo; food handler permits had expired. Three days of lost revenue. Loyal customers who saw the &ldquo;closed&rdquo; sign and never came back. He said: <em className="text-gray-900">&ldquo;I didn&rsquo;t even know the permits had expired. Nobody told me.&rdquo;</em>
+              </p>
+              <p>
+                The story was always the same: <strong className="text-gray-900">good people, running honest businesses, doing their best</strong> — buried under a compliance system designed for Fortune 500 companies with entire legal departments. They were using spreadsheets, sticky notes, calendar reminders, and prayers. And it was costing them everything.
+              </p>
+              <p>
+                That&rsquo;s when I decided to build CertTracker. Not another bloated enterprise platform with six-month onboarding and a sales team that won&rsquo;t give you pricing. Something a <strong className="text-gray-900">10-person team could set up in 15 minutes</strong>. Something that would simply <em>watch the dates</em> and tell you — 90 days out, 60 days out, 30 days out — so you never have to feel that pit in your stomach when the auditor walks through the door.
+              </p>
+              <p>
+                I built this for the trucking company owner who couldn&rsquo;t make payroll after a fine. For the construction foreman who lost a truck&rsquo;s worth of money to a filing cabinet. For the nurse manager who can&rsquo;t sleep. For the restaurant owner who lost his regulars. For every small business owner who&rsquo;s ever thought: <em className="text-gray-900">&ldquo;There has to be a better way.&rdquo;</em>
+              </p>
+              <p>
+                There is. And it&rsquo;s called CertTracker.
               </p>
 
               <div className="bg-gradient-to-r from-blue-50 to-indigo-50 border-l-4 border-blue-600 rounded-r-xl p-6 my-8">
                 <p className="text-lg font-bold text-gray-900">
-                  &ldquo;No business should lose everything because someone forgot to check a spreadsheet. That&rsquo;s the problem we&rsquo;re here to solve.&rdquo;
+                  &ldquo;No business should lose everything because someone forgot to check a spreadsheet. No owner should lie awake at night wondering if a certification expired. That&rsquo;s the problem we exist to solve — and we won&rsquo;t stop until every regulated business has the protection it deserves.&rdquo;
                 </p>
                 <p className="text-sm text-blue-600 font-semibold mt-3">— Subodh Kumar, Founder & CEO</p>
               </div>
