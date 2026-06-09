@@ -153,6 +153,9 @@ export function Footer() {
                   <FooterLink href="/terms">Terms of Service</FooterLink>
                 </StaggerItem>
                 <StaggerItem>
+                  <FooterLink href="/cookies">Cookie Policy</FooterLink>
+                </StaggerItem>
+                <StaggerItem>
                   <FooterLink href="/refund">Refund Policy</FooterLink>
                 </StaggerItem>
               </ul>
