@@ -120,7 +120,7 @@ export function NotificationSection({ company, profileEmail }: Props) {
               <p className="text-sm font-medium text-amber-900">Preference customization coming soon</p>
               <p className="text-xs text-amber-700 mt-1">
                 CertTracker currently sends automatic email reminders at 90, 60, 30, and 7 days before expiry for all certifications.
-                Custom reminder schedules are coming soon. SMS reminders (Pro+) are sent for 30-day and 7-day alerts to employees with phone numbers on file.
+                Custom reminder schedules are coming soon. SMS reminders (Pro+) are sent at 90, 60, 30, and 7 days to employees with phone numbers on file.
               </p>
             </div>
           </div>
