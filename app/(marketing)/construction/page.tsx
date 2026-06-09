@@ -7,6 +7,11 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://getcerttracker.com/construction',
   },
+  openGraph: {
+    title: 'OSHA Certification Tracking for Construction Companies | CertTracker',
+    description: 'Track OSHA 10/30-Hour, fall protection, crane operator, and scaffolding certifications. Avoid OSHA fines up to $165,514.',
+    url: 'https://getcerttracker.com/construction',
+  },
 }
 
 export default function ConstructionPage() {
@@ -54,6 +59,22 @@ export default function ConstructionPage() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: [
+              { '@type': 'Question', name: 'How long is an OSHA 10-Hour card valid?', acceptedAnswer: { '@type': 'Answer', text: 'OSHA 10-Hour cards do not officially expire at the federal level, but many employers, general contractors, and state regulations require renewal every 5 years. Some states like New York require a valid card issued within the last 5 years for construction site access. CertTracker tracks your chosen renewal period and sends reminders accordingly.' } },
+              { '@type': 'Question', name: 'What is the maximum OSHA fine for willful violations?', acceptedAnswer: { '@type': 'Answer', text: 'As of 2025, the maximum penalty for a willful OSHA violation is $165,514 per instance. Repeat violations carry the same maximum. Even serious violations can cost up to $16,131 each. These amounts are adjusted annually for inflation.' } },
+              { '@type': 'Question', name: 'Does CertTracker track fall protection certifications?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. CertTracker tracks fall protection training, competent person certifications, and equipment inspection records. Fall protection is the #1 most-cited OSHA violation in construction, making it critical to keep current.' } },
+              { '@type': 'Question', name: 'Can subcontractors upload their own certifications?', acceptedAnswer: { '@type': 'Answer', text: 'CertTracker\'s self-upload portal lets you send a secure link to any worker — including subcontractors and union workers. They upload photos or scans of their certifications from their phone without creating an account.' } },
+              { '@type': 'Question', name: 'How does CertTracker help during OSHA inspections?', acceptedAnswer: { '@type': 'Answer', text: 'CertTracker generates compliance reports in seconds showing every worker\'s certification status. During a surprise OSHA inspection, you can pull up proof of training for your entire crew immediately instead of searching through filing cabinets.' } },
+            ],
+          }),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
             '@type': 'Service',
             name: 'CertTracker for Construction',
             description: 'OSHA 10/30-Hour, fall protection, crane operator, and scaffolding certification tracking for construction companies. Automatic expiry reminders prevent OSHA fines.',
@@ -76,7 +97,7 @@ export default function ConstructionPage() {
             '@type': 'BreadcrumbList',
             itemListElement: [
               { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://getcerttracker.com' },
-              { '@type': 'ListItem', position: 2, name: 'Construction' },
+              { '@type': 'ListItem', position: 2, name: 'Construction', item: 'https://getcerttracker.com/construction' },
             ],
           }),
         }}

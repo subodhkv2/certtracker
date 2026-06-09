@@ -12,6 +12,11 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://getcerttracker.com/compare',
   },
+  openGraph: {
+    title: 'CertTracker vs Alternatives | Certification Tracking Comparison',
+    description: 'Compare CertTracker to spreadsheets, manual tracking, and paper records. See why companies switch to automated certification tracking.',
+    url: 'https://getcerttracker.com/compare',
+  },
 }
 
 const comparisons = [

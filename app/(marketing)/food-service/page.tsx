@@ -7,6 +7,11 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://getcerttracker.com/food-service',
   },
+  openGraph: {
+    title: 'Food Handler & ServSafe Certification Tracking | CertTracker',
+    description: 'Track food handler permits, ServSafe certifications, allergen training, and alcohol service certifications. Avoid health violations.',
+    url: 'https://getcerttracker.com/food-service',
+  },
 }
 
 export default function FoodServicePage() {
@@ -52,6 +57,22 @@ export default function FoodServicePage() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: [
+              { '@type': 'Question', name: 'How often do food handler permits need to be renewed?', acceptedAnswer: { '@type': 'Answer', text: 'Food handler permit renewal requirements vary by state and county. Most jurisdictions require renewal every 2-3 years. Some states like California require renewal every 3 years, while Texas requires every 2 years. CertTracker tracks each employee\'s specific renewal date based on their permit type and jurisdiction.' } },
+              { '@type': 'Question', name: 'What happens if an employee works with an expired food handler card?', acceptedAnswer: { '@type': 'Answer', text: 'Consequences vary by jurisdiction but can include fines from $100 to $1,000+ per violation, health inspection deductions, required closure until compliance is achieved, and in severe cases, loss of your food service license. Repeat violations carry escalating penalties.' } },
+              { '@type': 'Question', name: 'Does CertTracker track ServSafe Manager certifications?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. CertTracker tracks ServSafe Food Protection Manager certifications, which are valid for 5 years from the exam date. Most jurisdictions require at least one ServSafe-certified manager on premises during all operating hours.' } },
+              { '@type': 'Question', name: 'Can I track certifications across multiple restaurant locations?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. CertTracker\'s Business plan supports multi-location tracking. You can filter certifications, reports, and alerts by location — critical for restaurant groups, franchisees, and catering companies operating across multiple sites.' } },
+              { '@type': 'Question', name: 'How does CertTracker help with health inspections?', acceptedAnswer: { '@type': 'Answer', text: 'CertTracker generates a compliance report showing every employee\'s food handler certification status in seconds. During a surprise health inspection, you can immediately prove all staff are currently certified instead of searching through paper files.' } },
+            ],
+          }),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
             '@type': 'Service',
             name: 'CertTracker for Food Service',
             description: 'Food handler permit, ServSafe, allergen training, and alcohol service certification tracking for restaurants. Automatic expiry reminders prevent health code violations.',
@@ -74,7 +95,7 @@ export default function FoodServicePage() {
             '@type': 'BreadcrumbList',
             itemListElement: [
               { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://getcerttracker.com' },
-              { '@type': 'ListItem', position: 2, name: 'Food Service' },
+              { '@type': 'ListItem', position: 2, name: 'Food Service', item: 'https://getcerttracker.com/food-service' },
             ],
           }),
         }}

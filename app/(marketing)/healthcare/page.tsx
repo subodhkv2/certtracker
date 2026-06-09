@@ -7,6 +7,11 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://getcerttracker.com/healthcare',
   },
+  openGraph: {
+    title: 'Healthcare Staff Certification Tracking | CertTracker',
+    description: 'Track nursing licenses, BLS/CPR, ACLS, HIPAA training, and DEA registration for healthcare staff. Avoid compliance gaps.',
+    url: 'https://getcerttracker.com/healthcare',
+  },
 }
 
 export default function HealthcarePage() {
@@ -56,6 +61,22 @@ export default function HealthcarePage() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: [
+              { '@type': 'Question', name: 'How often does BLS/CPR certification need to be renewed?', acceptedAnswer: { '@type': 'Answer', text: 'BLS (Basic Life Support) and CPR certifications from the American Heart Association must be renewed every 2 years. Many healthcare facilities require staff to complete renewal at least 30 days before expiry. CertTracker sends reminders starting 90 days out to give staff ample time.' } },
+              { '@type': 'Question', name: 'What are the penalties for HIPAA non-compliance?', acceptedAnswer: { '@type': 'Answer', text: 'HIPAA violations are tiered: Tier 1 (unknowing) carries fines of $100-$50,000 per violation. Tier 4 (willful neglect, not corrected) can cost $50,000 per violation up to $1.5 million per year. Criminal penalties can include up to 10 years imprisonment.' } },
+              { '@type': 'Question', name: 'Does CertTracker track nursing license renewals?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. CertTracker tracks RN, LPN, and CNA license renewals, which vary by state (typically every 2 years). The system tracks each nurse\'s specific renewal date and state requirements, including continuing education hour requirements.' } },
+              { '@type': 'Question', name: 'Can CertTracker handle Joint Commission credentialing requirements?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. CertTracker tracks all certifications that Joint Commission surveyors review, including clinical licenses, BLS/ACLS/PALS, infection control training, and annual competency assessments. Generate compliance reports instantly during surveys.' } },
+              { '@type': 'Question', name: 'How does CertTracker protect patient data?', acceptedAnswer: { '@type': 'Answer', text: 'CertTracker stores certification tracking data, not patient health information (PHI). The platform uses 256-bit SSL encryption, SOC 2 compliant infrastructure via Supabase, and role-based access controls. No PHI is collected or stored.' } },
+            ],
+          }),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
             '@type': 'Service',
             name: 'CertTracker for Healthcare',
             description: 'Nursing license, BLS/CPR, ACLS, HIPAA training, and DEA registration tracking for healthcare facilities. Automatic expiry reminders prevent compliance gaps.',
@@ -78,7 +99,7 @@ export default function HealthcarePage() {
             '@type': 'BreadcrumbList',
             itemListElement: [
               { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://getcerttracker.com' },
-              { '@type': 'ListItem', position: 2, name: 'Healthcare' },
+              { '@type': 'ListItem', position: 2, name: 'Healthcare', item: 'https://getcerttracker.com/healthcare' },
             ],
           }),
         }}

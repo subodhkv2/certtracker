@@ -12,6 +12,11 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://getcerttracker.com/compare/hr-software',
   },
+  openGraph: {
+    title: 'CertTracker vs HR Software for Certification Tracking',
+    description: 'Compare CertTracker to tracking certifications inside HR platforms like BambooHR, Gusto, and ADP.',
+    url: 'https://getcerttracker.com/compare/hr-software',
+  },
 }
 
 const comparisonRows = [

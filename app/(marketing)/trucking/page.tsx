@@ -7,6 +7,11 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://getcerttracker.com/trucking',
   },
+  openGraph: {
+    title: 'CDL & DOT Certification Tracking for Trucking Companies | CertTracker',
+    description: 'Track CDL, DOT medical cards, HAZMAT endorsements, and drug testing certifications. Automatic reminders prevent FMCSA fines up to $16,864.',
+    url: 'https://getcerttracker.com/trucking',
+  },
 }
 
 export default function TruckingPage() {
@@ -54,6 +59,22 @@ export default function TruckingPage() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: [
+              { '@type': 'Question', name: 'How often does a DOT medical card need to be renewed?', acceptedAnswer: { '@type': 'Answer', text: 'DOT medical cards (Medical Examiner\'s Certificates) must be renewed every 2 years for most drivers. Drivers with certain conditions like high blood pressure or diabetes may require annual or more frequent renewals. CertTracker tracks these individually and sends reminders 90 days before expiry.' } },
+              { '@type': 'Question', name: 'What happens if a driver operates with an expired CDL?', acceptedAnswer: { '@type': 'Answer', text: 'Operating a CMV with an expired CDL can result in fines up to $5,000 for the driver and $10,000 for the employer under FMCSA regulations. The driver will also be placed out of service until the CDL is renewed, causing lost revenue and route disruptions.' } },
+              { '@type': 'Question', name: 'Does CertTracker track HAZMAT endorsement renewals?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. HAZMAT endorsements require renewal every 5 years and include a TSA security threat assessment. CertTracker tracks the endorsement expiry separately from the CDL and sends reminders in time to complete the TSA background check process.' } },
+              { '@type': 'Question', name: 'Can drivers upload their own renewed certifications?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. CertTracker includes a Driver Self-Upload Portal. You generate a secure link for each driver — they can upload photos or scans of their renewed CDL, medical card, or other certifications from their phone without needing to download an app.' } },
+              { '@type': 'Question', name: 'How does CertTracker help with DOT audits?', acceptedAnswer: { '@type': 'Answer', text: 'CertTracker generates audit-ready compliance reports with one click. The report shows every driver, their certifications, current status (valid/expiring/expired), and expiry dates. Auditors can review your entire fleet\'s compliance status in seconds.' } },
+            ],
+          }),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
             '@type': 'Service',
             name: 'CertTracker for Trucking',
             description: 'CDL, DOT medical card, HAZMAT endorsement, and drug testing certification tracking for trucking companies. Automatic expiry reminders prevent FMCSA fines.',
@@ -76,7 +97,7 @@ export default function TruckingPage() {
             '@type': 'BreadcrumbList',
             itemListElement: [
               { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://getcerttracker.com' },
-              { '@type': 'ListItem', position: 2, name: 'Trucking' },
+              { '@type': 'ListItem', position: 2, name: 'Trucking', item: 'https://getcerttracker.com/trucking' },
             ],
           }),
         }}

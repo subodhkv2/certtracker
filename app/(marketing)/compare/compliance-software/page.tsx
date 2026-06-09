@@ -12,6 +12,11 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://getcerttracker.com/compare/compliance-software',
   },
+  openGraph: {
+    title: 'CertTracker vs Enterprise Compliance Software',
+    description: 'Compare CertTracker to enterprise compliance platforms. Purpose-built certification tracking at a fraction of the cost.',
+    url: 'https://getcerttracker.com/compare/compliance-software',
+  },
 }
 
 const comparisonRows = [

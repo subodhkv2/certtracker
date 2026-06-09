@@ -12,6 +12,11 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://getcerttracker.com/compare/spreadsheets',
   },
+  openGraph: {
+    title: 'CertTracker vs Spreadsheets for Certification Tracking',
+    description: 'Compare CertTracker to Excel and Google Sheets for employee certification tracking. See why spreadsheets fail at compliance management.',
+    url: 'https://getcerttracker.com/compare/spreadsheets',
+  },
 }
 
 const comparisonRows = [

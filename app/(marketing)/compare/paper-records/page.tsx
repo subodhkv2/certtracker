@@ -12,6 +12,11 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://getcerttracker.com/compare/paper-records',
   },
+  openGraph: {
+    title: 'CertTracker vs Paper-Based Certification Records',
+    description: 'Compare CertTracker to paper-based certification tracking with filing cabinets and binders. See why digital tracking is safer and audit-ready.',
+    url: 'https://getcerttracker.com/compare/paper-records',
+  },
 }
 
 const comparisonRows = [
