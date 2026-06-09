@@ -58,16 +58,16 @@ function SidebarContent({ onNavigate, userName, userRole }: { onNavigate?: () =>
               href={item.href}
               onClick={onNavigate}
               className={cn(
-                'relative flex items-center gap-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 border-l-[3px]',
+                'relative flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200',
                 isActive
-                  ? 'text-blue-700 border-transparent pl-[9px] pr-3'
-                  : 'text-gray-500 hover:text-gray-900 border-transparent pl-[9px] pr-3 hover:bg-gray-100/60'
+                  ? 'text-blue-700'
+                  : 'text-gray-500 hover:text-gray-900 hover:bg-gray-100/60'
               )}
             >
               {isActive && (
                 <motion.div
                   layoutId="nav-active"
-                  className="absolute inset-0 rounded-xl bg-blue-50 border-l-[3px] border-blue-600"
+                  className="absolute inset-0 rounded-xl bg-blue-50"
                   transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                 />
               )}

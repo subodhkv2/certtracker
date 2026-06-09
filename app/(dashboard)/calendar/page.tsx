@@ -103,7 +103,7 @@ export default function CalendarPage() {
         <div className="h-9 w-56 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded-lg" />
         <div className="h-9 w-56 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded-lg" />
       </div>
-      <div className="rounded-xl border-0 bg-white/80 backdrop-blur-sm shadow-elevated p-6">
+      <div className="rounded-xl border-0 bg-white shadow-sm border border-gray-100 p-6">
         <div className="h-6 w-40 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded mb-4" />
         <div className="grid grid-cols-7 gap-1">
           {[...Array(35)].map((_, i) => (
@@ -158,7 +158,7 @@ export default function CalendarPage() {
         </Select>
       </div>
 
-      <Card className="border-0 bg-white/80 backdrop-blur-sm shadow-elevated hover:shadow-elevated-lg transition-all duration-300">
+      <Card className="border-0 bg-white shadow-sm border border-gray-100 hover:shadow-md transition-all duration-300">
         <CardHeader className="pb-2">
           <div className="flex items-center justify-between">
             <CardTitle className="flex items-center gap-2">
@@ -207,18 +207,15 @@ export default function CalendarPage() {
                   key={dateKey}
                   onClick={() => setSelectedDate(day)}
                   className={`
-                    relative rounded-lg p-2 min-h-[72px] text-left transition-all duration-200 border border-gray-100
-                    ${inMonth ? 'bg-white hover:bg-blue-50/50 hover:shadow-sm hover:scale-[1.02]' : 'bg-gray-50/50'}
+                    relative rounded-lg p-2 min-h-[72px] text-left transition-all duration-200 border
+                    ${inMonth ? 'bg-white hover:bg-blue-50/50 hover:shadow-sm border-gray-100' : 'bg-gray-50/50 border-gray-50'}
                     ${isSelected ? 'ring-2 ring-blue-500 shadow-md bg-blue-50/30' : ''}
-                    ${today && !isSelected ? 'ring-2 ring-blue-400 bg-blue-50' : ''}
+                    ${today && !isSelected ? 'border-blue-200 bg-blue-50/40' : ''}
                   `}
                 >
-                  <span className={`text-sm ${inMonth ? 'text-gray-900' : 'text-gray-400'} ${today ? 'font-bold text-white bg-gradient-to-br from-blue-500 to-indigo-600 inline-flex items-center justify-center w-6 h-6 rounded-full text-xs shadow-md' : ''}`}>
+                  <span className={`text-sm font-medium ${inMonth ? 'text-gray-900' : 'text-gray-400'} ${today ? 'text-white bg-blue-600 inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-semibold' : ''}`}>
                     {format(day, 'd')}
                   </span>
-                  {today && (
-                    <span className="absolute top-1.5 left-1.5 w-7 h-7 rounded-full border-2 border-blue-400 animate-[pulse_2s_infinite] pointer-events-none" />
-                  )}
                   {dayCerts.length > 0 && (
                     <div className="mt-1 flex items-center gap-1">
                       <span className={`inline-block w-2.5 h-2.5 rounded-full shadow-sm ${
@@ -251,7 +248,7 @@ export default function CalendarPage() {
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.3 }}
           >
-            <Card className="border-0 bg-white/80 backdrop-blur-sm shadow-elevated">
+            <Card className="border-0 bg-white shadow-sm border border-gray-100">
               <CardHeader>
                 <CardTitle className="text-lg">
                   {format(selectedDate, 'EEEE, MMMM d, yyyy')}
