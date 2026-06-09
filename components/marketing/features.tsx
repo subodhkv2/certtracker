@@ -1,9 +1,18 @@
+'use client'
+
 import Link from 'next/link'
 import {
   Bell, FileText, Upload, BarChart3,
   Shield, Users, Clock, AlertTriangle,
   ArrowRight, Truck, HardHat, Stethoscope, UtensilsCrossed,
 } from 'lucide-react'
+import {
+  ScrollReveal,
+  StaggerContainer,
+  StaggerItem,
+  FloatingElement,
+  motion,
+} from '@/components/ui/motion'
 
 const problems = [
   {
@@ -110,7 +119,7 @@ export function ProblemSection() {
   return (
     <section className="py-20 bg-gradient-to-b from-red-50 to-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-14">
+        <ScrollReveal className="text-center mb-14">
           <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-red-100 mb-5">
             <AlertTriangle className="h-7 w-7 text-red-500" />
           </div>
@@ -121,25 +130,30 @@ export function ProblemSection() {
             One missed expiration date can mean massive fines, shutdowns, or worse.
             Most businesses track this in spreadsheets — until it&apos;s too late.
           </p>
-        </div>
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+        </ScrollReveal>
+
+        <StaggerContainer className="grid md:grid-cols-2 lg:grid-cols-4 gap-5" staggerDelay={0.12}>
           {problems.map((problem) => (
-            <div
-              key={problem.industry}
-              className="relative overflow-hidden bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-lg transition-all group"
-            >
-              <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${problem.color}`} />
-              <div className={`text-3xl font-extrabold bg-gradient-to-r ${problem.color} bg-clip-text text-transparent mb-2`}>
-                {problem.fine}
-              </div>
-              <div className="font-semibold text-gray-900 mb-1">
-                {problem.industry}
-              </div>
-              <p className="text-sm text-gray-600 leading-relaxed">{problem.description}</p>
-              <p className="text-[10px] text-gray-400 mt-3">{problem.source}</p>
-            </div>
+            <StaggerItem key={problem.industry}>
+              <motion.div
+                whileHover={{ y: -4, transition: { duration: 0.3 } }}
+                className="relative overflow-hidden bg-white p-6 rounded-xl shadow-sm border border-gray-100 group h-full"
+              >
+                <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${problem.color}`} />
+                <div
+                  className={`text-3xl font-extrabold bg-gradient-to-r ${problem.color} bg-clip-text text-transparent mb-2`}
+                >
+                  {problem.fine}
+                </div>
+                <div className="font-semibold text-gray-900 mb-1">
+                  {problem.industry}
+                </div>
+                <p className="text-sm text-gray-600 leading-relaxed">{problem.description}</p>
+                <p className="text-[10px] text-gray-400 mt-3">{problem.source}</p>
+              </motion.div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerContainer>
       </div>
     </section>
   )
@@ -149,21 +163,30 @@ export function HowItWorks() {
   return (
     <section id="how-it-works" className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-14">
+        <ScrollReveal className="text-center mb-14">
           <h2 className="text-3xl sm:text-4xl font-bold text-gray-900">
             How It Works
           </h2>
           <p className="mt-4 text-lg text-gray-600">
             Set up in 15 minutes. No training needed.
           </p>
-        </div>
-        <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto relative">
-          {/* Connector line */}
-          <div className="hidden md:block absolute top-8 left-[20%] right-[20%] h-0.5 bg-gradient-to-r from-blue-200 via-indigo-200 to-violet-200" />
+        </ScrollReveal>
 
-          {steps.map((step) => (
-            <div key={step.number} className="text-center relative">
-              <div className={`inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br ${step.color} text-white mb-5 shadow-lg`}>
+        <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto relative">
+          {/* Animated connector line */}
+          <motion.div
+            className="hidden md:block absolute top-8 left-[20%] right-[20%] h-0.5 bg-gradient-to-r from-blue-300 via-indigo-300 to-violet-300 origin-left"
+            initial={{ scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 1.2, ease: [0.25, 0.46, 0.45, 0.94], delay: 0.3 }}
+          />
+
+          {steps.map((step, i) => (
+            <ScrollReveal key={step.number} delay={i * 0.2} className="text-center relative">
+              <div
+                className={`inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br ${step.color} text-white mb-5 shadow-sm`}
+              >
                 <step.icon className="h-7 w-7" />
               </div>
               <div className="text-xs font-bold text-blue-600 tracking-widest uppercase mb-2">
@@ -173,7 +196,7 @@ export function HowItWorks() {
                 {step.title}
               </h3>
               <p className="text-gray-600 text-sm leading-relaxed">{step.description}</p>
-            </div>
+            </ScrollReveal>
           ))}
         </div>
       </div>
@@ -185,30 +208,35 @@ export function FeaturesGrid() {
   return (
     <section className="py-20 bg-gradient-to-b from-gray-50 to-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-14">
+        <ScrollReveal className="text-center mb-14">
           <h2 className="text-3xl sm:text-4xl font-bold text-gray-900">
             Everything You Need to Stay Compliant
           </h2>
           <p className="mt-4 text-lg text-gray-600">
             Simple tools that save you time and protect your business.
           </p>
-        </div>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        </ScrollReveal>
+
+        <StaggerContainer className="grid md:grid-cols-2 lg:grid-cols-3 gap-6" staggerDelay={0.1}>
           {features.map((feature) => (
-            <div
-              key={feature.title}
-              className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md hover:border-gray-200 transition-all group"
-            >
-              <div className={`inline-flex items-center justify-center w-12 h-12 rounded-xl ${feature.color} mb-4 group-hover:scale-110 transition-transform`}>
-                <feature.icon className="h-6 w-6" />
-              </div>
-              <h3 className="text-base font-bold text-gray-900 mb-2">
-                {feature.title}
-              </h3>
-              <p className="text-sm text-gray-600 leading-relaxed">{feature.description}</p>
-            </div>
+            <StaggerItem key={feature.title}>
+              <motion.div
+                whileHover={{ y: -4, transition: { duration: 0.3 } }}
+                className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow group h-full"
+              >
+                <div
+                  className={`inline-flex items-center justify-center w-12 h-12 rounded-xl ${feature.color} mb-4`}
+                >
+                  <feature.icon className="h-6 w-6" />
+                </div>
+                <h3 className="text-base font-bold text-gray-900 mb-2">
+                  {feature.title}
+                </h3>
+                <p className="text-sm text-gray-600 leading-relaxed">{feature.description}</p>
+              </motion.div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerContainer>
       </div>
     </section>
   )
@@ -218,35 +246,51 @@ export function Industries() {
   return (
     <section className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-14">
+        <ScrollReveal className="text-center mb-14">
           <h2 className="text-3xl sm:text-4xl font-bold text-gray-900">
             Built for Regulated Industries
           </h2>
           <p className="mt-4 text-lg text-gray-600">
             Pre-loaded templates for your industry — or create custom cert types for any requirement
           </p>
-        </div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-5xl mx-auto">
+        </ScrollReveal>
+
+        <StaggerContainer className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-5xl mx-auto" staggerDelay={0.1}>
           {industries.map((ind) => {
             const Icon = ind.icon
             return (
-              <Link
-                key={ind.name}
-                href={ind.href}
-                className="group bg-white rounded-xl border border-gray-200 p-5 hover:border-blue-300 hover:shadow-lg transition-all"
-              >
-                <div className="h-11 w-11 rounded-xl bg-blue-50 flex items-center justify-center mb-4 group-hover:bg-blue-100 transition-colors">
-                  <Icon className="h-5 w-5 text-blue-600" />
-                </div>
-                <h3 className="font-bold text-gray-900 mb-1">{ind.name}</h3>
-                <p className="text-xs text-gray-500 mb-3">{ind.certs}</p>
-                <span className="text-xs font-semibold text-blue-600 flex items-center gap-1 group-hover:gap-2 transition-all">
-                  Learn more <ArrowRight className="h-3 w-3" />
-                </span>
-              </Link>
+              <StaggerItem key={ind.name}>
+                <Link href={ind.href} className="block h-full">
+                  <motion.div
+                    whileHover={{
+                      borderColor: 'rgba(59,130,246,0.5)',
+                      boxShadow: '0 0 20px rgba(59,130,246,0.15), 0 8px 32px rgba(0,0,0,0.08)',
+                    }}
+                    transition={{ duration: 0.3 }}
+                    className="group bg-white rounded-xl border border-gray-200 p-5 h-full flex flex-col"
+                  >
+                    <div className="h-11 w-11 rounded-xl bg-blue-50 flex items-center justify-center mb-4 group-hover:bg-blue-100 transition-colors">
+                      <Icon className="h-5 w-5 text-blue-600" />
+                    </div>
+                    <h3 className="font-bold text-gray-900 mb-1">{ind.name}</h3>
+                    <p className="text-xs text-gray-500 mb-3">{ind.certs}</p>
+                    <span className="text-xs font-semibold text-blue-600 flex items-center gap-1 mt-auto">
+                      Learn more
+                      <motion.span
+                        className="inline-block"
+                        initial={{ x: 0 }}
+                        whileHover={{ x: 4 }}
+                        transition={{ duration: 0.2 }}
+                      >
+                        <ArrowRight className="h-3 w-3 group-hover:translate-x-1 transition-transform duration-200" />
+                      </motion.span>
+                    </span>
+                  </motion.div>
+                </Link>
+              </StaggerItem>
             )
           })}
-        </div>
+        </StaggerContainer>
       </div>
     </section>
   )

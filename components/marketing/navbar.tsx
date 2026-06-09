@@ -1,8 +1,9 @@
 'use client'
 
-import { useState, useRef, useEffect } from 'react'
+import { useState, useRef, useEffect, useCallback } from 'react'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
+import { motion, AnimatePresence } from 'framer-motion'
 import { Shield, Menu, X, ChevronDown } from 'lucide-react'
 
 const industries = [
@@ -64,149 +65,182 @@ function useDropdown() {
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const industriesDropdown = useDropdown()
   const resourcesDropdown = useDropdown()
 
+  const handleScroll = useCallback(() => {
+    setScrolled(window.scrollY > 10)
+  }, [])
+
+  useEffect(() => {
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [handleScroll])
+
   return (
-    <nav className="bg-white border-b border-gray-100 sticky top-0 z-50">
+    <nav className={`sticky top-0 z-50 bg-white transition-shadow duration-300 ${scrolled ? 'shadow-md border-b border-gray-100' : 'border-b border-gray-100'}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
         <Link href="/" className="flex items-center gap-2">
           <Shield className="h-7 w-7 text-blue-600" />
           <span className="text-xl font-bold text-gray-900">CertTracker</span>
         </Link>
+
         <div className="hidden md:flex items-center gap-6">
           <div className="relative" ref={industriesDropdown.ref}>
             <button
               onClick={() => industriesDropdown.setOpen(!industriesDropdown.open)}
-              className="flex items-center gap-1 text-sm text-gray-600 hover:text-gray-900"
+              className="flex items-center gap-1 text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors"
             >
               Industries
-              <ChevronDown className={`h-3.5 w-3.5 transition-transform ${industriesDropdown.open ? 'rotate-180' : ''}`} />
+              <motion.div animate={{ rotate: industriesDropdown.open ? 180 : 0 }} transition={{ duration: 0.2 }}>
+                <ChevronDown className="h-3.5 w-3.5" />
+              </motion.div>
             </button>
-            {industriesDropdown.open && (
-              <div className="absolute top-full left-0 mt-2 w-52 bg-white rounded-lg shadow-lg border border-gray-100 py-1 z-50">
-                {industries.map((ind) => (
-                  <Link
-                    key={ind.href}
-                    href={ind.href}
-                    onClick={() => industriesDropdown.setOpen(false)}
-                    className="block px-4 py-2.5 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-700"
-                  >
-                    {ind.name}
-                  </Link>
-                ))}
-              </div>
-            )}
+            <AnimatePresence>
+              {industriesDropdown.open && (
+                <motion.div
+                  initial={{ opacity: 0, y: -8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.15 }}
+                  className="absolute top-full left-0 mt-2 w-52 bg-white rounded-xl shadow-lg border border-gray-100 py-1.5 z-50"
+                >
+                  {industries.map((ind) => (
+                    <Link
+                      key={ind.href}
+                      href={ind.href}
+                      onClick={() => industriesDropdown.setOpen(false)}
+                      className="block px-4 py-2.5 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-700 transition-colors"
+                    >
+                      {ind.name}
+                    </Link>
+                  ))}
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
+
           <div className="relative" ref={resourcesDropdown.ref}>
             <button
               onClick={() => resourcesDropdown.setOpen(!resourcesDropdown.open)}
-              className="flex items-center gap-1 text-sm text-gray-600 hover:text-gray-900"
+              className="flex items-center gap-1 text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors"
             >
               Resources
-              <ChevronDown className={`h-3.5 w-3.5 transition-transform ${resourcesDropdown.open ? 'rotate-180' : ''}`} />
+              <motion.div animate={{ rotate: resourcesDropdown.open ? 180 : 0 }} transition={{ duration: 0.2 }}>
+                <ChevronDown className="h-3.5 w-3.5" />
+              </motion.div>
             </button>
-            {resourcesDropdown.open && (
-              <div className="absolute top-full left-0 mt-2 w-72 bg-white rounded-lg shadow-lg border border-gray-100 py-2 z-50">
-                {resources.map((section) => (
-                  <div key={section.group}>
-                    <div className="px-4 py-1.5 text-[10px] font-semibold text-gray-400 uppercase tracking-wider">
-                      {section.group}
+            <AnimatePresence>
+              {resourcesDropdown.open && (
+                <motion.div
+                  initial={{ opacity: 0, y: -8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.15 }}
+                  className="absolute top-full left-0 mt-2 w-72 bg-white rounded-xl shadow-lg border border-gray-100 py-2 z-50"
+                >
+                  {resources.map((section, i) => (
+                    <div key={section.group}>
+                      {i > 0 && <div className="mx-3 my-1 border-t border-gray-100" />}
+                      <div className="px-4 py-1.5 text-[10px] font-semibold text-gray-400 uppercase tracking-wider">
+                        {section.group}
+                      </div>
+                      {section.items.map((item) => (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          onClick={() => resourcesDropdown.setOpen(false)}
+                          className="block px-4 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-700 transition-colors"
+                        >
+                          {item.name}
+                        </Link>
+                      ))}
                     </div>
-                    {section.items.map((item) => (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        onClick={() => resourcesDropdown.setOpen(false)}
-                        className="block px-4 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-700"
-                      >
-                        {item.name}
-                      </Link>
-                    ))}
-                  </div>
-                ))}
-              </div>
-            )}
+                  ))}
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
-          <Link href="/why-certtracker" className="text-sm text-gray-600 hover:text-gray-900">
+
+          <Link href="/why-certtracker" className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">
             Why CertTracker
           </Link>
-          <Link href="/pricing" className="text-sm text-gray-600 hover:text-gray-900">
+          <Link href="/pricing" className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">
             Pricing
           </Link>
-          <Link href="/blog" className="text-sm text-gray-600 hover:text-gray-900">
+          <Link href="/blog" className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">
             Blog
           </Link>
-          <Link href="/login">
-            <Button variant="ghost" size="sm">Sign In</Button>
-          </Link>
-          <Link href="/signup">
-            <Button size="sm">Start Free Trial</Button>
-          </Link>
+
+          <div className="flex items-center gap-3 ml-2">
+            <Link href="/login">
+              <Button variant="ghost" size="sm">Sign In</Button>
+            </Link>
+            <Link href="/signup">
+              <Button size="sm" className="bg-blue-600 hover:bg-blue-700 text-white shadow-sm">
+                Start Free Trial
+              </Button>
+            </Link>
+          </div>
         </div>
+
         <button
           className="md:hidden p-2"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Toggle navigation menu"
           aria-expanded={mobileOpen}
         >
-          {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          {mobileOpen ? <X className="h-6 w-6 text-gray-700" /> : <Menu className="h-6 w-6 text-gray-700" />}
         </button>
       </div>
-      {mobileOpen && (
-        <div className="md:hidden border-t border-gray-100 bg-white px-4 pb-4 space-y-2 max-h-[80vh] overflow-y-auto">
-          <div className="py-2">
-            <div className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">Industries</div>
-            {industries.map((ind) => (
-              <Link
-                key={ind.href}
-                href={ind.href}
-                onClick={() => setMobileOpen(false)}
-                className="block py-1.5 pl-2 text-sm text-gray-600 hover:text-gray-900"
-              >
-                {ind.name}
-              </Link>
-            ))}
-          </div>
-          {resources.map((section) => (
-            <div key={section.group} className="py-2">
-              <div className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">{section.group}</div>
-              {section.items.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="block py-1.5 pl-2 text-sm text-gray-600 hover:text-gray-900"
-                >
-                  {item.name}
-                </Link>
+
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="md:hidden overflow-hidden border-t border-gray-100 bg-white"
+          >
+            <div className="px-4 pb-4 pt-2 space-y-2 max-h-[80vh] overflow-y-auto">
+              <div className="py-2">
+                <div className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">Industries</div>
+                {industries.map((ind) => (
+                  <Link key={ind.href} href={ind.href} onClick={() => setMobileOpen(false)}
+                    className="block py-1.5 pl-2 text-sm text-gray-600 hover:text-gray-900">
+                    {ind.name}
+                  </Link>
+                ))}
+              </div>
+              {resources.map((section) => (
+                <div key={section.group} className="py-2">
+                  <div className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">{section.group}</div>
+                  {section.items.map((item) => (
+                    <Link key={item.href} href={item.href} onClick={() => setMobileOpen(false)}
+                      className="block py-1.5 pl-2 text-sm text-gray-600 hover:text-gray-900">
+                      {item.name}
+                    </Link>
+                  ))}
+                </div>
               ))}
+              <Link href="/why-certtracker" onClick={() => setMobileOpen(false)}
+                className="block py-2 text-sm text-gray-600 hover:text-gray-900">Why CertTracker</Link>
+              <Link href="/pricing" onClick={() => setMobileOpen(false)}
+                className="block py-2 text-sm text-gray-600 hover:text-gray-900">Pricing</Link>
+              <div className="flex gap-3 pt-2">
+                <Link href="/login" className="flex-1">
+                  <Button variant="outline" size="sm" className="w-full">Sign In</Button>
+                </Link>
+                <Link href="/signup" className="flex-1">
+                  <Button size="sm" className="w-full bg-blue-600 hover:bg-blue-700 text-white">Start Free Trial</Button>
+                </Link>
+              </div>
             </div>
-          ))}
-          <Link
-            href="/why-certtracker"
-            onClick={() => setMobileOpen(false)}
-            className="block py-2 text-sm text-gray-600 hover:text-gray-900"
-          >
-            Why CertTracker
-          </Link>
-          <Link
-            href="/pricing"
-            onClick={() => setMobileOpen(false)}
-            className="block py-2 text-sm text-gray-600 hover:text-gray-900"
-          >
-            Pricing
-          </Link>
-          <div className="flex gap-3 pt-2">
-            <Link href="/login" className="flex-1">
-              <Button variant="outline" size="sm" className="w-full">Sign In</Button>
-            </Link>
-            <Link href="/signup" className="flex-1">
-              <Button size="sm" className="w-full">Start Free Trial</Button>
-            </Link>
-          </div>
-        </div>
-      )}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </nav>
   )
 }

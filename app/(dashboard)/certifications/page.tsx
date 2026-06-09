@@ -14,6 +14,7 @@ import { Plus, Search, Trash2, FileText, Download, Pencil, AlertTriangle, Award 
 import { Badge } from '@/components/ui/badge'
 import { getCertStatus, type Certification, type CertType, type Employee } from '@/types'
 import { format } from 'date-fns'
+import { motion } from 'framer-motion'
 
 export default function CertificationsPage() {
   const [certs, setCerts] = useState<(Certification & { employee: Employee | null; cert_type: CertType | null })[]>([])
@@ -77,26 +78,26 @@ export default function CertificationsPage() {
   useEffect(() => { setPage(1) }, [search, statusFilter])
 
   if (loading) return (
-    <div className="space-y-6 animate-in fade-in duration-500 fill-mode-both">
+    <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="h-7 w-40 bg-gray-200 rounded-lg animate-pulse" />
-          <div className="h-4 w-28 bg-gray-100 rounded-lg animate-pulse mt-2" />
+          <div className="h-7 w-40 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded-lg" />
+          <div className="h-4 w-28 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded-lg mt-2" />
         </div>
-        <div className="h-9 w-36 bg-gray-200 rounded-lg animate-pulse" />
+        <div className="h-9 w-36 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded-lg" />
       </div>
       <div className="flex gap-4">
-        <div className="h-10 flex-1 bg-gray-100 rounded-lg animate-pulse" />
-        <div className="h-10 w-40 bg-gray-100 rounded-lg animate-pulse" />
+        <div className="h-10 flex-1 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded-lg" />
+        <div className="h-10 w-40 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded-lg" />
       </div>
-      <div className="border rounded-lg overflow-hidden">
+      <div className="border rounded-lg overflow-hidden bg-white/80 backdrop-blur-sm">
         {[...Array(5)].map((_, i) => (
           <div key={i} className="flex items-center gap-4 px-4 py-3 border-b border-gray-100 last:border-0">
             <div className="flex-1">
-              <div className="h-4 w-36 bg-gray-200 rounded animate-pulse" />
-              <div className="h-3 w-24 bg-gray-100 rounded animate-pulse mt-1" />
+              <div className="h-4 w-36 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded" />
+              <div className="h-3 w-24 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded mt-1" />
             </div>
-            <div className="h-5 w-24 bg-gray-100 rounded-full animate-pulse" />
+            <div className="h-5 w-24 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded-full" />
           </div>
         ))}
       </div>
@@ -104,18 +105,26 @@ export default function CertificationsPage() {
   )
 
   return (
-    <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500 fill-mode-both">
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5 }}
+      className="space-y-6"
+    >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
+          <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
+            <div className="bg-gradient-to-br from-blue-500 to-indigo-600 p-1.5 rounded-lg">
+              <Award className="h-5 w-5 text-white" />
+            </div>
             Certifications
-            <Badge className="bg-blue-100 text-blue-700 hover:bg-blue-100 text-sm font-semibold">{certs.length}</Badge>
+            <Badge className="bg-gradient-to-r from-blue-500 to-indigo-500 text-white hover:from-blue-600 hover:to-indigo-600 text-sm font-semibold">{certs.length}</Badge>
           </h1>
           <p className="text-gray-500">Track and manage all certifications</p>
         </div>
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger
-            className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium bg-primary text-primary-foreground shadow-xs hover:bg-primary/90 h-9 px-4 py-2"
+            className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-md hover:shadow-lg h-9 px-4 py-2 transition-all duration-300"
           >
             <Plus className="h-4 w-4 mr-1" /> Add Certification
           </DialogTrigger>
@@ -135,18 +144,33 @@ export default function CertificationsPage() {
             placeholder="Search by cert name or employee..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="pl-9"
+            className="pl-9 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-200"
           />
         </div>
         <Select value={statusFilter} onValueChange={(v) => setStatusFilter(v ?? 'all')}>
-          <SelectTrigger className="w-full sm:w-40">
+          <SelectTrigger className="w-full sm:w-40 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-200">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="all">All Status</SelectItem>
-            <SelectItem value="valid">Valid</SelectItem>
-            <SelectItem value="expiring_soon">Expiring Soon</SelectItem>
-            <SelectItem value="expired">Expired</SelectItem>
+            <SelectItem value="valid">
+              <span className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-green-500" />
+                Valid
+              </span>
+            </SelectItem>
+            <SelectItem value="expiring_soon">
+              <span className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-yellow-500" />
+                Expiring Soon
+              </span>
+            </SelectItem>
+            <SelectItem value="expired">
+              <span className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-red-500" />
+                Expired
+              </span>
+            </SelectItem>
           </SelectContent>
         </Select>
       </div>
@@ -162,15 +186,17 @@ export default function CertificationsPage() {
       )}
 
       {filtered.length === 0 ? (
-        <Card>
-          <CardContent className="text-center py-12">
-            <Award className="h-10 w-10 text-gray-300 mx-auto mb-3" />
+        <Card className="border-0 bg-white/80 backdrop-blur-sm shadow-elevated">
+          <CardContent className="text-center py-16">
+            <div className="bg-gradient-to-br from-gray-50 to-gray-100 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
+              <Award className="h-10 w-10 text-gray-300" />
+            </div>
             <p className="text-lg font-medium text-gray-500">No certifications found</p>
             <p className="text-sm mt-1 text-gray-400">Add your first certification to start tracking.</p>
           </CardContent>
         </Card>
       ) : (
-        <div className="border rounded-lg overflow-x-auto">
+        <div className="border-0 rounded-lg overflow-x-auto bg-white/80 backdrop-blur-sm shadow-elevated">
           <Table>
             <TableHeader>
               <TableRow>
@@ -187,7 +213,7 @@ export default function CertificationsPage() {
               {paginated.map((cert) => {
                 const status = getCertStatus(cert.expiry_date)
                 return (
-                  <TableRow key={cert.id}>
+                  <TableRow key={cert.id} className="hover:bg-blue-50/50 transition-colors duration-150">
                     <TableCell className="font-medium">
                       {cert.cert_type?.name || cert.custom_name}
                     </TableCell>
@@ -206,7 +232,7 @@ export default function CertificationsPage() {
                         <Button
                           variant="ghost"
                           size="sm"
-                          className="text-blue-600 hover:text-blue-800 cursor-pointer"
+                          className="text-blue-600 hover:text-blue-800 hover:bg-blue-50/80 backdrop-blur-sm cursor-pointer transition-all duration-200"
                           onClick={async () => {
                             setDocError(null)
                             let path = cert.document_url!
@@ -239,6 +265,7 @@ export default function CertificationsPage() {
                           size="sm"
                           title="Edit certification"
                           onClick={() => setEditingCert(cert)}
+                          className="hover:bg-blue-50 hover:text-blue-700 transition-all duration-200"
                         >
                           <Pencil className="h-4 w-4" />
                         </Button>
@@ -247,7 +274,7 @@ export default function CertificationsPage() {
                           size="sm"
                           title="Delete certification"
                           onClick={() => setDeletingCertId(cert.id)}
-                          className="text-red-500 hover:text-red-700"
+                          className="text-red-500 hover:text-red-700 hover:bg-red-50 hover:shadow-[0_0_8px_rgba(239,68,68,0.2)] transition-all duration-200"
                         >
                           <Trash2 className="h-4 w-4" />
                         </Button>
@@ -267,10 +294,22 @@ export default function CertificationsPage() {
             Showing {(page - 1) * PAGE_SIZE + 1}–{Math.min(page * PAGE_SIZE, filtered.length)} of {filtered.length}
           </p>
           <div className="flex gap-2">
-            <Button variant="outline" size="sm" disabled={page === 1} onClick={() => setPage(page - 1)}>
+            <Button
+              variant="outline"
+              size="sm"
+              disabled={page === 1}
+              onClick={() => setPage(page - 1)}
+              className="hover:bg-blue-50 hover:border-blue-300 transition-all duration-200 disabled:opacity-40"
+            >
               Previous
             </Button>
-            <Button variant="outline" size="sm" disabled={page === totalPages} onClick={() => setPage(page + 1)}>
+            <Button
+              variant="outline"
+              size="sm"
+              disabled={page === totalPages}
+              onClick={() => setPage(page + 1)}
+              className="hover:bg-blue-50 hover:border-blue-300 transition-all duration-200 disabled:opacity-40"
+            >
               Next
             </Button>
           </div>
@@ -315,6 +354,6 @@ export default function CertificationsPage() {
           </div>
         </DialogContent>
       </Dialog>
-    </div>
+    </motion.div>
   )
 }

@@ -1,6 +1,10 @@
+'use client'
+
 import { Card, CardContent } from '@/components/ui/card'
 import { Users, Award, AlertTriangle, XCircle } from 'lucide-react'
 import Link from 'next/link'
+import { motion } from 'framer-motion'
+import { AnimatedCounter } from '@/components/ui/motion'
 
 interface StatsCardsProps {
   totalEmployees: number
@@ -9,7 +13,12 @@ interface StatsCardsProps {
   expired: number
 }
 
-const ANIMATION_DELAYS = ['delay-0', 'delay-75', 'delay-150', 'delay-[200ms]']
+const GRADIENT_BORDERS = [
+  'from-blue-500 to-cyan-400',
+  'from-green-500 to-emerald-400',
+  'from-yellow-500 to-amber-400',
+  'from-red-500 to-rose-400',
+]
 
 export function StatsCards({ totalEmployees, totalCerts, expiringSoon, expired }: StatsCardsProps) {
   const stats = [
@@ -50,21 +59,33 @@ export function StatsCards({ totalEmployees, totalCerts, expiringSoon, expired }
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       {stats.map((stat, i) => (
-        <Link key={stat.label} href={stat.href}>
-          <Card className={`hover:shadow-md hover:border-blue-200/50 transition-all duration-300 cursor-pointer group animate-in fade-in slide-in-from-bottom-4 duration-500 fill-mode-both ${ANIMATION_DELAYS[i]}`}>
-            <CardContent className="p-5">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm text-gray-500">{stat.label}</p>
-                  <p className="text-3xl font-bold text-gray-900 mt-1">{stat.value}</p>
+        <motion.div
+          key={stat.label}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, delay: i * 0.1, ease: [0.25, 0.46, 0.45, 0.94] }}
+          whileHover={{ y: -4, transition: { duration: 0.2 } }}
+        >
+          <Link href={stat.href}>
+            <Card className="relative overflow-hidden bg-white hover:shadow-md transition-all duration-200 cursor-pointer group border-gray-200">
+              <div className={`absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r ${GRADIENT_BORDERS[i]}`} />
+              <CardContent className="p-5">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-sm text-gray-500 font-medium">{stat.label}</p>
+                    <AnimatedCounter
+                      value={stat.value}
+                      className="text-3xl font-bold text-gray-900 mt-1 block"
+                    />
+                  </div>
+                  <div className={`${stat.bg} p-3 rounded-xl transition-transform duration-300 group-hover:scale-110`}>
+                    <stat.icon className={`h-6 w-6 ${stat.color}`} />
+                  </div>
                 </div>
-                <div className={`${stat.bg} p-3 rounded-lg transition-transform duration-300 group-hover:scale-110`}>
-                  <stat.icon className={`h-6 w-6 ${stat.color}`} />
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </Link>
+              </CardContent>
+            </Card>
+          </Link>
+        </motion.div>
       ))}
     </div>
   )

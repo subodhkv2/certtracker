@@ -10,6 +10,7 @@ import {
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
+import { motion, AnimatePresence } from 'framer-motion'
 
 const navItems = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -37,16 +38,18 @@ function SidebarContent({ onNavigate, userName, userRole }: { onNavigate?: () =>
 
   return (
     <>
-      <div className="p-5 pb-4 border-b border-gray-100/80">
+      {/* Logo */}
+      <div className="p-5 pb-4 border-b border-gray-100">
         <Link href="/" className="flex items-center gap-2.5" onClick={onNavigate}>
-          <div className="h-8 w-8 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center shadow-sm shadow-blue-200/50">
-            <Shield className="h-4 w-4 text-white" />
+          <div className="h-9 w-9 bg-blue-600 rounded-xl flex items-center justify-center shadow-sm">
+            <Shield className="h-4.5 w-4.5 text-white" />
           </div>
           <span className="text-xl font-bold text-gray-900 tracking-tight">CertTracker</span>
         </Link>
       </div>
 
-      <nav className="flex-1 px-4 py-4 space-y-1">
+      {/* Navigation */}
+      <nav className="flex-1 px-3 py-4 space-y-0.5">
         {navItems.map((item) => {
           const isActive = pathname === item.href || pathname.startsWith(item.href + '/')
           return (
@@ -55,23 +58,34 @@ function SidebarContent({ onNavigate, userName, userRole }: { onNavigate?: () =>
               href={item.href}
               onClick={onNavigate}
               className={cn(
-                'flex items-center gap-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 border-l-[3px]',
+                'relative flex items-center gap-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 border-l-[3px]',
                 isActive
-                  ? 'bg-blue-50/80 text-blue-700 border-blue-600 pl-[9px] pr-3'
-                  : 'text-gray-500 hover:bg-gray-50 hover:text-gray-900 border-transparent pl-[9px] pr-3'
+                  ? 'text-blue-700 border-transparent pl-[9px] pr-3'
+                  : 'text-gray-500 hover:text-gray-900 border-transparent pl-[9px] pr-3 hover:bg-gray-100/60'
               )}
             >
-              <item.icon className="h-5 w-5" />
-              {item.label}
+              {isActive && (
+                <motion.div
+                  layoutId="nav-active"
+                  className="absolute inset-0 rounded-xl bg-blue-50 border-l-[3px] border-blue-600"
+                  transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                />
+              )}
+              <item.icon className={cn(
+                'relative z-10 h-5 w-5 transition-colors duration-200',
+                isActive ? 'text-blue-600' : ''
+              )} />
+              <span className="relative z-10">{item.label}</span>
             </Link>
           )
         })}
       </nav>
 
+      {/* User avatar */}
       {userName && (
-        <div className="px-4 py-3 border-t border-gray-100/80">
+        <div className="px-4 py-3 border-t border-gray-100">
           <div className="flex items-center gap-3 px-1">
-            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white text-xs font-bold shadow-sm shrink-0">
+            <div className="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-white text-xs font-bold shrink-0">
               {initials}
             </div>
             <div className="min-w-0">
@@ -84,20 +98,21 @@ function SidebarContent({ onNavigate, userName, userRole }: { onNavigate?: () =>
         </div>
       )}
 
-      <div className="p-4 border-t border-gray-100/80 space-y-1">
+      {/* Footer actions */}
+      <div className="p-4 border-t border-gray-100 space-y-0.5">
         <a
           href="mailto:support@getcerttracker.com"
-          className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-500 hover:bg-gray-50 hover:text-gray-900 transition-colors"
+          className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-gray-500 hover:bg-gray-100/60 hover:text-gray-900 transition-all duration-200"
         >
           <Mail className="h-5 w-5" />
           Support
         </a>
         <Button
           variant="ghost"
-          className="w-full justify-start text-gray-500 hover:text-red-600"
+          className="w-full justify-start text-gray-500 hover:text-red-600 rounded-xl group/signout"
           onClick={handleLogout}
         >
-          <LogOut className="h-5 w-5 mr-2" />
+          <LogOut className="h-5 w-5 mr-2 transition-transform duration-200 group-hover/signout:translate-x-0.5" />
           Sign Out
         </Button>
       </div>
@@ -133,7 +148,7 @@ export function Sidebar() {
       {/* Mobile header bar */}
       <div className="lg:hidden fixed top-0 left-0 right-0 z-40 bg-white border-b border-gray-200 shadow-sm flex items-center justify-between px-4 h-14">
         <Link href="/" className="flex items-center gap-2">
-          <div className="h-7 w-7 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center">
+          <div className="h-7 w-7 bg-blue-600 rounded-lg flex items-center justify-center shadow-sm">
             <Shield className="h-3.5 w-3.5 text-white" />
           </div>
           <span className="text-lg font-bold text-gray-900 tracking-tight">CertTracker</span>
@@ -148,26 +163,33 @@ export function Sidebar() {
         </Button>
       </div>
 
-      {/* Mobile overlay */}
-      {mobileOpen && (
-        <div
-          className="lg:hidden fixed inset-0 z-40 bg-black/40"
-          onClick={() => setMobileOpen(false)}
-        />
-      )}
-
-      {/* Mobile drawer */}
-      <aside
-        className={cn(
-          'lg:hidden fixed top-0 left-0 z-50 w-64 bg-gradient-to-b from-white to-gray-50/50 min-h-screen flex flex-col transition-transform duration-300 ease-out shadow-xl',
-          mobileOpen ? 'translate-x-0' : '-translate-x-full'
+      {/* Mobile overlay + drawer */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="lg:hidden fixed inset-0 z-40 bg-black/40 backdrop-blur-sm"
+              onClick={() => setMobileOpen(false)}
+            />
+            <motion.aside
+              initial={{ x: '-100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '-100%' }}
+              transition={{ type: 'spring', stiffness: 350, damping: 35 }}
+              className="lg:hidden fixed top-0 left-0 z-50 w-64 bg-white min-h-screen flex flex-col shadow-xl border-r border-gray-200"
+            >
+              <SidebarContent onNavigate={() => setMobileOpen(false)} userName={userName} userRole={userRole} />
+            </motion.aside>
+          </>
         )}
-      >
-        <SidebarContent onNavigate={() => setMobileOpen(false)} userName={userName} userRole={userRole} />
-      </aside>
+      </AnimatePresence>
 
       {/* Desktop sidebar */}
-      <aside className="hidden lg:flex w-64 bg-gradient-to-b from-white to-gray-50/50 border-r border-gray-200/80 min-h-screen flex-col shrink-0">
+      <aside className="hidden lg:flex w-64 bg-white border-r border-gray-200 min-h-screen flex-col shrink-0">
         <SidebarContent userName={userName} userRole={userRole} />
       </aside>
     </>

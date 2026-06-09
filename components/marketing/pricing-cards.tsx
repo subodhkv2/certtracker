@@ -2,9 +2,15 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { AnimatePresence } from 'framer-motion'
 import { Button } from '@/components/ui/button'
 import { CheckCircle, ArrowRight, Sparkles } from 'lucide-react'
 import { PLANS, type PlanKey } from '@/lib/plans'
+import {
+  StaggerContainer,
+  StaggerItem,
+  motion,
+} from '@/components/ui/motion'
 
 export function PricingCards() {
   const [interval, setInterval] = useState<'monthly' | 'annual'>('monthly')
@@ -25,31 +31,38 @@ export function PricingCards() {
             Starter plan includes a 14-day free trial. No credit card required.
           </p>
 
-          <div className="mt-8 inline-flex items-center bg-gray-100 rounded-full p-1 border border-gray-200">
+          {/* Toggle with sliding indicator */}
+          <div className="mt-8 inline-flex items-center bg-gray-100 rounded-full p-1 border border-gray-200 relative">
             <button
               onClick={() => setInterval('monthly')}
-              className={`px-5 py-2 text-sm font-medium rounded-full transition-all ${
-                interval === 'monthly'
-                  ? 'bg-white text-gray-900 shadow-sm'
-                  : 'text-gray-500 hover:text-gray-700'
-              }`}
+              className="relative z-10 px-5 py-2 text-sm font-medium rounded-full transition-colors duration-200"
+              style={{ color: interval === 'monthly' ? '#111827' : '#6b7280' }}
             >
               Monthly
             </button>
             <button
               onClick={() => setInterval('annual')}
-              className={`px-5 py-2 text-sm font-medium rounded-full transition-all ${
-                interval === 'annual'
-                  ? 'bg-white text-gray-900 shadow-sm'
-                  : 'text-gray-500 hover:text-gray-700'
-              }`}
+              className="relative z-10 px-5 py-2 text-sm font-medium rounded-full transition-colors duration-200"
+              style={{ color: interval === 'annual' ? '#111827' : '#6b7280' }}
             >
               Annual <span className="text-emerald-600 font-semibold">Save 17%</span>
             </button>
+
+            {/* Sliding indicator */}
+            <motion.div
+              layoutId="pricing-interval-indicator"
+              className="absolute top-1 bottom-1 rounded-full bg-white shadow-sm"
+              style={{
+                left: interval === 'monthly' ? '4px' : undefined,
+                right: interval === 'annual' ? '4px' : undefined,
+                width: interval === 'monthly' ? 'calc(50% - 4px)' : 'calc(50% - 4px)',
+              }}
+              transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+            />
           </div>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-6 lg:gap-8 max-w-5xl mx-auto items-start">
+        <StaggerContainer className="grid md:grid-cols-3 gap-6 lg:gap-8 max-w-5xl mx-auto items-start" staggerDelay={0.15}>
           {planKeys.map((key) => {
             const plan = PLANS[key]
             const isPopular = 'popular' in plan && plan.popular
@@ -62,18 +75,18 @@ export function PricingCards() {
             const period = interval === 'monthly' ? '/month' : '/year'
             const savings = plan.annualSavings / 100
 
-            return (
-              <div
-                key={key}
-                className={`relative rounded-2xl transition-all ${
+            const cardContent = (
+              <motion.div
+                whileHover={isPopular ? undefined : { y: -4, transition: { duration: 0.3 } }}
+                className={`relative rounded-2xl transition-all h-full ${
                   isPopular
-                    ? 'bg-white border-2 border-blue-500 shadow-xl shadow-blue-100/50 scale-[1.02] lg:scale-105'
+                    ? 'bg-white shadow-lg border-2 border-blue-600 scale-[1.02] lg:scale-105'
                     : 'bg-white border border-gray-200 shadow-sm hover:shadow-md'
                 }`}
               >
                 {isPopular && (
                   <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
-                    <span className="inline-flex items-center gap-1 bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-semibold px-4 py-1.5 rounded-full shadow-sm">
+                    <span className="inline-flex items-center gap-1 bg-blue-600 text-white text-xs font-semibold px-4 py-1.5 rounded-full shadow-sm">
                       <Sparkles className="h-3 w-3" /> Most Popular
                     </span>
                   </div>
@@ -85,17 +98,32 @@ export function PricingCards() {
                       {plan.name}
                     </h3>
                     <p className="text-sm text-gray-500 mt-1">{plan.description}</p>
-                    <div className="mt-4">
-                      <span className="text-4xl sm:text-5xl font-extrabold text-gray-900">{price}</span>
-                      <span className="text-gray-400 ml-1">{period}</span>
+                    <div className="mt-4 relative h-[60px] flex items-center justify-center">
+                      <AnimatePresence mode="wait">
+                        <motion.div
+                          key={`${key}-${interval}`}
+                          initial={{ opacity: 0, y: 12 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -12 }}
+                          transition={{ duration: 0.25 }}
+                          className="flex items-baseline justify-center"
+                        >
+                          <span className="text-4xl sm:text-5xl font-extrabold text-gray-900">{price}</span>
+                          <span className="text-gray-400 ml-1">{period}</span>
+                        </motion.div>
+                      </AnimatePresence>
                     </div>
                     {interval === 'annual' && (
-                      <div className="mt-1.5 space-y-0.5">
+                      <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        className="mt-1.5 space-y-0.5"
+                      >
                         <p className="text-sm text-emerald-600 font-semibold">Save ${savings}/year</p>
                         {monthlyEquiv && (
                           <p className="text-xs text-gray-400">{monthlyEquiv}/month billed annually</p>
                         )}
-                      </div>
+                      </motion.div>
                     )}
                     {key === 'starter' && interval === 'monthly' && (
                       <p className="text-xs text-blue-600 font-medium mt-2">14-day free trial included</p>
@@ -103,33 +131,52 @@ export function PricingCards() {
                   </div>
 
                   <ul className="space-y-3 mb-8">
-                    {plan.features.map((feature) => (
-                      <li key={feature} className="flex items-start gap-2.5">
+                    {plan.features.map((feature, featureIdx) => (
+                      <motion.li
+                        key={feature}
+                        className="flex items-start gap-2.5"
+                        initial={{ opacity: 0, x: -10 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ delay: featureIdx * 0.06, duration: 0.3 }}
+                      >
                         <CheckCircle className="h-4.5 w-4.5 text-emerald-500 flex-shrink-0 mt-0.5" />
                         <span className="text-sm text-gray-600">{feature}</span>
-                      </li>
+                      </motion.li>
                     ))}
                   </ul>
 
                   <Link href="/signup">
-                    <Button
-                      className={`w-full py-5 text-sm font-semibold ${
-                        isPopular
-                          ? 'bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 shadow-sm'
-                          : ''
-                      }`}
-                      variant={isPopular ? 'default' : 'outline'}
-                      size="lg"
+                    <motion.div
+                      whileHover={{ scale: 1.03 }}
+                      whileTap={{ scale: 0.98 }}
+                      transition={{ duration: 0.2 }}
                     >
-                      {key === 'starter' ? 'Start Free Trial' : 'Get Started'}
-                      <ArrowRight className="ml-2 h-4 w-4" />
-                    </Button>
+                      <Button
+                        className={`w-full py-5 text-sm font-semibold transition-shadow duration-300 ${
+                          isPopular
+                            ? 'bg-blue-600 hover:bg-blue-700 shadow-sm'
+                            : ''
+                        }`}
+                        variant={isPopular ? 'default' : 'outline'}
+                        size="lg"
+                      >
+                        {key === 'starter' ? 'Start Free Trial' : 'Get Started'}
+                        <ArrowRight className="ml-2 h-4 w-4" />
+                      </Button>
+                    </motion.div>
                   </Link>
                 </div>
-              </div>
+              </motion.div>
+            )
+
+            return (
+              <StaggerItem key={key}>
+                {cardContent}
+              </StaggerItem>
             )
           })}
-        </div>
+        </StaggerContainer>
 
         <p className="text-sm text-center text-gray-400 mt-8">
           30-day money-back guarantee on all plans. Cancel anytime. No hidden fees.

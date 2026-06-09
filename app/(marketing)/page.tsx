@@ -35,51 +35,45 @@ export const metadata: Metadata = {
 
 function CTA() {
   return (
-    <section className="py-24 relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800" />
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute -top-32 -right-32 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl" />
-        <div className="absolute -bottom-32 -left-32 w-96 h-96 bg-indigo-500/20 rounded-full blur-3xl" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-blue-400/5 rounded-full" />
-      </div>
-      <div className="relative max-w-4xl mx-auto px-4 text-center">
-        <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm text-blue-100 px-4 py-1.5 rounded-full text-sm font-medium mb-6 border border-white/10">
+    <section className="py-28 bg-blue-600">
+      <div className="max-w-4xl mx-auto px-4 text-center">
+        <div className="inline-flex items-center gap-2 bg-blue-500 text-blue-100 px-5 py-2 rounded-full text-sm font-medium mb-8 animate-in fade-in slide-in-from-bottom-4 duration-700 fill-mode-both">
           <Shield className="h-4 w-4" />
           Protect your business today
         </div>
-        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-5">
+        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6 leading-tight animate-in fade-in slide-in-from-bottom-4 duration-700 delay-100 fill-mode-both">
           Stop Tracking Certifications<br className="hidden sm:block" /> in Spreadsheets
         </h2>
-        <p className="text-blue-100 text-lg mb-10 max-w-2xl mx-auto leading-relaxed">
+        <p className="text-blue-100 text-lg sm:text-xl mb-12 max-w-2xl mx-auto leading-relaxed animate-in fade-in slide-in-from-bottom-4 duration-700 delay-200 fill-mode-both">
           One missed expiration could cost you $16,000+ in FMCSA fines,
           $165,000+ in OSHA penalties, or put your license at risk.
           CertTracker catches it 90 days in advance.
         </p>
 
-        <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+        <div className="flex flex-col sm:flex-row gap-4 justify-center mb-10 animate-in fade-in slide-in-from-bottom-4 duration-700 delay-300 fill-mode-both">
           <Link href="/signup">
-            <Button size="lg" variant="secondary" className="text-lg px-8 py-6 shadow-lg hover:shadow-xl transition-shadow">
+            <Button size="lg" variant="secondary" className="text-lg px-8 py-6 shadow-md bg-white text-blue-700 hover:bg-gray-50 transition-all duration-200">
               Start Your Free Trial
               <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
           </Link>
           <Link href="/pricing">
-            <Button size="lg" variant="ghost" className="text-lg px-8 py-6 text-white border border-white/20 hover:bg-white/10">
+            <Button size="lg" variant="ghost" className="text-lg px-8 py-6 text-white border border-white/30 hover:bg-white/10 transition-all duration-200">
               View Pricing
             </Button>
           </Link>
         </div>
 
-        <div className="flex flex-wrap justify-center gap-6 text-blue-200 text-sm">
-          <span className="flex items-center gap-1.5">
+        <div className="flex flex-wrap justify-center gap-8 text-blue-200 text-sm animate-in fade-in duration-700 delay-500 fill-mode-both">
+          <span className="flex items-center gap-2">
             <CreditCard className="h-4 w-4" />
             No credit card required
           </span>
-          <span className="flex items-center gap-1.5">
+          <span className="flex items-center gap-2">
             <Clock className="h-4 w-4" />
             Setup in 15 minutes
           </span>
-          <span className="flex items-center gap-1.5">
+          <span className="flex items-center gap-2">
             <CheckCircle className="h-4 w-4" />
             30-day money-back guarantee
           </span>

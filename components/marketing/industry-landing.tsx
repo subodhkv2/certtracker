@@ -1,3 +1,5 @@
+'use client'
+
 import Link from 'next/link'
 import { Navbar } from '@/components/marketing/navbar'
 import { Footer } from '@/components/marketing/footer'
@@ -9,6 +11,8 @@ import {
   Bell, FileText, Upload, Clock,
 } from 'lucide-react'
 import { IndustryFAQ } from './industry-faq'
+import { ScrollReveal, StaggerContainer, StaggerItem } from '@/components/ui/motion'
+import { motion } from 'framer-motion'
 
 export interface IndustryFAQItem {
   q: string
@@ -57,130 +61,184 @@ export function IndustryLanding({
       <Navbar />
 
       {/* Hero */}
-      <section className="py-20 bg-gradient-to-b from-blue-50 to-white relative overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute -top-40 -right-40 w-96 h-96 bg-blue-100/30 rounded-full blur-3xl" />
-          <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-indigo-100/20 rounded-full blur-3xl" />
-        </div>
-        <div className="relative max-w-4xl mx-auto px-4 text-center">
-          <Badge className="bg-blue-100 text-blue-800 mb-4 text-sm px-3 py-1">{industry}</Badge>
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-6 leading-tight">
+      <section className="py-24 bg-gradient-to-b from-blue-50/60 via-white to-white">
+        <div className="max-w-4xl mx-auto px-4 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            <Badge className="bg-blue-50 text-blue-800 mb-6 text-sm px-4 py-1.5 border border-blue-100">{industry}</Badge>
+          </motion.div>
+          <motion.h1
+            initial={{ opacity: 0, y: 24, filter: 'blur(8px)' }}
+            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+            transition={{ duration: 0.7, delay: 0.1 }}
+            className="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-6 leading-tight"
+          >
             {headline}
-          </h1>
-          <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto leading-relaxed">
+          </motion.h1>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="text-xl text-gray-600 mb-10 max-w-2xl mx-auto leading-relaxed"
+          >
             {subheadline}
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          </motion.p>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="flex flex-col sm:flex-row gap-4 justify-center"
+          >
             <Link href="/signup">
-              <Button size="lg" className="text-lg px-8 py-6 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 shadow-lg shadow-blue-500/20">
-                Start Free Trial
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
+              <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.98 }}>
+                <Button size="lg" className="text-lg px-8 py-6 bg-blue-600 hover:bg-blue-700 shadow-md transition-all duration-300">
+                  Start Free Trial
+                  <ArrowRight className="ml-2 h-5 w-5" />
+                </Button>
+              </motion.div>
             </Link>
             <Link href="/pricing">
-              <Button size="lg" variant="outline" className="text-lg px-8 py-6">View Pricing</Button>
+              <Button size="lg" variant="outline" className="text-lg px-8 py-6 hover:bg-gray-50 transition-all duration-300">View Pricing</Button>
             </Link>
-          </div>
-          <p className="mt-4 text-sm text-gray-500">No credit card required. Cancel anytime.</p>
+          </motion.div>
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5, delay: 0.5 }}
+            className="mt-5 text-sm text-gray-500"
+          >
+            No credit card required. Cancel anytime.
+          </motion.p>
         </div>
       </section>
 
       {/* Pain points */}
-      <section className="py-16 bg-white">
+      <section className="py-20 bg-white">
         <div className="max-w-5xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-gray-900 text-center mb-12">
-            The Cost of Non-Compliance
-          </h2>
-          <div className="grid md:grid-cols-3 gap-6">
+          <ScrollReveal>
+            <h2 className="text-3xl font-bold text-gray-900 text-center mb-14">
+              The Cost of Non-Compliance
+            </h2>
+          </ScrollReveal>
+          <StaggerContainer className="grid md:grid-cols-3 gap-6" staggerDelay={0.12}>
             {painPoints.map((point, i) => (
-              <Card key={i} className="border-red-100 bg-gradient-to-br from-red-50 to-white overflow-hidden">
-                <div className="h-1 bg-gradient-to-r from-red-400 to-red-600" />
-                <CardContent className="p-6 text-center">
-                  <AlertTriangle className="h-8 w-8 text-red-500 mx-auto mb-3" />
-                  <p className="text-3xl font-extrabold text-red-600 mb-2">{point.stat}</p>
-                  <p className="text-sm text-gray-700 leading-relaxed">{point.description}</p>
-                </CardContent>
-              </Card>
+              <StaggerItem key={i}>
+                <motion.div whileHover={{ y: -6, transition: { duration: 0.3 } }}>
+                  <Card className="border-red-100 bg-white overflow-hidden shadow-sm hover:shadow-md transition-all duration-300">
+                    <div className="h-1 bg-red-500" />
+                    <CardContent className="p-6 text-center">
+                      <div className="h-12 w-12 rounded-2xl bg-red-50 flex items-center justify-center mx-auto mb-4">
+                        <AlertTriangle className="h-6 w-6 text-red-500" />
+                      </div>
+                      <p className="text-3xl font-extrabold text-red-600 mb-2">{point.stat}</p>
+                      <p className="text-sm text-gray-700 leading-relaxed">{point.description}</p>
+                    </CardContent>
+                  </Card>
+                </motion.div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerContainer>
         </div>
       </section>
 
       {/* Cert types */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-20 bg-gray-50">
         <div className="max-w-5xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-gray-900 text-center mb-4">
-            Certifications We Track for {industry}
-          </h2>
-          <p className="text-gray-600 text-center mb-8">
-            Pre-built templates — or create custom cert types for your requirements.
-          </p>
-          <div className="flex flex-wrap justify-center gap-3">
+          <ScrollReveal>
+            <h2 className="text-3xl font-bold text-gray-900 text-center mb-4">
+              Certifications We Track for {industry}
+            </h2>
+            <p className="text-gray-600 text-center mb-10">
+              Pre-built templates — or create custom cert types for your requirements.
+            </p>
+          </ScrollReveal>
+          <StaggerContainer className="flex flex-wrap justify-center gap-3" staggerDelay={0.04}>
             {certTypes.map((cert) => (
-              <Badge key={cert} className="bg-white border border-gray-200 text-gray-800 px-4 py-2 text-sm hover:border-blue-200 hover:bg-blue-50 transition-colors">
-                <Shield className="h-4 w-4 mr-1.5 text-blue-500" />
-                {cert}
-              </Badge>
+              <StaggerItem key={cert}>
+                <Badge className="bg-white border border-gray-200 text-gray-800 px-4 py-2.5 text-sm hover:border-blue-200 hover:bg-blue-50 transition-all duration-200 cursor-default shadow-sm">
+                  <Shield className="h-4 w-4 mr-1.5 text-blue-500" />
+                  {cert}
+                </Badge>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerContainer>
         </div>
       </section>
 
       {/* Features */}
-      <section className="py-16 bg-white">
+      <section className="py-20 bg-white">
         <div className="max-w-5xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-gray-900 text-center mb-12">
-            How CertTracker Helps {industry} Companies
-          </h2>
-          <div className="grid md:grid-cols-2 gap-6">
+          <ScrollReveal>
+            <h2 className="text-3xl font-bold text-gray-900 text-center mb-14">
+              How CertTracker Helps {industry} Companies
+            </h2>
+          </ScrollReveal>
+          <StaggerContainer className="grid md:grid-cols-2 gap-6" staggerDelay={0.08}>
             {features.map((feature, i) => (
-              <div key={i} className="flex gap-4 p-4 rounded-xl hover:bg-gray-50 transition-colors">
-                <div className="h-8 w-8 rounded-lg bg-emerald-50 flex items-center justify-center shrink-0 mt-0.5">
-                  <CheckCircle className="h-4 w-4 text-emerald-600" />
-                </div>
-                <div>
-                  <h3 className="font-bold text-gray-900 mb-1">{feature.title}</h3>
-                  <p className="text-sm text-gray-600 leading-relaxed">{feature.description}</p>
-                </div>
-              </div>
+              <StaggerItem key={i}>
+                <motion.div
+                  whileHover={{ x: 4, transition: { duration: 0.2 } }}
+                  className="flex gap-4 p-5 rounded-xl hover:bg-gray-50 transition-all duration-200 border border-transparent hover:border-gray-100"
+                >
+                  <div className="h-10 w-10 rounded-xl bg-emerald-50 flex items-center justify-center shrink-0 mt-0.5">
+                    <CheckCircle className="h-5 w-5 text-emerald-600" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-gray-900 mb-1.5">{feature.title}</h3>
+                    <p className="text-sm text-gray-600 leading-relaxed">{feature.description}</p>
+                  </div>
+                </motion.div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerContainer>
         </div>
       </section>
 
-      {/* Value highlights (replaces fake testimonial) */}
-      <section className="py-16 bg-gradient-to-b from-gray-50 to-white">
+      {/* Value highlights */}
+      <section className="py-20 bg-gray-50">
         <div className="max-w-5xl mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900">
-              Why {industry} Teams Choose CertTracker
-            </h2>
-          </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <ScrollReveal>
+            <div className="text-center mb-14">
+              <h2 className="text-3xl font-bold text-gray-900">
+                Why {industry} Teams Choose CertTracker
+              </h2>
+            </div>
+          </ScrollReveal>
+          <StaggerContainer className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5" staggerDelay={0.1}>
             {highlights.map((h) => {
               const Icon = h.icon
               return (
-                <div key={h.title} className="bg-white rounded-xl border border-gray-100 p-5 shadow-sm hover:shadow-md transition-shadow text-center">
-                  <div className="h-12 w-12 rounded-xl bg-blue-50 flex items-center justify-center mx-auto mb-4">
-                    <Icon className="h-6 w-6 text-blue-600" />
-                  </div>
-                  <h3 className="font-bold text-gray-900 text-sm mb-1.5">{h.title}</h3>
-                  <p className="text-xs text-gray-500 leading-relaxed">{h.description}</p>
-                </div>
+                <StaggerItem key={h.title}>
+                  <motion.div
+                    whileHover={{ y: -6, transition: { duration: 0.3 } }}
+                    className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm hover:shadow-md transition-all duration-200 text-center"
+                  >
+                    <div className="h-14 w-14 rounded-2xl bg-blue-50 flex items-center justify-center mx-auto mb-4">
+                      <Icon className="h-6 w-6 text-blue-600" />
+                    </div>
+                    <h3 className="font-bold text-gray-900 text-sm mb-2">{h.title}</h3>
+                    <p className="text-xs text-gray-500 leading-relaxed">{h.description}</p>
+                  </motion.div>
+                </StaggerItem>
               )
             })}
-          </div>
+          </StaggerContainer>
         </div>
       </section>
 
       {/* FAQ */}
       {faqs && faqs.length > 0 && (
         <>
-          <section className="py-16 bg-white">
+          <section className="py-20 bg-white">
             <div className="max-w-3xl mx-auto px-4">
-              <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center">
-                {industry} Compliance FAQ
-              </h2>
+              <ScrollReveal>
+                <h2 className="text-3xl font-bold text-gray-900 mb-10 text-center">
+                  {industry} Compliance FAQ
+                </h2>
+              </ScrollReveal>
               <IndustryFAQ faqs={faqs} />
             </div>
           </section>
@@ -202,26 +260,24 @@ export function IndustryLanding({
       )}
 
       {/* CTA */}
-      <section className="py-20 bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 relative overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute -top-20 -right-20 w-80 h-80 bg-blue-500/20 rounded-full blur-3xl" />
-          <div className="absolute -bottom-20 -left-20 w-80 h-80 bg-indigo-500/20 rounded-full blur-3xl" />
-        </div>
-        <div className="relative max-w-4xl mx-auto px-4 text-center">
-          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-            Ready to Simplify {industry} Compliance?
-          </h2>
-          <p className="text-blue-100 text-lg mb-8 max-w-2xl mx-auto">
-            Stop tracking certifications in spreadsheets. CertTracker handles
-            reminders, reports, and compliance automatically.
-          </p>
-          <Link href="/signup">
-            <Button size="lg" variant="secondary" className="text-lg px-8 py-6 shadow-lg hover:shadow-xl transition-shadow">
-              Start Your Free Trial
-              <ArrowRight className="ml-2 h-5 w-5" />
-            </Button>
-          </Link>
-          <p className="mt-3 text-blue-200 text-sm">No credit card required. 30-day money-back guarantee.</p>
+      <section className="py-24 bg-blue-600">
+        <div className="max-w-4xl mx-auto px-4 text-center">
+          <ScrollReveal>
+            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-5">
+              Ready to Simplify {industry} Compliance?
+            </h2>
+            <p className="text-blue-100 text-lg mb-10 max-w-2xl mx-auto leading-relaxed">
+              Stop tracking certifications in spreadsheets. CertTracker handles
+              reminders, reports, and compliance automatically.
+            </p>
+            <Link href="/signup">
+              <Button size="lg" variant="secondary" className="text-lg px-8 py-6 shadow-md bg-white text-blue-700 hover:bg-gray-50 transition-all duration-200">
+                Start Your Free Trial
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </Button>
+            </Link>
+            <p className="mt-4 text-blue-200 text-sm">No credit card required. 30-day money-back guarantee.</p>
+          </ScrollReveal>
         </div>
       </section>
 

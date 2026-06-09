@@ -7,9 +7,9 @@ import { createClient } from '@/lib/supabase/client'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { Shield, CheckCircle } from 'lucide-react'
+import { Shield, CheckCircle, Check, Loader2, User, Building2, Mail, Lock } from 'lucide-react'
+import { motion } from 'framer-motion'
 
 const industries = [
   { value: 'trucking', label: 'Trucking & Transportation' },
@@ -19,6 +19,25 @@ const industries = [
   { value: 'manufacturing', label: 'Manufacturing' },
   { value: 'other', label: 'Other' },
 ]
+
+const trustIndicators = [
+  '14-day free trial',
+  'No credit card required',
+  'Cancel anytime',
+  'Setup in under 5 minutes',
+]
+
+const containerVariants = {
+  hidden: {},
+  visible: {
+    transition: { staggerChildren: 0.08, delayChildren: 0.15 },
+  },
+}
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.25, 0.4, 0.25, 1] as const } },
+}
 
 export function SignupForm() {
   const [fullName, setFullName] = useState('')
@@ -62,119 +81,250 @@ export function SignupForm() {
   if (success) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
-        <Card className="w-full max-w-md">
-          <CardContent className="pt-6 text-center">
-            <CheckCircle className="h-12 w-12 text-green-500 mx-auto mb-4" />
-            <h2 className="text-xl font-bold mb-2">Check your email</h2>
-            <p className="text-gray-600 mb-4">
-              We&apos;ve sent a confirmation link to <strong>{email}</strong>.
-              Click the link to activate your account.
-            </p>
+        <motion.div
+          className="w-full max-w-md bg-white shadow-md rounded-2xl p-10 text-center border border-gray-100"
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.5, ease: [0.25, 0.4, 0.25, 1] }}
+        >
+          <motion.div
+            initial={{ scale: 0 }}
+            animate={{ scale: 1 }}
+            transition={{ delay: 0.2, type: 'spring', stiffness: 200, damping: 15 }}
+          >
+            <div className="flex items-center justify-center w-16 h-16 rounded-full bg-green-100 mx-auto mb-6">
+              <CheckCircle className="h-9 w-9 text-green-500" />
+            </div>
+          </motion.div>
+          <motion.h2
+            className="text-2xl font-bold text-gray-900 mb-2"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.35 }}
+          >
+            Check your email
+          </motion.h2>
+          <motion.p
+            className="text-gray-600 mb-6"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.45 }}
+          >
+            We&apos;ve sent a confirmation link to <strong className="text-gray-900">{email}</strong>.
+            Click the link to activate your account.
+          </motion.p>
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.55 }}
+          >
             <Link href="/login">
-              <Button variant="outline" className="w-full">Back to login</Button>
+              <Button variant="outline" className="w-full h-11 rounded-xl cursor-pointer">Back to login</Button>
             </Link>
-          </CardContent>
-        </Card>
+          </motion.div>
+        </motion.div>
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4 py-8">
-      <Card className="w-full max-w-md">
-        <CardHeader className="text-center">
-          <div className="flex justify-center mb-4">
-            <div className="flex items-center gap-2">
-              <Shield className="h-8 w-8 text-blue-600" />
+    <div className="min-h-screen flex">
+      {/* Left panel - branding */}
+      <div className="hidden lg:flex lg:w-1/2 bg-blue-50 items-center justify-center p-12">
+        <motion.div
+          className="max-w-md"
+          initial={{ opacity: 0, x: -30 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8, ease: [0.25, 0.4, 0.25, 1] }}
+        >
+          <div className="flex items-center gap-3 mb-8">
+            <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-blue-600 shadow-sm">
+              <Shield className="h-7 w-7 text-white" />
+            </div>
+            <span className="text-3xl font-bold text-blue-700">CertTracker</span>
+          </div>
+
+          <h1 className="text-4xl font-bold text-gray-900 mb-4 leading-tight">
+            Start tracking in{' '}
+            <span className="text-blue-600">minutes.</span>
+          </h1>
+          <p className="text-lg text-gray-600 mb-10">
+            Join thousands of companies who trust CertTracker to manage certifications, ensure compliance, and prevent costly lapses.
+          </p>
+
+          <div className="space-y-4">
+            {trustIndicators.map((item, i) => (
+              <motion.div
+                key={item}
+                className="flex items-center gap-3"
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.5 + i * 0.1, duration: 0.5 }}
+              >
+                <div className="flex items-center justify-center w-6 h-6 rounded-full bg-green-100">
+                  <Check className="h-3.5 w-3.5 text-green-600" />
+                </div>
+                <span className="text-gray-700 font-medium">{item}</span>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+      </div>
+
+      {/* Right panel - form */}
+      <div className="flex-1 flex items-center justify-center p-6 sm:p-8 bg-white">
+        <div className="absolute top-0 left-0 right-0 h-1 bg-blue-600 lg:hidden" />
+
+        <motion.div
+          className="w-full max-w-md"
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+        >
+          {/* Logo (mobile only) */}
+          <motion.div variants={itemVariants} className="flex justify-center mb-6 lg:hidden">
+            <div className="flex items-center gap-2.5">
+              <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-blue-600">
+                <Shield className="h-6 w-6 text-white" />
+              </div>
               <span className="text-2xl font-bold text-gray-900">CertTracker</span>
             </div>
-          </div>
-          <CardTitle className="text-xl">Start your free trial</CardTitle>
-          <CardDescription>14 days free. No credit card required.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleSignup} className="space-y-4">
-            {error && (
-              <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded text-sm">
-                {error}
-              </div>
-            )}
-            <div className="space-y-2">
-              <Label htmlFor="fullName">Your Name</Label>
-              <Input
-                id="fullName"
-                placeholder="John Smith"
-                value={fullName}
-                onChange={(e) => setFullName(e.target.value)}
-                required
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="companyName">Company Name</Label>
-              <Input
-                id="companyName"
-                placeholder="ABC Trucking LLC"
-                value={companyName}
-                onChange={(e) => setCompanyName(e.target.value)}
-                required
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="industry">Industry</Label>
-              <Select value={industry} onValueChange={(v) => setIndustry(v ?? '')} required>
-                <SelectTrigger>
-                  <SelectValue placeholder="Select your industry" />
-                </SelectTrigger>
-                <SelectContent>
-                  {industries.map((ind) => (
-                    <SelectItem key={ind.value} value={ind.value}>
-                      {ind.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="email">Work Email</Label>
-              <Input
-                id="email"
-                type="email"
-                placeholder="you@company.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
-              <Input
-                id="password"
-                type="password"
-                placeholder="At least 8 characters"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                minLength={8}
-                required
-              />
-            </div>
-            <Button type="submit" className="w-full" disabled={loading}>
-              {loading ? 'Creating account...' : 'Start Free Trial'}
-            </Button>
-            <p className="text-xs text-gray-500 text-center">
-              By signing up, you agree to our{' '}
-              <Link href="/terms" className="text-blue-600 hover:underline">Terms of Service</Link>
-              {' '}and{' '}
-              <Link href="/privacy" className="text-blue-600 hover:underline">Privacy Policy</Link>.
-            </p>
-          </form>
-          <div className="mt-4 text-center text-sm text-gray-500">
-            Already have an account?{' '}
-            <Link href="/login" className="text-blue-600 hover:underline font-medium">
-              Sign in
-            </Link>
-          </div>
-        </CardContent>
-      </Card>
+          </motion.div>
+
+          {/* Card */}
+          <motion.div
+            variants={itemVariants}
+            className="bg-white shadow-md rounded-2xl p-8 border border-gray-100"
+          >
+            <motion.div variants={itemVariants} className="text-center mb-6">
+              <h2 className="text-2xl font-bold text-gray-900 mb-1">Start your free trial</h2>
+              <p className="text-gray-500">14 days free. No credit card required.</p>
+            </motion.div>
+
+            <form onSubmit={handleSignup} className="space-y-4">
+              {error && (
+                <motion.div
+                  initial={{ opacity: 0, y: -10, height: 0 }}
+                  animate={{ opacity: 1, y: 0, height: 'auto' }}
+                  className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl text-sm"
+                >
+                  {error}
+                </motion.div>
+              )}
+
+              <motion.div variants={itemVariants} className="space-y-2">
+                <Label htmlFor="fullName" className="text-sm font-medium text-gray-700">Your Name</Label>
+                <div className="relative">
+                  <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+                  <Input
+                    id="fullName"
+                    placeholder="John Smith"
+                    value={fullName}
+                    onChange={(e) => setFullName(e.target.value)}
+                    required
+                    className="pl-10 h-11 rounded-xl transition-all duration-200 focus:ring-2 focus:ring-blue-500 border-gray-200 focus:border-blue-400"
+                  />
+                </div>
+              </motion.div>
+
+              <motion.div variants={itemVariants} className="space-y-2">
+                <Label htmlFor="companyName" className="text-sm font-medium text-gray-700">Company Name</Label>
+                <div className="relative">
+                  <Building2 className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+                  <Input
+                    id="companyName"
+                    placeholder="ABC Trucking LLC"
+                    value={companyName}
+                    onChange={(e) => setCompanyName(e.target.value)}
+                    required
+                    className="pl-10 h-11 rounded-xl transition-all duration-200 focus:ring-2 focus:ring-blue-500 border-gray-200 focus:border-blue-400"
+                  />
+                </div>
+              </motion.div>
+
+              <motion.div variants={itemVariants} className="space-y-2">
+                <Label htmlFor="industry" className="text-sm font-medium text-gray-700">Industry</Label>
+                <Select value={industry} onValueChange={(v) => setIndustry(v ?? '')} required>
+                  <SelectTrigger className="h-11 rounded-xl transition-all duration-200 focus:ring-2 focus:ring-blue-500 border-gray-200 focus:border-blue-400">
+                    <SelectValue placeholder="Select your industry" />
+                  </SelectTrigger>
+                  <SelectContent className="rounded-xl">
+                    {industries.map((ind) => (
+                      <SelectItem key={ind.value} value={ind.value}>
+                        {ind.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </motion.div>
+
+              <motion.div variants={itemVariants} className="space-y-2">
+                <Label htmlFor="email" className="text-sm font-medium text-gray-700">Work Email</Label>
+                <div className="relative">
+                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+                  <Input
+                    id="email"
+                    type="email"
+                    placeholder="you@company.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    required
+                    className="pl-10 h-11 rounded-xl transition-all duration-200 focus:ring-2 focus:ring-blue-500 border-gray-200 focus:border-blue-400"
+                  />
+                </div>
+              </motion.div>
+
+              <motion.div variants={itemVariants} className="space-y-2">
+                <Label htmlFor="password" className="text-sm font-medium text-gray-700">Password</Label>
+                <div className="relative">
+                  <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+                  <Input
+                    id="password"
+                    type="password"
+                    placeholder="At least 8 characters"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    minLength={8}
+                    required
+                    className="pl-10 h-11 rounded-xl transition-all duration-200 focus:ring-2 focus:ring-blue-500 border-gray-200 focus:border-blue-400"
+                  />
+                </div>
+              </motion.div>
+
+              <motion.div variants={itemVariants} className="pt-1">
+                <Button
+                  type="submit"
+                  className="w-full h-11 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-medium transition-colors duration-200 cursor-pointer"
+                  disabled={loading}
+                >
+                  {loading ? (
+                    <span className="flex items-center gap-2">
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                      Creating account...
+                    </span>
+                  ) : (
+                    'Start Free Trial'
+                  )}
+                </Button>
+              </motion.div>
+
+              <motion.p variants={itemVariants} className="text-xs text-gray-500 text-center">
+                By signing up, you agree to our{' '}
+                <Link href="/terms" className="text-blue-600 hover:text-blue-700 hover:underline transition-colors">Terms of Service</Link>
+                {' '}and{' '}
+                <Link href="/privacy" className="text-blue-600 hover:text-blue-700 hover:underline transition-colors">Privacy Policy</Link>.
+              </motion.p>
+            </form>
+
+            <motion.div variants={itemVariants} className="mt-6 text-center text-sm text-gray-500">
+              Already have an account?{' '}
+              <Link href="/login" className="text-blue-600 hover:text-blue-700 hover:underline font-medium transition-colors">
+                Sign in
+              </Link>
+            </motion.div>
+          </motion.div>
+        </motion.div>
+      </div>
     </div>
   )
 }

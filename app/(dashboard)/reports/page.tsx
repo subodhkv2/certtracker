@@ -9,6 +9,7 @@ import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { FileText, Download, Loader2, Table2, Lock } from 'lucide-react'
 import { toast } from 'sonner'
+import { motion } from 'framer-motion'
 
 export default function ReportsPage() {
   const [pdfLoading, setPdfLoading] = useState(false)
@@ -117,14 +118,24 @@ export default function ReportsPage() {
   }
 
   return (
-    <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500 fill-mode-both">
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5 }}
+      className="space-y-6"
+    >
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">Reports</h1>
+        <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
+          <div className="bg-gradient-to-br from-blue-500 to-indigo-600 p-1.5 rounded-lg">
+            <FileText className="h-5 w-5 text-white" />
+          </div>
+          Reports
+        </h1>
         <p className="text-gray-500">Generate compliance reports for audits and inspections</p>
       </div>
 
       {isAdvanced && (
-        <Card>
+        <Card className="border-0 bg-white/80 backdrop-blur-sm shadow-elevated hover:shadow-elevated-lg transition-all duration-300">
           <CardHeader>
             <CardTitle className="text-base">Report Filters</CardTitle>
           </CardHeader>
@@ -133,7 +144,7 @@ export default function ReportsPage() {
               <div className="space-y-1">
                 <Label className="text-xs text-gray-500">Status</Label>
                 <Select value={statusFilter} onValueChange={(v) => setStatusFilter(v ?? 'all')}>
-                  <SelectTrigger><SelectValue /></SelectTrigger>
+                  <SelectTrigger className="focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-200"><SelectValue /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="all">All Status</SelectItem>
                     <SelectItem value="valid">Valid</SelectItem>
@@ -144,17 +155,17 @@ export default function ReportsPage() {
               </div>
               <div className="space-y-1">
                 <Label className="text-xs text-gray-500">Expiry From</Label>
-                <Input type="date" value={fromDate} onChange={(e) => setFromDate(e.target.value)} />
+                <Input type="date" value={fromDate} onChange={(e) => setFromDate(e.target.value)} className="focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-200" />
               </div>
               <div className="space-y-1">
                 <Label className="text-xs text-gray-500">Expiry To</Label>
-                <Input type="date" value={toDate} onChange={(e) => setToDate(e.target.value)} />
+                <Input type="date" value={toDate} onChange={(e) => setToDate(e.target.value)} className="focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-200" />
               </div>
               {isBusiness && locations.length > 0 && (
                 <div className="space-y-1">
                   <Label className="text-xs text-gray-500">Location</Label>
                   <Select value={locationFilter} onValueChange={(v) => setLocationFilter(v === 'all' ? '' : (v ?? ''))}>
-                    <SelectTrigger><SelectValue placeholder="All Locations" /></SelectTrigger>
+                    <SelectTrigger className="focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-200"><SelectValue placeholder="All Locations" /></SelectTrigger>
                     <SelectContent>
                       <SelectItem value="all">All Locations</SelectItem>
                       {locations.map(loc => (
@@ -170,78 +181,106 @@ export default function ReportsPage() {
       )}
 
       <div className="grid md:grid-cols-2 gap-6">
-        <Card className="hover:shadow-md transition-shadow duration-300 animate-in fade-in slide-in-from-bottom-4 duration-500 fill-mode-both">
-          <CardHeader>
-            <div className="flex items-center gap-3">
-              <div className="bg-blue-50 p-2 rounded-lg">
-                <FileText className="h-6 w-6 text-blue-600" />
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+        >
+          <Card className="border-0 bg-white/80 backdrop-blur-sm shadow-elevated hover:shadow-elevated-lg transition-all duration-300 overflow-hidden relative">
+            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 to-indigo-500" />
+            <CardHeader>
+              <div className="flex items-center gap-3">
+                <div className="bg-gradient-to-br from-blue-50 to-indigo-50 p-2.5 rounded-xl">
+                  <FileText className="h-6 w-6 text-blue-600" />
+                </div>
+                <div>
+                  <CardTitle className="text-lg">Full Compliance Report</CardTitle>
+                  <CardDescription>All employees and their certification status</CardDescription>
+                </div>
               </div>
-              <div>
-                <CardTitle className="text-lg">Full Compliance Report</CardTitle>
-                <CardDescription>All employees and their certification status</CardDescription>
-              </div>
-            </div>
-          </CardHeader>
-          <CardContent>
-            <p className="text-sm text-gray-600 mb-4">
-              Generates a professional PDF report showing every employee&apos;s certifications,
-              their status (valid, expiring, expired), issue dates, and expiry dates.
-              Suitable for FMCSA, OSHA, and health department auditors.
-            </p>
-            <div className="flex flex-wrap gap-2">
-              <Button onClick={handleDownloadPdf} disabled={pdfLoading}>
-                {pdfLoading ? (
-                  <><Loader2 className="h-4 w-4 mr-2 animate-spin" /> Generating...</>
-                ) : (
-                  <><Download className="h-4 w-4 mr-2" /> Download PDF</>
-                )}
-              </Button>
-              {isAdvanced && (
-                <Button variant="outline" onClick={handleDownloadCsv} disabled={csvLoading}>
-                  {csvLoading ? (
-                    <><Loader2 className="h-4 w-4 mr-2 animate-spin" /> Exporting...</>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-gray-600 mb-4">
+                Generates a professional PDF report showing every employee&apos;s certifications,
+                their status (valid, expiring, expired), issue dates, and expiry dates.
+                Suitable for FMCSA, OSHA, and health department auditors.
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <Button
+                  onClick={handleDownloadPdf}
+                  disabled={pdfLoading}
+                  className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 shadow-md hover:shadow-lg transition-all duration-300 group"
+                >
+                  {pdfLoading ? (
+                    <><Loader2 className="h-4 w-4 mr-2 animate-spin" /> Generating...</>
                   ) : (
-                    <><Table2 className="h-4 w-4 mr-2" /> Export CSV</>
+                    <><Download className="h-4 w-4 mr-2 group-hover:translate-y-0.5 transition-transform duration-200" /> Download PDF</>
                   )}
                 </Button>
-              )}
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card className={`hover:shadow-md transition-shadow duration-300 animate-in fade-in slide-in-from-bottom-4 duration-500 delay-150 fill-mode-both ${isAdvanced ? '' : 'opacity-60'}`}>
-          <CardHeader>
-            <div className="flex items-center gap-3">
-              <div className={`${isAdvanced ? 'bg-yellow-50' : 'bg-gray-50'} p-2 rounded-lg`}>
-                <FileText className={`h-6 w-6 ${isAdvanced ? 'text-yellow-600' : 'text-gray-400'}`} />
-              </div>
-              <div>
-                <CardTitle className="text-lg">Expiring Certifications Report</CardTitle>
-                <CardDescription>Only certs expiring within 90 days</CardDescription>
-              </div>
-            </div>
-          </CardHeader>
-          <CardContent>
-            <p className="text-sm text-gray-600 mb-4">
-              A focused report showing only the certifications that need attention.
-              Useful for weekly compliance meetings and action planning.
-            </p>
-            {isAdvanced ? (
-              <Button onClick={handleDownloadExpiring} disabled={expiringLoading}>
-                {expiringLoading ? (
-                  <><Loader2 className="h-4 w-4 mr-2 animate-spin" /> Generating...</>
-                ) : (
-                  <><Download className="h-4 w-4 mr-2" /> Download PDF</>
+                {isAdvanced && (
+                  <Button variant="outline" onClick={handleDownloadCsv} disabled={csvLoading} className="hover:bg-blue-50 hover:border-blue-300 transition-all duration-200 group">
+                    {csvLoading ? (
+                      <><Loader2 className="h-4 w-4 mr-2 animate-spin" /> Exporting...</>
+                    ) : (
+                      <><Table2 className="h-4 w-4 mr-2 group-hover:translate-y-0.5 transition-transform duration-200" /> Export CSV</>
+                    )}
+                  </Button>
                 )}
-              </Button>
-            ) : (
-              <Button disabled variant="outline">
-                <Lock className="h-4 w-4 mr-2" /> Pro Plan Required
-              </Button>
+              </div>
+            </CardContent>
+          </Card>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.25 }}
+        >
+          <Card className={`border-0 bg-white/80 backdrop-blur-sm shadow-elevated hover:shadow-elevated-lg transition-all duration-300 overflow-hidden relative ${isAdvanced ? '' : 'opacity-60'}`}>
+            <div className={`absolute top-0 left-0 right-0 h-1 ${isAdvanced ? 'bg-gradient-to-r from-amber-400 to-orange-500' : 'bg-gradient-to-r from-gray-300 to-gray-400'}`} />
+            {!isAdvanced && (
+              <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-white/60 z-10 pointer-events-none" />
             )}
-          </CardContent>
-        </Card>
+            <CardHeader>
+              <div className="flex items-center gap-3">
+                <div className={`${isAdvanced ? 'bg-gradient-to-br from-amber-50 to-orange-50' : 'bg-gray-50'} p-2.5 rounded-xl`}>
+                  <FileText className={`h-6 w-6 ${isAdvanced ? 'text-amber-600' : 'text-gray-400'}`} />
+                </div>
+                <div>
+                  <CardTitle className="text-lg">Expiring Certifications Report</CardTitle>
+                  <CardDescription>Only certs expiring within 90 days</CardDescription>
+                </div>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-gray-600 mb-4">
+                A focused report showing only the certifications that need attention.
+                Useful for weekly compliance meetings and action planning.
+              </p>
+              {isAdvanced ? (
+                <Button
+                  onClick={handleDownloadExpiring}
+                  disabled={expiringLoading}
+                  className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 shadow-md hover:shadow-lg transition-all duration-300 group"
+                >
+                  {expiringLoading ? (
+                    <><Loader2 className="h-4 w-4 mr-2 animate-spin" /> Generating...</>
+                  ) : (
+                    <><Download className="h-4 w-4 mr-2 group-hover:translate-y-0.5 transition-transform duration-200" /> Download PDF</>
+                  )}
+                </Button>
+              ) : (
+                <Button disabled variant="outline" className="gap-2">
+                  <div className="bg-gray-200 p-1 rounded">
+                    <Lock className="h-3 w-3 text-gray-500" />
+                  </div>
+                  Pro Plan Required
+                </Button>
+              )}
+            </CardContent>
+          </Card>
+        </motion.div>
       </div>
-    </div>
+    </motion.div>
   )
 }

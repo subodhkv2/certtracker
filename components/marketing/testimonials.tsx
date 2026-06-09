@@ -1,4 +1,11 @@
+'use client'
+
 import { Shield, Bell, FileText, Users, Globe, Zap } from 'lucide-react'
+import {
+  StaggerContainer,
+  StaggerItem,
+  motion,
+} from '@/components/ui/motion'
 
 const reasons = [
   {
@@ -57,30 +64,35 @@ export function Testimonials() {
             Purpose-built for regulated industries that can&apos;t afford to let certifications slip
           </p>
         </div>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+
+        <StaggerContainer className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto" staggerDelay={0.1}>
           {reasons.map((r) => {
             const Icon = r.icon
             return (
-              <div
-                key={r.title}
-                className="bg-white rounded-xl p-6 shadow-sm border border-gray-100 flex flex-col hover:shadow-md transition-shadow"
-              >
-                <div className="flex items-center gap-3 mb-4">
-                  <div className={`h-10 w-10 rounded-lg ${r.color} flex items-center justify-center`}>
-                    <Icon className="h-5 w-5" />
+              <StaggerItem key={r.title}>
+                <motion.div
+                  whileHover={{ y: -4, transition: { duration: 0.3 } }}
+                  className="bg-white rounded-xl p-6 shadow-sm border border-gray-100 flex flex-col hover:shadow-md transition-shadow h-full"
+                >
+                  <div className="flex items-center gap-3 mb-4">
+                    <div
+                      className={`h-10 w-10 rounded-lg ${r.color} flex items-center justify-center`}
+                    >
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <span className="text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full">
+                      {r.highlight}
+                    </span>
                   </div>
-                  <span className="inline-block text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full">
-                    {r.highlight}
-                  </span>
-                </div>
-                <h3 className="text-base font-semibold text-gray-900 mb-2">{r.title}</h3>
-                <p className="text-sm text-gray-600 leading-relaxed flex-1">
-                  {r.description}
-                </p>
-              </div>
+                  <h3 className="text-base font-semibold text-gray-900 mb-2">{r.title}</h3>
+                  <p className="text-sm text-gray-600 leading-relaxed flex-1">
+                    {r.description}
+                  </p>
+                </motion.div>
+              </StaggerItem>
             )
           })}
-        </div>
+        </StaggerContainer>
       </div>
     </section>
   )

@@ -12,6 +12,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Plus, Upload, Users, MapPin } from 'lucide-react'
 import { type Employee, type PlanTier, PLAN_LIMITS } from '@/types'
+import { motion } from 'framer-motion'
 
 export default function EmployeesPage() {
   const [employees, setEmployees] = useState<Employee[]>([])
@@ -69,27 +70,27 @@ export default function EmployeesPage() {
   }
 
   if (loading) return (
-    <div className="space-y-6 animate-in fade-in duration-500 fill-mode-both">
+    <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="h-7 w-36 bg-gray-200 rounded-lg animate-pulse" />
-          <div className="h-4 w-28 bg-gray-100 rounded-lg animate-pulse mt-2" />
+          <div className="h-7 w-36 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded-lg" />
+          <div className="h-4 w-28 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded-lg mt-2" />
         </div>
         <div className="flex gap-2">
-          <div className="h-9 w-28 bg-gray-100 rounded-lg animate-pulse" />
-          <div className="h-9 w-32 bg-gray-200 rounded-lg animate-pulse" />
+          <div className="h-9 w-28 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded-lg" />
+          <div className="h-9 w-32 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded-lg" />
         </div>
       </div>
-      <div className="h-10 w-full bg-gray-100 rounded-lg animate-pulse" />
-      <div className="border rounded-lg overflow-hidden">
+      <div className="h-10 w-full bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded-lg" />
+      <div className="border rounded-lg overflow-hidden bg-white/80 backdrop-blur-sm">
         {[...Array(5)].map((_, i) => (
           <div key={i} className="flex items-center gap-4 px-4 py-3 border-b border-gray-100 last:border-0">
-            <div className="h-8 w-8 rounded-full bg-gray-200 animate-pulse" />
+            <div className="h-8 w-8 rounded-full bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 animate-[shimmer_2s_infinite] bg-[length:200%_100%]" />
             <div className="flex-1">
-              <div className="h-4 w-32 bg-gray-200 rounded animate-pulse" />
-              <div className="h-3 w-24 bg-gray-100 rounded animate-pulse mt-1" />
+              <div className="h-4 w-32 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded" />
+              <div className="h-3 w-24 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded mt-1" />
             </div>
-            <div className="h-5 w-16 bg-gray-100 rounded-full animate-pulse" />
+            <div className="h-5 w-16 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded-full" />
           </div>
         ))}
       </div>
@@ -97,12 +98,20 @@ export default function EmployeesPage() {
   )
 
   return (
-    <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500 fill-mode-both">
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5 }}
+      className="space-y-6"
+    >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
+          <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
+            <div className="bg-gradient-to-br from-blue-500 to-indigo-600 p-1.5 rounded-lg">
+              <Users className="h-5 w-5 text-white" />
+            </div>
             Employees
-            <Badge className="bg-blue-100 text-blue-700 hover:bg-blue-100 text-sm font-semibold">{employees.length}</Badge>
+            <Badge className="bg-gradient-to-r from-blue-500 to-indigo-500 text-white hover:from-blue-600 hover:to-indigo-600 text-sm font-semibold">{employees.length}</Badge>
           </h1>
           <p className="text-gray-500">
             {employees.length} / {PLAN_LIMITS[planTier as PlanTier] || 10} employees
@@ -111,7 +120,7 @@ export default function EmployeesPage() {
         <div className="flex gap-2">
           <Dialog open={csvOpen} onOpenChange={setCsvOpen}>
             <DialogTrigger
-              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium border border-input bg-background shadow-xs hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2"
+              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium border border-gray-200 bg-white/80 backdrop-blur-sm shadow-sm hover:bg-gray-50 hover:shadow-md h-9 px-4 py-2 transition-all duration-300"
             >
               <Upload className="h-4 w-4 mr-1" /> Import CSV
             </DialogTrigger>
@@ -125,7 +134,7 @@ export default function EmployeesPage() {
 
           <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger
-              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium bg-primary text-primary-foreground shadow-xs hover:bg-primary/90 h-9 px-4 py-2"
+              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-md hover:shadow-lg h-9 px-4 py-2 transition-all duration-300"
             >
               <Plus className="h-4 w-4 mr-1" /> Add Employee
             </DialogTrigger>
@@ -141,9 +150,11 @@ export default function EmployeesPage() {
 
       {['business', 'enterprise'].includes(planTier) && (
         <div className="flex items-center gap-2">
-          <MapPin className="h-4 w-4 text-gray-400" />
+          <div className="bg-gradient-to-br from-gray-100 to-gray-200 p-1.5 rounded-lg">
+            <MapPin className="h-4 w-4 text-gray-600" />
+          </div>
           <Select value={locationFilter} onValueChange={(v) => setLocationFilter(v ?? 'all')}>
-            <SelectTrigger className="w-48">
+            <SelectTrigger className="w-48 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-200">
               <SelectValue placeholder="All Locations" />
             </SelectTrigger>
             <SelectContent>
@@ -157,6 +168,6 @@ export default function EmployeesPage() {
       )}
 
       <EmployeeTable employees={locationFilter === 'all' ? employees : employees.filter(e => e.location === locationFilter)} />
-    </div>
+    </motion.div>
   )
 }

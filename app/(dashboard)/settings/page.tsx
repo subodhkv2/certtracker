@@ -14,6 +14,7 @@ import { DataExportSection } from './components/data-export-section'
 import { SecuritySection } from './components/security-section'
 import { DangerZoneSection } from './components/danger-zone-section'
 import { Settings } from 'lucide-react'
+import { motion, AnimatePresence } from 'framer-motion'
 
 export default function SettingsPage() {
   const [company, setCompany] = useState<Company | null>(null)
@@ -68,7 +69,7 @@ export default function SettingsPage() {
     return (
       <div className="flex items-center justify-center py-20">
         <div className="text-center">
-          <div className="h-8 w-8 border-2 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto mb-3" />
+          <div className="h-8 w-8 rounded-full mx-auto mb-3 border-2 border-transparent bg-gradient-to-r from-blue-500 to-indigo-500 bg-clip-border animate-spin" style={{ borderTopColor: 'transparent', background: `conic-gradient(from 0deg, transparent 30%, #3b82f6 100%)`, WebkitMask: 'radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px))' }} />
           <p className="text-sm text-gray-500">Loading settings...</p>
         </div>
       </div>
@@ -76,10 +77,18 @@ export default function SettingsPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5 }}
+      className="space-y-6"
+    >
       <div>
-        <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
-          <Settings className="h-6 w-6" /> Settings
+        <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
+          <div className="bg-gradient-to-br from-blue-500 to-indigo-600 p-1.5 rounded-lg">
+            <Settings className="h-5 w-5 text-white" />
+          </div>
+          Settings
         </h1>
         <p className="text-gray-500">Manage your account, company, billing, and preferences</p>
       </div>
@@ -88,35 +97,45 @@ export default function SettingsPage() {
         <SettingsNav active={activeSection} onChange={handleSectionChange} />
 
         <div className="flex-1 max-w-2xl">
-          {activeSection === 'profile' && (
-            <ProfileSection profile={profile} onUpdate={handleUpdate} />
-          )}
-          {activeSection === 'company' && (
-            <CompanySection company={company} onUpdate={handleUpdate} />
-          )}
-          {activeSection === 'notifications' && (
-            <NotificationSection company={company} profileEmail={profile.email} />
-          )}
-          {activeSection === 'team' && (
-            <TeamSection profile={profile} company={company} />
-          )}
-          {activeSection === 'billing' && (
-            <BillingSection company={company} />
-          )}
-          {activeSection === 'data' && (
-            <DataExportSection company={company} />
-          )}
-          {activeSection === 'security' && (
-            <SecuritySection profile={profile} lastSignIn={lastSignIn} />
-          )}
-          {activeSection === 'danger' && (
-            <DangerZoneSection
-              companyName={company.name}
-              onNavigateToData={() => handleSectionChange('data')}
-            />
-          )}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeSection}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.25 }}
+            >
+              {activeSection === 'profile' && (
+                <ProfileSection profile={profile} onUpdate={handleUpdate} />
+              )}
+              {activeSection === 'company' && (
+                <CompanySection company={company} onUpdate={handleUpdate} />
+              )}
+              {activeSection === 'notifications' && (
+                <NotificationSection company={company} profileEmail={profile.email} />
+              )}
+              {activeSection === 'team' && (
+                <TeamSection profile={profile} company={company} />
+              )}
+              {activeSection === 'billing' && (
+                <BillingSection company={company} />
+              )}
+              {activeSection === 'data' && (
+                <DataExportSection company={company} />
+              )}
+              {activeSection === 'security' && (
+                <SecuritySection profile={profile} lastSignIn={lastSignIn} />
+              )}
+              {activeSection === 'danger' && (
+                <DangerZoneSection
+                  companyName={company.name}
+                  onNavigateToData={() => handleSectionChange('data')}
+                />
+              )}
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
-    </div>
+    </motion.div>
   )
 }
