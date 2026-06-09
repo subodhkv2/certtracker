@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { createServerClient } from '@supabase/ssr'
+import { getEffectivePlanTier } from '@/lib/owner'
 import crypto from 'crypto'
 
 export async function POST(request: NextRequest) {
@@ -27,7 +28,8 @@ export async function POST(request: NextRequest) {
     .eq('id', profile.company_id)
     .single()
 
-  if (!company || !['pro', 'business', 'enterprise'].includes(company.plan_tier)) {
+  const effectiveTier = getEffectivePlanTier(company?.plan_tier || 'trial', user.email)
+  if (!['pro', 'business', 'enterprise'].includes(effectiveTier)) {
     return NextResponse.json({ error: 'This feature requires a Pro or Business plan' }, { status: 403 })
   }
 

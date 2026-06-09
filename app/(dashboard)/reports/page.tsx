@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
+import { getEffectivePlanTier } from '@/lib/owner'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -25,6 +26,7 @@ export default function ReportsPage() {
   useEffect(() => {
     async function fetchPlan() {
       const supabase = createClient()
+      const { data: { user } } = await supabase.auth.getUser()
       const { data: profile } = await supabase.from('profiles').select('company_id').single()
       if (!profile) return
       const { data: company } = await supabase
@@ -32,9 +34,10 @@ export default function ReportsPage() {
         .select('plan_tier')
         .eq('id', profile.company_id)
         .single()
-      if (company) setPlanTier(company.plan_tier)
+      const tier = getEffectivePlanTier(company?.plan_tier || 'trial', user?.email)
+      setPlanTier(tier)
 
-      if (['business', 'enterprise'].includes(company?.plan_tier || '')) {
+      if (['business', 'enterprise'].includes(tier)) {
         const { data: emps } = await supabase
           .from('employees')
           .select('location')

@@ -12,6 +12,7 @@ import { Input } from '@/components/ui/input'
 import { ArrowLeft, Award, Edit, Link2, Copy, User } from 'lucide-react'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { getCertStatus, type Employee, type Certification, type CertType } from '@/types'
+import { getEffectivePlanTier } from '@/lib/owner'
 import { cn } from '@/lib/utils'
 import { format } from 'date-fns'
 import Link from 'next/link'
@@ -56,7 +57,7 @@ export default function EmployeeDetailPage() {
         .select('plan_tier')
         .eq('id', emp.company_id)
         .single()
-      if (company) setPlanTier(company.plan_tier)
+      if (company) setPlanTier(getEffectivePlanTier(company.plan_tier, user.email))
 
       const { data: certData } = await supabase
         .from('certifications')

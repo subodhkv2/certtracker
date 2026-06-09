@@ -12,6 +12,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Plus, Upload, Users, MapPin } from 'lucide-react'
 import { type Employee, type PlanTier, PLAN_LIMITS } from '@/types'
+import { getEffectivePlanTier } from '@/lib/owner'
 import { motion } from 'framer-motion'
 
 export default function EmployeesPage() {
@@ -41,7 +42,7 @@ export default function EmployeesPage() {
         .select('plan_tier')
         .eq('id', profile.company_id)
         .single()
-      if (company) setPlanTier(company.plan_tier)
+      if (company) setPlanTier(getEffectivePlanTier(company.plan_tier, user.email))
 
       const { data } = await supabase
         .from('employees')

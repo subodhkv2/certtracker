@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { getCertStatus } from '@/types'
+import { getEffectivePlanTier } from '@/lib/owner'
 
 export async function GET(request: NextRequest) {
   const supabase = await createClient()
@@ -26,7 +27,8 @@ export async function GET(request: NextRequest) {
     .eq('id', profile.company_id)
     .single()
 
-  if (!company || !['pro', 'business', 'enterprise'].includes(company.plan_tier)) {
+  const effectiveTier = getEffectivePlanTier(company?.plan_tier || 'trial', user.email)
+  if (!['pro', 'business', 'enterprise'].includes(effectiveTier)) {
     return NextResponse.json({ error: 'CSV export requires Pro plan or above' }, { status: 403 })
   }
 

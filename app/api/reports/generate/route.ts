@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { getCertStatus } from '@/types'
+import { getEffectivePlanTier } from '@/lib/owner'
 import jsPDF from 'jspdf'
 import autoTable from 'jspdf-autotable'
 
@@ -28,7 +29,7 @@ export async function GET(request: NextRequest) {
     .eq('id', profile.company_id)
     .single()
 
-  const planTier = planData?.plan_tier || 'trial'
+  const planTier = getEffectivePlanTier(planData?.plan_tier || 'trial', user.email)
   const isAdvanced = ['pro', 'business', 'enterprise'].includes(planTier)
   const isBusiness = ['business', 'enterprise'].includes(planTier)
 

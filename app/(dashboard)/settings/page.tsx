@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import { type Company, type Profile } from '@/types'
+import { getEffectivePlanTier } from '@/lib/owner'
 import { SettingsNav, type SettingsSection } from './components/settings-nav'
 import { ProfileSection } from './components/profile-section'
 import { CompanySection } from './components/company-section'
@@ -50,7 +51,10 @@ export default function SettingsPage() {
           .select('*')
           .eq('id', prof.company_id)
           .single()
-        if (comp) setCompany(comp)
+        if (comp) {
+          const effectiveTier = getEffectivePlanTier(comp.plan_tier, user?.email)
+          setCompany({ ...comp, plan_tier: effectiveTier } as Company)
+        }
       }
     }
     fetchData()
