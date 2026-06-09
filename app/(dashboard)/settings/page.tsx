@@ -74,7 +74,7 @@ export default function SettingsPage() {
       <div className="flex items-center justify-center py-20">
         <div className="text-center">
           <div className="h-8 w-8 rounded-full mx-auto mb-3 border-2 border-transparent bg-gradient-to-r from-blue-500 to-indigo-500 bg-clip-border animate-spin" style={{ borderTopColor: 'transparent', background: `conic-gradient(from 0deg, transparent 30%, #3b82f6 100%)`, WebkitMask: 'radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px))' }} />
-          <p className="text-sm text-gray-500">Loading settings...</p>
+          <p className="text-sm text-gray-500 dark:text-gray-400">Loading settings...</p>
         </div>
       </div>
     )
@@ -94,7 +94,7 @@ export default function SettingsPage() {
           </div>
           Settings
         </h1>
-        <p className="text-gray-500">Manage your account, company, billing, and preferences</p>
+        <p className="text-gray-500 dark:text-gray-400">Manage your account, company, billing, and preferences</p>
       </div>
 
       <div className="flex flex-col lg:flex-row gap-6">

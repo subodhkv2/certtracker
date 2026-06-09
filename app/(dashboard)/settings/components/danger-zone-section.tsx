@@ -15,23 +15,23 @@ export function DangerZoneSection({ companyName, onNavigateToData }: Props) {
   const [deleteOpen, setDeleteOpen] = useState(false)
 
   return (
-    <Card className="border-red-200">
-      <CardHeader className="bg-red-50 rounded-t-lg border-b border-red-200">
-        <CardTitle className="flex items-center gap-2 text-red-800">
+    <Card className="border-red-200 dark:border-red-500/20">
+      <CardHeader className="bg-red-50 dark:bg-red-500/10 rounded-t-lg border-b border-red-200 dark:border-red-500/20">
+        <CardTitle className="flex items-center gap-2 text-red-800 dark:text-red-400">
           <AlertTriangle className="h-5 w-5" /> Danger Zone
         </CardTitle>
-        <CardDescription className="text-red-600">Irreversible actions for your account</CardDescription>
+        <CardDescription className="text-red-600 dark:text-red-400/80">Irreversible actions for your account</CardDescription>
       </CardHeader>
       <CardContent className="pt-6 space-y-4">
-        <div className="flex items-center justify-between p-4 border border-red-200 rounded-lg">
+        <div className="flex items-center justify-between p-4 border border-red-200 dark:border-red-500/20 rounded-lg">
           <div>
-            <p className="text-sm font-medium text-gray-900">Delete Account</p>
-            <p className="text-xs text-gray-500">Permanently delete your company account and all associated data</p>
+            <p className="text-sm font-medium text-gray-900 dark:text-white">Delete Account</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400">Permanently delete your company account and all associated data</p>
           </div>
           <Button
             size="sm"
             variant="outline"
-            className="text-red-600 border-red-200 hover:bg-red-50 hover:text-red-700"
+            className="text-red-600 border-red-200 dark:border-red-500/20 hover:bg-red-50 dark:hover:bg-red-500/10 hover:text-red-700"
             onClick={() => setDeleteOpen(true)}
           >
             <Trash2 className="h-4 w-4 mr-1.5" /> Delete
@@ -50,8 +50,8 @@ export function DangerZoneSection({ companyName, onNavigateToData }: Props) {
               </DialogDescription>
             </DialogHeader>
 
-            <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mt-2">
-              <p className="text-sm text-yellow-800">
+            <div className="bg-yellow-50 dark:bg-yellow-500/10 border border-yellow-200 dark:border-yellow-500/20 rounded-lg p-4 mt-2">
+              <p className="text-sm text-yellow-800 dark:text-yellow-400">
                 Before deleting, we recommend exporting your data.
               </p>
               <Button
@@ -64,8 +64,8 @@ export function DangerZoneSection({ companyName, onNavigateToData }: Props) {
               </Button>
             </div>
 
-            <div className="bg-gray-50 border border-gray-200 rounded-lg p-4 mt-2">
-              <p className="text-sm text-gray-700">
+            <div className="bg-gray-50 dark:bg-slate-800/50 border border-gray-200 dark:border-white/10 rounded-lg p-4 mt-2">
+              <p className="text-sm text-gray-700 dark:text-gray-200">
                 To delete your account, please contact our support team:
               </p>
               <a
@@ -74,7 +74,7 @@ export function DangerZoneSection({ companyName, onNavigateToData }: Props) {
               >
                 support@getcerttracker.com
               </a>
-              <p className="text-xs text-gray-500 mt-2">
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
                 We&apos;ll verify your identity and process the deletion within 48 hours.
               </p>
             </div>

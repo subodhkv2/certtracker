@@ -57,7 +57,7 @@ export function LoginForm() {
   return (
     <div className="min-h-screen flex">
       {/* Left panel - branding */}
-      <div className="hidden lg:flex lg:w-1/2 bg-blue-50 items-center justify-center p-12">
+      <div className="hidden lg:flex lg:w-1/2 bg-blue-50 dark:bg-blue-500/10 items-center justify-center p-12">
         <motion.div
           className="max-w-md"
           initial={{ opacity: 0, x: -30 }}
@@ -71,11 +71,11 @@ export function LoginForm() {
             <span className="text-3xl font-bold text-blue-700">CertTracker</span>
           </div>
 
-          <h1 className="text-4xl font-bold text-gray-900 mb-4 leading-tight">
+          <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4 leading-tight">
             Compliance management,{' '}
             <span className="text-blue-600">simplified.</span>
           </h1>
-          <p className="text-lg text-gray-600 mb-10">
+          <p className="text-lg text-gray-600 dark:text-gray-300 mb-10">
             Track certifications, automate renewals, and stay audit-ready with the platform trusted by thousands of companies.
           </p>
 
@@ -88,10 +88,10 @@ export function LoginForm() {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.5 + i * 0.1, duration: 0.5 }}
               >
-                <div className="flex items-center justify-center w-6 h-6 rounded-full bg-green-100">
+                <div className="flex items-center justify-center w-6 h-6 rounded-full bg-green-100 dark:bg-green-500/10">
                   <Check className="h-3.5 w-3.5 text-green-600" />
                 </div>
-                <span className="text-gray-700 font-medium">{item}</span>
+                <span className="text-gray-700 dark:text-gray-200 font-medium">{item}</span>
               </motion.div>
             ))}
           </div>
@@ -99,7 +99,7 @@ export function LoginForm() {
       </div>
 
       {/* Right panel - form */}
-      <div className="flex-1 flex items-center justify-center p-6 sm:p-8 bg-white">
+      <div className="flex-1 flex items-center justify-center p-6 sm:p-8 bg-white dark:bg-slate-900">
         <div className="absolute top-0 left-0 right-0 h-1 bg-blue-600 lg:hidden" />
 
         <motion.div
@@ -114,18 +114,18 @@ export function LoginForm() {
               <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-blue-600">
                 <Shield className="h-6 w-6 text-white" />
               </div>
-              <span className="text-2xl font-bold text-gray-900">CertTracker</span>
+              <span className="text-2xl font-bold text-gray-900 dark:text-white">CertTracker</span>
             </div>
           </motion.div>
 
           {/* Card */}
           <motion.div
             variants={itemVariants}
-            className="bg-white shadow-md rounded-2xl p-8 border border-gray-100"
+            className="bg-white dark:bg-slate-900 shadow-md rounded-2xl p-8 border border-gray-100 dark:border-white/10"
           >
             <motion.div variants={itemVariants} className="text-center mb-8">
-              <h2 className="text-2xl font-bold text-gray-900 mb-1">Welcome back</h2>
-              <p className="text-gray-500">Sign in to your account</p>
+              <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-1">Welcome back</h2>
+              <p className="text-gray-500 dark:text-gray-400">Sign in to your account</p>
             </motion.div>
 
             <form onSubmit={handleLogin} className="space-y-5">
@@ -133,16 +133,16 @@ export function LoginForm() {
                 <motion.div
                   initial={{ opacity: 0, y: -10, height: 0 }}
                   animate={{ opacity: 1, y: 0, height: 'auto' }}
-                  className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl text-sm"
+                  className="bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 text-red-700 dark:text-red-400 px-4 py-3 rounded-xl text-sm"
                 >
                   {error}
                 </motion.div>
               )}
 
               <motion.div variants={itemVariants} className="space-y-2">
-                <Label htmlFor="email" className="text-sm font-medium text-gray-700">Email</Label>
+                <Label htmlFor="email" className="text-sm font-medium text-gray-700 dark:text-gray-200">Email</Label>
                 <div className="relative">
-                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 dark:text-gray-500" />
                   <Input
                     id="email"
                     type="email"
@@ -150,15 +150,15 @@ export function LoginForm() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
-                    className="pl-10 h-11 rounded-xl transition-all duration-200 focus:ring-2 focus:ring-blue-500 border-gray-200 focus:border-blue-400"
+                    className="pl-10 h-11 rounded-xl transition-all duration-200 focus:ring-2 focus:ring-blue-500 border-gray-200 dark:border-white/10 focus:border-blue-400"
                   />
                 </div>
               </motion.div>
 
               <motion.div variants={itemVariants} className="space-y-2">
-                <Label htmlFor="password" className="text-sm font-medium text-gray-700">Password</Label>
+                <Label htmlFor="password" className="text-sm font-medium text-gray-700 dark:text-gray-200">Password</Label>
                 <div className="relative">
-                  <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+                  <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 dark:text-gray-500" />
                   <Input
                     id="password"
                     type="password"
@@ -166,7 +166,7 @@ export function LoginForm() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     required
-                    className="pl-10 h-11 rounded-xl transition-all duration-200 focus:ring-2 focus:ring-blue-500 border-gray-200 focus:border-blue-400"
+                    className="pl-10 h-11 rounded-xl transition-all duration-200 focus:ring-2 focus:ring-blue-500 border-gray-200 dark:border-white/10 focus:border-blue-400"
                   />
                 </div>
               </motion.div>
@@ -195,7 +195,7 @@ export function LoginForm() {
               </motion.div>
             </form>
 
-            <motion.div variants={itemVariants} className="mt-6 text-center text-sm text-gray-500">
+            <motion.div variants={itemVariants} className="mt-6 text-center text-sm text-gray-500 dark:text-gray-400">
               Don&apos;t have an account?{' '}
               <Link href="/signup" className="text-blue-600 hover:text-blue-700 hover:underline font-medium transition-colors">
                 Start free trial

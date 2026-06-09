@@ -18,14 +18,14 @@ const regulations = [
 
 export function RegulatoryBadges() {
   return (
-    <section className="py-12 bg-gray-50">
+    <section className="py-12 bg-gray-50 dark:bg-slate-800/50">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <ScrollReveal>
           <div className="flex items-center justify-center gap-2 mb-8">
             <div className="h-8 w-8 rounded-lg bg-blue-600 flex items-center justify-center">
               <Shield className="h-4 w-4 text-white" />
             </div>
-            <p className="text-sm font-semibold text-gray-500 uppercase tracking-wider">
+            <p className="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
               Built for global compliance standards
             </p>
           </div>
@@ -34,17 +34,17 @@ export function RegulatoryBadges() {
           {regulations.map((reg) => (
             <StaggerItem key={reg.acronym}>
               <div
-                className="inline-flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-2.5 shadow-sm hover:shadow-md hover:border-blue-200 transition-all duration-200 cursor-default"
+                className="inline-flex items-center gap-2 bg-white dark:bg-slate-900 border border-gray-200 dark:border-white/10 rounded-full px-4 py-2.5 shadow-sm hover:shadow-md hover:border-blue-200 transition-all duration-200 cursor-default"
                 title={reg.name}
               >
                 <span className="text-sm font-bold text-blue-600">{reg.acronym}</span>
-                <span className="text-xs text-gray-400 hidden sm:inline">{reg.name}</span>
+                <span className="text-xs text-gray-400 dark:text-gray-500 hidden sm:inline">{reg.name}</span>
               </div>
             </StaggerItem>
           ))}
         </StaggerContainer>
         <ScrollReveal delay={0.3}>
-          <p className="mt-6 text-xs text-gray-400">
+          <p className="mt-6 text-xs text-gray-400 dark:text-gray-500">
             Works with any certification type in any country — add your own or use our templates.
           </p>
         </ScrollReveal>

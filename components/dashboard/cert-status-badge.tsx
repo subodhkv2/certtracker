@@ -22,7 +22,7 @@ export function CertStatusBadge({ status, expiryDate }: CertStatusBadgeProps) {
 
   if (status === 'expiring_soon') {
     return (
-      <Badge className="bg-yellow-100 text-yellow-800 hover:bg-yellow-100 gap-1">
+      <Badge className="bg-yellow-100 dark:bg-yellow-500/10 text-yellow-800 dark:text-yellow-300 hover:bg-yellow-100 dark:hover:bg-yellow-500/10 gap-1">
         <AlertTriangle className="h-3 w-3" />
         {days === 0 ? 'Expires today' : `Expires in ${days} ${days === 1 ? 'day' : 'days'}`}
       </Badge>
@@ -30,7 +30,7 @@ export function CertStatusBadge({ status, expiryDate }: CertStatusBadgeProps) {
   }
 
   return (
-    <Badge className="bg-green-100 text-green-800 hover:bg-green-100 gap-1">
+    <Badge className="bg-green-100 dark:bg-green-500/10 text-green-800 dark:text-green-300 hover:bg-green-100 dark:hover:bg-green-500/10 gap-1">
       <CheckCircle className="h-3 w-3" />
       Valid ({days} {days === 1 ? 'day' : 'days'})
     </Badge>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { GoogleAnalytics } from "@/components/analytics";
+import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "sonner";
 import "./globals.css";
 
@@ -51,8 +52,10 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col bg-white dark:bg-slate-950 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+        <ThemeProvider>
         <GoogleAnalytics />
         <script
           type="application/ld+json"
@@ -99,7 +102,7 @@ export default function RootLayout({
           }}
         />
         {children}
-        <Toaster richColors position="top-right" />
+        <Toaster richColors position="top-right" theme="system" />
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -115,6 +118,7 @@ export default function RootLayout({
             `,
           }}
         />
+        </ThemeProvider>
       </body>
     </html>
   );

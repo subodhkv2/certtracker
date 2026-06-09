@@ -37,13 +37,13 @@ export function TrialExpiredNotice() {
   return (
     <>
       {!showPopup && !bannerDismissed && (
-        <div className="mb-4 flex items-center gap-3 rounded-lg bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 px-4 py-3 relative">
+        <div className="mb-4 flex items-center gap-3 rounded-lg bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-500/10 dark:to-orange-500/10 border border-amber-200 dark:border-amber-500/20 px-4 py-3 relative">
           <AlertTriangle className="h-5 w-5 text-amber-500 shrink-0" />
-          <p className="text-sm text-amber-900 flex-1">
+          <p className="text-sm text-amber-900 dark:text-amber-200 flex-1">
             Your Starter trial has expired.{' '}
             <a
               href="/settings#billing"
-              className="font-semibold text-amber-700 underline underline-offset-2 hover:text-amber-900"
+              className="font-semibold text-amber-700 dark:text-amber-400 underline underline-offset-2 hover:text-amber-900 dark:hover:text-amber-300"
             >
               Choose a plan
             </a>{' '}
@@ -51,7 +51,7 @@ export function TrialExpiredNotice() {
           </p>
           <button
             onClick={() => setBannerDismissed(true)}
-            className="p-1 hover:bg-amber-100 rounded text-amber-500 shrink-0"
+            className="p-1 hover:bg-amber-100 dark:hover:bg-amber-500/10 rounded text-amber-500 shrink-0"
           >
             <X className="h-4 w-4" />
           </button>
@@ -71,14 +71,14 @@ export function TrialExpiredNotice() {
           </div>
 
           <div className="px-6 py-5 space-y-3">
-            <p className="text-sm font-medium text-gray-700">What you get with a paid plan:</p>
+            <p className="text-sm font-medium text-gray-700 dark:text-gray-200">What you get with a paid plan:</p>
             {[
               'Unlimited certification tracking',
               'Email & SMS expiry reminders',
               'Compliance reports & audit exports',
               'Team collaboration & role management',
             ].map((item) => (
-              <div key={item} className="flex items-center gap-2.5 text-sm text-gray-600">
+              <div key={item} className="flex items-center gap-2.5 text-sm text-gray-600 dark:text-gray-300">
                 <CheckCircle className="h-4 w-4 text-green-500 shrink-0" />
                 {item}
               </div>
@@ -94,11 +94,11 @@ export function TrialExpiredNotice() {
             </a>
             <button
               onClick={dismissPopup}
-              className="w-full text-center text-sm text-gray-500 hover:text-gray-700 py-1"
+              className="w-full text-center text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 py-1"
             >
               Maybe later
             </button>
-            <p className="text-xs text-center text-gray-400">
+            <p className="text-xs text-center text-gray-400 dark:text-gray-500">
               30-day money-back guarantee on all plans
             </p>
           </div>

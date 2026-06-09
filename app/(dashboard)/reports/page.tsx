@@ -134,18 +134,18 @@ export default function ReportsPage() {
           </div>
           Reports
         </h1>
-        <p className="text-gray-500">Generate compliance reports for audits and inspections</p>
+        <p className="text-gray-500 dark:text-gray-400">Generate compliance reports for audits and inspections</p>
       </div>
 
       {isAdvanced && (
-        <Card className="border-0 bg-white/80 backdrop-blur-sm shadow-elevated hover:shadow-elevated-lg transition-all duration-300">
+        <Card className="border-0 bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm shadow-elevated hover:shadow-elevated-lg transition-all duration-300">
           <CardHeader>
             <CardTitle className="text-base">Report Filters</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <div className="space-y-1">
-                <Label className="text-xs text-gray-500">Status</Label>
+                <Label className="text-xs text-gray-500 dark:text-gray-400">Status</Label>
                 <Select value={statusFilter} onValueChange={(v) => setStatusFilter(v ?? 'all')}>
                   <SelectTrigger className="focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-200"><SelectValue /></SelectTrigger>
                   <SelectContent>
@@ -157,16 +157,16 @@ export default function ReportsPage() {
                 </Select>
               </div>
               <div className="space-y-1">
-                <Label className="text-xs text-gray-500">Expiry From</Label>
+                <Label className="text-xs text-gray-500 dark:text-gray-400">Expiry From</Label>
                 <Input type="date" value={fromDate} onChange={(e) => setFromDate(e.target.value)} className="focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-200" />
               </div>
               <div className="space-y-1">
-                <Label className="text-xs text-gray-500">Expiry To</Label>
+                <Label className="text-xs text-gray-500 dark:text-gray-400">Expiry To</Label>
                 <Input type="date" value={toDate} onChange={(e) => setToDate(e.target.value)} className="focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-200" />
               </div>
               {isBusiness && locations.length > 0 && (
                 <div className="space-y-1">
-                  <Label className="text-xs text-gray-500">Location</Label>
+                  <Label className="text-xs text-gray-500 dark:text-gray-400">Location</Label>
                   <Select value={locationFilter} onValueChange={(v) => setLocationFilter(v === 'all' ? '' : (v ?? ''))}>
                     <SelectTrigger className="focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-200"><SelectValue placeholder="All Locations" /></SelectTrigger>
                     <SelectContent>
@@ -189,12 +189,12 @@ export default function ReportsPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.1 }}
         >
-          <Card className="border-0 bg-white/80 backdrop-blur-sm shadow-elevated hover:shadow-elevated-lg transition-all duration-300 overflow-hidden relative">
+          <Card className="border-0 bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm shadow-elevated hover:shadow-elevated-lg transition-all duration-300 overflow-hidden relative">
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 to-indigo-500" />
             <CardHeader>
               <div className="flex items-center gap-3">
-                <div className="bg-gradient-to-br from-blue-50 to-indigo-50 p-2.5 rounded-xl">
-                  <FileText className="h-6 w-6 text-blue-600" />
+                <div className="bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-500/10 dark:to-indigo-500/10 p-2.5 rounded-xl">
+                  <FileText className="h-6 w-6 text-blue-600 dark:text-blue-400" />
                 </div>
                 <div>
                   <CardTitle className="text-lg">Full Compliance Report</CardTitle>
@@ -203,7 +203,7 @@ export default function ReportsPage() {
               </div>
             </CardHeader>
             <CardContent>
-              <p className="text-sm text-gray-600 mb-4">
+              <p className="text-sm text-gray-600 dark:text-gray-300 mb-4">
                 Generates a professional PDF report showing every employee&apos;s certifications,
                 their status (valid, expiring, expired), issue dates, and expiry dates.
                 Suitable for FMCSA, OSHA, and health department auditors.
@@ -221,7 +221,7 @@ export default function ReportsPage() {
                   )}
                 </Button>
                 {isAdvanced && (
-                  <Button variant="outline" onClick={handleDownloadCsv} disabled={csvLoading} className="hover:bg-blue-50 hover:border-blue-300 transition-all duration-200 group">
+                  <Button variant="outline" onClick={handleDownloadCsv} disabled={csvLoading} className="hover:bg-blue-50 dark:hover:bg-blue-500/10 hover:border-blue-300 transition-all duration-200 group">
                     {csvLoading ? (
                       <><Loader2 className="h-4 w-4 mr-2 animate-spin" /> Exporting...</>
                     ) : (
@@ -239,15 +239,15 @@ export default function ReportsPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.25 }}
         >
-          <Card className={`border-0 bg-white/80 backdrop-blur-sm shadow-elevated hover:shadow-elevated-lg transition-all duration-300 overflow-hidden relative ${isAdvanced ? '' : 'opacity-60'}`}>
-            <div className={`absolute top-0 left-0 right-0 h-1 ${isAdvanced ? 'bg-gradient-to-r from-amber-400 to-orange-500' : 'bg-gradient-to-r from-gray-300 to-gray-400'}`} />
+          <Card className={`border-0 bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm shadow-elevated hover:shadow-elevated-lg transition-all duration-300 overflow-hidden relative ${isAdvanced ? '' : 'opacity-60'}`}>
+            <div className={`absolute top-0 left-0 right-0 h-1 ${isAdvanced ? 'bg-gradient-to-r from-amber-400 to-orange-500' : 'bg-gradient-to-r from-gray-300 to-gray-400 dark:from-gray-600 dark:to-gray-500'}`} />
             {!isAdvanced && (
-              <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-white/60 z-10 pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-white/60 dark:to-slate-900/60 z-10 pointer-events-none" />
             )}
             <CardHeader>
               <div className="flex items-center gap-3">
-                <div className={`${isAdvanced ? 'bg-gradient-to-br from-amber-50 to-orange-50' : 'bg-gray-50'} p-2.5 rounded-xl`}>
-                  <FileText className={`h-6 w-6 ${isAdvanced ? 'text-amber-600' : 'text-gray-400'}`} />
+                <div className={`${isAdvanced ? 'bg-gradient-to-br from-amber-50 to-orange-50 dark:from-amber-500/10 dark:to-orange-500/10' : 'bg-gray-50 dark:bg-slate-800/50'} p-2.5 rounded-xl`}>
+                  <FileText className={`h-6 w-6 ${isAdvanced ? 'text-amber-600 dark:text-amber-400' : 'text-gray-400 dark:text-gray-500'}`} />
                 </div>
                 <div>
                   <CardTitle className="text-lg">Expiring Certifications Report</CardTitle>
@@ -256,7 +256,7 @@ export default function ReportsPage() {
               </div>
             </CardHeader>
             <CardContent>
-              <p className="text-sm text-gray-600 mb-4">
+              <p className="text-sm text-gray-600 dark:text-gray-300 mb-4">
                 A focused report showing only the certifications that need attention.
                 Useful for weekly compliance meetings and action planning.
               </p>
@@ -274,8 +274,8 @@ export default function ReportsPage() {
                 </Button>
               ) : (
                 <Button disabled variant="outline" className="gap-2">
-                  <div className="bg-gray-200 p-1 rounded">
-                    <Lock className="h-3 w-3 text-gray-500" />
+                  <div className="bg-gray-200 dark:bg-slate-700 p-1 rounded">
+                    <Lock className="h-3 w-3 text-gray-500 dark:text-gray-400" />
                   </div>
                   Pro Plan Required
                 </Button>

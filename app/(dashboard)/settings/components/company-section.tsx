@@ -95,10 +95,10 @@ export function CompanySection({ company, onUpdate }: Props) {
               </SelectContent>
             </Select>
           </div>
-          <div className="border-t border-gray-100 pt-4 mt-4">
-            <p className="text-sm font-medium text-gray-700 mb-3 flex items-center gap-2">
+          <div className="border-t border-gray-100 dark:border-white/10 pt-4 mt-4">
+            <p className="text-sm font-medium text-gray-700 dark:text-gray-200 mb-3 flex items-center gap-2">
               <Globe className="h-4 w-4" /> Display Preferences
-              <span className="text-xs text-gray-400 font-normal">(saved locally)</span>
+              <span className="text-xs text-gray-400 dark:text-gray-500 font-normal">(saved locally)</span>
             </p>
             <div className="grid sm:grid-cols-2 gap-4">
               <div className="space-y-2">
@@ -125,8 +125,8 @@ export function CompanySection({ company, onUpdate }: Props) {
               </div>
             </div>
           </div>
-          {error && <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded text-sm">{error}</div>}
-          {success && <div className="bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded text-sm">Company settings saved.</div>}
+          {error && <div className="bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 text-red-700 dark:text-red-400 px-4 py-3 rounded text-sm">{error}</div>}
+          {success && <div className="bg-green-50 dark:bg-green-500/10 border border-green-200 dark:border-green-500/20 text-green-700 dark:text-green-400 px-4 py-3 rounded text-sm">Company settings saved.</div>}
           <Button type="submit" disabled={saving}>{saving ? 'Saving...' : 'Save Company Settings'}</Button>
         </form>
       </CardContent>

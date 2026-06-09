@@ -27,7 +27,7 @@ export function StatsCards({ totalEmployees, totalCerts, expiringSoon, expired }
       value: totalEmployees,
       icon: Users,
       color: 'text-blue-600',
-      bg: 'bg-blue-50',
+      bg: 'bg-blue-50 dark:bg-blue-500/10',
       href: '/employees',
     },
     {
@@ -35,7 +35,7 @@ export function StatsCards({ totalEmployees, totalCerts, expiringSoon, expired }
       value: totalCerts,
       icon: Award,
       color: 'text-green-600',
-      bg: 'bg-green-50',
+      bg: 'bg-green-50 dark:bg-green-500/10',
       href: '/certifications',
     },
     {
@@ -43,7 +43,7 @@ export function StatsCards({ totalEmployees, totalCerts, expiringSoon, expired }
       value: expiringSoon,
       icon: AlertTriangle,
       color: 'text-yellow-600',
-      bg: 'bg-yellow-50',
+      bg: 'bg-yellow-50 dark:bg-yellow-500/10',
       href: '/certifications',
     },
     {
@@ -51,7 +51,7 @@ export function StatsCards({ totalEmployees, totalCerts, expiringSoon, expired }
       value: expired,
       icon: XCircle,
       color: 'text-red-600',
-      bg: 'bg-red-50',
+      bg: 'bg-red-50 dark:bg-red-500/10',
       href: '/certifications',
     },
   ]
@@ -67,15 +67,15 @@ export function StatsCards({ totalEmployees, totalCerts, expiringSoon, expired }
           whileHover={{ y: -4, transition: { duration: 0.2 } }}
         >
           <Link href={stat.href}>
-            <Card className="relative overflow-hidden bg-white hover:shadow-md transition-all duration-200 cursor-pointer group border-gray-200">
+            <Card className="relative overflow-hidden bg-white dark:bg-slate-900 hover:shadow-md transition-all duration-200 cursor-pointer group border-gray-200 dark:border-white/10">
               <div className={`absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r ${GRADIENT_BORDERS[i]}`} />
               <CardContent className="p-5">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm text-gray-500 font-medium">{stat.label}</p>
+                    <p className="text-sm text-gray-500 dark:text-gray-400 font-medium">{stat.label}</p>
                     <AnimatedCounter
                       value={stat.value}
-                      className="text-3xl font-bold text-gray-900 mt-1 block"
+                      className="text-3xl font-bold text-gray-900 dark:text-white mt-1 block"
                     />
                   </div>
                   <div className={`${stat.bg} p-3 rounded-xl transition-transform duration-300 group-hover:scale-110`}>

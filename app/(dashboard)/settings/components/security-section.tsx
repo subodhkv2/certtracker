@@ -49,12 +49,12 @@ export function SecuritySection({ profile, lastSignIn }: Props) {
           <CardDescription>Manage your password and account security</CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
-          <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+          <div className="flex items-center justify-between p-4 border border-gray-200 dark:border-white/10 rounded-lg">
             <div className="flex items-center gap-3">
-              <KeyRound className="h-5 w-5 text-gray-500" />
+              <KeyRound className="h-5 w-5 text-gray-500 dark:text-gray-400" />
               <div>
-                <p className="text-sm font-medium text-gray-900">Password</p>
-                <p className="text-xs text-gray-500">Send a password reset link to your email</p>
+                <p className="text-sm font-medium text-gray-900 dark:text-white">Password</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400">Send a password reset link to your email</p>
               </div>
             </div>
             {resetSent ? (
@@ -73,27 +73,27 @@ export function SecuritySection({ profile, lastSignIn }: Props) {
             )}
           </div>
 
-          <div className="p-4 border border-gray-200 rounded-lg space-y-3">
-            <p className="text-sm font-medium text-gray-900 flex items-center gap-2">
-              <Mail className="h-4 w-4 text-gray-500" /> Session Information
+          <div className="p-4 border border-gray-200 dark:border-white/10 rounded-lg space-y-3">
+            <p className="text-sm font-medium text-gray-900 dark:text-white flex items-center gap-2">
+              <Mail className="h-4 w-4 text-gray-500 dark:text-gray-400" /> Session Information
             </p>
             <div className="grid sm:grid-cols-2 gap-3 text-sm">
               <div>
-                <p className="text-xs text-gray-500">Email</p>
-                <p className="text-gray-900">{profile.email}</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400">Email</p>
+                <p className="text-gray-900 dark:text-white">{profile.email}</p>
               </div>
               <div>
-                <p className="text-xs text-gray-500">Last Sign In</p>
-                <p className="text-gray-900">
+                <p className="text-xs text-gray-500 dark:text-gray-400">Last Sign In</p>
+                <p className="text-gray-900 dark:text-white">
                   {lastSignIn ? format(new Date(lastSignIn), 'MMM d, yyyy h:mm a') : 'Current session'}
                 </p>
               </div>
               <div>
-                <p className="text-xs text-gray-500">Auth Method</p>
-                <p className="text-gray-900">Email & Password</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400">Auth Method</p>
+                <p className="text-gray-900 dark:text-white">Email & Password</p>
               </div>
               <div>
-                <p className="text-xs text-gray-500">Status</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400">Status</p>
                 <p className="text-green-600 flex items-center gap-1">
                   <CheckCircle className="h-3.5 w-3.5" /> Verified
                 </p>
@@ -101,12 +101,12 @@ export function SecuritySection({ profile, lastSignIn }: Props) {
             </div>
           </div>
 
-          <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+          <div className="flex items-center justify-between p-4 border border-gray-200 dark:border-white/10 rounded-lg">
             <div className="flex items-center gap-3">
-              <LogOut className="h-5 w-5 text-gray-500" />
+              <LogOut className="h-5 w-5 text-gray-500 dark:text-gray-400" />
               <div>
-                <p className="text-sm font-medium text-gray-900">Sign Out All Devices</p>
-                <p className="text-xs text-gray-500">End all active sessions including this one</p>
+                <p className="text-sm font-medium text-gray-900 dark:text-white">Sign Out All Devices</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400">End all active sessions including this one</p>
               </div>
             </div>
             <Button

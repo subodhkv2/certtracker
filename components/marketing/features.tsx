@@ -50,37 +50,37 @@ const features = [
     icon: Users,
     title: 'Employee Management',
     description: 'Add employees in seconds. Track all their certifications in one organized place.',
-    color: 'bg-blue-50 text-blue-600',
+    color: 'bg-blue-50 dark:bg-blue-500/10 text-blue-600',
   },
   {
     icon: Bell,
     title: 'Automatic Reminders',
     description: 'Email alerts at 90, 60, 30, and 7 days before any certification expires.',
-    color: 'bg-amber-50 text-amber-600',
+    color: 'bg-amber-50 dark:bg-amber-500/10 text-amber-600',
   },
   {
     icon: Upload,
     title: 'Document Upload',
     description: 'Upload photos or PDFs of certificates. Access them anytime, anywhere.',
-    color: 'bg-emerald-50 text-emerald-600',
+    color: 'bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600',
   },
   {
     icon: BarChart3,
     title: 'Compliance Dashboard',
     description: 'See every employee\'s certification status at a glance — valid, expiring, or expired.',
-    color: 'bg-purple-50 text-purple-600',
+    color: 'bg-purple-50 dark:bg-purple-500/10 text-purple-600',
   },
   {
     icon: FileText,
     title: 'Audit-Ready Reports',
     description: 'Generate professional PDF reports in one click when auditors arrive.',
-    color: 'bg-indigo-50 text-indigo-600',
+    color: 'bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600',
   },
   {
     icon: Shield,
     title: 'Industry Templates',
     description: 'Pre-built templates for CDL, OSHA, NEBOSH, ISO, food handler certs, and more.',
-    color: 'bg-rose-50 text-rose-600',
+    color: 'bg-rose-50 dark:bg-rose-500/10 text-rose-600',
   },
 ]
 
@@ -117,16 +117,16 @@ const industries = [
 
 export function ProblemSection() {
   return (
-    <section className="py-20 bg-gradient-to-b from-red-50 to-white">
+    <section className="py-20 bg-gradient-to-b from-red-50 to-white dark:from-red-500/5 dark:to-slate-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollReveal className="text-center mb-14">
-          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-red-100 mb-5">
+          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-red-100 dark:bg-red-500/10 mb-5">
             <AlertTriangle className="h-7 w-7 text-red-500" />
           </div>
-          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900">
+          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white">
             Expired Certifications Cost Real Money
           </h2>
-          <p className="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">
+          <p className="mt-4 text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
             One missed expiration date can mean massive fines, shutdowns, or worse.
             Most businesses track this in spreadsheets — until it&apos;s too late.
           </p>
@@ -137,7 +137,7 @@ export function ProblemSection() {
             <StaggerItem key={problem.industry}>
               <motion.div
                 whileHover={{ y: -4, transition: { duration: 0.3 } }}
-                className="relative overflow-hidden bg-white p-6 rounded-xl shadow-sm border border-gray-100 group h-full"
+                className="relative overflow-hidden bg-white dark:bg-slate-900 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-white/10 group h-full"
               >
                 <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${problem.color}`} />
                 <div
@@ -145,11 +145,11 @@ export function ProblemSection() {
                 >
                   {problem.fine}
                 </div>
-                <div className="font-semibold text-gray-900 mb-1">
+                <div className="font-semibold text-gray-900 dark:text-white mb-1">
                   {problem.industry}
                 </div>
-                <p className="text-sm text-gray-600 leading-relaxed">{problem.description}</p>
-                <p className="text-[10px] text-gray-400 mt-3">{problem.source}</p>
+                <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">{problem.description}</p>
+                <p className="text-[10px] text-gray-400 dark:text-gray-500 mt-3">{problem.source}</p>
               </motion.div>
             </StaggerItem>
           ))}
@@ -161,13 +161,13 @@ export function ProblemSection() {
 
 export function HowItWorks() {
   return (
-    <section id="how-it-works" className="py-20 bg-white">
+    <section id="how-it-works" className="py-20 bg-white dark:bg-slate-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollReveal className="text-center mb-14">
-          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900">
+          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white">
             How It Works
           </h2>
-          <p className="mt-4 text-lg text-gray-600">
+          <p className="mt-4 text-lg text-gray-600 dark:text-gray-300">
             Set up in 15 minutes. No training needed.
           </p>
         </ScrollReveal>
@@ -175,7 +175,7 @@ export function HowItWorks() {
         <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto relative">
           {/* Animated connector line */}
           <motion.div
-            className="hidden md:block absolute top-8 left-[20%] right-[20%] h-0.5 bg-gradient-to-r from-blue-300 via-indigo-300 to-violet-300 origin-left"
+            className="hidden md:block absolute top-8 left-[20%] right-[20%] h-0.5 bg-gradient-to-r from-blue-300 via-indigo-300 to-violet-300 dark:from-blue-500/30 dark:via-indigo-500/30 dark:to-violet-500/30 origin-left"
             initial={{ scaleX: 0 }}
             whileInView={{ scaleX: 1 }}
             viewport={{ once: true, margin: '-60px' }}
@@ -189,13 +189,13 @@ export function HowItWorks() {
               >
                 <step.icon className="h-7 w-7" />
               </div>
-              <div className="text-xs font-bold text-blue-600 tracking-widest uppercase mb-2">
+              <div className="text-xs font-bold text-blue-600 dark:text-blue-400 tracking-widest uppercase mb-2">
                 Step {step.number}
               </div>
-              <h3 className="text-lg font-bold text-gray-900 mb-2">
+              <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">
                 {step.title}
               </h3>
-              <p className="text-gray-600 text-sm leading-relaxed">{step.description}</p>
+              <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">{step.description}</p>
             </ScrollReveal>
           ))}
         </div>
@@ -206,13 +206,13 @@ export function HowItWorks() {
 
 export function FeaturesGrid() {
   return (
-    <section className="py-20 bg-gradient-to-b from-gray-50 to-white">
+    <section className="py-20 bg-gradient-to-b from-gray-50 to-white dark:from-slate-800/50 dark:to-slate-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollReveal className="text-center mb-14">
-          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900">
+          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white">
             Everything You Need to Stay Compliant
           </h2>
-          <p className="mt-4 text-lg text-gray-600">
+          <p className="mt-4 text-lg text-gray-600 dark:text-gray-300">
             Simple tools that save you time and protect your business.
           </p>
         </ScrollReveal>
@@ -222,17 +222,17 @@ export function FeaturesGrid() {
             <StaggerItem key={feature.title}>
               <motion.div
                 whileHover={{ y: -4, transition: { duration: 0.3 } }}
-                className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow group h-full"
+                className="bg-white dark:bg-slate-900 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-white/10 hover:shadow-md transition-shadow group h-full"
               >
                 <div
                   className={`inline-flex items-center justify-center w-12 h-12 rounded-xl ${feature.color} mb-4`}
                 >
                   <feature.icon className="h-6 w-6" />
                 </div>
-                <h3 className="text-base font-bold text-gray-900 mb-2">
+                <h3 className="text-base font-bold text-gray-900 dark:text-white mb-2">
                   {feature.title}
                 </h3>
-                <p className="text-sm text-gray-600 leading-relaxed">{feature.description}</p>
+                <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">{feature.description}</p>
               </motion.div>
             </StaggerItem>
           ))}
@@ -244,13 +244,13 @@ export function FeaturesGrid() {
 
 export function Industries() {
   return (
-    <section className="py-20 bg-white">
+    <section className="py-20 bg-white dark:bg-slate-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollReveal className="text-center mb-14">
-          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900">
+          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white">
             Built for Regulated Industries
           </h2>
-          <p className="mt-4 text-lg text-gray-600">
+          <p className="mt-4 text-lg text-gray-600 dark:text-gray-300">
             Pre-loaded templates for your industry — or create custom cert types for any requirement
           </p>
         </ScrollReveal>
@@ -267,14 +267,14 @@ export function Industries() {
                       boxShadow: '0 0 20px rgba(59,130,246,0.15), 0 8px 32px rgba(0,0,0,0.08)',
                     }}
                     transition={{ duration: 0.3 }}
-                    className="group bg-white rounded-xl border border-gray-200 p-5 h-full flex flex-col"
+                    className="group bg-white dark:bg-slate-900 rounded-xl border border-gray-200 dark:border-white/10 p-5 h-full flex flex-col"
                   >
-                    <div className="h-11 w-11 rounded-xl bg-blue-50 flex items-center justify-center mb-4 group-hover:bg-blue-100 transition-colors">
-                      <Icon className="h-5 w-5 text-blue-600" />
+                    <div className="h-11 w-11 rounded-xl bg-blue-50 dark:bg-blue-500/10 flex items-center justify-center mb-4 group-hover:bg-blue-100 dark:group-hover:bg-blue-500/20 transition-colors">
+                      <Icon className="h-5 w-5 text-blue-600 dark:text-blue-400" />
                     </div>
-                    <h3 className="font-bold text-gray-900 mb-1">{ind.name}</h3>
-                    <p className="text-xs text-gray-500 mb-3">{ind.certs}</p>
-                    <span className="text-xs font-semibold text-blue-600 flex items-center gap-1 mt-auto">
+                    <h3 className="font-bold text-gray-900 dark:text-white mb-1">{ind.name}</h3>
+                    <p className="text-xs text-gray-500 dark:text-gray-400 mb-3">{ind.certs}</p>
+                    <span className="text-xs font-semibold text-blue-600 dark:text-blue-400 flex items-center gap-1 mt-auto">
                       Learn more
                       <motion.span
                         className="inline-block"

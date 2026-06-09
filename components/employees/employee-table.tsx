@@ -58,7 +58,7 @@ export function EmployeeTable({ employees }: EmployeeTableProps) {
   return (
     <div className="space-y-4">
       <div className="relative">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 dark:text-gray-500" />
         <Input
           placeholder="Search employees..."
           value={search}
@@ -68,7 +68,7 @@ export function EmployeeTable({ employees }: EmployeeTableProps) {
       </div>
 
       {paginated.length === 0 ? (
-        <div className="text-center py-12 text-gray-500">
+        <div className="text-center py-12 text-gray-500 dark:text-gray-400">
           <p className="text-lg font-medium">No employees found</p>
           <p className="text-sm mt-1">Add your first employee to get started.</p>
         </div>
@@ -96,15 +96,15 @@ export function EmployeeTable({ employees }: EmployeeTableProps) {
                       <div>
                         <span className="text-blue-600 hover:underline">{emp.first_name} {emp.last_name}</span>
                         {emp.employee_code && (
-                          <span className="ml-2 text-[10px] font-mono text-gray-400 bg-gray-100 px-1.5 py-0.5 rounded hidden sm:inline">
+                          <span className="ml-2 text-[10px] font-mono text-gray-400 dark:text-gray-500 bg-gray-100 dark:bg-slate-800 px-1.5 py-0.5 rounded hidden sm:inline">
                             {emp.employee_code}
                           </span>
                         )}
                         {emp.job_title && (
-                          <p className="text-xs text-gray-500 sm:hidden">{emp.job_title}</p>
+                          <p className="text-xs text-gray-500 dark:text-gray-400 sm:hidden">{emp.job_title}</p>
                         )}
                         {emp.employee_code && (
-                          <p className="text-[10px] font-mono text-gray-400 sm:hidden">{emp.employee_code}</p>
+                          <p className="text-[10px] font-mono text-gray-400 dark:text-gray-500 sm:hidden">{emp.employee_code}</p>
                         )}
                       </div>
                     </Link>
@@ -115,8 +115,8 @@ export function EmployeeTable({ employees }: EmployeeTableProps) {
                   <TableCell>
                     <Badge
                       className={emp.status === 'active'
-                        ? 'bg-green-100 text-green-800 hover:bg-green-100'
-                        : 'bg-gray-100 text-gray-600 hover:bg-gray-100'
+                        ? 'bg-green-100 dark:bg-green-500/10 text-green-800 dark:text-green-400 hover:bg-green-100'
+                        : 'bg-gray-100 dark:bg-slate-800 text-gray-600 dark:text-gray-300 hover:bg-gray-100'
                       }
                     >
                       {emp.status}
@@ -157,14 +157,14 @@ export function EmployeeTable({ employees }: EmployeeTableProps) {
 
       {totalPages > 1 && (
         <div className="flex items-center justify-between pt-2">
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-gray-500 dark:text-gray-400">
             Showing {(page - 1) * PAGE_SIZE + 1}–{Math.min(page * PAGE_SIZE, filtered.length)} of {filtered.length}
           </p>
           <div className="flex items-center gap-2">
             <Button variant="outline" size="sm" disabled={page === 1} onClick={() => setPage(page - 1)}>
               Previous
             </Button>
-            <span className="text-sm font-medium text-gray-700 px-2">{page} / {totalPages}</span>
+            <span className="text-sm font-medium text-gray-700 dark:text-gray-200 px-2">{page} / {totalPages}</span>
             <Button variant="outline" size="sm" disabled={page === totalPages} onClick={() => setPage(page + 1)}>
               Next
             </Button>

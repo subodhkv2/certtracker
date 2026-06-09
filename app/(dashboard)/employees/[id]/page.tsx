@@ -105,26 +105,26 @@ export default function EmployeeDetailPage() {
 
   if (loading) return (
     <div className="space-y-6 animate-in fade-in duration-500 fill-mode-both">
-      <div className="h-8 w-16 bg-gray-100 rounded animate-pulse" />
+      <div className="h-8 w-16 bg-gray-100 dark:bg-slate-800 rounded animate-pulse" />
       <div className="flex items-center gap-4">
-        <div className="h-16 w-16 rounded-full bg-gray-200 animate-pulse" />
+        <div className="h-16 w-16 rounded-full bg-gray-200 dark:bg-slate-700 animate-pulse" />
         <div>
-          <div className="h-6 w-48 bg-gray-200 rounded animate-pulse" />
-          <div className="h-4 w-32 bg-gray-100 rounded animate-pulse mt-2" />
+          <div className="h-6 w-48 bg-gray-200 dark:bg-slate-700 rounded animate-pulse" />
+          <div className="h-4 w-32 bg-gray-100 dark:bg-slate-800 rounded animate-pulse mt-2" />
         </div>
       </div>
       <div className="rounded-xl border bg-card p-6">
-        <div className="h-5 w-40 bg-gray-200 rounded animate-pulse mb-4" />
+        <div className="h-5 w-40 bg-gray-200 dark:bg-slate-700 rounded animate-pulse mb-4" />
         {[...Array(3)].map((_, i) => (
-          <div key={i} className="py-3 flex items-center justify-between border-b border-gray-100 last:border-0">
+          <div key={i} className="py-3 flex items-center justify-between border-b border-gray-100 dark:border-white/10 last:border-0">
             <div className="flex items-center gap-3">
-              <div className="h-2 w-2 rounded-full bg-gray-200 animate-pulse" />
+              <div className="h-2 w-2 rounded-full bg-gray-200 dark:bg-slate-700 animate-pulse" />
               <div>
-                <div className="h-4 w-36 bg-gray-200 rounded animate-pulse" />
-                <div className="h-3 w-48 bg-gray-100 rounded animate-pulse mt-1" />
+                <div className="h-4 w-36 bg-gray-200 dark:bg-slate-700 rounded animate-pulse" />
+                <div className="h-3 w-48 bg-gray-100 dark:bg-slate-800 rounded animate-pulse mt-1" />
               </div>
             </div>
-            <div className="h-5 w-24 bg-gray-100 rounded-full animate-pulse" />
+            <div className="h-5 w-24 bg-gray-100 dark:bg-slate-800 rounded-full animate-pulse" />
           </div>
         ))}
       </div>
@@ -146,17 +146,17 @@ export default function EmployeeDetailPage() {
             <User className="h-10 w-10 text-blue-600" />
           </div>
           <div className="min-w-0">
-            <h1 className="text-2xl font-bold text-gray-900 truncate">
+            <h1 className="text-2xl font-bold text-gray-900 dark:text-white truncate">
               {employee.first_name} {employee.last_name}
             </h1>
             {employee.employee_code && (
-              <span className="text-xs font-mono text-gray-400">{employee.employee_code}</span>
+              <span className="text-xs font-mono text-gray-400 dark:text-gray-500">{employee.employee_code}</span>
             )}
-            <p className="text-gray-500">{employee.job_title || 'No title'}</p>
+            <p className="text-gray-500 dark:text-gray-400">{employee.job_title || 'No title'}</p>
             {employee.location && (
-              <p className="text-sm text-gray-500">{employee.location}</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">{employee.location}</p>
             )}
-            <div className="flex flex-wrap gap-x-4 gap-y-1 mt-1 text-sm text-gray-500">
+            <div className="flex flex-wrap gap-x-4 gap-y-1 mt-1 text-sm text-gray-500 dark:text-gray-400">
               {employee.email && <span className="truncate">{employee.email}</span>}
               {employee.phone && <span>{employee.phone}</span>}
             </div>
@@ -176,14 +176,14 @@ export default function EmployeeDetailPage() {
                   <DialogTitle>Employee Upload Link</DialogTitle>
                 </DialogHeader>
                 <div className="space-y-4">
-                  <p className="text-sm text-gray-500">
+                  <p className="text-sm text-gray-500 dark:text-gray-400">
                     Share this link with {employee.first_name} so they can upload their certifications directly. The link expires in 7 days.
                   </p>
-                  {linkLoading && <p className="text-sm text-gray-400">Generating link...</p>}
+                  {linkLoading && <p className="text-sm text-gray-400 dark:text-gray-500">Generating link...</p>}
                   {linkError && <p className="text-sm text-red-600">{linkError}</p>}
                   {uploadLink && (
                     <div className="flex gap-2">
-                      <Input value={uploadLink} readOnly className="text-xs bg-gray-50" />
+                      <Input value={uploadLink} readOnly className="text-xs bg-gray-50 dark:bg-slate-800/50" />
                       <Button size="sm" variant="outline" onClick={copyLink}>
                         <Copy className="h-4 w-4" />
                         {copied ? 'Copied!' : 'Copy'}
@@ -224,7 +224,7 @@ export default function EmployeeDetailPage() {
         </CardHeader>
         <CardContent>
           {certs.length === 0 ? (
-            <div className="text-center py-8 text-gray-500">
+            <div className="text-center py-8 text-gray-500 dark:text-gray-400">
               <p>No certifications tracked yet.</p>
               <Link href="/certifications">
                 <Button variant="outline" size="sm" className="mt-2">
@@ -237,7 +237,7 @@ export default function EmployeeDetailPage() {
               {certs.map((cert) => {
                 const status = getCertStatus(cert.expiry_date)
                 return (
-                  <div key={cert.id} className="py-3 flex items-center justify-between hover:bg-gray-50 rounded-lg transition-colors px-2 -mx-2">
+                  <div key={cert.id} className="py-3 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-white/5 rounded-lg transition-colors px-2 -mx-2">
                     <div className="flex items-center gap-3">
                       <div className={cn(
                         'h-2 w-2 rounded-full shrink-0',
@@ -246,10 +246,10 @@ export default function EmployeeDetailPage() {
                         'bg-green-500'
                       )} />
                       <div>
-                        <p className="font-medium text-gray-900">
+                        <p className="font-medium text-gray-900 dark:text-white">
                           {cert.cert_type?.name || cert.custom_name}
                         </p>
-                        <p className="text-sm text-gray-500">
+                        <p className="text-sm text-gray-500 dark:text-gray-400">
                           Issued: {format(new Date(cert.issue_date), 'MMM d, yyyy')} &middot;
                           Expires: {format(new Date(cert.expiry_date), 'MMM d, yyyy')}
                         </p>

@@ -123,20 +123,20 @@ export default function UploadPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <p className="text-gray-500">Loading...</p>
+      <div className="min-h-screen bg-gray-50 dark:bg-slate-800/50 flex items-center justify-center">
+        <p className="text-gray-500 dark:text-gray-400">Loading...</p>
       </div>
     )
   }
 
   if (error) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
+      <div className="min-h-screen bg-gray-50 dark:bg-slate-800/50 flex items-center justify-center p-4">
         <Card className="max-w-md w-full">
           <CardContent className="pt-6 text-center space-y-4">
             <AlertCircle className="h-12 w-12 text-red-500 mx-auto" />
-            <h2 className="text-xl font-semibold text-gray-900">Link Unavailable</h2>
-            <p className="text-gray-500">{error}</p>
+            <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Link Unavailable</h2>
+            <p className="text-gray-500 dark:text-gray-400">{error}</p>
           </CardContent>
         </Card>
       </div>
@@ -145,12 +145,12 @@ export default function UploadPage() {
 
   if (submitted) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
+      <div className="min-h-screen bg-gray-50 dark:bg-slate-800/50 flex items-center justify-center p-4">
         <Card className="max-w-md w-full">
           <CardContent className="pt-6 text-center space-y-4">
             <CheckCircle2 className="h-12 w-12 text-green-500 mx-auto" />
-            <h2 className="text-xl font-semibold text-gray-900">Upload Complete</h2>
-            <p className="text-gray-500">
+            <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Upload Complete</h2>
+            <p className="text-gray-500 dark:text-gray-400">
               Your certification has been submitted successfully. Your employer will be able to see it in their dashboard.
             </p>
             <Button
@@ -176,11 +176,11 @@ export default function UploadPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8 px-4">
+    <div className="min-h-screen bg-gray-50 dark:bg-slate-800/50 py-8 px-4">
       <div className="max-w-lg mx-auto space-y-6">
         <div className="text-center space-y-2">
           <h1 className="text-2xl font-bold text-blue-800">CertTracker</h1>
-          <p className="text-gray-500">Upload your certification</p>
+          <p className="text-gray-500 dark:text-gray-400">Upload your certification</p>
         </div>
 
         <Card>
@@ -189,15 +189,15 @@ export default function UploadPage() {
               <Upload className="h-5 w-5" />
               Certification Upload
             </CardTitle>
-            <div className="text-sm text-gray-500 space-y-1">
-              <p>Employee: <span className="font-medium text-gray-900">{tokenInfo?.employee_name}</span></p>
-              <p>Company: <span className="font-medium text-gray-900">{tokenInfo?.company_name}</span></p>
+            <div className="text-sm text-gray-500 dark:text-gray-400 space-y-1">
+              <p>Employee: <span className="font-medium text-gray-900 dark:text-white">{tokenInfo?.employee_name}</span></p>
+              <p>Company: <span className="font-medium text-gray-900 dark:text-white">{tokenInfo?.company_name}</span></p>
             </div>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-4">
               {submitError && (
-                <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded text-sm">
+                <div className="bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 text-red-700 dark:text-red-400 px-4 py-3 rounded text-sm">
                   {submitError}
                 </div>
               )}
@@ -266,7 +266,7 @@ export default function UploadPage() {
                   onChange={(e) => setFile(e.target.files?.[0] || null)}
                   required
                 />
-                <p className="text-xs text-gray-400">Max 10MB. PDF, JPG, or PNG.</p>
+                <p className="text-xs text-gray-400 dark:text-gray-500">Max 10MB. PDF, JPG, or PNG.</p>
               </div>
 
               <div className="space-y-2">
@@ -286,7 +286,7 @@ export default function UploadPage() {
           </CardContent>
         </Card>
 
-        <div className="flex items-center justify-center gap-2 text-xs text-gray-400">
+        <div className="flex items-center justify-center gap-2 text-xs text-gray-400 dark:text-gray-500">
           <Shield className="h-3 w-3" />
           <span>Secured by CertTracker</span>
         </div>

@@ -131,13 +131,13 @@
 
 @layer utilities {
   .glass {
-    @apply bg-white border border-gray-100 shadow-md;
+    @apply bg-white dark:bg-slate-900 border border-gray-100 dark:border-white/10 shadow-md;
   }
   .glass-subtle {
-    @apply bg-white border border-gray-100;
+    @apply bg-white dark:bg-slate-900 border border-gray-100 dark:border-white/10;
   }
   .gradient-text {
-    @apply bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-blue-600 to-blue-700 dark:from-blue-400 dark:to-blue-500 bg-clip-text text-transparent;
   }
   .gradient-mesh {
     background: transparent;

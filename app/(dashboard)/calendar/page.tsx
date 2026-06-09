@@ -96,18 +96,18 @@ export default function CalendarPage() {
   if (loading) return (
     <div className="space-y-6">
       <div>
-        <div className="h-7 w-52 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded-lg" />
-        <div className="h-4 w-64 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded-lg mt-2" />
+        <div className="h-7 w-52 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 dark:from-slate-800 dark:via-slate-700/70 dark:to-slate-800 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded-lg" />
+        <div className="h-4 w-64 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 dark:from-slate-800 dark:via-slate-700/70 dark:to-slate-800 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded-lg mt-2" />
       </div>
       <div className="flex gap-4">
-        <div className="h-9 w-56 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded-lg" />
-        <div className="h-9 w-56 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded-lg" />
+        <div className="h-9 w-56 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 dark:from-slate-800 dark:via-slate-700/70 dark:to-slate-800 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded-lg" />
+        <div className="h-9 w-56 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 dark:from-slate-800 dark:via-slate-700/70 dark:to-slate-800 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded-lg" />
       </div>
-      <div className="rounded-xl border-0 bg-white shadow-sm border border-gray-100 p-6">
-        <div className="h-6 w-40 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded mb-4" />
+      <div className="rounded-xl border-0 bg-white dark:bg-slate-900 shadow-sm border border-gray-100 dark:border-white/10 p-6">
+        <div className="h-6 w-40 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 dark:from-slate-800 dark:via-slate-700/70 dark:to-slate-800 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded mb-4" />
         <div className="grid grid-cols-7 gap-1">
           {[...Array(35)].map((_, i) => (
-            <div key={i} className="h-[72px] bg-gradient-to-r from-gray-50 via-gray-100/50 to-gray-50 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded-lg" />
+            <div key={i} className="h-[72px] bg-gradient-to-r from-gray-50 via-gray-100/50 to-gray-50 dark:from-slate-800/50 dark:via-slate-800 dark:to-slate-800/50 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded-lg" />
           ))}
         </div>
       </div>
@@ -128,7 +128,7 @@ export default function CalendarPage() {
           </div>
           Compliance Calendar
         </h1>
-        <p className="text-gray-500">Visual overview of certification expirations</p>
+        <p className="text-gray-500 dark:text-gray-400">Visual overview of certification expirations</p>
       </div>
 
       <div className="flex flex-col sm:flex-row gap-4">
@@ -158,7 +158,7 @@ export default function CalendarPage() {
         </Select>
       </div>
 
-      <Card className="border-0 bg-white shadow-sm border border-gray-100 hover:shadow-md transition-all duration-300">
+      <Card className="border-0 bg-white dark:bg-slate-900 shadow-sm border border-gray-100 dark:border-white/10 hover:shadow-md transition-all duration-300">
         <CardHeader className="pb-2">
           <div className="flex items-center justify-between">
             <CardTitle className="flex items-center gap-2">
@@ -166,13 +166,13 @@ export default function CalendarPage() {
               {format(currentMonth, 'MMMM yyyy')}
             </CardTitle>
             <div className="flex items-center gap-2">
-              <Button variant="outline" size="sm" onClick={() => setCurrentMonth(new Date())} className="hover:bg-blue-50 hover:border-blue-300 transition-all duration-200">
+              <Button variant="outline" size="sm" onClick={() => setCurrentMonth(new Date())} className="hover:bg-blue-50 dark:hover:bg-blue-500/10 hover:border-blue-300 transition-all duration-200">
                 Today
               </Button>
-              <Button variant="outline" size="sm" onClick={() => setCurrentMonth(subMonths(currentMonth, 1))} className="hover:bg-blue-50 hover:border-blue-300 transition-all duration-200">
+              <Button variant="outline" size="sm" onClick={() => setCurrentMonth(subMonths(currentMonth, 1))} className="hover:bg-blue-50 dark:hover:bg-blue-500/10 hover:border-blue-300 transition-all duration-200">
                 <ChevronLeft className="h-4 w-4" />
               </Button>
-              <Button variant="outline" size="sm" onClick={() => setCurrentMonth(addMonths(currentMonth, 1))} className="hover:bg-blue-50 hover:border-blue-300 transition-all duration-200">
+              <Button variant="outline" size="sm" onClick={() => setCurrentMonth(addMonths(currentMonth, 1))} className="hover:bg-blue-50 dark:hover:bg-blue-500/10 hover:border-blue-300 transition-all duration-200">
                 <ChevronRight className="h-4 w-4" />
               </Button>
             </div>
@@ -181,7 +181,7 @@ export default function CalendarPage() {
         <CardContent>
           <div className="grid grid-cols-7 mb-2">
             {DAY_NAMES.map((day) => (
-              <div key={day} className="text-center text-xs font-semibold text-gray-500 py-2 uppercase tracking-wider">
+              <div key={day} className="text-center text-xs font-semibold text-gray-500 dark:text-gray-400 py-2 uppercase tracking-wider">
                 {day}
               </div>
             ))}
@@ -208,12 +208,12 @@ export default function CalendarPage() {
                   onClick={() => setSelectedDate(day)}
                   className={`
                     relative rounded-lg p-2 min-h-[72px] text-left transition-all duration-200 border
-                    ${inMonth ? 'bg-white hover:bg-blue-50/50 hover:shadow-sm border-gray-100' : 'bg-gray-50/50 border-gray-50'}
-                    ${isSelected ? 'ring-2 ring-blue-500 shadow-md bg-blue-50/30' : ''}
-                    ${today && !isSelected ? 'border-blue-200 bg-blue-50/40' : ''}
+                    ${inMonth ? 'bg-white dark:bg-slate-900 hover:bg-blue-50/50 dark:hover:bg-blue-500/5 hover:shadow-sm border-gray-100 dark:border-white/10' : 'bg-gray-50/50 dark:bg-slate-800/30 border-gray-50 dark:border-white/5'}
+                    ${isSelected ? 'ring-2 ring-blue-500 shadow-md bg-blue-50/30 dark:bg-blue-500/10' : ''}
+                    ${today && !isSelected ? 'border-blue-200 bg-blue-50/40 dark:bg-blue-500/10' : ''}
                   `}
                 >
-                  <span className={`text-sm font-medium ${inMonth ? 'text-gray-900' : 'text-gray-400'} ${today ? 'text-white bg-blue-600 inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-semibold' : ''}`}>
+                  <span className={`text-sm font-medium ${inMonth ? 'text-gray-900 dark:text-white' : 'text-gray-400 dark:text-gray-500'} ${today ? 'text-white bg-blue-600 inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-semibold' : ''}`}>
                     {format(day, 'd')}
                   </span>
                   {dayCerts.length > 0 && (
@@ -223,7 +223,7 @@ export default function CalendarPage() {
                         worstStatus === 'expiring_soon' ? 'bg-yellow-500 shadow-yellow-500/30' :
                         'bg-green-500 shadow-green-500/30'
                       }`} />
-                      <span className="text-xs text-gray-600">{dayCerts.length}</span>
+                      <span className="text-xs text-gray-600 dark:text-gray-300">{dayCerts.length}</span>
                     </div>
                   )}
                 </button>
@@ -231,7 +231,7 @@ export default function CalendarPage() {
             })}
           </div>
 
-          <div className="flex items-center justify-center gap-6 mt-4 py-3 px-4 bg-gray-50/80 rounded-lg text-xs text-gray-600">
+          <div className="flex items-center justify-center gap-6 mt-4 py-3 px-4 bg-gray-50/80 dark:bg-slate-800/50 rounded-lg text-xs text-gray-600 dark:text-gray-300">
             <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-red-500 shadow-sm shadow-red-500/30" /> Expired</span>
             <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-yellow-500 shadow-sm shadow-yellow-500/30" /> Expiring Soon</span>
             <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-green-500 shadow-sm shadow-green-500/30" /> Valid</span>
@@ -248,12 +248,12 @@ export default function CalendarPage() {
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.3 }}
           >
-            <Card className="border-0 bg-white shadow-sm border border-gray-100">
+            <Card className="border-0 bg-white dark:bg-slate-900 shadow-sm border border-gray-100 dark:border-white/10">
               <CardHeader>
                 <CardTitle className="text-lg">
                   {format(selectedDate, 'EEEE, MMMM d, yyyy')}
                   {selectedDateCerts.length > 0 && (
-                    <span className="text-sm font-normal text-gray-500 ml-2">
+                    <span className="text-sm font-normal text-gray-500 dark:text-gray-400 ml-2">
                       ({selectedDateCerts.length} certification{selectedDateCerts.length !== 1 ? 's' : ''})
                     </span>
                   )}
@@ -262,22 +262,22 @@ export default function CalendarPage() {
               <CardContent>
                 {selectedDateCerts.length === 0 ? (
                   <div className="text-center py-6">
-                    <div className="bg-gradient-to-br from-gray-50 to-gray-100 rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-2">
-                      <Calendar className="h-6 w-6 text-gray-300" />
+                    <div className="bg-gradient-to-br from-gray-50 to-gray-100 dark:from-slate-800/50 dark:to-slate-800 rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-2">
+                      <Calendar className="h-6 w-6 text-gray-300 dark:text-gray-600" />
                     </div>
-                    <p className="text-gray-500 text-sm">No certifications expiring on this date.</p>
+                    <p className="text-gray-500 dark:text-gray-400 text-sm">No certifications expiring on this date.</p>
                   </div>
                 ) : (
                   <div className="space-y-3">
                     {selectedDateCerts.map((cert) => {
                       const status = getCertStatus(cert.expiry_date)
                       return (
-                        <div key={cert.id} className="flex items-center justify-between p-3 bg-gray-50/80 rounded-lg hover:bg-gray-100 hover:shadow-sm transition-all duration-200">
+                        <div key={cert.id} className="flex items-center justify-between p-3 bg-gray-50/80 dark:bg-slate-800/50 rounded-lg hover:bg-gray-100 dark:hover:bg-white/5 hover:shadow-sm transition-all duration-200">
                           <div>
-                            <p className="font-medium text-gray-900">
+                            <p className="font-medium text-gray-900 dark:text-white">
                               {cert.cert_type?.name || cert.custom_name}
                             </p>
-                            <p className="text-sm text-gray-500">
+                            <p className="text-sm text-gray-500 dark:text-gray-400">
                               {cert.employee
                                 ? `${cert.employee.first_name} ${cert.employee.last_name}`
                                 : 'Unassigned'}

@@ -28,11 +28,11 @@ export function StickyCTA() {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 100, opacity: 0 }}
           transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-          className="fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-200 shadow-lg"
+          className="fixed bottom-0 left-0 right-0 z-50 bg-white dark:bg-slate-900 border-t border-gray-200 dark:border-white/10 shadow-lg"
         >
           <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
-            <p className="text-sm text-gray-600 hidden sm:block">
-              <span className="font-semibold text-gray-900">Try CertTracker free for 14 days.</span>{' '}
+            <p className="text-sm text-gray-600 dark:text-gray-300 hidden sm:block">
+              <span className="font-semibold text-gray-900 dark:text-white">Try CertTracker free for 14 days.</span>{' '}
               No credit card required.
             </p>
             <div className="flex items-center gap-3 flex-1 sm:flex-none justify-end">
@@ -48,7 +48,7 @@ export function StickyCTA() {
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
                 onClick={() => setDismissed(true)}
-                className="p-1.5 text-gray-400 hover:text-gray-600 transition-colors rounded-full hover:bg-gray-100"
+                className="p-1.5 text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors rounded-full hover:bg-gray-100 dark:hover:bg-white/5"
                 aria-label="Dismiss"
               >
                 <X className="h-4 w-4" />

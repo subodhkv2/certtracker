@@ -81,23 +81,23 @@ export default function CertificationsPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="h-7 w-40 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded-lg" />
-          <div className="h-4 w-28 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded-lg mt-2" />
+          <div className="h-7 w-40 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 dark:from-slate-800 dark:via-slate-700/70 dark:to-slate-800 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded-lg" />
+          <div className="h-4 w-28 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 dark:from-slate-800 dark:via-slate-700/70 dark:to-slate-800 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded-lg mt-2" />
         </div>
-        <div className="h-9 w-36 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded-lg" />
+        <div className="h-9 w-36 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 dark:from-slate-800 dark:via-slate-700/70 dark:to-slate-800 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded-lg" />
       </div>
       <div className="flex gap-4">
-        <div className="h-10 flex-1 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded-lg" />
-        <div className="h-10 w-40 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded-lg" />
+        <div className="h-10 flex-1 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 dark:from-slate-800 dark:via-slate-700/70 dark:to-slate-800 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded-lg" />
+        <div className="h-10 w-40 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 dark:from-slate-800 dark:via-slate-700/70 dark:to-slate-800 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded-lg" />
       </div>
-      <div className="border rounded-lg overflow-hidden bg-white/80 backdrop-blur-sm">
+      <div className="border rounded-lg overflow-hidden bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm">
         {[...Array(5)].map((_, i) => (
-          <div key={i} className="flex items-center gap-4 px-4 py-3 border-b border-gray-100 last:border-0">
+          <div key={i} className="flex items-center gap-4 px-4 py-3 border-b border-gray-100 dark:border-white/10 last:border-0">
             <div className="flex-1">
-              <div className="h-4 w-36 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded" />
-              <div className="h-3 w-24 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded mt-1" />
+              <div className="h-4 w-36 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 dark:from-slate-800 dark:via-slate-700/70 dark:to-slate-800 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded" />
+              <div className="h-3 w-24 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 dark:from-slate-800 dark:via-slate-700/70 dark:to-slate-800 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded mt-1" />
             </div>
-            <div className="h-5 w-24 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded-full" />
+            <div className="h-5 w-24 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 dark:from-slate-800 dark:via-slate-700/70 dark:to-slate-800 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded-full" />
           </div>
         ))}
       </div>
@@ -120,7 +120,7 @@ export default function CertificationsPage() {
             Certifications
             <Badge className="bg-gradient-to-r from-blue-500 to-indigo-500 text-white hover:from-blue-600 hover:to-indigo-600 text-sm font-semibold">{certs.length}</Badge>
           </h1>
-          <p className="text-gray-500">Track and manage all certifications</p>
+          <p className="text-gray-500 dark:text-gray-400">Track and manage all certifications</p>
         </div>
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger
@@ -139,7 +139,7 @@ export default function CertificationsPage() {
 
       <div className="flex flex-col sm:flex-row gap-4">
         <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 dark:text-gray-500" />
           <Input
             placeholder="Search by cert name or employee..."
             value={search}
@@ -176,9 +176,9 @@ export default function CertificationsPage() {
       </div>
 
       {docError && (
-        <div className="flex items-center gap-3 bg-red-50 border border-red-200 rounded-lg p-4">
+        <div className="flex items-center gap-3 bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-white/10 rounded-lg p-4">
           <AlertTriangle className="h-5 w-5 text-red-500 shrink-0" />
-          <p className="text-sm text-red-800 flex-1">{docError}</p>
+          <p className="text-sm text-red-800 dark:text-red-400 flex-1">{docError}</p>
           <Button variant="ghost" size="sm" onClick={() => setDocError(null)} className="text-red-600 shrink-0">
             Dismiss
           </Button>
@@ -186,17 +186,17 @@ export default function CertificationsPage() {
       )}
 
       {filtered.length === 0 ? (
-        <Card className="border-0 bg-white/80 backdrop-blur-sm shadow-elevated">
+        <Card className="border-0 bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm shadow-elevated">
           <CardContent className="text-center py-16">
-            <div className="bg-gradient-to-br from-gray-50 to-gray-100 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
-              <Award className="h-10 w-10 text-gray-300" />
+            <div className="bg-gradient-to-br from-gray-50 to-gray-100 dark:from-slate-800/50 dark:to-slate-800 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
+              <Award className="h-10 w-10 text-gray-300 dark:text-gray-600" />
             </div>
-            <p className="text-lg font-medium text-gray-500">No certifications found</p>
-            <p className="text-sm mt-1 text-gray-400">Add your first certification to start tracking.</p>
+            <p className="text-lg font-medium text-gray-500 dark:text-gray-400">No certifications found</p>
+            <p className="text-sm mt-1 text-gray-400 dark:text-gray-500">Add your first certification to start tracking.</p>
           </CardContent>
         </Card>
       ) : (
-        <div className="border-0 rounded-lg overflow-x-auto bg-white/80 backdrop-blur-sm shadow-elevated">
+        <div className="border-0 rounded-lg overflow-x-auto bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm shadow-elevated">
           <Table>
             <TableHeader>
               <TableRow>
@@ -213,7 +213,7 @@ export default function CertificationsPage() {
               {paginated.map((cert) => {
                 const status = getCertStatus(cert.expiry_date)
                 return (
-                  <TableRow key={cert.id} className="hover:bg-blue-50/50 transition-colors duration-150">
+                  <TableRow key={cert.id} className="hover:bg-blue-50/50 dark:hover:bg-blue-500/5 transition-colors duration-150">
                     <TableCell className="font-medium">
                       {cert.cert_type?.name || cert.custom_name}
                     </TableCell>
@@ -232,7 +232,7 @@ export default function CertificationsPage() {
                         <Button
                           variant="ghost"
                           size="sm"
-                          className="text-blue-600 hover:text-blue-800 hover:bg-blue-50/80 backdrop-blur-sm cursor-pointer transition-all duration-200"
+                          className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 hover:bg-blue-50/80 dark:hover:bg-blue-500/10 backdrop-blur-sm cursor-pointer transition-all duration-200"
                           onClick={async () => {
                             setDocError(null)
                             let path = cert.document_url!
@@ -255,7 +255,7 @@ export default function CertificationsPage() {
                           <FileText className="h-4 w-4 mr-1" /> View
                         </Button>
                       ) : (
-                        <span className="text-gray-400 text-sm">None</span>
+                        <span className="text-gray-400 dark:text-gray-500 text-sm">None</span>
                       )}
                     </TableCell>
                     <TableCell className="text-right">
@@ -265,7 +265,7 @@ export default function CertificationsPage() {
                           size="sm"
                           title="Edit certification"
                           onClick={() => setEditingCert(cert)}
-                          className="hover:bg-blue-50 hover:text-blue-700 transition-all duration-200"
+                          className="hover:bg-blue-50 dark:hover:bg-blue-500/10 hover:text-blue-700 dark:hover:text-blue-400 transition-all duration-200"
                         >
                           <Pencil className="h-4 w-4" />
                         </Button>
@@ -274,7 +274,7 @@ export default function CertificationsPage() {
                           size="sm"
                           title="Delete certification"
                           onClick={() => setDeletingCertId(cert.id)}
-                          className="text-red-500 hover:text-red-700 hover:bg-red-50 hover:shadow-[0_0_8px_rgba(239,68,68,0.2)] transition-all duration-200"
+                          className="text-red-500 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-500/10 hover:shadow-[0_0_8px_rgba(239,68,68,0.2)] transition-all duration-200"
                         >
                           <Trash2 className="h-4 w-4" />
                         </Button>
@@ -290,7 +290,7 @@ export default function CertificationsPage() {
 
       {totalPages > 1 && (
         <div className="flex items-center justify-between pt-2">
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-gray-500 dark:text-gray-400">
             Showing {(page - 1) * PAGE_SIZE + 1}–{Math.min(page * PAGE_SIZE, filtered.length)} of {filtered.length}
           </p>
           <div className="flex gap-2">
@@ -299,7 +299,7 @@ export default function CertificationsPage() {
               size="sm"
               disabled={page === 1}
               onClick={() => setPage(page - 1)}
-              className="hover:bg-blue-50 hover:border-blue-300 transition-all duration-200 disabled:opacity-40"
+              className="hover:bg-blue-50 dark:hover:bg-blue-500/10 hover:border-blue-300 transition-all duration-200 disabled:opacity-40"
             >
               Previous
             </Button>
@@ -308,7 +308,7 @@ export default function CertificationsPage() {
               size="sm"
               disabled={page === totalPages}
               onClick={() => setPage(page + 1)}
-              className="hover:bg-blue-50 hover:border-blue-300 transition-all duration-200 disabled:opacity-40"
+              className="hover:bg-blue-50 dark:hover:bg-blue-500/10 hover:border-blue-300 transition-all duration-200 disabled:opacity-40"
             >
               Next
             </Button>

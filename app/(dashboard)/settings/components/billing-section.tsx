@@ -131,21 +131,21 @@ export function BillingSection({ company }: Props) {
   return (
     <div className="space-y-6">
       {company.plan_tier === 'trial' && (
-        <Card className={trialExpired ? 'border-red-200 bg-red-50' : 'border-yellow-200 bg-yellow-50'}>
+        <Card className={trialExpired ? 'border-red-200 dark:border-red-500/20 bg-red-50 dark:bg-red-500/10' : 'border-yellow-200 dark:border-yellow-500/20 bg-yellow-50 dark:bg-yellow-500/10'}>
           <CardContent className="py-4">
             <div className="flex items-start gap-3">
               <AlertTriangle className={`h-5 w-5 shrink-0 mt-0.5 ${trialExpired ? 'text-red-500' : 'text-yellow-500'}`} />
               <div className="flex-1">
-                <p className={`text-sm font-medium ${trialExpired ? 'text-red-900' : 'text-yellow-900'}`}>
+                <p className={`text-sm font-medium ${trialExpired ? 'text-red-900 dark:text-red-400' : 'text-yellow-900 dark:text-yellow-400'}`}>
                   {trialExpired ? 'Your Starter trial has expired' : `${trialDaysLeft} days left in your Starter trial`}
                 </p>
-                <p className={`text-xs mt-1 ${trialExpired ? 'text-red-700' : 'text-yellow-700'}`}>
+                <p className={`text-xs mt-1 ${trialExpired ? 'text-red-700 dark:text-red-400/80' : 'text-yellow-700 dark:text-yellow-400/80'}`}>
                   {trialExpired
                     ? 'Choose a plan below to continue tracking certifications. Your data is safe.'
                     : 'Choose a plan to keep your data and unlock all features.'}
                 </p>
                 {!trialExpired && (
-                  <div className="mt-3 h-2 bg-yellow-200 rounded-full overflow-hidden">
+                  <div className="mt-3 h-2 bg-yellow-200 dark:bg-yellow-500/20 rounded-full overflow-hidden">
                     <div className="h-full bg-yellow-500 rounded-full transition-all" style={{ width: `${trialProgress}%` }} />
                   </div>
                 )}
@@ -165,9 +165,9 @@ export function BillingSection({ company }: Props) {
         <CardContent className="space-y-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-medium text-gray-600">Current Plan</p>
+              <p className="text-sm font-medium text-gray-600 dark:text-gray-300">Current Plan</p>
               <div className="flex items-center gap-2 mt-1">
-                <Badge className="bg-blue-100 text-blue-800 hover:bg-blue-100">
+                <Badge className="bg-blue-100 dark:bg-blue-500/10 text-blue-800 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-500/10">
                   {company.plan_tier.charAt(0).toUpperCase() + company.plan_tier.slice(1)}
                 </Badge>
                 {company.paddle_subscription_id && (
@@ -180,14 +180,14 @@ export function BillingSection({ company }: Props) {
           </div>
 
           {error && (
-            <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+            <div className="bg-yellow-50 dark:bg-yellow-500/10 border border-yellow-200 dark:border-yellow-500/20 rounded-lg p-4">
               <div className="flex gap-3">
                 <Mail className="h-5 w-5 text-yellow-600 shrink-0 mt-0.5" />
                 <div>
-                  <p className="text-sm text-yellow-800">{error}</p>
+                  <p className="text-sm text-yellow-800 dark:text-yellow-400">{error}</p>
                   <a
                     href="mailto:support@getcerttracker.com"
-                    className="text-xs text-yellow-700 underline mt-1 inline-block"
+                    className="text-xs text-yellow-700 dark:text-yellow-400/80 underline mt-1 inline-block"
                   >
                     support@getcerttracker.com
                   </a>
@@ -198,7 +198,7 @@ export function BillingSection({ company }: Props) {
 
           {company.paddle_subscription_id ? (
             <div className="space-y-3">
-              <p className="text-sm text-gray-600">
+              <p className="text-sm text-gray-600 dark:text-gray-300">
                 Your subscription is active. You can manage or cancel your subscription below.
               </p>
               <Button
@@ -234,16 +234,16 @@ export function BillingSection({ company }: Props) {
             </div>
           ) : (
             <div className="space-y-4">
-              <p className="text-sm text-gray-600">
+              <p className="text-sm text-gray-600 dark:text-gray-300">
                 Choose a plan to unlock all features and keep tracking certifications.
               </p>
 
               <div className="flex justify-center">
-                <div className="inline-flex items-center bg-gray-100 rounded-full p-1">
+                <div className="inline-flex items-center bg-gray-100 dark:bg-slate-800 rounded-full p-1">
                   <button
                     onClick={() => setBillingInterval('monthly')}
                     className={`px-4 py-1.5 text-xs font-medium rounded-full transition-all ${
-                      billingInterval === 'monthly' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600'
+                      billingInterval === 'monthly' ? 'bg-white dark:bg-slate-900 text-gray-900 dark:text-white shadow-sm' : 'text-gray-600 dark:text-gray-300'
                     }`}
                   >
                     Monthly
@@ -251,7 +251,7 @@ export function BillingSection({ company }: Props) {
                   <button
                     onClick={() => setBillingInterval('annual')}
                     className={`px-4 py-1.5 text-xs font-medium rounded-full transition-all ${
-                      billingInterval === 'annual' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600'
+                      billingInterval === 'annual' ? 'bg-white dark:bg-slate-900 text-gray-900 dark:text-white shadow-sm' : 'text-gray-600 dark:text-gray-300'
                     }`}
                   >
                     Annual <span className="text-green-600 font-semibold">Save 17%</span>
@@ -274,7 +274,7 @@ export function BillingSection({ company }: Props) {
                       key={key}
                       onClick={() => setSelectedPlan(key)}
                       className={`relative overflow-visible rounded-xl border p-4 space-y-3 cursor-pointer transition-all ${
-                        isSelected ? 'border-blue-500 border-2 shadow-md bg-blue-50' : 'border-gray-200 hover:border-gray-300'
+                        isSelected ? 'border-blue-500 border-2 shadow-md bg-blue-50 dark:bg-blue-500/10' : 'border-gray-200 dark:border-white/10 hover:border-gray-300 dark:hover:border-white/20'
                       }`}
                     >
                       {'popular' in plan && plan.popular && (
@@ -283,10 +283,10 @@ export function BillingSection({ company }: Props) {
                         </span>
                       )}
                       <div className="text-center">
-                        <p className="text-sm font-semibold text-gray-700">{plan.name}</p>
-                        <p className="text-sm text-gray-500 mb-1">{plan.description}</p>
-                        <p className="text-2xl font-bold text-gray-900">
-                          {price}<span className="text-sm font-normal text-gray-500">{period}</span>
+                        <p className="text-sm font-semibold text-gray-700 dark:text-gray-200">{plan.name}</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400 mb-1">{plan.description}</p>
+                        <p className="text-2xl font-bold text-gray-900 dark:text-white">
+                          {price}<span className="text-sm font-normal text-gray-500 dark:text-gray-400">{period}</span>
                         </p>
                         {billingInterval === 'annual' && (
                           <p className="text-xs text-green-600 font-medium mt-0.5">Save ${plan.annualSavings / 100}/year</p>
@@ -294,7 +294,7 @@ export function BillingSection({ company }: Props) {
                       </div>
                       <ul className="space-y-1.5">
                         {plan.features.map((f) => (
-                          <li key={f} className="flex items-start gap-1.5 text-xs text-gray-600">
+                          <li key={f} className="flex items-start gap-1.5 text-xs text-gray-600 dark:text-gray-300">
                             <CheckCircle className="h-3.5 w-3.5 text-green-500 shrink-0 mt-0.5" />
                             {f}
                           </li>
@@ -314,7 +314,7 @@ export function BillingSection({ company }: Props) {
                 })}
               </div>
 
-              <p className="text-xs text-center text-gray-400 mt-2">
+              <p className="text-xs text-center text-gray-400 dark:text-gray-500 mt-2">
                 30-day money-back guarantee on all plans. Cancel anytime.
               </p>
             </div>

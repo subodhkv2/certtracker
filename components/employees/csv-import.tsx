@@ -234,17 +234,17 @@ export function CsvImport({ companyId, currentCount, onClose }: CsvImportProps) 
   if (result) {
     return (
       <div className="space-y-4">
-        <div className="flex items-center gap-2 text-green-700">
+        <div className="flex items-center gap-2 text-green-700 dark:text-green-400">
           <CheckCircle2 className="h-5 w-5" />
           <span className="font-medium">Import Complete</span>
         </div>
         <div className="space-y-2 text-sm">
-          <p className="text-gray-700">{result.imported} employees imported successfully.</p>
+          <p className="text-gray-700 dark:text-gray-200">{result.imported} employees imported successfully.</p>
           {result.skipped > 0 && (
             <p className="text-amber-600">{result.skipped} rows skipped.</p>
           )}
           {result.errors.length > 0 && (
-            <div className="mt-2 max-h-32 overflow-y-auto rounded border border-red-200 bg-red-50 p-2 text-red-700 text-xs">
+            <div className="mt-2 max-h-32 overflow-y-auto rounded border border-red-200 dark:border-red-500/20 bg-red-50 dark:bg-red-500/10 p-2 text-red-700 dark:text-red-400 text-xs">
               {result.errors.map((err, i) => (
                 <p key={i}>{err}</p>
               ))}
@@ -274,7 +274,7 @@ export function CsvImport({ companyId, currentCount, onClose }: CsvImportProps) 
         </button>
       </div>
 
-      <div className="rounded border border-gray-200 bg-gray-50 p-3 text-xs text-gray-600">
+      <div className="rounded border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-slate-800/50 p-3 text-xs text-gray-600 dark:text-gray-300">
         <p className="font-medium mb-1">Expected columns:</p>
         <p><strong>Required:</strong> first_name, last_name</p>
         <p><strong>Optional:</strong> email, phone, job_title, location</p>
@@ -288,7 +288,7 @@ export function CsvImport({ companyId, currentCount, onClose }: CsvImportProps) 
       )}
 
       {limitError && (
-        <div className="flex items-start gap-2 rounded border border-red-200 bg-red-50 p-3 text-red-700 text-sm">
+        <div className="flex items-start gap-2 rounded border border-red-200 dark:border-red-500/20 bg-red-50 dark:bg-red-500/10 p-3 text-red-700 dark:text-red-400 text-sm">
           <AlertCircle className="h-4 w-4 mt-0.5 shrink-0" />
           {limitError}
         </div>
@@ -297,7 +297,7 @@ export function CsvImport({ companyId, currentCount, onClose }: CsvImportProps) 
       {parsedRows.length > 0 && (
         <>
           <div className="flex items-center gap-3 text-sm">
-            <Badge className="bg-green-100 text-green-800 hover:bg-green-100">{validCount} valid</Badge>
+            <Badge className="bg-green-100 dark:bg-green-500/10 text-green-800 dark:text-green-400 hover:bg-green-100">{validCount} valid</Badge>
             {invalidCount > 0 && (
               <Badge className="bg-red-100 text-red-800 hover:bg-red-100">{invalidCount} invalid</Badge>
             )}
@@ -305,7 +305,7 @@ export function CsvImport({ companyId, currentCount, onClose }: CsvImportProps) 
 
           <div className="max-h-48 overflow-y-auto rounded border">
             <table className="w-full text-xs">
-              <thead className="bg-gray-50 sticky top-0">
+              <thead className="bg-gray-50 dark:bg-slate-800/50 sticky top-0">
                 <tr>
                   <th className="p-2 text-left">#</th>
                   <th className="p-2 text-left">Name</th>
@@ -316,11 +316,11 @@ export function CsvImport({ companyId, currentCount, onClose }: CsvImportProps) 
               </thead>
               <tbody>
                 {parsedRows.slice(0, 20).map((row, i) => (
-                  <tr key={i} className={row.valid ? '' : 'bg-red-50'}>
-                    <td className="p-2 text-gray-500">{i + 1}</td>
+                  <tr key={i} className={row.valid ? '' : 'bg-red-50 dark:bg-red-500/10'}>
+                    <td className="p-2 text-gray-500 dark:text-gray-400">{i + 1}</td>
                     <td className="p-2">{row.first_name} {row.last_name}</td>
-                    <td className="p-2 text-gray-500">{row.email || '-'}</td>
-                    <td className="p-2 text-gray-500">{row.job_title || '-'}</td>
+                    <td className="p-2 text-gray-500 dark:text-gray-400">{row.email || '-'}</td>
+                    <td className="p-2 text-gray-500 dark:text-gray-400">{row.job_title || '-'}</td>
                     <td className="p-2">
                       {row.valid ? (
                         <CheckCircle2 className="h-3.5 w-3.5 text-green-600" />
@@ -333,7 +333,7 @@ export function CsvImport({ companyId, currentCount, onClose }: CsvImportProps) 
               </tbody>
             </table>
             {parsedRows.length > 20 && (
-              <p className="p-2 text-xs text-gray-500 text-center">
+              <p className="p-2 text-xs text-gray-500 dark:text-gray-400 text-center">
                 ...and {parsedRows.length - 20} more rows
               </p>
             )}

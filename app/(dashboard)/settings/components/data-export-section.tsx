@@ -65,35 +65,35 @@ export function DataExportSection({ company }: Props) {
         </CardHeader>
         <CardContent className="space-y-6">
           <div className="grid sm:grid-cols-2 gap-4">
-            <div className="flex items-center gap-3 p-4 bg-gray-50 rounded-lg">
+            <div className="flex items-center gap-3 p-4 bg-gray-50 dark:bg-slate-800/50 rounded-lg">
               <Users className="h-8 w-8 text-blue-500" />
               <div>
-                <p className="text-2xl font-bold text-gray-900">{stats.employees}</p>
-                <p className="text-xs text-gray-500">Active Employees</p>
+                <p className="text-2xl font-bold text-gray-900 dark:text-white">{stats.employees}</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400">Active Employees</p>
               </div>
             </div>
-            <div className="flex items-center gap-3 p-4 bg-gray-50 rounded-lg">
+            <div className="flex items-center gap-3 p-4 bg-gray-50 dark:bg-slate-800/50 rounded-lg">
               <Award className="h-8 w-8 text-green-500" />
               <div>
-                <p className="text-2xl font-bold text-gray-900">{stats.certifications}</p>
-                <p className="text-xs text-gray-500">Total Certifications</p>
+                <p className="text-2xl font-bold text-gray-900 dark:text-white">{stats.certifications}</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400">Total Certifications</p>
               </div>
             </div>
           </div>
 
           {exportError && (
-            <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm">
+            <div className="bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 text-red-700 dark:text-red-400 px-4 py-3 rounded-lg text-sm">
               {exportError}
             </div>
           )}
 
           <div className="space-y-3">
-            <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+            <div className="flex items-center justify-between p-4 border border-gray-200 dark:border-white/10 rounded-lg">
               <div className="flex items-center gap-3">
                 <FileText className="h-5 w-5 text-red-500" />
                 <div>
-                  <p className="text-sm font-medium text-gray-900">Compliance Report (PDF)</p>
-                  <p className="text-xs text-gray-500">Full audit-ready report with all employees and certifications</p>
+                  <p className="text-sm font-medium text-gray-900 dark:text-white">Compliance Report (PDF)</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">Full audit-ready report with all employees and certifications</p>
                 </div>
               </div>
               <Button
@@ -106,12 +106,12 @@ export function DataExportSection({ company }: Props) {
               </Button>
             </div>
 
-            <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+            <div className="flex items-center justify-between p-4 border border-gray-200 dark:border-white/10 rounded-lg">
               <div className="flex items-center gap-3">
                 <Database className="h-5 w-5 text-green-500" />
                 <div>
-                  <p className="text-sm font-medium text-gray-900">Export All Data (CSV)</p>
-                  <p className="text-xs text-gray-500">
+                  <p className="text-sm font-medium text-gray-900 dark:text-white">Export All Data (CSV)</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">
                     {canExportCSV
                       ? 'Download all certification data as a spreadsheet'
                       : 'Available on Pro plan and above'}
@@ -128,20 +128,20 @@ export function DataExportSection({ company }: Props) {
                   {downloading === 'csv' ? 'Exporting...' : 'Download'}
                 </Button>
               ) : (
-                <Badge className="bg-gray-100 text-gray-600 hover:bg-gray-100">Pro+</Badge>
+                <Badge className="bg-gray-100 dark:bg-slate-800 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-800">Pro+</Badge>
               )}
             </div>
           </div>
         </CardContent>
       </Card>
 
-      <Card className="bg-gray-50 border-gray-200">
+      <Card className="bg-gray-50 dark:bg-slate-800/50 border-gray-200 dark:border-white/10">
         <CardContent className="py-4">
           <div className="flex gap-3">
-            <Shield className="h-5 w-5 text-gray-500 shrink-0 mt-0.5" />
+            <Shield className="h-5 w-5 text-gray-500 dark:text-gray-400 shrink-0 mt-0.5" />
             <div>
-              <p className="text-sm font-medium text-gray-800">Data Security & Retention</p>
-              <p className="text-xs text-gray-500 mt-1">
+              <p className="text-sm font-medium text-gray-800 dark:text-gray-200">Data Security & Retention</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
                 Your data is securely stored with enterprise-grade encryption. All records are retained for as long as your account is active.
                 Upon account deletion, data is permanently removed within 30 days.
               </p>

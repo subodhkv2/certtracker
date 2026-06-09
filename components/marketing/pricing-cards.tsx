@@ -18,32 +18,30 @@ export function PricingCards() {
   const planKeys = Object.keys(PLANS) as PlanKey[]
 
   return (
-    <section id="pricing" className="py-20 bg-gradient-to-b from-gray-50 to-white">
+    <section id="pricing" className="py-20 bg-gradient-to-b from-gray-50 to-white dark:from-slate-800/50 dark:to-slate-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-14">
-          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900">
+          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white">
             Simple, Transparent Pricing
           </h2>
-          <p className="mt-4 text-lg text-gray-600">
+          <p className="mt-4 text-lg text-gray-600 dark:text-gray-300">
             Starting at $49/month — a fraction of one compliance fine.
           </p>
-          <p className="mt-2 text-sm text-gray-500">
+          <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
             Starter plan includes a 14-day free trial. No credit card required.
           </p>
 
           {/* Toggle with sliding indicator */}
-          <div className="mt-8 inline-flex items-center bg-gray-100 rounded-full p-1 border border-gray-200 relative">
+          <div className="mt-8 inline-flex items-center bg-gray-100 dark:bg-slate-800 rounded-full p-1 border border-gray-200 dark:border-white/10 relative">
             <button
               onClick={() => setInterval('monthly')}
-              className="relative z-10 px-5 py-2 text-sm font-medium rounded-full transition-colors duration-200"
-              style={{ color: interval === 'monthly' ? '#111827' : '#6b7280' }}
+              className={`relative z-10 px-5 py-2 text-sm font-medium rounded-full transition-colors duration-200 ${interval === 'monthly' ? 'text-gray-900 dark:text-white' : 'text-gray-500 dark:text-gray-400'}`}
             >
               Monthly
             </button>
             <button
               onClick={() => setInterval('annual')}
-              className="relative z-10 px-5 py-2 text-sm font-medium rounded-full transition-colors duration-200"
-              style={{ color: interval === 'annual' ? '#111827' : '#6b7280' }}
+              className={`relative z-10 px-5 py-2 text-sm font-medium rounded-full transition-colors duration-200 ${interval === 'annual' ? 'text-gray-900 dark:text-white' : 'text-gray-500 dark:text-gray-400'}`}
             >
               Annual <span className="text-emerald-600 font-semibold">Save 17%</span>
             </button>
@@ -51,7 +49,7 @@ export function PricingCards() {
             {/* Sliding indicator */}
             <motion.div
               layoutId="pricing-interval-indicator"
-              className="absolute top-1 bottom-1 rounded-full bg-white shadow-sm"
+              className="absolute top-1 bottom-1 rounded-full bg-white dark:bg-slate-700 shadow-sm"
               style={{
                 left: interval === 'monthly' ? '4px' : undefined,
                 right: interval === 'annual' ? '4px' : undefined,
@@ -80,8 +78,8 @@ export function PricingCards() {
                 whileHover={isPopular ? undefined : { y: -4, transition: { duration: 0.3 } }}
                 className={`relative rounded-2xl transition-all h-full ${
                   isPopular
-                    ? 'bg-white shadow-lg border-2 border-blue-600 scale-[1.02] lg:scale-105'
-                    : 'bg-white border border-gray-200 shadow-sm hover:shadow-md'
+                    ? 'bg-white dark:bg-slate-900 shadow-lg border-2 border-blue-600 scale-[1.02] lg:scale-105'
+                    : 'bg-white dark:bg-slate-900 border border-gray-200 dark:border-white/10 shadow-sm hover:shadow-md'
                 }`}
               >
                 {isPopular && (
@@ -94,10 +92,10 @@ export function PricingCards() {
 
                 <div className="p-6 sm:p-8">
                   <div className="text-center mb-6">
-                    <h3 className={`text-lg font-bold ${isPopular ? 'text-blue-700' : 'text-gray-700'}`}>
+                    <h3 className={`text-lg font-bold ${isPopular ? 'text-blue-700 dark:text-blue-400' : 'text-gray-700 dark:text-gray-200'}`}>
                       {plan.name}
                     </h3>
-                    <p className="text-sm text-gray-500 mt-1">{plan.description}</p>
+                    <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">{plan.description}</p>
                     <div className="mt-4 relative h-[60px] flex items-center justify-center">
                       <AnimatePresence mode="wait">
                         <motion.div
@@ -108,8 +106,8 @@ export function PricingCards() {
                           transition={{ duration: 0.25 }}
                           className="flex items-baseline justify-center"
                         >
-                          <span className="text-4xl sm:text-5xl font-extrabold text-gray-900">{price}</span>
-                          <span className="text-gray-400 ml-1">{period}</span>
+                          <span className="text-4xl sm:text-5xl font-extrabold text-gray-900 dark:text-white">{price}</span>
+                          <span className="text-gray-400 dark:text-gray-500 ml-1">{period}</span>
                         </motion.div>
                       </AnimatePresence>
                     </div>
@@ -121,7 +119,7 @@ export function PricingCards() {
                       >
                         <p className="text-sm text-emerald-600 font-semibold">Save ${savings}/year</p>
                         {monthlyEquiv && (
-                          <p className="text-xs text-gray-400">{monthlyEquiv}/month billed annually</p>
+                          <p className="text-xs text-gray-400 dark:text-gray-500">{monthlyEquiv}/month billed annually</p>
                         )}
                       </motion.div>
                     )}
@@ -141,7 +139,7 @@ export function PricingCards() {
                         transition={{ delay: featureIdx * 0.06, duration: 0.3 }}
                       >
                         <CheckCircle className="h-4.5 w-4.5 text-emerald-500 flex-shrink-0 mt-0.5" />
-                        <span className="text-sm text-gray-600">{feature}</span>
+                        <span className="text-sm text-gray-600 dark:text-gray-300">{feature}</span>
                       </motion.li>
                     ))}
                   </ul>
@@ -178,7 +176,7 @@ export function PricingCards() {
           })}
         </StaggerContainer>
 
-        <p className="text-sm text-center text-gray-400 mt-8">
+        <p className="text-sm text-center text-gray-400 dark:text-gray-500 mt-8">
           30-day money-back guarantee on all plans. Cancel anytime. No hidden fees.
         </p>
       </div>
