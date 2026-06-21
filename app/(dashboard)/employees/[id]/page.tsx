@@ -75,6 +75,7 @@ export default function EmployeeDetailPage() {
   }, [params.id])
 
   async function generateUploadLink() {
+    if (!employee) return
     setLinkLoading(true)
     setLinkError('')
     setUploadLink('')
@@ -83,7 +84,7 @@ export default function EmployeeDetailPage() {
       const res = await fetch('/api/upload-token', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ employeeId: employee!.id }),
+        body: JSON.stringify({ employeeId: employee.id }),
       })
       const data = await res.json()
       if (!res.ok) {
@@ -142,7 +143,7 @@ export default function EmployeeDetailPage() {
 
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
         <div className="flex items-center gap-4">
-          <div className="bg-gradient-to-br from-blue-100 to-indigo-100 p-4 rounded-full shrink-0 shadow-sm">
+          <div className="bg-gradient-to-br from-blue-100 to-indigo-100 dark:from-blue-900/30 dark:to-indigo-900/30 p-4 rounded-full shrink-0 shadow-sm">
             <User className="h-10 w-10 text-blue-600" />
           </div>
           <div className="min-w-0">
@@ -250,8 +251,8 @@ export default function EmployeeDetailPage() {
                           {cert.cert_type?.name || cert.custom_name}
                         </p>
                         <p className="text-sm text-gray-500 dark:text-gray-400">
-                          Issued: {format(new Date(cert.issue_date), 'MMM d, yyyy')} &middot;
-                          Expires: {format(new Date(cert.expiry_date), 'MMM d, yyyy')}
+                          Issued: {cert.issue_date ? format(new Date(cert.issue_date), 'MMM d, yyyy') : '—'} &middot;
+                          Expires: {cert.expiry_date ? format(new Date(cert.expiry_date), 'MMM d, yyyy') : '—'}
                         </p>
                       </div>
                     </div>

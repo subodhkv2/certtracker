@@ -37,7 +37,7 @@ export function FAQ() {
                 <div
                   className={`rounded-xl border transition-all relative overflow-hidden ${
                     isOpen
-                      ? 'bg-white dark:bg-slate-900 border-blue-200 shadow-elevated'
+                      ? 'bg-white dark:bg-slate-900 border-blue-200 dark:border-blue-700 shadow-elevated'
                       : 'bg-white dark:bg-slate-900 border-gray-100 dark:border-white/10 hover:border-gray-200 dark:hover:border-white/10'
                   }`}
                 >
@@ -56,7 +56,7 @@ export function FAQ() {
                     onClick={() => setOpenIndex(isOpen ? null : i)}
                     className="w-full flex items-center justify-between px-5 py-4 text-left"
                   >
-                    <span className={`font-medium pr-4 transition-colors duration-200 ${isOpen ? 'text-blue-700' : 'text-gray-900 dark:text-white'}`}>
+                    <span className={`font-medium pr-4 transition-colors duration-200 ${isOpen ? 'text-blue-700 dark:text-blue-300' : 'text-gray-900 dark:text-white'}`}>
                       {faq.q}
                     </span>
                     <motion.div

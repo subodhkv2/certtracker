@@ -50,10 +50,10 @@ export default function CertificationsPage() {
     setLoading(false)
   }
 
-  useEffect(() => { fetchData() }, [])
+  useEffect(() => { fetchData().catch(console.error) }, [])
 
   async function handleDelete() {
-    if (!deletingCertId) return
+    if (!deletingCertId || !companyId) return
     setDeleting(true)
     const supabase = createClient()
     await supabase.from('certifications').delete().eq('id', deletingCertId).eq('company_id', companyId)
@@ -131,6 +131,7 @@ export default function CertificationsPage() {
           <DialogContent className="max-w-lg">
             <DialogHeader>
               <DialogTitle>Add New Certification</DialogTitle>
+              <DialogDescription className="sr-only">Form to add a new certification</DialogDescription>
             </DialogHeader>
             <CertForm companyId={companyId} onClose={() => { setOpen(false); fetchData() }} />
           </DialogContent>
@@ -144,6 +145,7 @@ export default function CertificationsPage() {
             placeholder="Search by cert name or employee..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
+            aria-label="Search certifications"
             className="pl-9 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-200"
           />
         </div>
@@ -222,8 +224,8 @@ export default function CertificationsPage() {
                         ? `${cert.employee.first_name} ${cert.employee.last_name}`
                         : '-'}
                     </TableCell>
-                    <TableCell className="hidden md:table-cell">{format(new Date(cert.issue_date), 'MMM d, yyyy')}</TableCell>
-                    <TableCell>{format(new Date(cert.expiry_date), 'MMM d, yyyy')}</TableCell>
+                    <TableCell className="hidden md:table-cell">{cert.issue_date ? format(new Date(cert.issue_date), 'MMM d, yyyy') : '—'}</TableCell>
+                    <TableCell>{cert.expiry_date ? format(new Date(cert.expiry_date), 'MMM d, yyyy') : '—'}</TableCell>
                     <TableCell>
                       <CertStatusBadge status={status} expiryDate={cert.expiry_date} />
                     </TableCell>
@@ -263,7 +265,7 @@ export default function CertificationsPage() {
                         <Button
                           variant="ghost"
                           size="sm"
-                          title="Edit certification"
+                          aria-label="Edit certification"
                           onClick={() => setEditingCert(cert)}
                           className="hover:bg-blue-50 dark:hover:bg-blue-500/10 hover:text-blue-700 dark:hover:text-blue-400 transition-all duration-200"
                         >
@@ -272,7 +274,7 @@ export default function CertificationsPage() {
                         <Button
                           variant="ghost"
                           size="sm"
-                          title="Delete certification"
+                          aria-label="Delete certification"
                           onClick={() => setDeletingCertId(cert.id)}
                           className="text-red-500 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-500/10 hover:shadow-[0_0_8px_rgba(239,68,68,0.2)] transition-all duration-200"
                         >

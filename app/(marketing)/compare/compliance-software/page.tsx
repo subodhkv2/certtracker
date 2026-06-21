@@ -6,9 +6,9 @@ import { Button } from '@/components/ui/button'
 import { CheckCircle, XCircle } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'CertTracker vs Enterprise Compliance Software | Comparison',
+  title: 'CertTracker vs Enterprise Compliance Software (2026 Comparison)',
   description:
-    'Compare CertTracker to enterprise compliance management platforms. Purpose-built certification tracking at a fraction of the cost, with faster setup and no IT team required.',
+    'Side-by-side comparison: CertTracker vs enterprise compliance platforms. Setup in 15 minutes vs 6 months. $49/mo vs $500+/mo. No IT team required. See the full feature breakdown.',
   alternates: {
     canonical: 'https://getcerttracker.com/compare/compliance-software',
   },
@@ -17,6 +17,7 @@ export const metadata: Metadata = {
     description: 'Compare CertTracker to enterprise compliance platforms. Purpose-built certification tracking at a fraction of the cost.',
     url: 'https://getcerttracker.com/compare/compliance-software',
   },
+  keywords: ['CertTracker vs compliance software', 'enterprise compliance alternative', 'affordable compliance tracking'],
 }
 
 const comparisonRows = [

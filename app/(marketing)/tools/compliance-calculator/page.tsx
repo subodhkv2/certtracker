@@ -96,8 +96,9 @@ export default function ComplianceCalculatorPage() {
           <div className="bg-white dark:bg-slate-900 rounded-xl shadow-lg border border-gray-200 dark:border-white/10 p-6 sm:p-8">
             <div className="space-y-5">
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">Industry</label>
+                <label htmlFor="calc-industry" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">Industry</label>
                 <select
+                  id="calc-industry"
                   value={industry}
                   onChange={(e) => setIndustry(e.target.value)}
                   className="w-full border border-gray-300 dark:border-white/15 rounded-lg px-3 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-slate-800 dark:text-white"
@@ -110,8 +111,9 @@ export default function ComplianceCalculatorPage() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">Number of Employees</label>
+                <label htmlFor="calc-employees" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">Number of Employees</label>
                 <input
+                  id="calc-employees"
                   type="number"
                   value={employees}
                   onChange={(e) => setEmployees(e.target.value)}
@@ -122,8 +124,9 @@ export default function ComplianceCalculatorPage() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">Current Tracking Method</label>
+                <label htmlFor="calc-method" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">Current Tracking Method</label>
                 <select
+                  id="calc-method"
                   value={method}
                   onChange={(e) => setMethod(e.target.value as TrackingMethod)}
                   className="w-full border border-gray-300 dark:border-white/15 rounded-lg px-3 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-slate-800 dark:text-white"

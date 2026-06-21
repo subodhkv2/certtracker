@@ -24,14 +24,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${post.title} | CertTracker Blog`,
     description: post.description,
+    keywords: [post.category, 'certification tracking', 'compliance', 'employee certifications'],
     alternates: {
       canonical: `https://getcerttracker.com/blog/${post.slug}`,
     },
     openGraph: {
       title: post.title,
       description: post.description,
+      url: `https://getcerttracker.com/blog/${post.slug}`,
       type: 'article',
       publishedTime: post.date,
+      modifiedTime: post.date,
+      section: post.category,
+      tags: [post.category, 'certification tracking', 'compliance'],
+      authors: ['CertTracker'],
     },
   }
 }
@@ -150,6 +156,7 @@ export default async function BlogPostPage({ params }: Props) {
             dateModified: post.date,
             wordCount,
             articleSection: post.category,
+            keywords: `${post.category}, certification tracking, compliance, employee certifications`,
             mainEntityOfPage: {
               '@type': 'WebPage',
               '@id': `https://getcerttracker.com/blog/${post.slug}`,

@@ -2,6 +2,7 @@ import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { createServerClient } from '@supabase/ssr'
 import { AdminDashboard } from './admin-dashboard'
+import { isOwnerEmail } from '@/lib/owner'
 
 export const metadata = {
   title: 'Admin Console | CertTracker',
@@ -13,8 +14,7 @@ export default async function AdminPage() {
   const { data: { user } } = await supabase.auth.getUser()
 
   if (!user) redirect('/login')
-  const ownerEmails = (process.env.OWNER_EMAIL || '').split(',').map(e => e.trim().toLowerCase())
-  if (!ownerEmails.includes(user.email?.toLowerCase() || '')) redirect('/dashboard')
+  if (!isOwnerEmail(user.email)) redirect('/dashboard')
 
   const serviceClient = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,

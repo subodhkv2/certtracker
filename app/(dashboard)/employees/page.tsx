@@ -57,7 +57,7 @@ export default function EmployeesPage() {
   }
 
   useEffect(() => {
-    fetchData()
+    fetchData().catch(console.error)
   }, [])
 
   function handleClose() {
@@ -115,7 +115,7 @@ export default function EmployeesPage() {
             <Badge className="bg-gradient-to-r from-blue-500 to-indigo-500 text-white hover:from-blue-600 hover:to-indigo-600 text-sm font-semibold">{employees.length}</Badge>
           </h1>
           <p className="text-gray-500 dark:text-gray-400">
-            {employees.length} / {PLAN_LIMITS[planTier as PlanTier] === Infinity ? 'Unlimited' : (PLAN_LIMITS[planTier as PlanTier] || 10)} employees
+            {employees.length} / {planTier && planTier in PLAN_LIMITS ? (PLAN_LIMITS[planTier as PlanTier] === Infinity ? 'Unlimited' : PLAN_LIMITS[planTier as PlanTier]) : 10} employees
           </p>
         </div>
         <div className="flex gap-2">

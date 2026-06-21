@@ -17,7 +17,9 @@ interface Props {
 }
 
 function getInitials(name: string): string {
-  return name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2)
+  const parts = (name || '').split(' ').filter(Boolean)
+  if (parts.length === 0) return '?'
+  return parts.map(w => w[0]).join('').toUpperCase().slice(0, 2)
 }
 
 export function ProfileSection({ profile, onUpdate }: Props) {
@@ -81,12 +83,12 @@ export function ProfileSection({ profile, onUpdate }: Props) {
 
         <form onSubmit={handleSave} className="space-y-4">
           <div className="space-y-2">
-            <Label>Full Name</Label>
-            <Input value={fullName} onChange={(e) => setFullName(e.target.value)} />
+            <Label htmlFor="profile-name">Full Name</Label>
+            <Input id="profile-name" value={fullName} onChange={(e) => setFullName(e.target.value)} />
           </div>
           <div className="space-y-2">
-            <Label>Email Address</Label>
-            <Input value={profile.email} disabled className="bg-gray-50 dark:bg-slate-800/50" />
+            <Label htmlFor="profile-email">Email Address</Label>
+            <Input id="profile-email" value={profile.email} disabled className="bg-gray-50 dark:bg-slate-800/50" />
             <p className="text-xs text-gray-400 dark:text-gray-500">Email cannot be changed. Contact support if you need to update it.</p>
           </div>
           {error && <div className="bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 text-red-700 dark:text-red-400 px-4 py-3 rounded text-sm">{error}</div>}

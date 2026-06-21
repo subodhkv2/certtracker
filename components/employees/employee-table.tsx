@@ -91,7 +91,7 @@ export function EmployeeTable({ employees }: EmployeeTableProps) {
                   <TableCell className="font-medium">
                     <Link href={`/employees/${emp.id}`} className="flex items-center gap-3 hover:opacity-80 transition-opacity">
                       <div className="h-8 w-8 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white text-xs font-bold shrink-0 shadow-sm">
-                        {emp.first_name[0]}{emp.last_name[0]}
+                        {(emp.first_name || '?')[0]}{(emp.last_name || '?')[0]}
                       </div>
                       <div>
                         <span className="text-blue-600 hover:underline">{emp.first_name} {emp.last_name}</span>

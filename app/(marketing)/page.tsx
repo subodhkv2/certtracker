@@ -31,6 +31,7 @@ export const metadata: Metadata = {
     title: 'CertTracker - Employee Certification Tracking Software',
     description: 'Track certifications, get automatic reminders, generate audit-ready reports. Try free for 14 days.',
   },
+  keywords: ['certification tracking software', 'employee certification management', 'compliance tracking', 'expiry reminders', 'audit-ready reports'],
 }
 
 function CTA() {

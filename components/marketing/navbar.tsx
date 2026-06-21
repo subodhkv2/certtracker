@@ -91,6 +91,8 @@ export function Navbar() {
           <div className="relative" ref={industriesDropdown.ref}>
             <button
               onClick={() => industriesDropdown.setOpen(!industriesDropdown.open)}
+              aria-expanded={industriesDropdown.open}
+              aria-haspopup="true"
               className="flex items-center gap-1 text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
             >
               Industries
@@ -125,6 +127,8 @@ export function Navbar() {
           <div className="relative" ref={resourcesDropdown.ref}>
             <button
               onClick={() => resourcesDropdown.setOpen(!resourcesDropdown.open)}
+              aria-expanded={resourcesDropdown.open}
+              aria-haspopup="true"
               className="flex items-center gap-1 text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
             >
               Resources

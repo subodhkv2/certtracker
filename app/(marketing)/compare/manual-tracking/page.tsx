@@ -17,6 +17,7 @@ export const metadata: Metadata = {
     description: 'Compare CertTracker to manual tracking with calendars, emails, and whiteboards. See why manual methods fail at scale.',
     url: 'https://getcerttracker.com/compare/manual-tracking',
   },
+  keywords: ['manual certification tracking', 'certification tracking automation', 'compliance tracking software'],
 }
 
 const comparisonRows = [

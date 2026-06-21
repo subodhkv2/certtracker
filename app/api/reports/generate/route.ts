@@ -48,6 +48,10 @@ export async function GET(request: NextRequest) {
       .order('expiry_date', { ascending: true }),
   ])
 
+  if (certsRes.error) {
+    return NextResponse.json({ error: 'Failed to fetch certifications' }, { status: 500 })
+  }
+
   const company = companyRes.data
   let certs = certsRes.data || []
 

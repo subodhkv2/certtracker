@@ -2,7 +2,8 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import { Navbar } from '@/components/marketing/navbar'
 import { Footer } from '@/components/marketing/footer'
-import { Mail, MessageSquare, Clock, ArrowRight, Shield } from 'lucide-react'
+import { LiveChatButton } from './live-chat-button'
+import { Mail, Clock, ArrowRight, Shield } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'Contact Us | CertTracker',
@@ -10,6 +11,12 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://getcerttracker.com/contact',
   },
+  openGraph: {
+    title: 'Contact Us | CertTracker',
+    description: 'Get in touch with the CertTracker team. Email or live chat — we respond within 24 hours.',
+    url: 'https://getcerttracker.com/contact',
+  },
+  keywords: ['CertTracker support', 'contact CertTracker', 'certification tracking help'],
 }
 
 export default function ContactPage() {
@@ -44,14 +51,7 @@ export default function ContactPage() {
                 <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">We reply within 24 hours</p>
               </a>
 
-              <div className="bg-white dark:bg-slate-900 rounded-2xl p-7 border border-gray-100 dark:border-white/10 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 text-center group cursor-pointer">
-                <div className="h-14 w-14 rounded-2xl bg-emerald-50 dark:bg-emerald-500/10 flex items-center justify-center mx-auto mb-4 group-hover:bg-emerald-100 dark:group-hover:bg-emerald-500/20 transition-colors">
-                  <MessageSquare className="h-7 w-7 text-emerald-600" />
-                </div>
-                <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">Live Chat</h3>
-                <p className="text-sm text-emerald-600 font-medium">Chat with us now</p>
-                <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">Click the chat widget in the corner</p>
-              </div>
+              <LiveChatButton />
 
               <div className="bg-white dark:bg-slate-900 rounded-2xl p-7 border border-gray-100 dark:border-white/10 shadow-sm text-center">
                 <div className="h-14 w-14 rounded-2xl bg-purple-50 dark:bg-purple-500/10 flex items-center justify-center mx-auto mb-4">
@@ -84,6 +84,48 @@ export default function ContactPage() {
       </main>
 
       <Footer />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'ContactPage',
+            name: 'Contact CertTracker',
+            url: 'https://getcerttracker.com/contact',
+            mainEntity: {
+              '@type': 'Organization',
+              name: 'CertTracker',
+              url: 'https://getcerttracker.com',
+              email: 'support@getcerttracker.com',
+              contactPoint: {
+                '@type': 'ContactPoint',
+                contactType: 'customer support',
+                email: 'support@getcerttracker.com',
+                availableLanguage: 'English',
+                hoursAvailable: {
+                  '@type': 'OpeningHoursSpecification',
+                  dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+                  opens: '09:00',
+                  closes: '18:00',
+                },
+              },
+            },
+          }),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://getcerttracker.com' },
+              { '@type': 'ListItem', position: 2, name: 'Contact', item: 'https://getcerttracker.com/contact' },
+            ],
+          }),
+        }}
+      />
     </>
   )
 }

@@ -33,10 +33,27 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'This feature requires a Pro or Business plan' }, { status: 403 })
   }
 
-  const { employeeId } = await request.json()
+  let employeeId: string
+  try {
+    const body = await request.json()
+    employeeId = body.employeeId
+  } catch {
+    return NextResponse.json({ error: 'Invalid request body' }, { status: 400 })
+  }
 
   if (!employeeId) {
     return NextResponse.json({ error: 'Employee ID required' }, { status: 400 })
+  }
+
+  const { data: emp } = await supabase
+    .from('employees')
+    .select('id')
+    .eq('id', employeeId)
+    .eq('company_id', profile.company_id)
+    .single()
+
+  if (!emp) {
+    return NextResponse.json({ error: 'Employee not found' }, { status: 404 })
   }
 
   const token = crypto.randomBytes(16).toString('hex')
@@ -58,10 +75,10 @@ export async function POST(request: NextRequest) {
     })
 
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 })
+    return NextResponse.json({ error: 'Failed to create upload token' }, { status: 500 })
   }
 
   const url = `${process.env.NEXT_PUBLIC_APP_URL}/upload/${token}`
 
-  return NextResponse.json({ url, token, expiresAt })
+  return NextResponse.json({ url, expiresAt })
 }

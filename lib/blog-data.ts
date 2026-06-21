@@ -789,8 +789,8 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: 'healthcare-credentialing-cms-requirements',
-    title: 'Healthcare Credentialing: CMS Requirements You Can\'t Miss',
-    description: 'A detailed guide to CMS credentialing requirements for healthcare facilities, including Conditions of Participation, Joint Commission standards, primary source verification, and ongoing monitoring obligations.',
+    title: 'Healthcare Credentialing: CMS Requirements You Can\'t Miss in 2026',
+    description: 'CMS credentialing checklist for healthcare facilities: Conditions of Participation, Joint Commission standards, primary source verification deadlines, and how to avoid accreditation gaps. Updated for 2026.',
     date: '2026-03-15',
     readTime: '11 min read',
     category: 'Healthcare',
@@ -1405,6 +1405,210 @@ export const blogPosts: BlogPost[] = [
       { label: 'Food Handler Permit Tracking', href: '/certification-types/food-handler' },
       { label: 'ServSafe Certification Tracking', href: '/certification-types/servsafe' },
       { label: 'CertTracker for Food Service', href: '/food-service' },
+    ],
+  },
+  {
+    slug: 'how-to-check-osha-certification',
+    title: 'How to Check Your OSHA Certification: Lookup Guide for 2026',
+    description: 'Learn how to verify your OSHA 10-Hour or 30-Hour certification, look up your card status, request a replacement card, and check if your training is still valid.',
+    date: '2026-06-21',
+    readTime: '7 min read',
+    category: 'Construction',
+    content: [
+      {
+        paragraphs: [
+          'Whether you\'ve lost your OSHA card, need to prove your training to a new employer, or just want to confirm your certification is still valid — you\'re not alone. "How to check my OSHA certification" is one of the most common questions construction workers and safety managers ask. Here\'s exactly how to do it.',
+        ],
+      },
+      {
+        heading: 'Understanding OSHA Certification Cards',
+        paragraphs: [
+          'First, an important clarification: OSHA itself does not issue certifications or maintain a public database of trained workers. OSHA 10-Hour and 30-Hour outreach training courses are delivered by OSHA-authorized trainers, and the Department of Labor (DOL) issues completion cards through those trainers. Your OSHA card is proof that you completed the course — it\'s not a "license" that you can look up in a government database.',
+          'This is different from certifications like a CDL or nursing license, which are issued by government agencies and can be verified through state databases. With OSHA training, your card and your training provider\'s records are the primary proof of completion.',
+        ],
+      },
+      {
+        heading: 'How to Verify Your OSHA 10 or 30-Hour Card',
+        paragraphs: [
+          'Your OSHA outreach completion card (the white DOL card) has key information on it: your name, the course type (10-Hour or 30-Hour), the industry (Construction or General Industry), the trainer\'s name, the training date, and a unique card number. If you have your card, that\'s your verification.',
+          'If you need to verify that a card is authentic, look for the DOL card number on the front. Legitimate cards are issued by the U.S. Department of Labor and have a distinct format. Cards from before 2010 look different from newer versions. If a card looks suspicious — wrong formatting, misspelled words, no DOL logo — it may be fraudulent, and the holder should contact their training provider.',
+        ],
+      },
+      {
+        heading: 'Lost Your OSHA Card? How to Get a Replacement',
+        paragraphs: [
+          'Contact the OSHA-authorized trainer or training organization that conducted your course. They maintain records of all students who completed their training and can request a replacement card from the DOL. You\'ll typically need to provide your full name, approximate date of training, and the location where you took the course.',
+          'If you took your course online through an OSHA-authorized online provider, log into your account on their website. Most online providers maintain digital records and can reissue certificates or request replacement DOL cards. Common authorized online providers include ClickSafety, 360training, and OSHAcademy.',
+          'Replacement cards typically take 6-8 weeks to arrive from the DOL. In the meantime, ask your training provider for a letter or certificate confirming your completion — most employers and job sites will accept this as temporary proof while you wait for the replacement card.',
+        ],
+      },
+      {
+        heading: 'Does OSHA Certification Expire?',
+        paragraphs: [
+          'Technically, OSHA 10-Hour and 30-Hour outreach training cards do not have a federal expiration date. However, many employers, general contractors, and states require workers to renew their OSHA training every 3 to 5 years. For example, New York City requires OSHA training to be renewed every 5 years under Local Law 196.',
+          'Even where renewal isn\'t legally required, many employers treat OSHA cards as expired after 5 years because safety regulations and best practices evolve. If your card is more than 5 years old, it\'s worth checking with your employer or state requirements to see if you need to retake the course.',
+          'Other OSHA-related certifications — like crane operator certification (NCCCO), forklift operator certification, or confined space training — have specific expiration dates and must be renewed. These are separate from the OSHA 10/30-Hour outreach cards.',
+        ],
+      },
+      {
+        heading: 'How Employers Can Track OSHA Certifications',
+        paragraphs: [
+          'If you\'re a safety manager or contractor tracking OSHA certifications across a team, relying on workers to produce their physical cards creates gaps. Cards get lost, workers forget renewal dates, and there\'s no centralized record when an inspector walks onto your site.',
+          'CertTracker solves this by letting you store digital copies of every worker\'s OSHA card, set automatic reminders 90, 60, and 30 days before company-mandated renewals, and generate audit-ready reports showing every worker\'s training status. When the OSHA inspector arrives, you pull up a complete compliance report in seconds instead of chasing down physical cards.',
+        ],
+      },
+    ],
+    howToSteps: [
+      { name: 'Check your physical OSHA card', text: 'Your white DOL card is the primary proof of completion. Check for the card number, course type, date, and trainer name.' },
+      { name: 'Contact your training provider', text: 'If you lost your card, reach out to the OSHA-authorized trainer or online provider who conducted your course.' },
+      { name: 'Request a replacement from DOL', text: 'Your training provider can request a replacement card from the Department of Labor. Allow 6-8 weeks for delivery.' },
+      { name: 'Check state-specific requirements', text: 'Verify whether your state or employer requires OSHA training renewal every 3-5 years.' },
+    ],
+    relatedLinks: [
+      { label: 'OSHA Certification Tracking', href: '/certification-types/osha-10' },
+      { label: 'OSHA Inspection Survival Guide', href: '/blog/osha-inspection-survival-guide-construction' },
+      { label: 'CertTracker for Construction', href: '/construction' },
+      { label: 'What is OSHA?', href: '/glossary/osha' },
+    ],
+  },
+  {
+    slug: 'how-to-check-cdl-status',
+    title: 'How to Check Your CDL Status: State-by-State License Lookup Guide',
+    description: 'Learn how to check your CDL status online, verify your DOT medical card, look up endorsements, and ensure your commercial driver\'s license is current and compliant.',
+    date: '2026-06-21',
+    readTime: '8 min read',
+    category: 'Trucking',
+    content: [
+      {
+        paragraphs: [
+          'As a commercial driver or fleet manager, knowing the exact status of a CDL is critical. An expired medical card, a lapsed endorsement, or a suspended license can ground a driver instantly — and put your company at risk for FMCSA fines up to $16,864 per violation. Here\'s how to check CDL status in every state.',
+        ],
+      },
+      {
+        heading: 'Check CDL Status Through Your State DMV',
+        paragraphs: [
+          'Every state\'s Department of Motor Vehicles (or equivalent agency) maintains CDL records. Most states now offer online lookup tools where you can check your license status, expiration date, endorsements, and any restrictions or suspensions.',
+          'To check your own CDL status, visit your state\'s DMV website and look for "Driver License Check," "License Status," or "CDL Verification." You\'ll typically need your driver\'s license number, date of birth, and last four digits of your Social Security number. Some states require you to create an account.',
+          'For fleet managers verifying a driver\'s CDL, most states offer employer verification portals. You can also use the FMCSA\'s Commercial Driver\'s License Information System (CDLIS) through your state DMV to verify CDLs issued by other states.',
+        ],
+      },
+      {
+        heading: 'Common State DMV Lookup Portals',
+        paragraphs: [
+          'Texas: Visit the Texas DPS website and use the "License Eligibility" tool. You\'ll need the driver\'s license number, date of birth, and last four digits of SSN. California: The California DMV offers online license status checks at dmv.ca.gov. Florida: Use the Florida DHSMV\'s "Check Your Driver License Status" tool online.',
+          'New York: The NY DMV provides an online "Check License Status" tool through MyDMV. Pennsylvania: PennDOT offers driver record requests online. Ohio: The Ohio BMV provides license status checks through their online services portal. Illinois: The Secretary of State\'s office offers online CDL verification.',
+          'If your state isn\'t listed here, search "[Your State] DMV CDL status check" — nearly every state now offers this online. For states without online tools, you can call your local DMV office or visit in person with your license and photo ID.',
+        ],
+      },
+      {
+        heading: 'Checking Your DOT Medical Card Status',
+        paragraphs: [
+          'Your CDL is only valid when paired with a current DOT medical card (Medical Examiner\'s Certificate). Even if your CDL hasn\'t expired, an expired medical card means you\'re not legally qualified to drive a commercial vehicle.',
+          'The FMCSA National Registry of Certified Medical Examiners maintains records of medical examinations. Your medical examiner is required to report your exam results to the FMCSA, which then notifies your state DMV. You can check if your medical certificate is on file by contacting your state DMV.',
+          'DOT medical cards are valid for up to 2 years, but some conditions (like diabetes requiring insulin or high blood pressure) may require annual or more frequent renewals. Fleet managers should track medical card expirations separately from CDL expirations because they have different renewal cycles.',
+        ],
+      },
+      {
+        heading: 'Endorsements and Restrictions to Check',
+        paragraphs: [
+          'When checking CDL status, verify that all required endorsements are current. Key endorsements include: H (Hazardous Materials) — requires TSA background check, renewed every 5 years. N (Tank Vehicles). P (Passenger). S (School Bus). T (Double/Triple Trailers). X (Combination of H and N).',
+          'HAZMAT endorsements are the most commonly missed because they require a separate TSA security threat assessment in addition to the knowledge test. The TSA process alone takes 30-60 days, so drivers need to start renewal well before expiration.',
+          'Also check for any restrictions on the CDL. Common restrictions include L (No Air Brakes), Z (No Full Air Brakes), E (No Manual Transmission), and M (No Class A Passenger Vehicle). A restriction that doesn\'t match the driver\'s current assignment could be a compliance violation.',
+        ],
+      },
+      {
+        heading: 'Automating CDL Status Tracking for Fleets',
+        paragraphs: [
+          'Checking CDL status one driver at a time through state DMV websites doesn\'t scale. If you manage 10 or more drivers, you need a system that tracks every CDL expiration, medical card renewal, HAZMAT endorsement, and drug testing date in one place.',
+          'CertTracker lets you enter each driver\'s certification dates once, then sends automatic reminders at 90, 60, 30, and 7 days before any expiration. When DOT or FMCSA auditors request your driver qualification files, you generate a complete compliance report in one click — showing every driver\'s CDL status, medical card, endorsements, and training records.',
+        ],
+      },
+    ],
+    howToSteps: [
+      { name: 'Visit your state DMV website', text: 'Go to your state\'s DMV or DPS website and find the CDL status check or license verification tool.' },
+      { name: 'Enter your credentials', text: 'Provide your driver\'s license number, date of birth, and SSN (last 4 digits) to access your record.' },
+      { name: 'Review your CDL details', text: 'Check your license class, expiration date, endorsements, restrictions, and any suspensions or holds.' },
+      { name: 'Verify your DOT medical card', text: 'Confirm your medical certificate is current and on file with the FMCSA National Registry.' },
+      { name: 'Check endorsement renewals', text: 'Verify HAZMAT, tanker, passenger, and other endorsements are current — especially the TSA background check for HAZMAT.' },
+    ],
+    relatedLinks: [
+      { label: 'CDL Compliance Guide', href: '/blog/cdl-compliance-guide' },
+      { label: 'CDL Tracking', href: '/certification-types/cdl-class-a' },
+      { label: 'How to Survive a DOT Audit', href: '/blog/how-to-survive-dot-audit' },
+      { label: 'CertTracker for Trucking', href: '/trucking' },
+    ],
+  },
+  {
+    slug: 'automated-certification-tracking-guide',
+    title: 'Automated Certification Tracking: Why Manual Methods Fail and What to Use Instead',
+    description: 'Learn why spreadsheets, calendars, and email reminders fail at certification tracking — and how automated tracking software prevents expired certifications, compliance fines, and audit failures.',
+    date: '2026-06-21',
+    readTime: '9 min read',
+    category: 'General',
+    content: [
+      {
+        paragraphs: [
+          'Every regulated business tracks employee certifications. The question is how — and whether your method will hold up when an inspector walks through the door or a certification silently expires on a long weekend.',
+          'Most companies start with spreadsheets, calendars, or email reminders. These methods work when you have 5 employees and 10 certifications. But as your team grows, manual tracking becomes a ticking time bomb. Here\'s why — and what the alternative looks like.',
+        ],
+      },
+      {
+        heading: 'How Manual Certification Tracking Fails',
+        paragraphs: [
+          'The fundamental problem with manual tracking is that it depends on a person remembering to check dates. Spreadsheets don\'t send alerts. Calendar reminders get dismissed. Emails get buried. And the person responsible for tracking certifications usually has 15 other responsibilities.',
+          'A 2024 study by the National Safety Council found that 23% of workplace safety violations involved expired or lapsed certifications that the employer thought were current. The common thread: every one of those employers had a tracking system. It just wasn\'t automated.',
+          'Here\'s what typically goes wrong: A safety manager tracks 50 employees in a spreadsheet. An employee renews their certification and tells their supervisor — but the supervisor forgets to update the spreadsheet. Now the spreadsheet shows an expired certification for a compliant employee. Or worse: the spreadsheet shows a current certification for an employee whose training actually lapsed. Both scenarios create compliance risk.',
+        ],
+      },
+      {
+        heading: 'The Real Cost of Expired Certifications',
+        paragraphs: [
+          'Compliance fines are the obvious cost: FMCSA fines up to $16,864 per unqualified driver, OSHA fines up to $165,514 per willful violation, and health department fines that can shut down a restaurant for days. But the indirect costs are often worse.',
+          'An expired certification discovered during a client audit can cost you a contract. A lapsed training record can void your insurance coverage during an incident. A compliance gap found during accreditation review can put your facility\'s license at risk. These aren\'t hypothetical — they happen every day to businesses that thought their tracking system was "good enough."',
+          'The average cost of a single compliance violation is $35,000 when you factor in fines, legal fees, lost productivity, and remediation. Automated tracking software costs a fraction of that — typically $49 to $149 per month for an entire organization.',
+        ],
+      },
+      {
+        heading: 'What Automated Certification Tracking Actually Does',
+        paragraphs: [
+          'Automated certification tracking software replaces the spreadsheet-and-memory approach with a system that watches dates and sends alerts automatically. Here\'s what that looks like in practice:',
+          'Centralized records: Every employee\'s certifications, training dates, and expiry dates are stored in one place — not scattered across spreadsheets, filing cabinets, and email threads. When an employee joins, transfers, or gets recertified, you update one record.',
+          'Automatic reminders: The system sends email (and sometimes SMS) alerts at set intervals before any certification expires — typically 90, 60, 30, and 7 days out. No one has to remember to check dates. The system watches every date, every day, for every employee.',
+          'Audit-ready reports: When an inspector, auditor, or client asks for your compliance records, you generate a complete report in seconds. No scrambling through folders or asking employees to produce their cards. Every certification\'s status — valid, expiring soon, or expired — is visible at a glance.',
+          'Document storage: Digital copies of certification cards, training certificates, and supporting documents are stored alongside each record. No more filing cabinets full of photocopied cards that may or may not be current.',
+        ],
+      },
+      {
+        heading: 'Spreadsheets vs Automated Tracking: A Direct Comparison',
+        paragraphs: [
+          'Reminders: Spreadsheets have none — someone must manually check dates. Automated tracking sends alerts at 90, 60, 30, and 7 days before expiry. Winner: automated.',
+          'Accuracy: Spreadsheets depend on manual data entry and updates — one missed update creates a false record. Automated systems maintain a single source of truth with audit trails. Winner: automated.',
+          'Audit response time: Spreadsheets require filtering, formatting, and often multiple files to produce a compliance report. Automated systems generate audit-ready PDFs in one click. Winner: automated.',
+          'Scalability: A spreadsheet that works for 10 employees becomes unmanageable at 50. Automated systems handle 10 or 10,000 employees with the same interface. Winner: automated.',
+          'Cost: Spreadsheets are free. Automated tracking costs $49-$149/month. But one compliance fine averages $35,000. The ROI math isn\'t close.',
+        ],
+      },
+      {
+        heading: 'How to Switch from Manual to Automated Tracking',
+        paragraphs: [
+          'The transition is simpler than most companies expect. With a tool like CertTracker, the typical setup takes 15 minutes: import your employee list via CSV, select certification types from industry-specific templates (CDL, OSHA, ServSafe, BLS, nursing licenses — 50+ built-in types), enter expiry dates, and you\'re done.',
+          'From that point, the system handles everything that used to depend on memory: watching dates, sending reminders, storing documents, and generating reports. You go from checking a spreadsheet every Monday morning and hoping nothing slipped through, to a dashboard that shows your exact compliance status in real time.',
+          'The companies that switch to automated tracking don\'t just avoid fines — they stop worrying about compliance entirely. The system watches the dates so you can focus on running your business.',
+        ],
+      },
+    ],
+    howToSteps: [
+      { name: 'Audit your current tracking method', text: 'List every certification your organization tracks and how you currently monitor expiration dates. Identify gaps where certifications have expired without notice.' },
+      { name: 'Choose automated tracking software', text: 'Select a purpose-built certification tracking tool with automatic reminders, document storage, and audit-ready reporting.' },
+      { name: 'Import your employee data', text: 'Upload your employee list via CSV and select certification types from built-in industry templates.' },
+      { name: 'Enter certification dates', text: 'Add issue dates and expiry dates for each employee\'s certifications. The system calculates reminder schedules automatically.' },
+      { name: 'Set up automatic reminders', text: 'Configure email and SMS reminders at 90, 60, 30, and 7 days before expiry so no certification lapses unnoticed.' },
+    ],
+    relatedLinks: [
+      { label: 'Spreadsheets vs Software', href: '/blog/certification-tracking-spreadsheets-vs-software' },
+      { label: 'CertTracker vs Spreadsheets', href: '/compare/spreadsheets' },
+      { label: 'True Cost of Non-Compliance', href: '/blog/true-cost-of-non-compliance' },
+      { label: 'Start Free Trial', href: '/signup' },
     ],
   },
 ]

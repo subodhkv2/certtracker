@@ -50,7 +50,7 @@ export default function CalendarPage() {
       setEmployees(empsRes.data || [])
       setLoading(false)
     }
-    fetchData()
+    fetchData().catch(console.error)
   }, [])
 
   const filteredCerts = useMemo(() => {
@@ -169,10 +169,10 @@ export default function CalendarPage() {
               <Button variant="outline" size="sm" onClick={() => setCurrentMonth(new Date())} className="hover:bg-blue-50 dark:hover:bg-blue-500/10 hover:border-blue-300 transition-all duration-200">
                 Today
               </Button>
-              <Button variant="outline" size="sm" onClick={() => setCurrentMonth(subMonths(currentMonth, 1))} className="hover:bg-blue-50 dark:hover:bg-blue-500/10 hover:border-blue-300 transition-all duration-200">
+              <Button variant="outline" size="sm" aria-label="Previous month" onClick={() => setCurrentMonth(subMonths(currentMonth, 1))} className="hover:bg-blue-50 dark:hover:bg-blue-500/10 hover:border-blue-300 transition-all duration-200">
                 <ChevronLeft className="h-4 w-4" />
               </Button>
-              <Button variant="outline" size="sm" onClick={() => setCurrentMonth(addMonths(currentMonth, 1))} className="hover:bg-blue-50 dark:hover:bg-blue-500/10 hover:border-blue-300 transition-all duration-200">
+              <Button variant="outline" size="sm" aria-label="Next month" onClick={() => setCurrentMonth(addMonths(currentMonth, 1))} className="hover:bg-blue-50 dark:hover:bg-blue-500/10 hover:border-blue-300 transition-all duration-200">
                 <ChevronRight className="h-4 w-4" />
               </Button>
             </div>

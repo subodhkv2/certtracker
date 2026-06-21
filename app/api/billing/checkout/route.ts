@@ -3,6 +3,7 @@ import { createClient } from '@/lib/supabase/server'
 import { PLANS, getPaddlePriceId, type PlanKey } from '@/lib/paddle'
 
 export async function POST(request: NextRequest) {
+  try {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
 
@@ -41,4 +42,7 @@ export async function POST(request: NextRequest) {
     email: user.email,
     planKey,
   })
+  } catch {
+    return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
+  }
 }

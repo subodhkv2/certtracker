@@ -17,6 +17,7 @@ export const metadata: Metadata = {
     description: 'Compare CertTracker to Excel and Google Sheets for employee certification tracking. See why spreadsheets fail at compliance management.',
     url: 'https://getcerttracker.com/compare/spreadsheets',
   },
+  keywords: ['certification tracking vs spreadsheets', 'Excel certification tracking', 'Google Sheets compliance tracking'],
 }
 
 const comparisonRows = [

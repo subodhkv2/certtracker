@@ -3,6 +3,7 @@ import { Navbar } from '@/components/marketing/navbar'
 import { PricingCards } from '@/components/marketing/pricing-cards'
 import { Footer } from '@/components/marketing/footer'
 import { FAQ } from '@/components/marketing/faq'
+import { faqs } from '@/lib/faq-data'
 
 export const metadata: Metadata = {
   title: 'Pricing - Employee Certification Tracking Software | CertTracker',
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
     description: 'Simple, transparent pricing for employee certification tracking. All plans include automatic reminders, document storage, and compliance reports.',
     url: 'https://getcerttracker.com/pricing',
   },
+  keywords: ['certification tracking pricing', 'compliance software cost', 'CertTracker plans', 'employee certification software pricing'],
 }
 
 export default function PricingPage() {
@@ -70,6 +72,20 @@ export default function PricingPage() {
               { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://getcerttracker.com' },
               { '@type': 'ListItem', position: 2, name: 'Pricing', item: 'https://getcerttracker.com/pricing' },
             ],
+          }),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: faqs.map(f => ({
+              '@type': 'Question',
+              name: f.q,
+              acceptedAnswer: { '@type': 'Answer', text: f.a },
+            })),
           }),
         }}
       />

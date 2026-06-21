@@ -1,5 +1,6 @@
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
+import { isOwnerEmail } from '@/lib/owner'
 import Link from 'next/link'
 import { Shield, ArrowLeft, Crown } from 'lucide-react'
 
@@ -8,8 +9,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const { data: { user } } = await supabase.auth.getUser()
 
   if (!user) redirect('/login')
-  const ownerEmails = (process.env.OWNER_EMAIL || '').split(',').map(e => e.trim().toLowerCase())
-  if (!ownerEmails.includes(user.email?.toLowerCase() || '')) redirect('/dashboard')
+  if (!isOwnerEmail(user.email)) redirect('/dashboard')
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950">

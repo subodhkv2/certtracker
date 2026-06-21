@@ -33,9 +33,10 @@ function SidebarContent({ onNavigate, userName, userRole }: { onNavigate?: () =>
     router.refresh()
   }
 
-  const initials = userName
-    ? userName.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2)
-    : '?'
+  const parts = (userName || '').split(' ').filter(Boolean)
+  const initials = parts.length >= 2
+    ? `${parts[0][0]}${parts[1][0]}`.toUpperCase()
+    : (parts[0]?.[0]?.toUpperCase() || '?')
 
   return (
     <>
@@ -161,6 +162,7 @@ export function Sidebar() {
         <Button
           variant="ghost"
           size="sm"
+          aria-label="Toggle sidebar"
           onClick={() => setMobileOpen(!mobileOpen)}
           className="p-2"
         >

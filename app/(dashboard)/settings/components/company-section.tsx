@@ -78,8 +78,8 @@ export function CompanySection({ company, onUpdate }: Props) {
       <CardContent>
         <form onSubmit={handleSave} className="space-y-4">
           <div className="space-y-2">
-            <Label>Company Name</Label>
-            <Input value={companyName} onChange={(e) => setCompanyName(e.target.value)} />
+            <Label htmlFor="company-name">Company Name</Label>
+            <Input id="company-name" value={companyName} onChange={(e) => setCompanyName(e.target.value)} />
           </div>
           <div className="space-y-2">
             <Label>Industry</Label>

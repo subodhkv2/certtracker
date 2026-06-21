@@ -38,7 +38,10 @@ export async function POST(request: NextRequest) {
   const signature = request.headers.get('paddle-signature')
   const webhookSecret = process.env.PADDLE_WEBHOOK_SECRET
 
-  if (webhookSecret && !verifyPaddleSignature(body, signature, webhookSecret)) {
+  if (!webhookSecret) {
+    return NextResponse.json({ error: 'Webhook secret not configured' }, { status: 500 })
+  }
+  if (!verifyPaddleSignature(body, signature, webhookSecret)) {
     return NextResponse.json({ error: 'Invalid signature' }, { status: 401 })
   }
 
@@ -56,6 +59,7 @@ export async function POST(request: NextRequest) {
   )
 
   const data = event.data
+  let updateFailed = false
 
   switch (event.event_type) {
     case 'subscription.created':
@@ -66,14 +70,18 @@ export async function POST(request: NextRequest) {
       const status = data.status as string
 
       if (companyId && (status === 'active' || status === 'trialing')) {
-        await supabase
+        const { error: updateError } = await supabase
           .from('companies')
           .update({
-            paddle_customer_id: data.customer_id as string,
-            paddle_subscription_id: data.id as string,
+            paddle_customer_id: (data.customer_id as string) || null,
+            paddle_subscription_id: (data.id as string) || null,
             plan_tier: planKey,
           })
           .eq('id', companyId)
+        if (updateError) {
+          console.error('Failed to update company:', updateError)
+          updateFailed = true
+        }
       }
       break
     }
@@ -83,10 +91,14 @@ export async function POST(request: NextRequest) {
       const companyId = customData?.company_id
 
       if (companyId) {
-        await supabase
+        const { error: updateError } = await supabase
           .from('companies')
           .update({ plan_tier: 'trial', paddle_subscription_id: null })
           .eq('id', companyId)
+        if (updateError) {
+          console.error('Failed to update company:', updateError)
+          updateFailed = true
+        }
       }
       break
     }
@@ -99,14 +111,18 @@ export async function POST(request: NextRequest) {
         const planKey = customData?.plan_key || 'starter'
 
         if (companyId) {
-          await supabase
+          const { error: updateError } = await supabase
             .from('companies')
             .update({
-              paddle_customer_id: data.customer_id as string,
+              paddle_customer_id: (data.customer_id as string) || null,
               paddle_subscription_id: subscriptionId,
               plan_tier: planKey,
             })
             .eq('id', companyId)
+          if (updateError) {
+            console.error('Failed to update company:', updateError)
+            updateFailed = true
+          }
         }
       }
       break
@@ -117,6 +133,10 @@ export async function POST(request: NextRequest) {
       console.error(`Paddle payment failed for transaction ${transactionId}`)
       break
     }
+  }
+
+  if (updateFailed) {
+    return NextResponse.json({ error: 'Database update failed' }, { status: 500 })
   }
 
   return NextResponse.json({ received: true })

@@ -89,8 +89,9 @@ export default function ExpiryCheckerPage() {
           <div className="bg-white dark:bg-slate-900 rounded-xl shadow-lg border border-gray-200 dark:border-white/10 p-6 sm:p-8">
             <div className="space-y-5">
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">Certification Type</label>
+                <label htmlFor="cert-type" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">Certification Type</label>
                 <select
+                  id="cert-type"
                   value={certIndex}
                   onChange={(e) => setCertIndex(e.target.value)}
                   className="w-full border border-gray-300 dark:border-white/15 rounded-lg px-3 py-2.5 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 dark:bg-slate-800 dark:text-white"
@@ -105,8 +106,9 @@ export default function ExpiryCheckerPage() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">Issue Date</label>
+                <label htmlFor="issue-date" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">Issue Date</label>
                 <input
+                  id="issue-date"
                   type="date"
                   value={issueDate}
                   onChange={(e) => setIssueDate(e.target.value)}

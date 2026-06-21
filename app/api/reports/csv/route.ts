@@ -38,11 +38,15 @@ export async function GET(request: NextRequest) {
   const toDate = searchParams.get('to') || ''
   const locationFilter = searchParams.get('location') || ''
 
-  const { data: certsData } = await supabase
+  const { data: certsData, error: certsError } = await supabase
     .from('certifications')
     .select('*, employee:employees(first_name, last_name, job_title, location, email, phone, employee_code), cert_type:cert_types(name)')
     .eq('company_id', profile.company_id)
     .order('expiry_date', { ascending: true })
+
+  if (certsError) {
+    return NextResponse.json({ error: 'Failed to fetch certifications' }, { status: 500 })
+  }
 
   let certs = certsData || []
 
@@ -82,10 +86,7 @@ export async function GET(request: NextRequest) {
   })
 
   function escapeCsv(val: string): string {
-    if (val.includes(',') || val.includes('"') || val.includes('\n')) {
-      return `"${val.replace(/"/g, '""')}"`
-    }
-    return val
+    return `"${val.replace(/"/g, '""')}"`
   }
 
   const csvContent = [

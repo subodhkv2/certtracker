@@ -16,6 +16,7 @@ export const metadata: Metadata = {
     description: 'Pre-built templates for CDL, OSHA, DOT Medical, ServSafe, BLS/CPR, RN License, HIPAA, and 40+ more certification types.',
     url: 'https://getcerttracker.com/certification-types',
   },
+  keywords: ['certification types', 'CDL tracking', 'OSHA certification', 'DOT medical card', 'ServSafe certification', 'BLS CPR tracking'],
 }
 
 const industryColors: Record<string, { bg: string; text: string; border: string }> = {
@@ -112,10 +113,23 @@ export default function CertificationsPage() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             '@context': 'https://schema.org',
+            '@type': 'CollectionPage',
+            name: 'Certification Types We Track',
+            description: 'Pre-built templates for 50+ certification types across trucking, construction, healthcare, and food service.',
+            url: 'https://getcerttracker.com/certification-types',
+            provider: { '@type': 'Organization', name: 'CertTracker', url: 'https://getcerttracker.com' },
+          }),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
             '@type': 'BreadcrumbList',
             itemListElement: [
               { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://getcerttracker.com' },
-              { '@type': 'ListItem', position: 2, name: 'Certifications', item: 'https://getcerttracker.com/certifications' },
+              { '@type': 'ListItem', position: 2, name: 'Certification Types', item: 'https://getcerttracker.com/certification-types' },
             ],
           }),
         }}

@@ -33,7 +33,13 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'No subscription found' }, { status: 404 })
   }
 
-  const { action } = await request.json()
+  let action: string
+  try {
+    const body = await request.json()
+    action = body.action
+  } catch {
+    return NextResponse.json({ error: 'Invalid request body' }, { status: 400 })
+  }
 
   if (action === 'cancel') {
     try {
@@ -54,10 +60,14 @@ export async function POST(request: NextRequest) {
         return NextResponse.json({ error: err.error?.detail || 'Failed to cancel' }, { status: 500 })
       }
 
-      await supabase
+      const { error: updateError } = await supabase
         .from('companies')
         .update({ plan_tier: 'trial', paddle_subscription_id: null })
         .eq('id', profile.company_id)
+
+      if (updateError) {
+        console.error('Failed to update company after cancel:', updateError)
+      }
 
       return NextResponse.json({ cancelled: true })
     } catch {

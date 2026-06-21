@@ -12,6 +12,7 @@ export const metadata: Metadata = {
     description: 'Track CDL, DOT medical cards, HAZMAT endorsements, and drug testing certifications. Automatic reminders prevent FMCSA fines up to $16,864.',
     url: 'https://getcerttracker.com/trucking',
   },
+  keywords: ['trucking certification tracking', 'DOT compliance software', 'CDL tracking', 'FMCSA compliance', 'HAZMAT endorsement tracking'],
 }
 
 export default function TruckingPage() {

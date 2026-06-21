@@ -17,6 +17,7 @@ export const metadata: Metadata = {
     description: 'Compare CertTracker to paper-based certification tracking with filing cabinets and binders. See why digital tracking is safer and audit-ready.',
     url: 'https://getcerttracker.com/compare/paper-records',
   },
+  keywords: ['paper certification records', 'digital certification tracking', 'paperless compliance management'],
 }
 
 const comparisonRows = [

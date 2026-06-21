@@ -17,6 +17,7 @@ export const metadata: Metadata = {
     description: 'Compare CertTracker to spreadsheets, manual tracking, and paper records. See why companies switch to automated certification tracking.',
     url: 'https://getcerttracker.com/compare',
   },
+  keywords: ['certification tracking comparison', 'CertTracker alternatives', 'compliance software comparison'],
 }
 
 const comparisons = [

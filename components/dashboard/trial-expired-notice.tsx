@@ -13,7 +13,8 @@ export function TrialExpiredNotice() {
 
   useEffect(() => {
     const lastDismissed = sessionStorage.getItem('certtracker_trial_popup')
-    if (!lastDismissed || Date.now() - parseInt(lastDismissed) > POPUP_INTERVAL) {
+    const ts = Number(lastDismissed) || 0
+    if (!lastDismissed || Date.now() - ts > POPUP_INTERVAL) {
       setShowPopup(true)
     }
   }, [])
@@ -22,7 +23,8 @@ export function TrialExpiredNotice() {
     if (showPopup) return
     const timer = setInterval(() => {
       const lastDismissed = sessionStorage.getItem('certtracker_trial_popup')
-      if (!lastDismissed || Date.now() - parseInt(lastDismissed) > POPUP_INTERVAL) {
+      const ts = Number(lastDismissed) || 0
+      if (!lastDismissed || Date.now() - ts > POPUP_INTERVAL) {
         setShowPopup(true)
       }
     }, 60_000)

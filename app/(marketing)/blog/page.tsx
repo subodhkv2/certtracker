@@ -13,6 +13,12 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://getcerttracker.com/blog',
   },
+  openGraph: {
+    title: 'Compliance Blog | CertTracker',
+    description: 'Expert guides on CDL compliance, OSHA, NEBOSH, ISO 45001, and certification tracking for regulated industries.',
+    url: 'https://getcerttracker.com/blog',
+  },
+  keywords: ['compliance blog', 'certification tracking guides', 'OSHA compliance articles', 'CDL compliance tips'],
 }
 
 const categoryColors: Record<string, string> = {
@@ -64,6 +70,19 @@ export default function BlogPage() {
           </div>
         </div>
       </main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'CollectionPage',
+            name: 'Compliance Blog',
+            description: 'Expert guides on certification tracking and compliance for regulated industries.',
+            url: 'https://getcerttracker.com/blog',
+            provider: { '@type': 'Organization', name: 'CertTracker', url: 'https://getcerttracker.com' },
+          }),
+        }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

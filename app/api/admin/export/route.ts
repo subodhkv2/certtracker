@@ -1,13 +1,13 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { createServerClient } from '@supabase/ssr'
+import { isOwnerEmail } from '@/lib/owner'
 
 export async function POST() {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
 
-  const ownerEmails = (process.env.OWNER_EMAIL || '').split(',').map(e => e.trim().toLowerCase())
-  if (!user || !ownerEmails.includes(user.email?.toLowerCase() || '')) {
+  if (!user || !isOwnerEmail(user.email)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
@@ -23,6 +23,16 @@ export async function POST() {
     serviceClient.from('employees').select('id, company_id, status'),
     serviceClient.from('certifications').select('id, company_id, expiry_date'),
   ])
+
+  if (companiesRes.error || profilesRes.error || employeesRes.error || certsRes.error) {
+    console.error('Admin export query errors:', {
+      companies: companiesRes.error,
+      profiles: profilesRes.error,
+      employees: employeesRes.error,
+      certs: certsRes.error,
+    })
+    return NextResponse.json({ error: 'Failed to fetch data' }, { status: 500 })
+  }
 
   const companies = companiesRes.data || []
   const profiles = profilesRes.data || []
@@ -54,21 +64,25 @@ export async function POST() {
     }
   })
 
+  function csvSafe(val: string): string {
+    return `"${val.replace(/"/g, '""')}"`
+  }
+
   const header = 'Company,Owner Name,Owner Email,Industry,Plan,Trial Expires,Employees,Certifications,Expiring Soon,Signup Date'
   const rows = companies.map(c => {
     const profile = profileMap.get(c.id)
     const isTrial = c.plan_tier === 'trial'
     return [
-      `"${c.name.replace(/"/g, '""')}"`,
-      `"${(profile?.full_name || '').replace(/"/g, '""')}"`,
-      profile?.email || '',
-      c.industry,
-      c.plan_tier,
-      isTrial ? new Date(c.trial_ends_at).toISOString().slice(0, 10) : '',
+      csvSafe(c.name || ''),
+      csvSafe(profile?.full_name || ''),
+      csvSafe(profile?.email || ''),
+      csvSafe(c.industry || ''),
+      csvSafe(c.plan_tier || ''),
+      isTrial && c.trial_ends_at ? new Date(c.trial_ends_at).toISOString().slice(0, 10) : '',
       empCounts.get(c.id) || 0,
       certCounts.get(c.id) || 0,
       expiringCounts.get(c.id) || 0,
-      new Date(c.created_at).toISOString().slice(0, 10),
+      c.created_at ? new Date(c.created_at).toISOString().slice(0, 10) : '',
     ].join(',')
   })
 

@@ -6,7 +6,8 @@ export async function GET(request: NextRequest) {
   const code = searchParams.get('code')
   const token_hash = searchParams.get('token_hash')
   const type = searchParams.get('type')
-  const next = searchParams.get('next') ?? '/dashboard'
+  const nextParam = searchParams.get('next') ?? '/dashboard'
+  const next = (nextParam.startsWith('/') && !nextParam.startsWith('//')) ? nextParam : '/dashboard'
 
   const redirectTo = `${origin}${next}`
   const errorRedirect = `${origin}/login?error=auth`
@@ -51,7 +52,7 @@ export async function GET(request: NextRequest) {
     const supabase = makeSupabase()
     const { error } = await supabase.auth.verifyOtp({
       token_hash,
-      type: type as 'signup' | 'email' | 'recovery' | 'invite',
+      type: (['signup', 'email', 'recovery', 'invite'].includes(type!) ? type : 'email') as 'signup' | 'email' | 'recovery' | 'invite',
     })
 
     if (!error) {

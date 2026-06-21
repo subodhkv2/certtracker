@@ -12,6 +12,7 @@ export const metadata: Metadata = {
     description: 'Track nursing licenses, BLS/CPR, ACLS, HIPAA training, and DEA registration for healthcare staff. Avoid compliance gaps.',
     url: 'https://getcerttracker.com/healthcare',
   },
+  keywords: ['healthcare certification tracking', 'nursing license tracking', 'HIPAA compliance software', 'BLS CPR tracking', 'medical staff credentialing'],
 }
 
 export default function HealthcarePage() {

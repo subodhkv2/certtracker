@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServerClient } from '@supabase/ssr'
+import { timingSafeEqual } from 'crypto'
 import { Resend } from 'resend'
 import twilio from 'twilio'
 
@@ -26,7 +27,13 @@ function escapeHtml(str: string): string {
 
 export async function GET(request: NextRequest) {
   const authHeader = request.headers.get('authorization')
-  if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
+  const cronSecret = process.env.CRON_SECRET
+  if (!cronSecret || !authHeader) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  }
+  const expected = `Bearer ${cronSecret}`
+  const isValid = authHeader.length === expected.length && timingSafeEqual(Buffer.from(authHeader), Buffer.from(expected))
+  if (!isValid) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
@@ -72,9 +79,12 @@ export async function GET(request: NextRequest) {
       const certType = Array.isArray(certTypeRaw) ? certTypeRaw[0] as { name: string } | undefined : certTypeRaw as { name: string } | null
       const companyRaw = cert.company as unknown
       const company = Array.isArray(companyRaw) ? companyRaw[0] as { name: string; plan_tier: string } | undefined : companyRaw as { name: string; plan_tier: string } | null
-      const certName = escapeHtml(certType?.name || cert.custom_name || 'Unknown Certification')
-      const empName = escapeHtml(employee ? `${employee.first_name} ${employee.last_name}` : 'Unknown')
-      const companyName = escapeHtml(company?.name || 'N/A')
+      const certNameRaw = certType?.name || cert.custom_name || 'Unknown Certification'
+      const empNameRaw = employee ? `${employee.first_name} ${employee.last_name}` : 'Unknown'
+      const companyNameRaw = company?.name || 'N/A'
+      const certName = escapeHtml(certNameRaw)
+      const empName = escapeHtml(empNameRaw)
+      const companyName = escapeHtml(companyNameRaw)
 
       const { data: profiles } = await supabase
         .from('profiles')
@@ -136,12 +146,13 @@ export async function GET(request: NextRequest) {
         })
 
         for (const email of recipients) {
-          await supabase.from('reminder_logs').insert({
+          const { error: logError } = await supabase.from('reminder_logs').insert({
             certification_id: cert.id,
             reminder_type: days,
             channel: 'email',
             recipient_email: email,
           })
+          if (logError) console.error('Failed to log email reminder:', logError)
         }
 
         totalSent++
@@ -156,19 +167,20 @@ export async function GET(request: NextRequest) {
         process.env.TWILIO_PHONE_NUMBER
       ) {
         try {
-          const smsBody = `[CertTracker] ${certName} for ${empName} expires in ${days} days. Renew now to stay compliant.`
+          const smsBody = `[CertTracker] ${certNameRaw} for ${empNameRaw} expires in ${days} days. Renew now to stay compliant.`
           await getTwilioClient().messages.create({
             body: smsBody,
             from: process.env.TWILIO_PHONE_NUMBER,
             to: employee.phone,
           })
 
-          await supabase.from('reminder_logs').insert({
+          const { error: smsLogError } = await supabase.from('reminder_logs').insert({
             certification_id: cert.id,
             reminder_type: days,
             channel: 'sms',
             recipient_email: employee.phone,
           })
+          if (smsLogError) console.error('Failed to log SMS reminder:', smsLogError)
         } catch (err) {
           console.error(`Failed to send SMS for cert ${cert.id}:`, err)
         }

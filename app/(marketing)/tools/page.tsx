@@ -8,6 +8,12 @@ export const metadata: Metadata = {
   title: 'Free Compliance Tools | CertTracker',
   description: 'Free tools for regulated businesses worldwide: compliance cost calculator, certification expiry date checker. Understand your risk and stay compliant.',
   alternates: { canonical: 'https://getcerttracker.com/tools' },
+  openGraph: {
+    title: 'Free Compliance Tools | CertTracker',
+    description: 'Free tools for regulated businesses: compliance cost calculator and certification expiry date checker.',
+    url: 'https://getcerttracker.com/tools',
+  },
+  keywords: ['free compliance tools', 'certification expiry checker', 'compliance cost calculator'],
 }
 
 const tools = [

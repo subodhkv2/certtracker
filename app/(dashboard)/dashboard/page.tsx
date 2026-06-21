@@ -8,6 +8,8 @@ import { Plus, AlertTriangle, CheckCircle, ChevronRight } from 'lucide-react'
 import Link from 'next/link'
 import { format } from 'date-fns'
 
+export const dynamic = 'force-dynamic'
+
 export default async function DashboardPage() {
   const supabase = await createClient()
 
@@ -164,7 +166,7 @@ export default async function DashboardPage() {
                     const status = getCertStatus(cert.expiry_date)
                     const employee = cert.employee as { first_name: string; last_name: string; job_title?: string } | null
                     const certType = cert.cert_type as { name: string } | null
-                    const initials = employee ? `${employee.first_name[0]}${employee.last_name[0]}` : '?'
+                    const initials = employee ? `${(employee.first_name || '?')[0]}${(employee.last_name || '?')[0]}` : '??'
                     return (
                       <tr
                         key={cert.id}

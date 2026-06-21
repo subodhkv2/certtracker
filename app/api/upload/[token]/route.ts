@@ -103,9 +103,17 @@ export async function POST(
     const path = `${uploadToken.company_id}/${uploadToken.employee_id}/${Date.now()}.${ext}`
     const buffer = Buffer.from(await file.arrayBuffer())
 
+    const extToMime: Record<string, string> = {
+      pdf: 'application/pdf',
+      jpg: 'image/jpeg',
+      jpeg: 'image/jpeg',
+      png: 'image/png',
+    }
+    const contentType = extToMime[ext] || 'application/octet-stream'
+
     const { error: uploadError } = await supabase.storage
       .from('cert-documents')
-      .upload(path, buffer, { contentType: file.type })
+      .upload(path, buffer, { contentType })
 
     if (uploadError) {
       return NextResponse.json({ error: 'Failed to upload document' }, { status: 500 })
@@ -128,7 +136,7 @@ export async function POST(
     })
 
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 })
+    return NextResponse.json({ error: 'Failed to save certification' }, { status: 500 })
   }
 
   return NextResponse.json({ success: true })

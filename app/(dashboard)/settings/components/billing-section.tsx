@@ -43,9 +43,9 @@ export function BillingSection({ company }: Props) {
   const [cancelLoading, setCancelLoading] = useState(false)
   const [paddleReady, setPaddleReady] = useState(false)
 
-  const trialDaysLeft = Math.max(0, Math.ceil(
-    (new Date(company.trial_ends_at).getTime() - Date.now()) / (1000 * 60 * 60 * 24)
-  ))
+  const trialDaysLeft = company.trial_ends_at
+    ? Math.max(0, Math.ceil((new Date(company.trial_ends_at).getTime() - Date.now()) / (1000 * 60 * 60 * 24)))
+    : 0
   const trialExpired = company.plan_tier === 'trial' && trialDaysLeft === 0
   const trialTotal = 14
   const trialProgress = Math.min(100, ((trialTotal - trialDaysLeft) / trialTotal) * 100)

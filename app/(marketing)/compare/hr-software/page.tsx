@@ -17,6 +17,7 @@ export const metadata: Metadata = {
     description: 'Compare CertTracker to tracking certifications inside HR platforms like BambooHR, Gusto, and ADP.',
     url: 'https://getcerttracker.com/compare/hr-software',
   },
+  keywords: ['CertTracker vs HR software', 'BambooHR certification tracking', 'HR software compliance gaps'],
 }
 
 const comparisonRows = [

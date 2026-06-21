@@ -157,12 +157,12 @@ export default function ReportsPage() {
                 </Select>
               </div>
               <div className="space-y-1">
-                <Label className="text-xs text-gray-500 dark:text-gray-400">Expiry From</Label>
-                <Input type="date" value={fromDate} onChange={(e) => setFromDate(e.target.value)} className="focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-200" />
+                <Label htmlFor="report-from-date" className="text-xs text-gray-500 dark:text-gray-400">Expiry From</Label>
+                <Input id="report-from-date" type="date" value={fromDate} onChange={(e) => setFromDate(e.target.value)} className="focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-200" />
               </div>
               <div className="space-y-1">
-                <Label className="text-xs text-gray-500 dark:text-gray-400">Expiry To</Label>
-                <Input type="date" value={toDate} onChange={(e) => setToDate(e.target.value)} className="focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-200" />
+                <Label htmlFor="report-to-date" className="text-xs text-gray-500 dark:text-gray-400">Expiry To</Label>
+                <Input id="report-to-date" type="date" value={toDate} onChange={(e) => setToDate(e.target.value)} className="focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-200" />
               </div>
               {isBusiness && locations.length > 0 && (
                 <div className="space-y-1">

@@ -12,6 +12,7 @@ export const metadata: Metadata = {
     description: 'Track food handler permits, ServSafe certifications, allergen training, and alcohol service certifications. Avoid health violations.',
     url: 'https://getcerttracker.com/food-service',
   },
+  keywords: ['food handler certification tracking', 'ServSafe tracking', 'food safety compliance', 'restaurant compliance software'],
 }
 
 export default function FoodServicePage() {

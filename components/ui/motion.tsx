@@ -1,6 +1,6 @@
 'use client'
 
-import { motion, useInView, type Variants } from 'framer-motion'
+import { motion, useInView, useReducedMotion, type Variants } from 'framer-motion'
 import { useRef } from 'react'
 
 const fadeUpVariants: Variants = {
@@ -53,6 +53,9 @@ export function ScrollReveal({
 }) {
   const ref = useRef<HTMLDivElement>(null)
   const isInView = useInView(ref, { once, margin: '-60px' })
+  const prefersReduced = useReducedMotion()
+
+  if (prefersReduced) return <div className={className}>{children}</div>
 
   return (
     <motion.div
@@ -81,6 +84,9 @@ export function StaggerContainer({
 }) {
   const ref = useRef<HTMLDivElement>(null)
   const isInView = useInView(ref, { once: true, margin: '-60px' })
+  const prefersReduced = useReducedMotion()
+
+  if (prefersReduced) return <div className={className}>{children}</div>
 
   return (
     <motion.div
@@ -130,6 +136,9 @@ export function AnimatedCounter({
 }) {
   const ref = useRef<HTMLSpanElement>(null)
   const isInView = useInView(ref, { once: true })
+  const prefersReduced = useReducedMotion()
+
+  if (prefersReduced) return <span className={className}>{value}</span>
 
   return (
     <motion.span
@@ -157,6 +166,10 @@ export function FloatingElement({
   delay?: number
   y?: number
 }) {
+  const prefersReduced = useReducedMotion()
+
+  if (prefersReduced) return <div className={className}>{children}</div>
+
   return (
     <motion.div
       className={className}

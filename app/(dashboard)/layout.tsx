@@ -1,8 +1,11 @@
 import { headers } from 'next/headers'
+import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { Sidebar } from '@/components/dashboard/sidebar'
 import { TrialExpiredNotice } from '@/components/dashboard/trial-expired-notice'
 import { isOwnerEmail } from '@/lib/owner'
+
+export const dynamic = 'force-dynamic'
 
 export default async function DashboardLayout({
   children,
@@ -19,6 +22,10 @@ export default async function DashboardLayout({
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
 
+  if (!user) {
+    redirect('/login')
+  }
+
   if (user) {
     const { data: profile } = await supabase
       .from('profiles')
@@ -33,7 +40,7 @@ export default async function DashboardLayout({
         .eq('id', profile.company_id)
         .single()
 
-      if (company?.plan_tier === 'trial' && new Date(company.trial_ends_at) < new Date() && !isOwnerEmail(user.email)) {
+      if (company?.plan_tier === 'trial' && company.trial_ends_at && new Date(company.trial_ends_at) < new Date() && !isOwnerEmail(user.email)) {
         trialExpired = true
       }
     }

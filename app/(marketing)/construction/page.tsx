@@ -12,6 +12,7 @@ export const metadata: Metadata = {
     description: 'Track OSHA 10/30-Hour, fall protection, crane operator, and scaffolding certifications. Avoid OSHA fines up to $165,514.',
     url: 'https://getcerttracker.com/construction',
   },
+  keywords: ['construction certification tracking', 'OSHA compliance software', 'safety certification management', 'OSHA 10 30 hour tracking'],
 }
 
 export default function ConstructionPage() {

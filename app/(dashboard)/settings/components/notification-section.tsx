@@ -29,7 +29,12 @@ export function NotificationSection({ company, profileEmail }: Props) {
     const stored = localStorage.getItem('certtracker_notifications_enabled')
     if (stored !== null) setEmailEnabled(stored === 'true')
     const days = localStorage.getItem('certtracker_reminder_days')
-    if (days) setSelectedDays(JSON.parse(days))
+    if (days) {
+      try {
+        const parsed = JSON.parse(days)
+        if (Array.isArray(parsed)) setSelectedDays(parsed)
+      } catch {}
+    }
   }, [])
 
   function toggleDay(day: number) {

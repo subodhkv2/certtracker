@@ -15,6 +15,7 @@ export const metadata: Metadata = {
     description: 'Learn the key compliance and certification terms for trucking, construction, healthcare, and food service industries.',
     url: 'https://getcerttracker.com/glossary',
   },
+  keywords: ['compliance glossary', 'certification terms', 'OSHA definitions', 'FMCSA glossary', 'HIPAA terminology'],
 }
 
 const industryColors: Record<string, string> = {
@@ -93,6 +94,19 @@ export default function GlossaryPage() {
         </section>
       </main>
       <Footer />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'CollectionPage',
+            name: 'Compliance & Certification Glossary',
+            description: 'Definitions for compliance and certification terms used by regulated industries worldwide.',
+            url: 'https://getcerttracker.com/glossary',
+            provider: { '@type': 'Organization', name: 'CertTracker', url: 'https://getcerttracker.com' },
+          }),
+        }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
