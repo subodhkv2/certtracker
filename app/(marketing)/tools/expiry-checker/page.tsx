@@ -168,7 +168,7 @@ export default function ExpiryCheckerPage() {
                           Want automatic reminders?
                         </p>
                         <p className="text-xs text-blue-600 dark:text-blue-400 mt-1">
-                          CertTracker sends alerts at 90, 60, 30, and 7 days before expiry for all your employee certifications.
+                          CertTracker sends alerts at 90, 60, 30, 7, and 1 day before expiry for all your employee certifications.
                         </p>
                         <Link href="/signup" className="inline-flex items-center gap-1 text-sm font-bold text-blue-700 dark:text-blue-400 mt-3 hover:text-blue-800 dark:hover:text-blue-300">
                           Start Free 14-Day Trial <ArrowRight className="h-4 w-4" />

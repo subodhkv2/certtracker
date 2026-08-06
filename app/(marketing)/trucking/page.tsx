@@ -40,7 +40,7 @@ export default function TruckingPage() {
           'Annual MVR Review',
         ]}
         features={[
-          { title: 'Automatic Expiration Alerts', description: 'Email and SMS reminders at 90, 60, 30, and 7 days before any certification expires. Drivers get notified directly.' },
+          { title: 'Automatic Expiration Alerts', description: 'Email and SMS reminders at 90, 60, 30, 7, and 1 day before any certification expires. Drivers get notified directly.' },
           { title: 'Complete Driver Profiles', description: 'Every CDL class, endorsement, medical card, and test result in one place. No more scattered files and spreadsheets.' },
           { title: 'Audit-Ready Reports', description: 'Generate DOT compliance reports with one click. Show auditors a complete picture of your fleet\'s certification status instantly.' },
           { title: 'Document Storage', description: 'Upload and store copies of CDLs, medical cards, and training certificates. Everything is attached to the driver\'s profile.' },

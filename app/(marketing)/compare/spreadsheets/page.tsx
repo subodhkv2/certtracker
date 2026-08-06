@@ -24,7 +24,7 @@ const comparisonRows = [
   {
     feature: 'Automatic Reminders',
     spreadsheets: 'No built-in alerts',
-    certtracker: 'Email & SMS at 90, 60, 30, and 7 days before expiry',
+    certtracker: 'Email & SMS at 90, 60, 30, 7, and 1 day before expiry',
     spreadsheetsHas: false,
     certtrackerHas: true,
   },

@@ -14,7 +14,7 @@ function getTwilioClient() {
 
 const SMS_ELIGIBLE_PLANS = ['pro', 'business', 'enterprise']
 
-const REMINDER_DAYS = [90, 60, 30, 7]
+const REMINDER_DAYS = [90, 60, 30, 7, 1]
 
 function escapeHtml(str: string): string {
   return str
@@ -23,6 +23,10 @@ function escapeHtml(str: string): string {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;')
+}
+
+function dayLabel(days: number): string {
+  return days === 1 ? '1 day' : `${days} days`
 }
 
 export async function GET(request: NextRequest) {
@@ -102,14 +106,14 @@ export async function GET(request: NextRequest) {
         await getResend().emails.send({
           from: 'CertTracker <alerts@getcerttracker.com>',
           to: recipients,
-          subject: `[CertTracker] ${certName} expires in ${days} days - ${empName}`,
+          subject: `[CertTracker] ${certName} expires in ${dayLabel(days)} - ${empName}`,
           html: `
             <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
               <div style="background: #1e3a7a; padding: 20px; text-align: center;">
                 <h1 style="color: white; margin: 0;">CertTracker Alert</h1>
               </div>
               <div style="padding: 30px; background: #ffffff;">
-                <h2 style="color: #333; margin-top: 0;">Certification Expiring in ${days} Days</h2>
+                <h2 style="color: #333; margin-top: 0;">Certification Expiring in ${dayLabel(days)}</h2>
                 <table style="width: 100%; border-collapse: collapse;">
                   <tr>
                     <td style="padding: 8px 0; color: #666; width: 140px;">Employee:</td>
@@ -130,7 +134,7 @@ export async function GET(request: NextRequest) {
                 </table>
                 <div style="margin-top: 20px; padding: 15px; background: ${days <= 30 ? '#fef2f2' : '#fffbeb'}; border-radius: 8px;">
                   <p style="margin: 0; color: ${days <= 30 ? '#dc2626' : '#d97706'}; font-weight: bold;">
-                    ${days <= 7 ? 'URGENT: ' : ''}Action required within ${days} days to maintain compliance.
+                    ${days <= 7 ? 'URGENT: ' : ''}Action required within ${dayLabel(days)} to maintain compliance.
                   </p>
                 </div>
                 <a href="${process.env.NEXT_PUBLIC_APP_URL}/dashboard"
@@ -167,7 +171,7 @@ export async function GET(request: NextRequest) {
         process.env.TWILIO_PHONE_NUMBER
       ) {
         try {
-          const smsBody = `[CertTracker] ${certNameRaw} for ${empNameRaw} expires in ${days} days. Renew now to stay compliant.`
+          const smsBody = `[CertTracker] ${certNameRaw} for ${empNameRaw} expires in ${dayLabel(days)}. Renew now to stay compliant.`
           await getTwilioClient().messages.create({
             body: smsBody,
             from: process.env.TWILIO_PHONE_NUMBER,

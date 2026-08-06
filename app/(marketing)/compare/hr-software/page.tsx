@@ -24,7 +24,7 @@ const comparisonRows = [
   {
     feature: 'Certification-Specific Reminders',
     competitor: 'Generic date reminders, not cert-aware',
-    certtracker: 'Purpose-built alerts at 90, 60, 30, and 7 days with cert context',
+    certtracker: 'Purpose-built alerts at 90, 60, 30, 7, and 1 day with cert context',
     competitorHas: false,
     certtrackerHas: true,
   },

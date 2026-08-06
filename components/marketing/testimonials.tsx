@@ -11,7 +11,7 @@ const reasons = [
   {
     icon: Bell,
     title: 'Never Miss an Expiry',
-    description: 'Automatic reminders at 90, 60, 30, and 7 days before any certification expires. Email and SMS alerts keep your entire team in the loop.',
+    description: 'Automatic reminders at 90, 60, 30, 7, and 1 day before any certification expires. Email and SMS alerts keep your entire team in the loop.',
     highlight: '90-day advance warning',
     color: 'bg-blue-50 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400',
   },

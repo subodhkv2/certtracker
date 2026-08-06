@@ -13,6 +13,7 @@ const REMINDER_DAYS = [
   { days: 60, label: '60 days before' },
   { days: 30, label: '30 days before' },
   { days: 7, label: '7 days before (urgent)' },
+  { days: 1, label: '1 day before (final notice)' },
 ]
 
 interface Props {
@@ -22,7 +23,7 @@ interface Props {
 
 export function NotificationSection({ company, profileEmail }: Props) {
   const [emailEnabled, setEmailEnabled] = useState(true)
-  const [selectedDays, setSelectedDays] = useState<number[]>([90, 60, 30, 7])
+  const [selectedDays, setSelectedDays] = useState<number[]>([90, 60, 30, 7, 1])
   const [saved, setSaved] = useState(false)
 
   useEffect(() => {
@@ -124,8 +125,8 @@ export function NotificationSection({ company, profileEmail }: Props) {
             <div>
               <p className="text-sm font-medium text-amber-900 dark:text-amber-400">Preference customization coming soon</p>
               <p className="text-xs text-amber-700 dark:text-amber-400/80 mt-1">
-                CertTracker currently sends automatic email reminders at 90, 60, 30, and 7 days before expiry for all certifications.
-                Custom reminder schedules are coming soon. SMS reminders (Pro+) are sent at 90, 60, 30, and 7 days to employees with phone numbers on file.
+                CertTracker currently sends automatic email reminders at 90, 60, 30, 7, and 1 day before expiry for all certifications.
+                Custom reminder schedules are coming soon. SMS reminders (Pro+) are sent at 90, 60, 30, 7, and 1 day to employees with phone numbers on file.
               </p>
             </div>
           </div>

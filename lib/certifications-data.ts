@@ -37,7 +37,7 @@ export const certifications: Certification[] = [
       'Provide a 10-year employment history and pass a pre-employment drug and alcohol screening as required by FMCSA',
     ],
     howCertTrackerHelps: [
-      'Automatically tracks CDL expiration dates for every driver and sends escalating reminders at 90, 60, 30, and 7 days before expiry so renewals are never missed',
+      'Automatically tracks CDL expiration dates for every driver and sends escalating reminders at 90, 60, 30, 7, and 1 day before expiry so renewals are never missed',
       'Monitors associated endorsements (HAZMAT, tanker, doubles/triples) alongside the CDL, ensuring all credentials stay current simultaneously',
       'Generates compliance-ready reports showing fleet-wide CDL status, making DOT audit preparation fast and stress-free',
       'Stores digital copies of each driver\'s CDL and links them to their DOT medical card, HAZMAT endorsement, and other required documents in one unified profile',
@@ -304,7 +304,7 @@ export const certifications: Certification[] = [
       'Complete the course through an AHA-authorized Training Center or via the HeartCode BLS blended learning option (online portion plus in-person skills session)',
     ],
     howCertTrackerHelps: [
-      'Tracks BLS/CPR certification expiration dates for every healthcare worker and sends escalating reminders at 90, 60, 30, and 7 days before expiry so no one lapses',
+      'Tracks BLS/CPR certification expiration dates for every healthcare worker and sends escalating reminders at 90, 60, 30, 7, and 1 day before expiry so no one lapses',
       'Manages organization-wide BLS compliance across departments, shifts, and locations — instantly see which staff members are current and which need renewal',
       'Integrates BLS tracking with RN license, HIPAA training, and other healthcare certifications to provide a complete compliance profile for each employee',
       'Generates accreditation-ready reports for Joint Commission surveys, state inspections, and internal audits showing 100% BLS compliance across your workforce',

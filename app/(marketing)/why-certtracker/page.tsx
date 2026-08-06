@@ -45,7 +45,7 @@ const differentiators = [
     icon: Clock,
     title: 'Automatic Expiry Reminders',
     description:
-      'Email alerts at 90, 60, 30, and 7 days before any certification expires. Pro and Business plans include SMS. Never miss a renewal deadline again.',
+      'Email alerts at 90, 60, 30, 7, and 1 day before any certification expires. Pro and Business plans include SMS. Never miss a renewal deadline again.',
   },
   {
     icon: Users,
@@ -75,7 +75,7 @@ const vsOthers = [
   {
     category: 'HR Software Add-ons',
     problems: ['Cert tracking is an afterthought', 'Limited reminder options', 'No industry templates', 'Tied to one HR platform'],
-    certtracker: ['Certifications are all we do', '90/60/30/7-day reminders', 'Templates for 4+ industries', 'Works alongside any HR tool'],
+    certtracker: ['Certifications are all we do', '90/60/30/7/1-day reminders', 'Templates for 4+ industries', 'Works alongside any HR tool'],
   },
 ]
 

@@ -68,7 +68,7 @@ export const blogPosts: BlogPost[] = [
         heading: 'Building a Compliance System',
         paragraphs: [
           'An effective compliance system needs three components: a centralized record of every driver\'s certifications and expiry dates, automated reminders well before expirations, and audit-ready reports you can produce on demand.',
-          'Start by cataloging every certification for every driver. Include CDL class, endorsements, DOT medical card, drug testing records, and any state-specific requirements. Then set up reminders at 90, 60, 30, and 7 days before each expiration.',
+          'Start by cataloging every certification for every driver. Include CDL class, endorsements, DOT medical card, drug testing records, and any state-specific requirements. Then set up reminders at 90, 60, 30, 7, and 1 day before each expiration.',
           'Digital certification tracking tools like CertTracker can automate this entire process. Instead of maintaining spreadsheets, you get a dashboard showing every expiration across your fleet, automatic email and SMS reminders, and one-click audit reports.',
         ],
       },
@@ -184,9 +184,9 @@ export const blogPosts: BlogPost[] = [
       {
         heading: 'Setting Up a Reminder System',
         paragraphs: [
-          'The most effective way to prevent DOT fines is to never let a certification expire unnoticed. Set up reminders at multiple intervals: 90 days out (start the renewal process), 60 days (confirm renewal is in progress), 30 days (escalate if not yet renewed), and 7 days (urgent action required).',
+          'The most effective way to prevent DOT fines is to never let a certification expire unnoticed. Set up reminders at multiple intervals: 90 days out (start the renewal process), 60 days (confirm renewal is in progress), 30 days (escalate if not yet renewed), 7 days (urgent action required), and 1 day (final notice).',
           'Email reminders work well for office staff and dispatchers. SMS reminders are more effective for reaching drivers directly, especially over-the-road drivers who may not check email regularly.',
-          'CertTracker automates this entire reminder chain. When you enter a certification with its expiry date, the system automatically sends reminders at 90, 60, 30, and 7 days. Pro and Business plans include SMS reminders that go directly to the driver\'s phone.',
+          'CertTracker automates this entire reminder chain. When you enter a certification with its expiry date, the system automatically sends reminders at 90, 60, 30, 7, and 1 day. Pro and Business plans include SMS reminders that go directly to the driver\'s phone.',
         ],
       },
       {
@@ -247,7 +247,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: 'What to Look for in Tracking Software',
         paragraphs: [
-          'Automatic expiration reminders: The software should send alerts at multiple intervals (90, 60, 30, 7 days) via email and SMS without any manual intervention.',
+          'Automatic expiration reminders: The software should send alerts at multiple intervals (90, 60, 30, 7, 1 days) via email and SMS without any manual intervention.',
           'Document storage: Upload and store copies of certifications, licenses, and training records alongside the tracking data. Everything in one place.',
           'Industry-specific templates: The software should know what certifications exist in your industry. Pre-built templates for CDL, OSHA, DOT medical cards, food handler permits, and nursing licenses save setup time.',
           'Audit-ready reports: Generate compliance reports with one click, showing certification status across your entire workforce. Filter by department, location, or certification type.',
@@ -386,7 +386,7 @@ export const blogPosts: BlogPost[] = [
         paragraphs: [
           'An effective food service certification system needs to handle three things: tracking current certifications with their expiry dates, sending automatic reminders before expirations, and storing digital copies of permits and certificates for inspection readiness.',
           'CertTracker includes pre-built templates for food handler permits, ServSafe Food Protection Manager, ServSafe Alcohol, allergen awareness, and other food service certifications. When you add a new employee, you simply select which certifications they need and enter the expiry dates.',
-          'The system automatically sends reminders at 90, 60, 30, and 7 days before each certification expires. When a health inspector arrives, you can pull up a complete compliance report for your entire staff in seconds — no digging through filing cabinets or spreadsheets.',
+          'The system automatically sends reminders at 90, 60, 30, 7, and 1 day before each certification expires. When a health inspector arrives, you can pull up a complete compliance report for your entire staff in seconds — no digging through filing cabinets or spreadsheets.',
         ],
       },
       {
@@ -425,7 +425,7 @@ export const blogPosts: BlogPost[] = [
         heading: 'Key Features Every Platform Should Have',
         paragraphs: [
           'At a minimum, any certification tracking software worth considering must include automated expiration reminders, centralized employee records, document storage, and reporting. These aren\'t premium features — they\'re the baseline. If a vendor charges extra for email reminders or basic reporting, keep looking.',
-          'Automated reminders should fire at multiple intervals before an expiration date. The industry standard is 90, 60, 30, and 7 days. Some platforms also support SMS and push notifications in addition to email, which matters for field workers who don\'t check email regularly. Look for customizable reminder intervals since different certifications may warrant different lead times.',
+          'Automated reminders should fire at multiple intervals before an expiration date. The industry standard is 90, 60, 30, 7, and 1 day. Some platforms also support SMS and push notifications in addition to email, which matters for field workers who don\'t check email regularly. Look for customizable reminder intervals since different certifications may warrant different lead times.',
           'Document storage is non-negotiable. Your system should allow you to upload and attach copies of certificates, licenses, and training records directly to employee profiles. When an auditor asks for proof of a specific certification, you should be able to pull it up in under 30 seconds — not dig through a filing cabinet or shared drive.',
           'Reporting capabilities should include at-a-glance compliance dashboards, the ability to filter by department or location, and exportable reports for audits. A good platform will show you exactly how many certifications are current, expiring soon, or already expired across your entire workforce.',
         ],
@@ -580,7 +580,7 @@ export const blogPosts: BlogPost[] = [
         heading: 'Automate Reminders at Multiple Intervals',
         paragraphs: [
           'Manual expiration tracking fails at scale. Even the most diligent safety manager will eventually miss a renewal deadline when managing certifications for 50, 100, or 500 employees. Automation isn\'t a luxury — it\'s a necessity for any organization with more than a handful of employees.',
-          'Best practice is to set automated reminders at 90, 60, 30, and 7 days before each certification expires. The 90-day reminder initiates the renewal process — ordering materials, scheduling training, or booking exams. The 60-day reminder confirms progress. The 30-day reminder escalates if renewal hasn\'t happened. The 7-day reminder is a final urgent alert.',
+          'Best practice is to set automated reminders at 90, 60, 30, 7, and 1 day before each certification expires. The 90-day reminder initiates the renewal process — ordering materials, scheduling training, or booking exams. The 60-day reminder confirms progress. The 30-day reminder escalates if renewal hasn\'t happened. The 7-day reminder is an urgent alert. The 1-day reminder is a final, last-chance notice before the certification lapses.',
           'Multi-channel reminders are more effective than single-channel. Email works for office staff, but field workers, drivers, and restaurant employees are better reached via SMS or push notifications. The most effective systems send reminders to both the employee and their supervisor, creating accountability on both sides.',
           'Don\'t forget to automate reminders for periodic requirements that aren\'t tied to a specific employee, such as annual drug testing program updates, periodic equipment certifications, or facility inspections. These organizational-level compliance items are just as important as individual certifications.',
         ],
@@ -621,7 +621,7 @@ export const blogPosts: BlogPost[] = [
     ],
     howToSteps: [
       { name: 'Centralize all certification data', text: 'Consolidate every employee certification — CDL, OSHA, medical cards, drug testing — into one system or dashboard accessible to all compliance stakeholders.' },
-      { name: 'Automate reminders at 90, 60, 30, and 7 days', text: 'Set up automated multi-channel alerts (email, SMS) at multiple intervals before each certification expires, notifying both the employee and their supervisor.' },
+      { name: 'Automate reminders at 90, 60, 30, 7, and 1 day', text: 'Set up automated multi-channel alerts (email, SMS) at multiple intervals before each certification expires, notifying both the employee and their supervisor.' },
       { name: 'Build audit readiness into daily operations', text: 'Store digital copies of all certificates, enable one-click report generation, and conduct quarterly internal audits on a random sample of employees.' },
       { name: 'Enable employee self-service uploads', text: 'Let employees photograph and upload renewed certifications from their phones, with a supervisor approval workflow before records are officially updated.' },
       { name: 'Create location-specific certification templates', text: 'For multi-location organizations, set up templates that automatically flag jurisdiction-specific requirements when employees are assigned to different locations.' },
@@ -1520,7 +1520,7 @@ export const blogPosts: BlogPost[] = [
         heading: 'Automating CDL Status Tracking for Fleets',
         paragraphs: [
           'Checking CDL status one driver at a time through state DMV websites doesn\'t scale. If you manage 10 or more drivers, you need a system that tracks every CDL expiration, medical card renewal, HAZMAT endorsement, and drug testing date in one place.',
-          'CertTracker lets you enter each driver\'s certification dates once, then sends automatic reminders at 90, 60, 30, and 7 days before any expiration. When DOT or FMCSA auditors request your driver qualification files, you generate a complete compliance report in one click — showing every driver\'s CDL status, medical card, endorsements, and training records.',
+          'CertTracker lets you enter each driver\'s certification dates once, then sends automatic reminders at 90, 60, 30, 7, and 1 day before any expiration. When DOT or FMCSA auditors request your driver qualification files, you generate a complete compliance report in one click — showing every driver\'s CDL status, medical card, endorsements, and training records.',
         ],
       },
     ],
@@ -1573,7 +1573,7 @@ export const blogPosts: BlogPost[] = [
         paragraphs: [
           'Automated certification tracking software replaces the spreadsheet-and-memory approach with a system that watches dates and sends alerts automatically. Here\'s what that looks like in practice:',
           'Centralized records: Every employee\'s certifications, training dates, and expiry dates are stored in one place — not scattered across spreadsheets, filing cabinets, and email threads. When an employee joins, transfers, or gets recertified, you update one record.',
-          'Automatic reminders: The system sends email (and sometimes SMS) alerts at set intervals before any certification expires — typically 90, 60, 30, and 7 days out. No one has to remember to check dates. The system watches every date, every day, for every employee.',
+          'Automatic reminders: The system sends email (and sometimes SMS) alerts at set intervals before any certification expires — typically 90, 60, 30, 7, and 1 day out. No one has to remember to check dates. The system watches every date, every day, for every employee.',
           'Audit-ready reports: When an inspector, auditor, or client asks for your compliance records, you generate a complete report in seconds. No scrambling through folders or asking employees to produce their cards. Every certification\'s status — valid, expiring soon, or expired — is visible at a glance.',
           'Document storage: Digital copies of certification cards, training certificates, and supporting documents are stored alongside each record. No more filing cabinets full of photocopied cards that may or may not be current.',
         ],
@@ -1581,7 +1581,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: 'Spreadsheets vs Automated Tracking: A Direct Comparison',
         paragraphs: [
-          'Reminders: Spreadsheets have none — someone must manually check dates. Automated tracking sends alerts at 90, 60, 30, and 7 days before expiry. Winner: automated.',
+          'Reminders: Spreadsheets have none — someone must manually check dates. Automated tracking sends alerts at 90, 60, 30, 7, and 1 day before expiry. Winner: automated.',
           'Accuracy: Spreadsheets depend on manual data entry and updates — one missed update creates a false record. Automated systems maintain a single source of truth with audit trails. Winner: automated.',
           'Audit response time: Spreadsheets require filtering, formatting, and often multiple files to produce a compliance report. Automated systems generate audit-ready PDFs in one click. Winner: automated.',
           'Scalability: A spreadsheet that works for 10 employees becomes unmanageable at 50. Automated systems handle 10 or 10,000 employees with the same interface. Winner: automated.',
@@ -1602,7 +1602,7 @@ export const blogPosts: BlogPost[] = [
       { name: 'Choose automated tracking software', text: 'Select a purpose-built certification tracking tool with automatic reminders, document storage, and audit-ready reporting.' },
       { name: 'Import your employee data', text: 'Upload your employee list via CSV and select certification types from built-in industry templates.' },
       { name: 'Enter certification dates', text: 'Add issue dates and expiry dates for each employee\'s certifications. The system calculates reminder schedules automatically.' },
-      { name: 'Set up automatic reminders', text: 'Configure email and SMS reminders at 90, 60, 30, and 7 days before expiry so no certification lapses unnoticed.' },
+      { name: 'Set up automatic reminders', text: 'Configure email and SMS reminders at 90, 60, 30, 7, and 1 day before expiry so no certification lapses unnoticed.' },
     ],
     relatedLinks: [
       { label: 'Spreadsheets vs Software', href: '/blog/certification-tracking-spreadsheets-vs-software' },

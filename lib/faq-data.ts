@@ -9,7 +9,7 @@ export const faqs = [
   },
   {
     q: 'What happens when a certification is about to expire?',
-    a: 'We send automatic reminders at 90, 60, 30, and 7 days before expiry via email. Pro and Business plans also get SMS reminders. You\'ll never be caught off guard.',
+    a: 'We send automatic reminders at 90, 60, 30, 7, and 1 day before expiry via email. Pro and Business plans also get SMS reminders. You\'ll never be caught off guard.',
   },
   {
     q: 'Is my data secure?',

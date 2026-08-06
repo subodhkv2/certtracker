@@ -40,7 +40,7 @@ export default function ConstructionPage() {
           'Silica Awareness',
         ]}
         features={[
-          { title: 'Automatic Expiration Alerts', description: 'Get notified at 90, 60, 30, and 7 days before any certification expires. Never send an unqualified worker to a job site.' },
+          { title: 'Automatic Expiration Alerts', description: 'Get notified at 90, 60, 30, 7, and 1 day before any certification expires. Never send an unqualified worker to a job site.' },
           { title: 'Job Site Compliance View', description: 'See certification status for every worker assigned to a project. Ensure 100% compliance before boots hit the ground.' },
           { title: 'Audit-Ready Reports', description: 'Generate OSHA compliance reports instantly. Be prepared for inspections, GC requirements, and project audits.' },
           { title: 'Document Storage', description: 'Store copies of OSHA cards, training certificates, and competent person designations alongside worker profiles.' },

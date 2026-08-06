@@ -41,7 +41,7 @@ interface IndustryLandingProps {
 }
 
 const highlights = [
-  { icon: Bell, title: '90-Day Advance Alerts', description: 'Get reminders at 90, 60, 30, and 7 days before expiry via email and SMS' },
+  { icon: Bell, title: '90-Day Advance Alerts', description: 'Get reminders at 90, 60, 30, 7, and 1 day before expiry via email and SMS' },
   { icon: FileText, title: 'One-Click Reports', description: 'Generate audit-ready compliance reports instantly when inspectors arrive' },
   { icon: Upload, title: 'Document Storage', description: 'Upload and access certification documents anytime — photos, PDFs, or scans' },
   { icon: Clock, title: '15-Minute Setup', description: 'Add your team and start tracking in minutes — no training required' },

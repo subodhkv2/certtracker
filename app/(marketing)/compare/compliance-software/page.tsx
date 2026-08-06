@@ -52,7 +52,7 @@ const comparisonRows = [
   {
     feature: 'Automatic Reminders',
     competitor: 'Usually requires configuration by admin',
-    certtracker: 'Email & SMS at 90, 60, 30, and 7 days — automatic',
+    certtracker: 'Email & SMS at 90, 60, 30, 7, and 1 day — automatic',
     competitorHas: false,
     certtrackerHas: true,
   },

@@ -38,7 +38,7 @@ export default function FoodServicePage() {
           'Health Department Permit',
         ]}
         features={[
-          { title: 'Automatic Expiration Alerts', description: 'Email and SMS reminders at 90, 60, 30, and 7 days before any certification expires. Never get caught in an inspection.' },
+          { title: 'Automatic Expiration Alerts', description: 'Email and SMS reminders at 90, 60, 30, 7, and 1 day before any certification expires. Never get caught in an inspection.' },
           { title: 'New Hire Onboarding', description: 'Track the 30-day window for new hires to obtain food handler permits. Know exactly who still needs certification.' },
           { title: 'Inspection-Ready Reports', description: 'Pull up a complete certification report for your entire staff in seconds. Be ready for any health department visit.' },
           { title: 'Document Storage', description: 'Store copies of food handler cards, ServSafe certificates, and training records. Everything in one place.' },

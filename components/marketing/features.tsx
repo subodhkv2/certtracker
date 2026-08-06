@@ -55,7 +55,7 @@ const features = [
   {
     icon: Bell,
     title: 'Automatic Reminders',
-    description: 'Email alerts at 90, 60, 30, and 7 days before any certification expires.',
+    description: 'Email alerts at 90, 60, 30, 7, and 1 day before any certification expires.',
     color: 'bg-amber-50 dark:bg-amber-500/10 text-amber-600',
   },
   {

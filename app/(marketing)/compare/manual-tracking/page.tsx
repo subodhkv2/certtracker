@@ -24,7 +24,7 @@ const comparisonRows = [
   {
     feature: 'Automatic Reminders',
     manual: 'Calendar entries someone has to create and maintain',
-    certtracker: 'Automated email & SMS alerts at 90, 60, 30, and 7 days',
+    certtracker: 'Automated email & SMS alerts at 90, 60, 30, 7, and 1 day',
     manualHas: false,
     certtrackerHas: true,
   },

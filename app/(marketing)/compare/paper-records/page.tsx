@@ -24,7 +24,7 @@ const comparisonRows = [
   {
     feature: 'Automatic Reminders',
     paper: 'No alerts — someone must check files manually',
-    certtracker: 'Automated email & SMS alerts at 90, 60, 30, and 7 days',
+    certtracker: 'Automated email & SMS alerts at 90, 60, 30, 7, and 1 day',
     paperHas: false,
     certtrackerHas: true,
   },

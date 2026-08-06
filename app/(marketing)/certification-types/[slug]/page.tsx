@@ -145,7 +145,7 @@ export default async function CertificationPage({ params }: Props) {
               Stop Worrying About {cert.shortName} Expirations
             </h2>
             <p className="text-blue-100 text-lg mb-8">
-              CertTracker sends automatic alerts at 90, 60, 30, and 7 days before any certification expires.
+              CertTracker sends automatic alerts at 90, 60, 30, 7, and 1 day before any certification expires.
             </p>
             <Link href="/signup">
               <Button size="lg" variant="secondary" className="text-lg px-8 py-6">

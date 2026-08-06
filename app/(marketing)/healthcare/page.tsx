@@ -42,7 +42,7 @@ export default function HealthcarePage() {
           'Continuing Education Credits',
         ]}
         features={[
-          { title: 'Automatic Expiration Alerts', description: 'Email and SMS reminders at 90, 60, 30, and 7 days. No more manual calendar tracking for hundreds of credentials.' },
+          { title: 'Automatic Expiration Alerts', description: 'Email and SMS reminders at 90, 60, 30, 7, and 1 day. No more manual calendar tracking for hundreds of credentials.' },
           { title: 'Multi-License Tracking', description: 'Track nurses with licenses in multiple states, each with different renewal dates and CE requirements.' },
           { title: 'Accreditation-Ready Reports', description: 'Generate compliance reports for Joint Commission surveys, CMS audits, and state inspections with one click.' },
           { title: 'Secure Document Storage', description: 'Upload and store copies of licenses, certifications, and training records. HIPAA-compliant infrastructure.' },
