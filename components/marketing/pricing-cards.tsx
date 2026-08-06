@@ -32,18 +32,21 @@ export function PricingCards() {
           </p>
 
           {/* Toggle with sliding indicator */}
-          <div className="mt-8 inline-flex items-center bg-gray-100 dark:bg-slate-800 rounded-full p-1 border border-gray-200 dark:border-white/10 relative">
+          <div className="mt-8 inline-grid grid-cols-2 bg-gray-100 dark:bg-slate-800 rounded-full p-1 border border-gray-200 dark:border-white/10 relative">
             <button
               onClick={() => setInterval('monthly')}
-              className={`relative z-10 px-5 py-2 text-sm font-medium rounded-full transition-colors duration-200 ${interval === 'monthly' ? 'text-gray-900 dark:text-white' : 'text-gray-500 dark:text-gray-400'}`}
+              className={`relative z-10 px-5 py-2 text-sm font-medium rounded-full transition-colors duration-200 flex items-center justify-center ${interval === 'monthly' ? 'text-gray-900 dark:text-white' : 'text-gray-500 dark:text-gray-400'}`}
             >
               Monthly
             </button>
             <button
               onClick={() => setInterval('annual')}
-              className={`relative z-10 px-5 py-2 text-sm font-medium rounded-full transition-colors duration-200 ${interval === 'annual' ? 'text-gray-900 dark:text-white' : 'text-gray-500 dark:text-gray-400'}`}
+              className={`relative z-10 px-5 py-2 text-sm font-medium rounded-full transition-colors duration-200 flex items-center justify-center gap-1.5 ${interval === 'annual' ? 'text-gray-900 dark:text-white' : 'text-gray-500 dark:text-gray-400'}`}
             >
-              Annual <span className="text-emerald-600 font-semibold">Save 17%</span>
+              Annual
+              <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/10 px-1.5 py-0.5 rounded-full">
+                Save 17%
+              </span>
             </button>
 
             {/* Sliding indicator */}
@@ -53,7 +56,7 @@ export function PricingCards() {
               style={{
                 left: interval === 'monthly' ? '4px' : undefined,
                 right: interval === 'annual' ? '4px' : undefined,
-                width: interval === 'monthly' ? 'calc(50% - 4px)' : 'calc(50% - 4px)',
+                width: 'calc(50% - 4px)',
               }}
               transition={{ type: 'spring', stiffness: 400, damping: 30 }}
             />
