@@ -65,7 +65,8 @@ export async function POST() {
   })
 
   function csvSafe(val: string): string {
-    return `"${val.replace(/"/g, '""')}"`
+    const safe = /^[=+\-@\t\r]/.test(val) ? `'${val}` : val
+    return `"${safe.replace(/"/g, '""')}"`
   }
 
   const header = 'Company,Owner Name,Owner Email,Industry,Plan,Trial Expires,Employees,Certifications,Expiring Soon,Signup Date'

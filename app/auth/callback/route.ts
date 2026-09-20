@@ -57,7 +57,7 @@ export async function GET(request: NextRequest) {
 
     if (!error) {
       const response = NextResponse.redirect(
-        type === 'recovery' ? `${origin}/settings` : redirectTo
+        type === 'recovery' ? `${origin}/reset-password` : redirectTo
       )
       const supabaseWithResponse = makeSupabase(response)
       await supabaseWithResponse.auth.getUser()

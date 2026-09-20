@@ -1,10 +1,24 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServerClient } from '@supabase/ssr'
 import { createHmac, timingSafeEqual } from 'crypto'
+import { getPlanFromPaddlePriceId } from '@/lib/paddle'
 
 interface PaddleEvent {
+  event_id?: string
   event_type: string
+  occurred_at?: string
   data: Record<string, unknown>
+}
+
+interface PaddleItem {
+  price?: { id?: string }
+  price_id?: string
+}
+
+function safeEqual(left: string, right: string): boolean {
+  const leftBuffer = Buffer.from(left)
+  const rightBuffer = Buffer.from(right)
+  return leftBuffer.length === rightBuffer.length && timingSafeEqual(leftBuffer, rightBuffer)
 }
 
 function verifyPaddleSignature(rawBody: string, signature: string | null, secret: string): boolean {
@@ -16,21 +30,28 @@ function verifyPaddleSignature(rawBody: string, signature: string | null, secret
     if (key && val) parts[key] = val
   }
 
-  const ts = parts['ts']
-  const h1 = parts['h1']
-  if (!ts || !h1) return false
+  const ts = parts.ts
+  const h1 = parts.h1
+  if (!ts || !h1 || !/^\d+$/.test(ts)) return false
+  if (Math.abs(Date.now() / 1000 - Number(ts)) > 300) return false
 
-  const age = Math.abs(Date.now() / 1000 - parseInt(ts, 10))
-  if (age > 300) return false
+  const computed = createHmac('sha256', secret).update(`${ts}:${rawBody}`).digest('hex')
+  return safeEqual(computed, h1)
+}
 
-  const signedPayload = `${ts}:${rawBody}`
-  const computed = createHmac('sha256', secret).update(signedPayload).digest('hex')
+function companyTokenIsValid(companyId: string, token: string | undefined, secret: string): boolean {
+  if (!token) return false
+  const expected = createHmac('sha256', secret).update(companyId).digest('hex')
+  return safeEqual(expected, token)
+}
 
-  try {
-    return timingSafeEqual(Buffer.from(computed), Buffer.from(h1))
-  } catch {
-    return false
+function planFromEvent(data: Record<string, unknown>) {
+  const items = Array.isArray(data.items) ? data.items as PaddleItem[] : []
+  for (const item of items) {
+    const plan = getPlanFromPaddlePriceId(item.price?.id || item.price_id)
+    if (plan) return plan
   }
+  return null
 }
 
 export async function POST(request: NextRequest) {
@@ -38,9 +59,7 @@ export async function POST(request: NextRequest) {
   const signature = request.headers.get('paddle-signature')
   const webhookSecret = process.env.PADDLE_WEBHOOK_SECRET
 
-  if (!webhookSecret) {
-    return NextResponse.json({ error: 'Webhook secret not configured' }, { status: 500 })
-  }
+  if (!webhookSecret) return NextResponse.json({ error: 'Webhook secret not configured' }, { status: 500 })
   if (!verifyPaddleSignature(body, signature, webhookSecret)) {
     return NextResponse.json({ error: 'Invalid signature' }, { status: 401 })
   }
@@ -58,85 +77,89 @@ export async function POST(request: NextRequest) {
     { cookies: { getAll: () => [], setAll: () => {} } }
   )
 
-  const data = event.data
-  let updateFailed = false
-
-  switch (event.event_type) {
-    case 'subscription.created':
-    case 'subscription.updated': {
-      const customData = data.custom_data as Record<string, string> | null
-      const companyId = customData?.company_id
-      const planKey = customData?.plan_key || 'starter'
-      const status = data.status as string
-
-      if (companyId && (status === 'active' || status === 'trialing')) {
-        const { error: updateError } = await supabase
-          .from('companies')
-          .update({
-            paddle_customer_id: (data.customer_id as string) || null,
-            paddle_subscription_id: (data.id as string) || null,
-            plan_tier: planKey,
-          })
-          .eq('id', companyId)
-        if (updateError) {
-          console.error('Failed to update company:', updateError)
-          updateFailed = true
-        }
-      }
-      break
-    }
-
-    case 'subscription.canceled': {
-      const customData = data.custom_data as Record<string, string> | null
-      const companyId = customData?.company_id
-
-      if (companyId) {
-        const { error: updateError } = await supabase
-          .from('companies')
-          .update({ plan_tier: 'trial', paddle_subscription_id: null })
-          .eq('id', companyId)
-        if (updateError) {
-          console.error('Failed to update company:', updateError)
-          updateFailed = true
-        }
-      }
-      break
-    }
-
-    case 'transaction.completed': {
-      const subscriptionId = data.subscription_id as string | null
-      if (subscriptionId) {
-        const customData = data.custom_data as Record<string, string> | null
-        const companyId = customData?.company_id
-        const planKey = customData?.plan_key || 'starter'
-
-        if (companyId) {
-          const { error: updateError } = await supabase
-            .from('companies')
-            .update({
-              paddle_customer_id: (data.customer_id as string) || null,
-              paddle_subscription_id: subscriptionId,
-              plan_tier: planKey,
-            })
-            .eq('id', companyId)
-          if (updateError) {
-            console.error('Failed to update company:', updateError)
-            updateFailed = true
-          }
-        }
-      }
-      break
-    }
-
-    case 'transaction.payment_failed': {
-      const transactionId = data.id as string
-      console.error(`Paddle payment failed for transaction ${transactionId}`)
-      break
+  if (event.event_id) {
+    const { data: processedEvent, error: lookupError } = await supabase
+      .from('paddle_webhook_events')
+      .select('event_id')
+      .eq('event_id', event.event_id)
+      .maybeSingle()
+    if (processedEvent) return NextResponse.json({ received: true, duplicate: true })
+    if (lookupError && !['42P01', 'PGRST205'].includes(lookupError.code || '')) {
+      return NextResponse.json({ error: 'Database lookup failed' }, { status: 500 })
     }
   }
 
-  if (updateFailed) {
-    return NextResponse.json({ error: 'Database update failed' }, { status: 500 })
+  const data = event.data
+  const customData = data.custom_data as Record<string, string> | null
+  const subscriptionId = (data.subscription_id || data.id) as string | undefined
+  const customerId = data.customer_id as string | undefined
+  let companyId: string | null = null
+
+  if (subscriptionId || customerId) {
+    const filters = [
+      subscriptionId?.startsWith('sub_') ? `paddle_subscription_id.eq.${subscriptionId}` : null,
+      customerId?.startsWith('ctm_') ? `paddle_customer_id.eq.${customerId}` : null,
+    ].filter(Boolean).join(',')
+    if (filters) {
+      const { data: existingCompany } = await supabase
+        .from('companies')
+        .select('id')
+        .or(filters)
+        .maybeSingle()
+      companyId = existingCompany?.id || null
+    }
+  }
+
+  if (!companyId && customData?.company_id && companyTokenIsValid(customData.company_id, customData.company_token, webhookSecret)) {
+    companyId = customData.company_id
+  }
+
+  const subscriptionEvents = ['subscription.created', 'subscription.updated', 'subscription.canceled', 'transaction.completed']
+  if (subscriptionEvents.includes(event.event_type) && !companyId) {
+    console.error(`Paddle event ${event.event_id || event.event_type} has no verified company association`)
+    return NextResponse.json({ error: 'Invalid company metadata' }, { status: 400 })
+  }
+
+  if (event.event_type === 'subscription.canceled' ||
+      (event.event_type === 'subscription.updated' && data.status === 'canceled')) {
+    const { error } = await supabase
+      .from('companies')
+      .update({ plan_tier: 'trial', paddle_subscription_id: null })
+      .eq('id', companyId!)
+    if (error) return NextResponse.json({ error: 'Database update failed' }, { status: 500 })
+  } else if (event.event_type === 'subscription.created' || event.event_type === 'subscription.updated' || event.event_type === 'transaction.completed') {
+    const status = data.status as string | undefined
+    if (event.event_type === 'transaction.completed' || status === 'active' || status === 'trialing') {
+      const plan = planFromEvent(data)
+      if (!plan) {
+        console.error(`Paddle event ${event.event_id || event.event_type} contains no configured price`)
+        return NextResponse.json({ error: 'Unknown Paddle price' }, { status: 400 })
+      }
+
+      const { error } = await supabase
+        .from('companies')
+        .update({
+          paddle_customer_id: customerId || null,
+          paddle_subscription_id: subscriptionId || null,
+          plan_tier: plan,
+        })
+        .eq('id', companyId!)
+      if (error) return NextResponse.json({ error: 'Database update failed' }, { status: 500 })
+    }
+  } else if (event.event_type === 'transaction.payment_failed') {
+    console.error(`Paddle payment failed for transaction ${String(data.id || 'unknown')}`)
+  }
+
+  if (event.event_id) {
+    const { error: eventError } = await supabase.from('paddle_webhook_events').insert({
+      event_id: event.event_id,
+      event_type: event.event_type,
+      occurred_at: event.occurred_at || new Date().toISOString(),
+    })
+    if (eventError && !['23505', '42P01', 'PGRST205'].includes(eventError.code || '')) {
+      console.error('Failed to register Paddle event:', eventError)
+      return NextResponse.json({ error: 'Database update failed' }, { status: 500 })
+    }
   }
 
   return NextResponse.json({ received: true })

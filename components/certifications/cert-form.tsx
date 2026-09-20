@@ -11,6 +11,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { type Employee, type CertType, type Certification } from '@/types'
 import { addMonths, format } from 'date-fns'
 
+const MAX_DOCUMENT_SIZE = 10 * 1024 * 1024
+const ALLOWED_DOCUMENT_TYPES = new Set(['application/pdf', 'image/jpeg', 'image/png'])
+
 interface CertFormProps {
   companyId: string
   certification?: Certification
@@ -73,9 +76,21 @@ export function CertForm({ companyId, certification, onClose }: CertFormProps) {
 
     const supabase = createClient()
     let documentUrl = certification?.document_url || null
+    let uploadedPath: string | null = null
 
     if (file) {
-      const ext = file.name.split('.').pop()
+      if (!ALLOWED_DOCUMENT_TYPES.has(file.type)) {
+        setError('Please upload a PDF, JPG, or PNG document.')
+        setLoading(false)
+        return
+      }
+      if (file.size > MAX_DOCUMENT_SIZE) {
+        setError('Document must be 10 MB or smaller.')
+        setLoading(false)
+        return
+      }
+
+      const ext = file.name.split('.').pop()?.toLowerCase() || 'bin'
       const path = `${companyId}/${employeeId}/${Date.now()}.${ext}`
       const { error: uploadError } = await supabase.storage
         .from('cert-documents')
@@ -88,6 +103,7 @@ export function CertForm({ companyId, certification, onClose }: CertFormProps) {
       }
 
       documentUrl = path
+      uploadedPath = path
     }
 
     const data = {
@@ -106,12 +122,31 @@ export function CertForm({ companyId, certification, onClose }: CertFormProps) {
         .from('certifications')
         .update(data)
         .eq('id', certification.id)
-      if (error) { setError(error.message); setLoading(false); return }
+        .eq('company_id', companyId)
+      if (error) {
+        if (uploadedPath) await supabase.storage.from('cert-documents').remove([uploadedPath])
+        setError(error.message)
+        setLoading(false)
+        return
+      }
     } else {
       const { error } = await supabase
         .from('certifications')
         .insert(data)
-      if (error) { setError(error.message); setLoading(false); return }
+      if (error) {
+        if (uploadedPath) await supabase.storage.from('cert-documents').remove([uploadedPath])
+        setError(error.message)
+        setLoading(false)
+        return
+      }
+    }
+
+    if (uploadedPath && certification?.document_url && certification.document_url !== uploadedPath) {
+      const oldPath = certification.document_url.includes('/object/public/cert-documents/')
+        ? certification.document_url.split('/object/public/cert-documents/')[1]
+        : certification.document_url
+      const { error: cleanupError } = await supabase.storage.from('cert-documents').remove([oldPath])
+      if (cleanupError) console.error('Failed to remove replaced document:', cleanupError)
     }
 
     router.refresh()
@@ -130,12 +165,7 @@ export function CertForm({ companyId, certification, onClose }: CertFormProps) {
         <Label>Employee *</Label>
         <Select value={employeeId} onValueChange={(v) => setEmployeeId(v ?? '')} required>
           <SelectTrigger>
-            <SelectValue placeholder="Select employee">
-              {(value: string) => {
-                const emp = employees.find(e => e.id === value)
-                return emp ? `${emp.first_name} ${emp.last_name}${emp.job_title ? ` (${emp.job_title})` : ''}` : 'Select employee'
-              }}
-            </SelectValue>
+            <SelectValue placeholder="Select employee" />
           </SelectTrigger>
           <SelectContent>
             {employees.map((emp) => (
@@ -151,13 +181,7 @@ export function CertForm({ companyId, certification, onClose }: CertFormProps) {
         <Label>Certification Type *</Label>
         <Select value={certTypeId} onValueChange={(v) => handleCertTypeChange(v ?? 'custom')}>
           <SelectTrigger>
-            <SelectValue placeholder="Select cert type">
-              {(value: string) => {
-                if (value === 'custom') return 'Custom (enter name below)'
-                const ct = certTypes.find(c => c.id === value)
-                return ct ? `[${ct.industry}] ${ct.name}` : 'Select cert type'
-              }}
-            </SelectValue>
+            <SelectValue placeholder="Select cert type" />
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="custom">Custom (enter name below)</SelectItem>
@@ -208,8 +232,19 @@ export function CertForm({ companyId, certification, onClose }: CertFormProps) {
         <Input
           type="file"
           accept=".pdf,.jpg,.jpeg,.png"
-          onChange={(e) => setFile(e.target.files?.[0] || null)}
+          onChange={(e) => {
+            const nextFile = e.target.files?.[0] || null
+            setFile(nextFile)
+            if (nextFile && (!ALLOWED_DOCUMENT_TYPES.has(nextFile.type) || nextFile.size > MAX_DOCUMENT_SIZE)) {
+              setError(!ALLOWED_DOCUMENT_TYPES.has(nextFile.type)
+                ? 'Please upload a PDF, JPG, or PNG document.'
+                : 'Document must be 10 MB or smaller.')
+            } else {
+              setError('')
+            }
+          }}
         />
+        <p className="text-xs text-gray-500 dark:text-gray-400">PDF, JPG, or PNG. Maximum 10 MB.</p>
       </div>
 
       <div className="space-y-2">

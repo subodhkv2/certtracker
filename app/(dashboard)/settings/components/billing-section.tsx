@@ -92,7 +92,7 @@ export function BillingSection({ company }: Props) {
       if (data.priceId && paddleReady && window.Paddle) {
         window.Paddle.Checkout.open({
           items: [{ priceId: data.priceId, quantity: 1 }],
-          customData: { company_id: data.companyId, plan_key: planKey },
+          customData: { company_id: data.companyId, company_token: data.companyToken },
           customer: data.email ? { email: data.email } : undefined,
           settings: { successUrl: `${window.location.origin}/settings#billing` },
         })

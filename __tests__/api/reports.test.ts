@@ -26,9 +26,14 @@ vi.mock('jspdf', () => ({
     rect = vi.fn()
     setTextColor = vi.fn()
     setFontSize = vi.fn()
+    setFont = vi.fn()
     text = vi.fn()
     getNumberOfPages = vi.fn().mockReturnValue(1)
     setPage = vi.fn()
+    setDrawColor = vi.fn()
+    line = vi.fn()
+    roundedRect = vi.fn()
+    circle = vi.fn()
     output = mockOutput
   },
 }))

@@ -1,7 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
-import { useRouter } from 'next/navigation'
+import { useState } from 'react'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
@@ -12,20 +11,21 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { EmployeeForm } from '@/components/employees/employee-form'
 import { Eye, Pencil, Trash2, Search } from 'lucide-react'
 import { type Employee } from '@/types'
+import { toast } from 'sonner'
 
 interface EmployeeTableProps {
   employees: Employee[]
+  onChanged: () => void | Promise<void>
 }
 
 const PAGE_SIZE = 25
 
-export function EmployeeTable({ employees }: EmployeeTableProps) {
+export function EmployeeTable({ employees, onChanged }: EmployeeTableProps) {
   const [search, setSearch] = useState('')
   const [page, setPage] = useState(1)
   const [editingEmployee, setEditingEmployee] = useState<Employee | null>(null)
   const [deactivatingEmployee, setDeactivatingEmployee] = useState<Employee | null>(null)
   const [deactivating, setDeactivating] = useState(false)
-  const router = useRouter()
 
   const filtered = employees.filter((emp) => {
     const q = search.toLowerCase()
@@ -39,20 +39,22 @@ export function EmployeeTable({ employees }: EmployeeTableProps) {
   const totalPages = Math.ceil(filtered.length / PAGE_SIZE)
   const paginated = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
 
-  useEffect(() => { setPage(1) }, [search])
-
   async function handleDeactivate() {
     if (!deactivatingEmployee) return
     setDeactivating(true)
     const supabase = createClient()
-    await supabase
+    const { error } = await supabase
       .from('employees')
       .update({ status: 'inactive' })
       .eq('id', deactivatingEmployee.id)
       .eq('company_id', deactivatingEmployee.company_id)
     setDeactivating(false)
+    if (error) {
+      toast.error(error.message)
+      return
+    }
     setDeactivatingEmployee(null)
-    router.refresh()
+    await onChanged()
   }
 
   return (
@@ -62,7 +64,7 @@ export function EmployeeTable({ employees }: EmployeeTableProps) {
         <Input
           placeholder="Search employees..."
           value={search}
-          onChange={(e) => setSearch(e.target.value)}
+          onChange={(e) => { setSearch(e.target.value); setPage(1) }}
           className="pl-9"
         />
       </div>
@@ -181,7 +183,7 @@ export function EmployeeTable({ employees }: EmployeeTableProps) {
             <EmployeeForm
               companyId={editingEmployee.company_id}
               employee={editingEmployee}
-              onClose={() => { setEditingEmployee(null); router.refresh() }}
+              onClose={() => { setEditingEmployee(null); void onChanged() }}
             />
           )}
         </DialogContent>

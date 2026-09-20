@@ -81,14 +81,15 @@ describe('PLAN_LIMITS', () => {
     expect(PLAN_LIMITS.trial).toBe(10)
   })
 
-  it('enterprise limit is 9999', () => {
-    expect(PLAN_LIMITS.enterprise).toBe(9999)
+  it('business and enterprise plans are unlimited', () => {
+    expect(PLAN_LIMITS.business).toBe(Infinity)
+    expect(PLAN_LIMITS.enterprise).toBe(Infinity)
   })
 
   it('limits increase with tier', () => {
     expect(PLAN_LIMITS.trial).toBeLessThan(PLAN_LIMITS.starter)
     expect(PLAN_LIMITS.starter).toBeLessThan(PLAN_LIMITS.pro)
     expect(PLAN_LIMITS.pro).toBeLessThan(PLAN_LIMITS.business)
-    expect(PLAN_LIMITS.business).toBeLessThan(PLAN_LIMITS.enterprise)
+    expect(PLAN_LIMITS.business).toBeLessThanOrEqual(PLAN_LIMITS.enterprise)
   })
 })
