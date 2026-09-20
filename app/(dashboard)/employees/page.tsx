@@ -5,9 +5,7 @@ import { createClient } from '@/lib/supabase/client'
 import { EmployeeTable } from '@/components/employees/employee-table'
 import { EmployeeForm } from '@/components/employees/employee-form'
 import { CsvImport } from '@/components/employees/csv-import'
-import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Plus, Upload, Users, MapPin } from 'lucide-react'
@@ -29,7 +27,7 @@ export default function EmployeesPage() {
     const { data: { user } } = await supabase.auth.getUser()
     if (!user) { setLoading(false); return }
 
-    const { data: profile, error: profileError } = await supabase
+    const { data: profile } = await supabase
       .from('profiles')
       .select('company_id')
       .eq('id', user.id)
@@ -57,7 +55,8 @@ export default function EmployeesPage() {
   }
 
   useEffect(() => {
-    fetchData().catch(console.error)
+    const timer = window.setTimeout(() => { void fetchData().catch(console.error) }, 0)
+    return () => window.clearTimeout(timer)
   }, [])
 
   function handleClose() {
@@ -168,7 +167,10 @@ export default function EmployeesPage() {
         </div>
       )}
 
-      <EmployeeTable employees={locationFilter === 'all' ? employees : employees.filter(e => e.location === locationFilter)} />
+      <EmployeeTable
+        employees={locationFilter === 'all' ? employees : employees.filter(e => e.location === locationFilter)}
+        onChanged={fetchData}
+      />
     </motion.div>
   )
 }

@@ -60,16 +60,11 @@ export async function POST(request: NextRequest) {
         return NextResponse.json({ error: err.error?.detail || 'Failed to cancel' }, { status: 500 })
       }
 
-      const { error: updateError } = await supabase
-        .from('companies')
-        .update({ plan_tier: 'trial', paddle_subscription_id: null })
-        .eq('id', profile.company_id)
-
-      if (updateError) {
-        console.error('Failed to update company after cancel:', updateError)
-      }
-
-      return NextResponse.json({ cancelled: true })
+      const result = await res.json() as { data?: { scheduled_change?: { effective_at?: string } } }
+      return NextResponse.json({
+        cancelled: true,
+        effectiveAt: result.data?.scheduled_change?.effective_at || null,
+      })
     } catch {
       return NextResponse.json({ error: 'Failed to cancel subscription' }, { status: 500 })
     }

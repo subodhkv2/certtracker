@@ -1,11 +1,12 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
+import { createClient } from '@/lib/supabase/client'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 import { Label } from '@/components/ui/label'
 import { Switch } from '@/components/ui/switch'
 import { Checkbox } from '@/components/ui/checkbox'
-import { Bell, Info } from 'lucide-react'
+import { Bell } from 'lucide-react'
 import { type Company } from '@/types'
 
 const REMINDER_DAYS = [
@@ -22,35 +23,42 @@ interface Props {
 }
 
 export function NotificationSection({ company, profileEmail }: Props) {
-  const [emailEnabled, setEmailEnabled] = useState(true)
-  const [selectedDays, setSelectedDays] = useState<number[]>([90, 60, 30, 7, 1])
+  const [emailEnabled, setEmailEnabled] = useState(company.email_reminders_enabled ?? true)
+  const [smsEnabled, setSmsEnabled] = useState(company.sms_reminders_enabled ?? true)
+  const [selectedDays, setSelectedDays] = useState<number[]>(company.reminder_days ?? [90, 60, 30, 7, 1])
   const [saved, setSaved] = useState(false)
+  const [error, setError] = useState('')
 
-  useEffect(() => {
-    const stored = localStorage.getItem('certtracker_notifications_enabled')
-    if (stored !== null) setEmailEnabled(stored === 'true')
-    const days = localStorage.getItem('certtracker_reminder_days')
-    if (days) {
-      try {
-        const parsed = JSON.parse(days)
-        if (Array.isArray(parsed)) setSelectedDays(parsed)
-      } catch {}
+  async function savePreferences(updates: Partial<Pick<Company, 'email_reminders_enabled' | 'sms_reminders_enabled' | 'reminder_days'>>) {
+    setError('')
+    const { error: updateError } = await createClient()
+      .from('companies')
+      .update(updates)
+      .eq('id', company.id)
+    if (updateError) {
+      setError(updateError.message)
+      return false
     }
-  }, [])
+    flashSaved()
+    return true
+  }
 
-  function toggleDay(day: number) {
+  async function toggleDay(day: number) {
     const updated = selectedDays.includes(day)
       ? selectedDays.filter(d => d !== day)
       : [...selectedDays, day].sort((a, b) => b - a)
     setSelectedDays(updated)
-    localStorage.setItem('certtracker_reminder_days', JSON.stringify(updated))
-    flashSaved()
+    if (!await savePreferences({ reminder_days: updated })) setSelectedDays(selectedDays)
   }
 
-  function toggleEmail(checked: boolean) {
+  async function toggleEmail(checked: boolean) {
     setEmailEnabled(checked)
-    localStorage.setItem('certtracker_notifications_enabled', String(checked))
-    flashSaved()
+    if (!await savePreferences({ email_reminders_enabled: checked })) setEmailEnabled(!checked)
+  }
+
+  async function toggleSms(checked: boolean) {
+    setSmsEnabled(checked)
+    if (!await savePreferences({ sms_reminders_enabled: checked })) setSmsEnabled(!checked)
   }
 
   function flashSaved() {
@@ -75,7 +83,7 @@ export function NotificationSection({ company, profileEmail }: Props) {
               <Label className="text-sm font-medium">Email Reminders</Label>
               <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Receive email alerts before certifications expire</p>
             </div>
-            <Switch checked={emailEnabled} onCheckedChange={toggleEmail} />
+            <Switch checked={emailEnabled} onCheckedChange={(checked) => void toggleEmail(checked)} />
           </div>
 
           <div className="flex items-center justify-between">
@@ -85,7 +93,7 @@ export function NotificationSection({ company, profileEmail }: Props) {
                 {smsAvailable ? 'Text message alerts for urgent expirations' : 'Available on Pro plan and above'}
               </p>
             </div>
-            <Switch checked={smsAvailable} disabled={!smsAvailable} />
+            <Switch checked={smsAvailable && smsEnabled} disabled={!smsAvailable} onCheckedChange={(checked) => void toggleSms(checked)} />
           </div>
 
           <div className="border-t border-gray-100 dark:border-white/10 pt-4">
@@ -96,7 +104,7 @@ export function NotificationSection({ company, profileEmail }: Props) {
                 <label key={days} className="flex items-center gap-3 cursor-pointer">
                   <Checkbox
                     checked={selectedDays.includes(days)}
-                    onCheckedChange={() => toggleDay(days)}
+                    onCheckedChange={() => void toggleDay(days)}
                   />
                   <span className="text-sm text-gray-700 dark:text-gray-200">{label}</span>
                 </label>
@@ -115,23 +123,14 @@ export function NotificationSection({ company, profileEmail }: Props) {
               Preferences saved.
             </div>
           )}
+          {error && (
+            <div role="alert" className="bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 text-red-700 dark:text-red-400 px-4 py-3 rounded text-sm">
+              {error}
+            </div>
+          )}
         </CardContent>
       </Card>
 
-      <Card className="bg-amber-50 dark:bg-amber-500/10 border-amber-200 dark:border-amber-500/20">
-        <CardContent className="py-4">
-          <div className="flex gap-3">
-            <Info className="h-5 w-5 text-amber-600 shrink-0 mt-0.5" />
-            <div>
-              <p className="text-sm font-medium text-amber-900 dark:text-amber-400">Preference customization coming soon</p>
-              <p className="text-xs text-amber-700 dark:text-amber-400/80 mt-1">
-                CertTracker currently sends automatic email reminders at 90, 60, 30, 7, and 1 day before expiry for all certifications.
-                Custom reminder schedules are coming soon. SMS reminders (Pro+) are sent at 90, 60, 30, 7, and 1 day to employees with phone numbers on file.
-              </p>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
     </div>
   )
 }

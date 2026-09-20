@@ -1,7 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import { useRouter } from 'next/navigation'
+import { useCallback, useEffect, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { type Company, type Profile } from '@/types'
 import { getEffectivePlanTier } from '@/lib/owner'
@@ -14,7 +13,8 @@ import { BillingSection } from './components/billing-section'
 import { DataExportSection } from './components/data-export-section'
 import { SecuritySection } from './components/security-section'
 import { DangerZoneSection } from './components/danger-zone-section'
-import { Settings } from 'lucide-react'
+import { AlertTriangle, Settings } from 'lucide-react'
+import { Button } from '@/components/ui/button'
 import { motion, AnimatePresence } from 'framer-motion'
 
 export default function SettingsPage() {
@@ -22,7 +22,8 @@ export default function SettingsPage() {
   const [profile, setProfile] = useState<Profile | null>(null)
   const [lastSignIn, setLastSignIn] = useState<string | null>(null)
   const [activeSection, setActiveSection] = useState<SettingsSection>('profile')
-  const router = useRouter()
+  const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState('')
 
   useEffect(() => {
     function readHash() {
@@ -36,32 +37,44 @@ export default function SettingsPage() {
     return () => window.removeEventListener('hashchange', readHash)
   }, [])
 
-  useEffect(() => {
-    async function fetchData() {
+  const fetchData = useCallback(async () => {
+      setLoading(true)
+      setLoadError('')
       const supabase = createClient()
-      const { data: { user } } = await supabase.auth.getUser()
-      if (user) {
+      try {
+        const { data: { user }, error: userError } = await supabase.auth.getUser()
+        if (userError || !user) throw new Error(userError?.message || 'Your session has expired. Please sign in again.')
+
         setLastSignIn(user.last_sign_in_at || null)
-      }
-      const { data: prof } = await supabase.from('profiles').select('*').single()
-      if (prof) {
+        const { data: prof, error: profileError } = await supabase.from('profiles').select('*').single()
+        if (profileError || !prof) throw new Error(profileError?.message || 'Profile not found.')
+
         setProfile(prof)
-        const { data: comp } = await supabase
+        const { data: comp, error: companyError } = await supabase
           .from('companies')
           .select('*')
           .eq('id', prof.company_id)
           .single()
-        if (comp) {
-          const effectiveTier = getEffectivePlanTier(comp.plan_tier, user?.email)
-          setCompany({ ...comp, plan_tier: effectiveTier } as Company)
-        }
+        if (companyError || !comp) throw new Error(companyError?.message || 'Company not found.')
+
+        const effectiveTier = getEffectivePlanTier(comp.plan_tier, user.email)
+        setCompany({ ...comp, plan_tier: effectiveTier } as Company)
+      } catch (error) {
+        setProfile(null)
+        setCompany(null)
+        setLoadError(error instanceof Error ? error.message : 'Could not load settings.')
+      } finally {
+        setLoading(false)
       }
-    }
-    fetchData()
   }, [])
 
+  useEffect(() => {
+    const timer = window.setTimeout(() => void fetchData(), 0)
+    return () => window.clearTimeout(timer)
+  }, [fetchData])
+
   function handleUpdate() {
-    router.refresh()
+    void fetchData()
   }
 
   function handleSectionChange(section: SettingsSection) {
@@ -69,12 +82,25 @@ export default function SettingsPage() {
     window.history.replaceState(null, '', `#${section}`)
   }
 
-  if (!company || !profile) {
+  if (loading) {
     return (
       <div className="flex items-center justify-center py-20">
         <div className="text-center">
           <div className="h-8 w-8 rounded-full mx-auto mb-3 border-2 border-transparent bg-gradient-to-r from-blue-500 to-indigo-500 bg-clip-border animate-spin" style={{ borderTopColor: 'transparent', background: `conic-gradient(from 0deg, transparent 30%, #3b82f6 100%)`, WebkitMask: 'radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px))' }} />
           <p className="text-sm text-gray-500 dark:text-gray-400">Loading settings...</p>
+        </div>
+      </div>
+    )
+  }
+
+  if (loadError || !company || !profile) {
+    return (
+      <div className="flex items-center justify-center py-20">
+        <div className="max-w-md text-center">
+          <AlertTriangle className="mx-auto mb-3 h-8 w-8 text-red-500" />
+          <p className="font-medium text-foreground">Settings could not be loaded</p>
+          <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">{loadError || 'Please try again.'}</p>
+          <Button className="mt-4" onClick={() => void fetchData()}>Try again</Button>
         </div>
       </div>
     )

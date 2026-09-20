@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { PLANS, getPaddlePriceId, type PlanKey } from '@/lib/paddle'
+import { createHmac } from 'crypto'
 
 export async function POST(request: NextRequest) {
   try {
@@ -36,11 +37,20 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Plan not configured' }, { status: 500 })
   }
 
+  const metadataSecret = process.env.PADDLE_WEBHOOK_SECRET
+  if (!metadataSecret) {
+    return NextResponse.json({ error: 'Billing is not configured' }, { status: 500 })
+  }
+  const companyToken = createHmac('sha256', metadataSecret)
+    .update(profile.company_id)
+    .digest('hex')
+
   return NextResponse.json({
     priceId,
     companyId: profile.company_id,
     email: user.email,
     planKey,
+    companyToken,
   })
   } catch {
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 })

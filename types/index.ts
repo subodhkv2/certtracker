@@ -16,6 +16,9 @@ export interface Company {
   paddle_customer_id: string | null
   paddle_subscription_id: string | null
   trial_ends_at: string
+  email_reminders_enabled: boolean
+  sms_reminders_enabled: boolean
+  reminder_days: number[]
   created_at: string
 }
 

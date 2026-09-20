@@ -26,7 +26,7 @@ export function SecuritySection({ profile, lastSignIn }: Props) {
     setResetLoading(true)
     const supabase = createClient()
     await supabase.auth.resetPasswordForEmail(profile.email, {
-      redirectTo: `${window.location.origin}/login`,
+      redirectTo: `${window.location.origin}/auth/callback?next=/reset-password`,
     })
     setResetLoading(false)
     setResetSent(true)

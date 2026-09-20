@@ -86,7 +86,8 @@ export async function GET(request: NextRequest) {
   })
 
   function escapeCsv(val: string): string {
-    return `"${val.replace(/"/g, '""')}"`
+    const safe = /^[=+\-@\t\r]/.test(val) ? `'${val}` : val
+    return `"${safe.replace(/"/g, '""')}"`
   }
 
   const csvContent = [

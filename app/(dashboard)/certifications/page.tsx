@@ -10,7 +10,7 @@ import { Card, CardContent } from '@/components/ui/card'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from '@/components/ui/dialog'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { Plus, Search, Trash2, FileText, Download, Pencil, AlertTriangle, Award } from 'lucide-react'
+import { Plus, Search, Trash2, FileText, Pencil, AlertTriangle, Award } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { getCertStatus, type Certification, type CertType, type Employee } from '@/types'
 import { format } from 'date-fns'
@@ -50,16 +50,31 @@ export default function CertificationsPage() {
     setLoading(false)
   }
 
-  useEffect(() => { fetchData().catch(console.error) }, [])
+  useEffect(() => {
+    const timer = window.setTimeout(() => { void fetchData().catch(console.error) }, 0)
+    return () => window.clearTimeout(timer)
+  }, [])
 
   async function handleDelete() {
     if (!deletingCertId || !companyId) return
     setDeleting(true)
     const supabase = createClient()
-    await supabase.from('certifications').delete().eq('id', deletingCertId).eq('company_id', companyId)
+    const cert = certs.find(item => item.id === deletingCertId)
+    const { error } = await supabase.from('certifications').delete().eq('id', deletingCertId).eq('company_id', companyId)
     setDeleting(false)
+    if (error) {
+      setDocError(error.message)
+      return
+    }
+    if (cert?.document_url) {
+      const path = cert.document_url.includes('/object/public/cert-documents/')
+        ? cert.document_url.split('/object/public/cert-documents/')[1]
+        : cert.document_url
+      const { error: cleanupError } = await supabase.storage.from('cert-documents').remove([path])
+      if (cleanupError) console.error('Failed to remove certification document:', cleanupError)
+    }
     setDeletingCertId(null)
-    fetchData()
+    await fetchData()
   }
 
   const filtered = certs.filter((cert) => {
@@ -74,8 +89,6 @@ export default function CertificationsPage() {
 
   const totalPages = Math.ceil(filtered.length / PAGE_SIZE)
   const paginated = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
-
-  useEffect(() => { setPage(1) }, [search, statusFilter])
 
   if (loading) return (
     <div className="space-y-6">
@@ -144,12 +157,12 @@ export default function CertificationsPage() {
           <Input
             placeholder="Search by cert name or employee..."
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => { setSearch(e.target.value); setPage(1) }}
             aria-label="Search certifications"
             className="pl-9 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-200"
           />
         </div>
-        <Select value={statusFilter} onValueChange={(v) => setStatusFilter(v ?? 'all')}>
+        <Select value={statusFilter} onValueChange={(v) => { setStatusFilter(v ?? 'all'); setPage(1) }}>
           <SelectTrigger className="w-full sm:w-40 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-200">
             <SelectValue />
           </SelectTrigger>
@@ -194,7 +207,11 @@ export default function CertificationsPage() {
               <Award className="h-10 w-10 text-gray-300 dark:text-gray-600" />
             </div>
             <p className="text-lg font-medium text-gray-500 dark:text-gray-400">No certifications found</p>
-            <p className="text-sm mt-1 text-gray-400 dark:text-gray-500">Add your first certification to start tracking.</p>
+            <p className="text-sm mt-1 text-gray-400 dark:text-gray-500">
+              {certs.length === 0
+                ? 'Add your first certification to start tracking.'
+                : 'Try clearing your search or status filter.'}
+            </p>
           </CardContent>
         </Card>
       ) : (
@@ -237,6 +254,7 @@ export default function CertificationsPage() {
                           className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 hover:bg-blue-50/80 dark:hover:bg-blue-500/10 backdrop-blur-sm cursor-pointer transition-all duration-200"
                           onClick={async () => {
                             setDocError(null)
+                            const preview = window.open('', '_blank')
                             let path = cert.document_url!
                             const marker = '/object/public/cert-documents/'
                             if (path.includes(marker)) {
@@ -247,8 +265,10 @@ export default function CertificationsPage() {
                               .from('cert-documents')
                               .createSignedUrl(path, 3600)
                             if (data?.signedUrl) {
-                              window.open(data.signedUrl, '_blank')
+                              if (preview) preview.location.href = data.signedUrl
+                              else window.location.href = data.signedUrl
                             } else {
+                              preview?.close()
                               console.error('Signed URL error:', error)
                               setDocError('Could not open document. Please try re-uploading.')
                             }

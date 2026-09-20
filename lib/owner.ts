@@ -1,9 +1,8 @@
-const OWNER_EMAILS_KEY = 'OWNER_EMAIL'
-const OWNER_EMAILS_PUBLIC_KEY = 'NEXT_PUBLIC_OWNER_EMAIL'
-
 export function isOwnerEmail(email: string | undefined | null): boolean {
   if (!email) return false
-  const raw = process.env[OWNER_EMAILS_PUBLIC_KEY] || process.env[OWNER_EMAILS_KEY] || ''
+  // Next.js only inlines NEXT_PUBLIC_* values when they are accessed statically.
+  // The server-only fallback remains useful in route handlers and server components.
+  const raw = process.env.NEXT_PUBLIC_OWNER_EMAIL || process.env.OWNER_EMAIL || ''
   const ownerEmails = raw.split(',').map(e => e.trim().toLowerCase()).filter(Boolean)
   return ownerEmails.includes(email.toLowerCase())
 }

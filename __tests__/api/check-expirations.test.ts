@@ -97,8 +97,8 @@ describe('GET /api/cron/check-expirations', () => {
         const chain = {
           select: vi.fn().mockReturnThis(),
           eq: vi.fn().mockReturnThis(),
-          single: vi.fn().mockResolvedValue({ data: null }),
           insert: vi.fn().mockReturnThis(),
+          then: (resolve: (v: unknown) => void) => resolve({ data: [] }),
         }
         return chain
       }
@@ -153,7 +153,9 @@ describe('GET /api/cron/check-expirations', () => {
         return {
           select: vi.fn().mockReturnThis(),
           eq: vi.fn().mockReturnThis(),
-          single: vi.fn().mockResolvedValue({ data: { id: 'existing-log' } }),
+          then: (resolve: (v: unknown) => void) => resolve({
+            data: [{ channel: 'email', recipient_email: 'john@example.com' }],
+          }),
         }
       }
 
@@ -192,7 +194,7 @@ describe('GET /api/cron/check-expirations', () => {
         return {
           select: vi.fn().mockReturnThis(),
           eq: vi.fn().mockReturnThis(),
-          single: vi.fn().mockResolvedValue({ data: null }),
+          then: (resolve: (v: unknown) => void) => resolve({ data: [] }),
         }
       }
 
