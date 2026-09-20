@@ -69,7 +69,7 @@ export default function ContactPage() {
                 <Shield className="h-8 w-8 mx-auto mb-4 text-blue-400" />
                 <h2 className="text-2xl font-bold mb-3">Ready to Get Started?</h2>
                 <p className="text-slate-400 mb-6 max-w-md mx-auto">
-                  Try CertTracker free for 14 days. No credit card required. Set up in 15 minutes.
+                  Try the Starter plan free for 14 days. No credit card required.
                 </p>
                 <Link
                   href="/signup"

@@ -8,7 +8,7 @@ import { ArrowRight } from 'lucide-react'
 export const metadata: Metadata = {
   title: 'CertTracker vs Alternatives | Certification Tracking Comparison',
   description:
-    'Compare CertTracker to spreadsheets, manual tracking, and paper records. See why companies worldwide switch to automated certification tracking for compliance management.',
+    'Compare CertTracker with spreadsheets, manual tracking, paper records, HR systems, and broader compliance platforms using practical workflow criteria.',
   alternates: {
     canonical: 'https://getcerttracker.com/compare',
   },
@@ -41,7 +41,7 @@ const comparisons = [
     slug: 'compliance-software',
     title: 'CertTracker vs Enterprise Compliance Software',
     description:
-      'Enterprise platforms charge $5,000+/month and take months to implement. See why CertTracker delivers purpose-built certification tracking at a fraction of the cost.',
+      'Compare a focused certification and training system with broader compliance platforms across scope, implementation, reporting, and pricing.',
   },
   {
     slug: 'hr-software',
@@ -96,7 +96,7 @@ export default function ComparePage() {
           </h2>
           <p className="text-blue-100 text-lg mb-8">
             Stop tracking certifications in spreadsheets and paper binders.
-            Switch to CertTracker — set up in under 15 minutes.
+            Explore a focused workspace for reminders, records, training, and reports.
           </p>
           <Link href="/signup">
             <Button

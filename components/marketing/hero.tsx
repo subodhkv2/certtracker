@@ -353,7 +353,7 @@ export function Hero() {
             </span>
             <span className="flex items-center gap-1.5">
               <Clock className="h-4 w-4 text-gray-400 dark:text-gray-500" />
-              Setup in 15 minutes
+              Import or add records at your pace
             </span>
             <span className="flex items-center gap-1.5">
               <Shield className="h-4 w-4 text-gray-400 dark:text-gray-500" />

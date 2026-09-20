@@ -18,6 +18,11 @@ function FooterLink({ href, children }: { href: string; children: React.ReactNod
 }
 
 export function Footer() {
+  function reopenCookieChoices() {
+    window.localStorage.removeItem('certtracker-cookie-consent')
+    window.dispatchEvent(new Event('certtracker-consent-updated'))
+  }
+
   return (
     <footer className="bg-gray-900 text-gray-400">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
@@ -154,6 +159,9 @@ export function Footer() {
                   <FooterLink href="/resources/employee-certification-tracker-template">Certification Tracker Template</FooterLink>
                 </StaggerItem>
                 <StaggerItem>
+                  <FooterLink href="/resources/certification-tracking-software-buyers-guide">Software Buyer&apos;s Guide</FooterLink>
+                </StaggerItem>
+                <StaggerItem>
                   <FooterLink href="/resources/hotel-training-matrix-template">Hotel Training Matrix</FooterLink>
                 </StaggerItem>
               </ul>
@@ -250,6 +258,7 @@ export function Footer() {
             <Link href="/privacy" className="text-gray-500 hover:text-gray-300 transition-colors">Privacy</Link>
             <Link href="/terms" className="text-gray-500 hover:text-gray-300 transition-colors">Terms</Link>
             <Link href="/cookies" className="text-gray-500 hover:text-gray-300 transition-colors">Cookies</Link>
+            <button type="button" onClick={reopenCookieChoices} className="text-gray-500 hover:text-gray-300 transition-colors">Cookie choices</button>
             <Link href="/security" className="text-gray-500 hover:text-gray-300 transition-colors">Security</Link>
           </div>
         </div>

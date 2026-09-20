@@ -25,7 +25,7 @@ export function PricingCards() {
             Simple, Transparent Pricing
           </h2>
           <p className="mt-4 text-lg text-gray-600 dark:text-gray-300">
-            Starting at $49/month — a fraction of one compliance fine.
+            Starting at $49/month with clear employee limits and included features.
           </p>
           <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
             Starter plan includes a 14-day free trial. No credit card required.
@@ -179,9 +179,11 @@ export function PricingCards() {
           })}
         </StaggerContainer>
 
-        <p className="text-sm text-center text-gray-400 dark:text-gray-500 mt-8">
-          30-day money-back guarantee on all plans. Cancel anytime. No hidden fees.
-        </p>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-gray-500 dark:text-gray-400">
+          <span>30-day money-back guarantee for new subscriptions</span>
+          <span>Cancel anytime</span>
+          <Link href="/security" className="font-medium text-blue-600 hover:underline dark:text-blue-400">Review security practices</Link>
+        </div>
       </div>
     </section>
   )

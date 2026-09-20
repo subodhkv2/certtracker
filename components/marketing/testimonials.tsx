@@ -10,7 +10,7 @@ import {
 const reasons = [
   {
     icon: Bell,
-    title: 'Never Miss an Expiry',
+    title: 'See Renewals Before They Are Due',
     description: 'Automatic reminders at 90, 60, 30, 7, and 1 day before any certification expires. Email and SMS alerts keep your entire team in the loop.',
     highlight: '90-day advance warning',
     color: 'bg-blue-50 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400',
@@ -24,9 +24,9 @@ const reasons = [
   },
   {
     icon: Shield,
-    title: 'Avoid Costly Fines',
-    description: 'FMCSA fines start at $16,000. OSHA penalties can exceed $165,000. CertTracker ensures you catch expirations before regulators do.',
-    highlight: 'Compliance protection',
+    title: 'Spot Gaps Earlier',
+    description: 'Status views and scheduled reminders help managers find expired, expiring, or missing records before the next review.',
+    highlight: 'Clear status',
     color: 'bg-red-50 text-red-600 dark:bg-red-950/50 dark:text-red-400',
   },
   {
@@ -58,7 +58,7 @@ export function Testimonials() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <h2 className="text-3xl font-bold text-gray-900 dark:text-white">
-            Why Businesses Choose CertTracker
+            Why Teams Consider CertTracker
           </h2>
           <p className="mt-4 text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
             Purpose-built for regulated industries that can&apos;t afford to let certifications slip

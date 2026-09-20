@@ -3,18 +3,18 @@ import Link from 'next/link'
 import { Navbar } from '@/components/marketing/navbar'
 import { Footer } from '@/components/marketing/footer'
 import { Button } from '@/components/ui/button'
-import { CheckCircle, XCircle } from 'lucide-react'
+import { CheckCircle, Circle } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'CertTracker vs Enterprise Compliance Software (2026 Comparison)',
   description:
-    'Side-by-side comparison: CertTracker vs enterprise compliance platforms. Setup in 15 minutes vs 6 months. $49/mo vs $500+/mo. No IT team required. See the full feature breakdown.',
+    'Compare CertTracker with broader compliance platforms across product scope, setup, training records, reminders, reporting, pricing, and security evaluation.',
   alternates: {
     canonical: 'https://getcerttracker.com/compare/compliance-software',
   },
   openGraph: {
     title: 'CertTracker vs Enterprise Compliance Software',
-    description: 'Compare CertTracker to enterprise compliance platforms. Purpose-built certification tracking at a fraction of the cost.',
+    description: 'Compare a focused certification and training workspace with broader compliance platforms using practical buying criteria.',
     url: 'https://getcerttracker.com/compare/compliance-software',
   },
   keywords: ['CertTracker vs compliance software', 'enterprise compliance alternative', 'affordable compliance tracking'],
@@ -22,44 +22,44 @@ export const metadata: Metadata = {
 
 const comparisonRows = [
   {
-    feature: 'Setup Time',
-    competitor: 'Weeks or months of implementation',
-    certtracker: 'Under 15 minutes, no IT team needed',
+    feature: 'Implementation approach',
+    competitor: 'Varies by platform, modules, integrations, and contract',
+    certtracker: 'Self-service setup for employee, certification, and training records',
     competitorHas: false,
     certtrackerHas: true,
   },
   {
     feature: 'Pricing',
-    competitor: '$500-$5,000+/month, annual contracts',
-    certtracker: 'Starting at $49/month, cancel anytime',
+    competitor: 'Often quote-based; confirm users, modules, services, and contract terms',
+    certtracker: 'Published plans starting at $49/month; monthly and annual options',
     competitorHas: false,
     certtrackerHas: true,
   },
   {
     feature: 'Learning Curve',
-    competitor: 'Training sessions and documentation required',
-    certtracker: 'Intuitive interface, no training needed',
+    competitor: 'Depends on the breadth and configuration of the selected platform',
+    certtracker: 'Interactive demo and in-product guide available before purchase',
     competitorHas: false,
     certtrackerHas: true,
   },
   {
     feature: 'Certification Focus',
-    competitor: 'General compliance — certs are one small module',
-    certtracker: 'Purpose-built for certification tracking',
+    competitor: 'May combine risk, policy, incident, audit, and credential modules',
+    certtracker: 'Focused on certifications, training, classes, reminders, and evidence',
     competitorHas: false,
     certtrackerHas: true,
   },
   {
     feature: 'Automatic Reminders',
-    competitor: 'Usually requires configuration by admin',
-    certtracker: 'Email & SMS at 90, 60, 30, 7, and 1 day — automatic',
+    competitor: 'Confirm channels, timing, escalation, and configuration options',
+    certtracker: 'Email and eligible-plan SMS reminders at defined intervals',
     competitorHas: false,
     certtrackerHas: true,
   },
   {
     feature: 'Audit Reports',
-    competitor: 'Complex report builders with steep learning curves',
-    certtracker: 'One-click PDF and CSV compliance reports',
+    competitor: 'Confirm included reports, custom builders, and export formats',
+    certtracker: 'PDF reporting and eligible-plan CSV exports',
     competitorHas: false,
     certtrackerHas: true,
   },
@@ -67,24 +67,24 @@ const comparisonRows = [
 
 const painPoints = [
   {
-    title: 'Paying for features you don\'t need',
+    title: 'Scope fit',
     description:
-      'Enterprise compliance platforms include risk assessments, policy management, incident tracking, and dozens of modules you\'ll never use. You\'re paying for complexity.',
+      'A broad platform may be appropriate when you need risk, policy, incident, and audit modules. A focused tool may fit better when workforce qualifications are the main workflow.',
   },
   {
-    title: 'Months-long implementation',
+    title: 'Implementation requirements',
     description:
-      'Enterprise tools require dedicated project managers, IT integration, data migration consultants, and training sessions before you can track a single certification.',
+      'Ask what data preparation, integration, professional services, configuration, and training are required for your selected modules.',
   },
   {
-    title: 'Requires dedicated admin',
+    title: 'Ongoing ownership',
     description:
-      'Someone on your team has to become the "compliance software expert." Configuration, user management, and report building all require specialized knowledge.',
+      'Identify who will maintain requirements, approve records, resolve overdue items, manage access, and create reports after launch.',
   },
   {
-    title: 'Locked into annual contracts',
+    title: 'Contract and exit terms',
     description:
-      'Most enterprise compliance platforms require 12-month minimums with auto-renewal. Switching costs are high by design.',
+      'Confirm term length, renewal notice, implementation charges, data export, document retrieval, retention, and deletion before signing.',
   },
 ]
 
@@ -100,9 +100,8 @@ export default function ComplianceSoftwarePage() {
             CertTracker vs Enterprise Compliance Software
           </h1>
           <p className="text-lg text-gray-600 dark:text-gray-300 max-w-3xl">
-            Enterprise compliance platforms do everything — and charge accordingly.
-            If your main problem is tracking employee certifications and avoiding
-            expired-cert fines, you don't need a $5,000/month platform. You need CertTracker.
+            Broad compliance platforms and focused workforce record systems solve different
+            problems. Use the criteria below to decide which scope matches your operation.
           </p>
         </div>
       </section>
@@ -127,7 +126,7 @@ export default function ComplianceSoftwarePage() {
                     <td className="py-4 px-6 font-medium text-gray-900 dark:text-white">{row.feature}</td>
                     <td className="py-4 px-6">
                       <div className="flex items-start gap-2">
-                        <XCircle className="h-5 w-5 text-red-500 flex-shrink-0 mt-0.5" />
+                        <Circle className="h-4 w-4 text-gray-400 flex-shrink-0 mt-1" />
                         <span className="text-gray-600 dark:text-gray-300">{row.competitor}</span>
                       </div>
                     </td>
@@ -148,7 +147,7 @@ export default function ComplianceSoftwarePage() {
       <section className="bg-white dark:bg-slate-900 py-16">
         <div className="max-w-4xl mx-auto px-4">
           <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-8 text-center">
-            The Problem with Enterprise Compliance Software
+            Questions to Resolve Before You Buy
           </h2>
           <div className="grid md:grid-cols-2 gap-6">
             {painPoints.map((point) => (
@@ -164,11 +163,11 @@ export default function ComplianceSoftwarePage() {
       <section className="py-16 bg-blue-600">
         <div className="max-w-4xl mx-auto px-4 text-center">
           <h2 className="text-3xl font-bold text-white mb-4">
-            Simple Certification Tracking, Not Enterprise Bloat
+            Focused Certification and Training Management
           </h2>
           <p className="text-blue-100 text-lg mb-8">
-            CertTracker does one thing and does it well. Track certifications,
-            get reminders, stay compliant. Starting at $49/month.
+            Track certifications, training, classes, renewal dates, and supporting
+            records in one workspace. Plans start at $49/month.
           </p>
           <Link href="/signup">
             <Button size="lg" variant="secondary" className="text-lg px-8 py-6">

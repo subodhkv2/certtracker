@@ -168,7 +168,7 @@ export function HowItWorks() {
             How It Works
           </h2>
           <p className="mt-4 text-lg text-gray-600 dark:text-gray-300">
-            Set up in 15 minutes. No training needed.
+            Add your team, define requirements, and begin tracking from one workspace.
           </p>
         </ScrollReveal>
 

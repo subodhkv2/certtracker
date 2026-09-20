@@ -152,7 +152,7 @@ export default async function CertificationPage({ params }: Props) {
                 Start Your Free 14-Day Trial
               </Button>
             </Link>
-            <p className="mt-3 text-blue-200 text-sm">No credit card required. Setup in 15 minutes.</p>
+            <p className="mt-3 text-blue-200 text-sm">No credit card required for the Starter trial.</p>
           </div>
         </section>
       </main>

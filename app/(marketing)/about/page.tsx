@@ -173,7 +173,7 @@ export default function AboutPage() {
                   },
                   {
                     icon: Bell,
-                    title: 'Never Miss a Date',
+                    title: 'See Dates Early',
                     desc: '90/60/30 day automated expiry reminders',
                   },
                   {
@@ -184,7 +184,7 @@ export default function AboutPage() {
                   {
                     icon: TrendingUp,
                     title: 'Simple Setup',
-                    desc: 'Up and running in under 15 minutes',
+                    desc: 'Add or import records at your pace',
                   },
                 ].map((item) => (
                   <div
@@ -311,17 +311,12 @@ export default function AboutPage() {
                 </div>
                 <p className="text-gray-600 dark:text-gray-300 leading-[1.85]">
                   Good people, running honest businesses, doing their best — buried under a
-                  compliance system designed for Fortune 500 companies with entire legal
-                  departments. They were using spreadsheets, sticky notes, calendar reminders,
-                  and prayers.
+                  disconnected process spread across spreadsheets, folders, and calendar reminders.
                 </p>
                 <p className="mt-4 text-gray-600 dark:text-gray-300 leading-[1.85]">
                   That&rsquo;s when I decided to build CertTracker. Not another bloated
-                  enterprise platform with six-month onboarding. Something a{' '}
-                  <strong className="text-gray-900 dark:text-white">
-                    10-person team could set up in 15 minutes
-                  </strong>
-                  . Something that would simply <em>watch the dates</em> and tell you — 90 days
+                  enterprise platform. Something a small team could adopt at its own pace.
+                  Something that would simply <em>watch the dates</em> and tell you — 90 days
                   out, 60 days out, 30 days out — so you never have to feel that pit in your
                   stomach when the auditor walks through the door.
                 </p>
@@ -564,11 +559,11 @@ export default function AboutPage() {
               {[
                 {
                   title: 'Built by someone who understands the problem',
-                  desc: 'CertTracker isn\'t a side-project by a big software company. It was built from the ground up after talking to dozens of business owners in regulated industries.',
+                  desc: 'CertTracker is an independent product built around the operational work of maintaining qualification and training records.',
                 },
                 {
                   title: 'Designed for small teams, not enterprises',
-                  desc: 'No six-month onboarding, no consultant-required setup. Upload your certs, set your dates, and you\'re protected — in under 15 minutes.',
+                  desc: 'Add or import employees, define requirements, enter records, and schedule reminders without a consultant-led implementation.',
                 },
                 {
                   title: 'Transparent, honest pricing',

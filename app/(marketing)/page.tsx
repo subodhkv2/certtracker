@@ -41,15 +41,14 @@ function CTA() {
       <div className="max-w-4xl mx-auto px-4 text-center">
         <div className="inline-flex items-center gap-2 bg-blue-500 text-blue-100 px-5 py-2 rounded-full text-sm font-medium mb-8 animate-in fade-in slide-in-from-bottom-4 duration-700 fill-mode-both">
           <Shield className="h-4 w-4" />
-          Protect your business today
+          Bring your records together
         </div>
         <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6 leading-tight animate-in fade-in slide-in-from-bottom-4 duration-700 delay-100 fill-mode-both">
           Stop Tracking Certifications<br className="hidden sm:block" /> in Spreadsheets
         </h2>
         <p className="text-blue-100 text-lg sm:text-xl mb-12 max-w-2xl mx-auto leading-relaxed animate-in fade-in slide-in-from-bottom-4 duration-700 delay-200 fill-mode-both">
-          One missed expiration could cost you $16,000+ in FMCSA fines,
-          $165,000+ in OSHA penalties, or put your license at risk.
-          CertTracker catches it 90 days in advance.
+          See certification and training status clearly, schedule reminders before
+          renewal dates, and keep supporting records ready for review.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center mb-10 animate-in fade-in slide-in-from-bottom-4 duration-700 delay-300 fill-mode-both">
@@ -73,7 +72,7 @@ function CTA() {
           </span>
           <span className="flex items-center gap-2">
             <Clock className="h-4 w-4" />
-            Setup in 15 minutes
+            Add or import records at your pace
           </span>
           <span className="flex items-center gap-2">
             <CheckCircle className="h-4 w-4" />
