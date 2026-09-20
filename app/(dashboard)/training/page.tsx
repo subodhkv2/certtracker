@@ -258,7 +258,7 @@ export default function TrainingPage() {
 
       {activeTab === 'courses' && (
         filteredCourses.length === 0 ? (
-          <Card><CardContent className="py-16 text-center"><BookOpen className="mx-auto mb-3 h-10 w-10 text-muted-foreground/40" /><p className="font-medium">No courses found</p><p className="mt-1 text-sm text-muted-foreground">Create a course for required training, onboarding, or professional development.</p></CardContent></Card>
+          <Card className="border-dashed"><CardContent className="mx-auto max-w-xl py-16 text-center"><span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-violet-50 text-violet-600 dark:bg-violet-500/10"><BookOpen className="h-7 w-7" /></span><p className="mt-5 text-lg font-semibold">Build your first learning workflow</p><p className="mx-auto mt-2 max-w-md text-sm leading-6 text-muted-foreground">Start with a required course, schedule a class, then assign employees and record attendance or completion.</p><div className="mt-6 flex flex-col justify-center gap-2 sm:flex-row"><Button onClick={() => openCourseDialog()} disabled={!canManage}><Plus className="mr-2 h-4 w-4" />Create first course</Button><Button variant="outline" onClick={() => setActiveTab('classes')}>View class workflow</Button></div></CardContent></Card>
         ) : (
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {filteredCourses.map((course) => (

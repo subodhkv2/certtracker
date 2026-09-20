@@ -1,0 +1,22 @@
+import Link from 'next/link'
+import { ArrowRight, Check, Circle, Sparkles } from 'lucide-react'
+
+export function OnboardingChecklist({ employees, certifications, courses }: { employees: number; certifications: number; courses: number }) {
+  const steps = [
+    { label: 'Add or import employees', complete: employees > 0, href: '/employees' },
+    { label: 'Track the first certification', complete: certifications > 0, href: '/certifications' },
+    { label: 'Create a required training course', complete: courses > 0, href: '/training' },
+    { label: 'Review the compliance matrix', complete: employees > 0 && (certifications > 0 || courses > 0), href: '/compliance-matrix' },
+  ]
+  const completed = steps.filter((step) => step.complete).length
+  if (completed === steps.length) return null
+
+  return (
+    <div className="overflow-hidden rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50 to-white dark:border-blue-500/20 dark:from-blue-500/10 dark:to-slate-900">
+      <div className="grid gap-6 p-5 sm:p-6 lg:grid-cols-[.72fr_1.28fr]">
+        <div><div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white"><Sparkles className="h-5 w-5" /></div><h2 className="mt-4 text-lg font-semibold">Set up your compliance workspace</h2><p className="mt-1 text-sm leading-6 text-slate-600 dark:text-slate-300">Complete these steps to see useful alerts, records, and reporting.</p><div className="mt-4 h-2 overflow-hidden rounded-full bg-blue-100 dark:bg-blue-950"><div className="h-full rounded-full bg-blue-600 transition-all" style={{ width: `${(completed / steps.length) * 100}%` }} /></div><p className="mt-2 text-xs font-medium text-blue-700 dark:text-blue-300">{completed} of {steps.length} complete</p></div>
+        <div className="grid gap-2 sm:grid-cols-2">{steps.map((step) => <Link key={step.label} href={step.href} className="group flex items-center justify-between gap-3 rounded-xl border border-white bg-white/90 p-3.5 shadow-sm transition hover:border-blue-200 hover:shadow-md dark:border-white/10 dark:bg-slate-900/70"><div className="flex items-center gap-3">{step.complete ? <span className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300"><Check className="h-4 w-4" /></span> : <Circle className="h-7 w-7 text-slate-300 dark:text-slate-600" />}<span className={`text-sm font-medium ${step.complete ? 'text-slate-400 line-through' : 'text-slate-700 dark:text-slate-200'}`}>{step.label}</span></div><ArrowRight className="h-4 w-4 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-blue-600" /></Link>)}</div>
+      </div>
+    </div>
+  )
+}

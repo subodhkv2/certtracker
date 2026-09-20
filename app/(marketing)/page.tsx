@@ -11,12 +11,13 @@ import { PricingCards } from '@/components/marketing/pricing-cards'
 import { FAQ } from '@/components/marketing/faq'
 import { StickyCTA } from '@/components/marketing/sticky-cta'
 import { Footer } from '@/components/marketing/footer'
+import { ProductPlatform } from '@/components/marketing/product-platform'
 import { faqs } from '@/lib/faq-data'
 import { ArrowRight, Shield, Clock, CreditCard, CheckCircle } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'CertTracker - Employee Certification Tracking Software | getcerttracker.com',
-  description: 'Track employee certifications, get automatic expiry reminders, and generate audit-ready compliance reports. Built for trucking, construction, healthcare, and food service. Try free for 14 days.',
+  title: 'CertTracker - Employee Certification & Training Management',
+  description: 'Track employee certifications, required training, classes, renewals, and audit-ready compliance records in one place. Try free for 14 days.',
   alternates: {
     canonical: 'https://getcerttracker.com',
   },
@@ -93,6 +94,7 @@ export default function LandingPage() {
       </div>
       <TrustBadges />
       <RegulatoryBadges />
+      <ProductPlatform />
       <ProblemSection />
       <HowItWorks />
       <FeaturesGrid />

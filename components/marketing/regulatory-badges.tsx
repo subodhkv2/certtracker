@@ -26,7 +26,7 @@ export function RegulatoryBadges() {
               <Shield className="h-4 w-4 text-white" />
             </div>
             <p className="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
-              Built for global compliance standards
+              Supports recordkeeping across regulated industries
             </p>
           </div>
         </ScrollReveal>
@@ -45,7 +45,7 @@ export function RegulatoryBadges() {
         </StaggerContainer>
         <ScrollReveal delay={0.3}>
           <p className="mt-6 text-xs text-gray-400 dark:text-gray-500">
-            Works with any certification type in any country — add your own or use our templates.
+            Track requirements from any issuing body using templates or your own custom records.
           </p>
         </ScrollReveal>
       </div>

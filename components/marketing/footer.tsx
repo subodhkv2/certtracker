@@ -33,8 +33,7 @@ export function Footer() {
               </span>
             </div>
             <p className="text-sm max-w-md leading-relaxed text-gray-400 mb-6">
-              Simple certification tracking for regulated businesses.
-              Never get fined for an expired certification again.
+              Employee certification and training management for teams that need clear, audit-ready records.
             </p>
             {/* Social / External Links */}
             <div className="flex items-center gap-3">
@@ -71,6 +70,9 @@ export function Footer() {
                   <FooterLink href="/pricing">Pricing</FooterLink>
                 </StaggerItem>
                 <StaggerItem>
+                  <FooterLink href="/demo">Interactive Demo</FooterLink>
+                </StaggerItem>
+                <StaggerItem>
                   <FooterLink href="/signup">Free Trial</FooterLink>
                 </StaggerItem>
                 <StaggerItem>
@@ -93,6 +95,9 @@ export function Footer() {
             </h3>
             <StaggerContainer staggerDelay={0.05} delay={0.25}>
               <ul className="space-y-2.5">
+                <StaggerItem>
+                  <FooterLink href="/hospitality">Hospitality & Hotels</FooterLink>
+                </StaggerItem>
                 <StaggerItem>
                   <FooterLink href="/trucking">Trucking & DOT</FooterLink>
                 </StaggerItem>

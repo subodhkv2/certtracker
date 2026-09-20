@@ -7,13 +7,13 @@ import { Mail, Clock, ArrowRight, Shield } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'Contact Us | CertTracker',
-  description: 'Get in touch with the CertTracker team. Email us at support@getcerttracker.com or use our live chat.',
+  description: 'Get CertTracker product guidance, explore the interactive demo, or email support@getcerttracker.com.',
   alternates: {
     canonical: 'https://getcerttracker.com/contact',
   },
   openGraph: {
     title: 'Contact Us | CertTracker',
-    description: 'Get in touch with the CertTracker team. Email or live chat — we respond within 24 hours.',
+    description: 'Explore CertTracker with a self-service demo or email our support team.',
     url: 'https://getcerttracker.com/contact',
   },
   keywords: ['CertTracker support', 'contact CertTracker', 'certification tracking help'],

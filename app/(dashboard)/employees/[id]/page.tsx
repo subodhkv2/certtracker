@@ -9,7 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Input } from '@/components/ui/input'
-import { ArrowLeft, Award, Edit, Link2, Copy, User, GraduationCap } from 'lucide-react'
+import { ArrowLeft, Award, Edit, Link2, Copy, User, GraduationCap, History } from 'lucide-react'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { getCertStatus, type Employee, type Certification, type CertType, type TrainingCourse, type TrainingEnrollment, type TrainingSession } from '@/types'
 import { getEffectivePlanTier } from '@/lib/owner'
@@ -142,6 +142,23 @@ export default function EmployeeDetailPage() {
   )
   if (!employee) return <div className="p-8 text-red-500">Employee not found</div>
 
+  const activity = [
+    ...certs.map((cert) => ({
+      id: `cert-${cert.id}`,
+      date: cert.issue_date,
+      title: cert.cert_type?.name || cert.custom_name || 'Certification',
+      detail: `Certification issued · expires ${format(new Date(cert.expiry_date), 'MMM d, yyyy')}`,
+      type: 'certification' as const,
+    })),
+    ...trainingRecords.map((record) => ({
+      id: `training-${record.id}`,
+      date: record.completed_at || record.session?.starts_at || record.created_at,
+      title: record.session?.course?.title || 'Training course',
+      detail: record.status === 'completed' ? 'Training completed' : `Training ${record.status.replace('_', ' ')}`,
+      type: 'training' as const,
+    })),
+  ].filter((item) => item.date).sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+
   return (
     <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500 fill-mode-both">
       <div className="flex items-center gap-4">
@@ -224,6 +241,29 @@ export default function EmployeeDetailPage() {
           </Dialog>
         </div>
       </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2"><History className="h-5 w-5" />Compliance timeline</CardTitle>
+        </CardHeader>
+        <CardContent>
+          {activity.length === 0 ? (
+            <p className="py-6 text-center text-sm text-muted-foreground">Certification and training activity will appear here.</p>
+          ) : (
+            <div className="relative ml-2 border-l border-slate-200 pl-6 dark:border-white/10">
+              {activity.slice(0, 12).map((item) => (
+                <div key={item.id} className="relative pb-5 last:pb-0">
+                  <span className={`absolute -left-[31px] top-1.5 h-3 w-3 rounded-full ring-4 ring-card ${item.type === 'certification' ? 'bg-blue-500' : 'bg-violet-500'}`} />
+                  <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-start">
+                    <div><p className="text-sm font-medium">{item.title}</p><p className="mt-0.5 text-xs text-muted-foreground">{item.detail}</p></div>
+                    <time className="shrink-0 text-xs text-muted-foreground">{format(new Date(item.date), 'MMM d, yyyy')}</time>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </CardContent>
+      </Card>
 
       <Card>
         <CardHeader>

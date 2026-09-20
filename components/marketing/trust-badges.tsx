@@ -1,12 +1,12 @@
 'use client'
 
-import { Shield, Lock, Clock, Headphones } from 'lucide-react'
-import { ScrollReveal, StaggerContainer, StaggerItem } from '@/components/ui/motion'
+import { Shield, Lock, Users, Headphones } from 'lucide-react'
+import { StaggerContainer, StaggerItem } from '@/components/ui/motion'
 
 const badges = [
-  { icon: Shield, label: '256-bit Encryption', description: 'Bank-level security' },
-  { icon: Lock, label: 'SOC 2 Infrastructure', description: 'Enterprise-grade hosting' },
-  { icon: Clock, label: '99.9% Uptime', description: 'Always available' },
+  { icon: Shield, label: 'Encrypted Data', description: 'Protected in transit' },
+  { icon: Lock, label: 'Secure Hosting', description: 'Modern cloud infrastructure' },
+  { icon: Users, label: 'Role-Based Access', description: 'Admin and viewer roles' },
   { icon: Headphones, label: 'Email Support', description: 'Real human help' },
 ]
 

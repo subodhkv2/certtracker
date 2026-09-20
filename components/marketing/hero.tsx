@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 import {
   Shield, ArrowRight, CheckCircle, AlertTriangle, XCircle,
   CreditCard, Clock, LayoutDashboard, Users, Award, FileText,
-  Calendar, Settings, ChevronRight, Plus,
+  Calendar, Settings, ChevronRight, Plus, GraduationCap, Play,
   Mail, Download,
 } from 'lucide-react'
 import {
@@ -32,6 +32,7 @@ const sidebarItems = [
   { icon: LayoutDashboard, label: 'Dashboard', active: true },
   { icon: Users, label: 'Employees' },
   { icon: Award, label: 'Certifications' },
+  { icon: GraduationCap, label: 'Training & Learning' },
   { icon: FileText, label: 'Reports' },
   { icon: Calendar, label: 'Calendar' },
   { icon: Settings, label: 'Settings' },
@@ -285,7 +286,7 @@ export function Hero() {
           >
             <span className="inline-flex items-center gap-2 bg-blue-50 dark:bg-blue-500/10 text-blue-700 dark:text-blue-400 px-4 py-1.5 rounded-full text-sm font-medium border border-blue-100 dark:border-blue-500/30">
               <Shield className="h-4 w-4" />
-              Certification tracking for regulated industries
+              Certifications + training + audit readiness
             </span>
           </motion.div>
 
@@ -295,9 +296,8 @@ export function Hero() {
             transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
             className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-900 dark:text-white tracking-tight max-w-4xl mx-auto"
           >
-            Never Get Fined for an{' '}
-            <span className="gradient-text">Expired Certification</span>{' '}
-            Again
+            Keep Every Employee{' '}
+            <span className="gradient-text">Qualified, Trained, and Ready</span>
           </motion.h1>
 
           {/* Description */}
@@ -306,9 +306,8 @@ export function Hero() {
             transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
             className="mt-6 text-lg sm:text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto"
           >
-            CertTracker automatically tracks employee certifications, sends reminders
-            before they expire, and generates audit-ready reports. Built for
-            trucking, construction, healthcare, and food service.
+            Track certifications, required training, classes, renewals, and audit-ready
+            records in one clear workspace. Built for regulated and operational teams.
           </motion.p>
 
           {/* CTA Buttons */}
@@ -329,13 +328,14 @@ export function Hero() {
                 </Button>
               </motion.div>
             </Link>
-            <Link href="#how-it-works">
+            <Link href="/demo">
               <motion.div
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.98 }}
               >
                 <Button size="lg" variant="outline" className="text-lg px-8 py-6 border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-white/5 dark:text-gray-300">
-                  See How It Works
+                  <Play className="mr-2 h-5 w-5" />
+                  Explore Interactive Demo
                 </Button>
               </motion.div>
             </Link>

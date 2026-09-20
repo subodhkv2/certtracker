@@ -8,6 +8,7 @@ import { Plus, AlertTriangle, CheckCircle, ChevronRight } from 'lucide-react'
 import Link from 'next/link'
 import { format } from 'date-fns'
 import { fetchAllRows } from '@/lib/supabase/fetch-all'
+import { OnboardingChecklist } from '@/components/dashboard/onboarding-checklist'
 
 export const dynamic = 'force-dynamic'
 
@@ -60,7 +61,7 @@ export default async function DashboardPage() {
     )
   }
 
-  const [employeesRes, certsRes] = await Promise.all([
+  const [employeesRes, certsRes, coursesRes] = await Promise.all([
     supabase
       .from('employees')
       .select('id', { count: 'exact' })
@@ -71,6 +72,11 @@ export default async function DashboardPage() {
       .select('*, employee:employees(first_name, last_name, job_title), cert_type:cert_types(name)')
       .eq('company_id', profile.company_id)
       .range(from, to)),
+    supabase
+      .from('training_courses')
+      .select('id', { count: 'exact', head: true })
+      .eq('company_id', profile.company_id)
+      .eq('status', 'active'),
   ])
 
   const certs = certsRes.data || []
@@ -118,6 +124,8 @@ export default async function DashboardPage() {
         expiringSoon={expiringSoon}
         expired={expired}
       />
+
+      <OnboardingChecklist employees={totalEmployees} certifications={totalCerts} courses={coursesRes.count || 0} />
 
       {/* Attention Required */}
       <Card className="relative overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-500 delay-300 fill-mode-both bg-white/60 dark:bg-slate-900/60 backdrop-blur-sm">

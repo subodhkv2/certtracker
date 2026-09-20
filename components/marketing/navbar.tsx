@@ -8,6 +8,7 @@ import { Shield, Menu, X, ChevronDown } from 'lucide-react'
 import { ThemeToggle } from '@/components/theme-toggle'
 
 const industries = [
+  { name: 'Hospitality & Hotels', href: '/hospitality' },
   { name: 'Trucking & DOT', href: '/trucking' },
   { name: 'Construction & OSHA', href: '/construction' },
   { name: 'Healthcare', href: '/healthcare' },
@@ -174,6 +175,9 @@ export function Navbar() {
           <Link href="/pricing" className="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors">
             Pricing
           </Link>
+          <Link href="/demo" className="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors">
+            Interactive Demo
+          </Link>
           <Link href="/blog" className="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors">
             Blog
           </Link>
@@ -235,6 +239,8 @@ export function Navbar() {
                 className="block py-2 text-sm text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">Why CertTracker</Link>
               <Link href="/pricing" onClick={() => setMobileOpen(false)}
                 className="block py-2 text-sm text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">Pricing</Link>
+              <Link href="/demo" onClick={() => setMobileOpen(false)}
+                className="block py-2 text-sm text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">Interactive Demo</Link>
               <div className="pt-2">
                 <ThemeToggle />
               </div>

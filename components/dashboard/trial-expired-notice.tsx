@@ -49,7 +49,7 @@ export function TrialExpiredNotice() {
             >
               Choose a plan
             </a>{' '}
-            to keep tracking certifications.
+            to keep managing certifications and training records.
           </p>
           <button
             onClick={() => setBannerDismissed(true)}
@@ -68,14 +68,15 @@ export function TrialExpiredNotice() {
             </div>
             <h2 className="text-xl font-bold">Your Starter Trial Has Ended</h2>
             <p className="text-blue-100 text-sm mt-2">
-              Choose a plan to keep your team compliant and never miss a certification renewal.
+              Choose a plan to keep certifications, training, and audit records active.
             </p>
           </div>
 
           <div className="px-6 py-5 space-y-3">
             <p className="text-sm font-medium text-gray-700 dark:text-gray-200">What you get with a paid plan:</p>
             {[
-              'Unlimited certification tracking',
+              'Employee certification tracking',
+              'Courses, classes & learning records',
               'Email & SMS expiry reminders',
               'Compliance reports & audit exports',
               'Team collaboration & role management',

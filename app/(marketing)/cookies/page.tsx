@@ -84,31 +84,8 @@ export default function CookiesPage() {
               </table>
             </div>
 
-            <h3 className="text-base font-medium text-gray-900 dark:text-white mt-6 mb-2">Third-Party Cookies</h3>
-            <p>Our live chat widget (powered by Tawk.to) may set cookies to maintain your chat session and preferences.</p>
-            <div className="mt-3 overflow-x-auto">
-              <table className="w-full text-sm border border-gray-200 dark:border-white/10 rounded-lg">
-                <thead>
-                  <tr className="bg-gray-50 dark:bg-slate-800/50">
-                    <th className="text-left px-4 py-2 font-medium text-gray-700 dark:text-gray-200 border-b dark:border-white/10">Cookie</th>
-                    <th className="text-left px-4 py-2 font-medium text-gray-700 dark:text-gray-200 border-b dark:border-white/10">Purpose</th>
-                    <th className="text-left px-4 py-2 font-medium text-gray-700 dark:text-gray-200 border-b dark:border-white/10">Duration</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td className="px-4 py-2 border-b dark:border-white/10 font-mono text-xs">TawkConnectionTime</td>
-                    <td className="px-4 py-2 border-b dark:border-white/10">Maintains live chat connection</td>
-                    <td className="px-4 py-2 border-b dark:border-white/10">Session</td>
-                  </tr>
-                  <tr>
-                    <td className="px-4 py-2 border-b dark:border-white/10 font-mono text-xs">twk_*</td>
-                    <td className="px-4 py-2 border-b dark:border-white/10">Chat session and visitor identification</td>
-                    <td className="px-4 py-2 border-b dark:border-white/10">6 months</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+            <h3 className="text-base font-medium text-gray-900 dark:text-white mt-6 mb-2">Product Guide</h3>
+            <p>The CertTracker product guide runs within our website and does not load a third-party chat service.</p>
           </section>
 
           <section>

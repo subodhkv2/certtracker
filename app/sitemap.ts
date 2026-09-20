@@ -36,6 +36,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/construction`, lastModified: new Date('2026-06-21'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${siteUrl}/healthcare`, lastModified: new Date('2026-06-21'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${siteUrl}/food-service`, lastModified: new Date('2026-06-21'), changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${siteUrl}/hospitality`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${siteUrl}/demo`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.9 },
     { url: `${siteUrl}/certification-types`, lastModified: new Date('2026-06-21'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${siteUrl}/compare`, lastModified: new Date('2026-06-21'), changeFrequency: 'monthly', priority: 0.7 },
     { url: `${siteUrl}/compare/spreadsheets`, lastModified: new Date('2026-06-21'), changeFrequency: 'monthly', priority: 0.7 },

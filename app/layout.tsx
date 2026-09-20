@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
 import { GoogleAnalytics } from "@/components/analytics";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "sonner";
+import { CertTrackerGuide } from "@/components/certtracker-guide";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -19,7 +19,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://getcerttracker.com"),
   title: "CertTracker - Employee Certification Tracking Software",
-  description: "Simple certification tracking for regulated businesses. Track certifications, get automatic expiry reminders, and generate audit-ready reports. Try free for 14 days.",
+  description: "Track employee certifications, required training, classes, renewals, and audit-ready compliance records in one place.",
   icons: {
     icon: "/favicon.svg",
     apple: "/apple-icon",
@@ -42,12 +42,12 @@ export const metadata: Metadata = {
     canonical: "https://getcerttracker.com",
   },
   keywords: ['certification tracking software', 'employee certification management', 'compliance tracking', 'expiry reminders', 'audit-ready reports'],
-  verification: {
-    google: 'YOUR_GOOGLE_VERIFICATION_CODE',
-    other: {
-      'msvalidate.01': 'YOUR_BING_VERIFICATION_CODE',
-    },
-  },
+  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ? {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? {
+      'msvalidate.01': process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION,
+    } : undefined,
+  } : undefined,
 };
 
 export default function RootLayout({
@@ -105,24 +105,8 @@ export default function RootLayout({
           }}
         />
         {children}
+        <CertTrackerGuide />
         <Toaster richColors position="top-right" theme="system" />
-        <Script
-          id="tawk-to"
-          strategy="lazyOnload"
-          dangerouslySetInnerHTML={{
-            __html: `
-              var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-              (function(){
-                var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-                s1.async=true;
-                s1.src='https://embed.tawk.to/6a27d909135ef41c3064bf95/1jqlqfkb0';
-                s1.charset='UTF-8';
-                s1.setAttribute('crossorigin','*');
-                s0.parentNode.insertBefore(s1,s0);
-              })();
-            `,
-          }}
-        />
         </ThemeProvider>
       </body>
     </html>

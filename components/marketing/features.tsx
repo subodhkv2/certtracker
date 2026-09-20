@@ -2,15 +2,14 @@
 
 import Link from 'next/link'
 import {
-  Bell, FileText, Upload, BarChart3,
-  Shield, Users, Clock, AlertTriangle,
-  ArrowRight, Truck, HardHat, Stethoscope, UtensilsCrossed,
+  Bell, FileText, Upload, GraduationCap, ClipboardCheck,
+  Users, AlertTriangle,
+  ArrowRight, Truck, HardHat, Stethoscope, UtensilsCrossed, Hotel,
 } from 'lucide-react'
 import {
   ScrollReveal,
   StaggerContainer,
   StaggerItem,
-  FloatingElement,
   motion,
 } from '@/components/ui/motion'
 
@@ -65,9 +64,9 @@ const features = [
     color: 'bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600',
   },
   {
-    icon: BarChart3,
-    title: 'Compliance Dashboard',
-    description: 'See every employee\'s certification status at a glance — valid, expiring, or expired.',
+    icon: GraduationCap,
+    title: 'Training & Classes',
+    description: 'Create courses, schedule classes, assign employees, and record attendance or completion.',
     color: 'bg-purple-50 dark:bg-purple-500/10 text-purple-600',
   },
   {
@@ -77,9 +76,9 @@ const features = [
     color: 'bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600',
   },
   {
-    icon: Shield,
-    title: 'Industry Templates',
-    description: 'Pre-built templates for CDL, OSHA, NEBOSH, ISO, food handler certs, and more.',
+    icon: ClipboardCheck,
+    title: 'Compliance Matrix',
+    description: 'See certification and training status for every employee in one operational view.',
     color: 'bg-rose-50 dark:bg-rose-500/10 text-rose-600',
   },
 ]
@@ -95,20 +94,21 @@ const steps = [
   {
     number: '02',
     icon: Upload,
-    title: 'Track Their Certs',
-    description: 'Add certifications with expiry dates. Upload a photo or PDF of the document.',
+    title: 'Add Requirements',
+    description: 'Track certifications, create required courses, schedule classes, and assign employees.',
     color: 'from-indigo-500 to-indigo-600',
   },
   {
     number: '03',
     icon: Bell,
     title: 'Get Alerts Automatically',
-    description: 'We remind you and your employees before anything expires. Never miss a deadline.',
+    description: 'See missing records, expiring credentials, and incomplete training before deadlines.',
     color: 'from-violet-500 to-violet-600',
   },
 ]
 
 const industries = [
+  { name: 'Hospitality & Hotels', icon: Hotel, href: '/hospitality', certs: 'Food Safety, CPR, Guest Privacy' },
   { name: 'Trucking & DOT', icon: Truck, href: '/trucking', certs: 'CDL, DOT Medical, HAZMAT' },
   { name: 'Construction & OSHA', icon: HardHat, href: '/construction', certs: 'OSHA 10/30, Fall Protection' },
   { name: 'Healthcare', icon: Stethoscope, href: '/healthcare', certs: 'BLS, ACLS, RN License' },
@@ -255,7 +255,7 @@ export function Industries() {
           </p>
         </ScrollReveal>
 
-        <StaggerContainer className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-5xl mx-auto" staggerDelay={0.1}>
+        <StaggerContainer className="grid sm:grid-cols-2 lg:grid-cols-5 gap-5 max-w-6xl mx-auto" staggerDelay={0.1}>
           {industries.map((ind) => {
             const Icon = ind.icon
             return (
