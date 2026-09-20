@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { useParams, useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import { EmployeeForm } from '@/components/employees/employee-form'
@@ -9,9 +9,9 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Input } from '@/components/ui/input'
-import { ArrowLeft, Award, Edit, Link2, Copy, User } from 'lucide-react'
+import { ArrowLeft, Award, Edit, Link2, Copy, User, GraduationCap } from 'lucide-react'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
-import { getCertStatus, type Employee, type Certification, type CertType } from '@/types'
+import { getCertStatus, type Employee, type Certification, type CertType, type TrainingCourse, type TrainingEnrollment, type TrainingSession } from '@/types'
 import { getEffectivePlanTier } from '@/lib/owner'
 import { cn } from '@/lib/utils'
 import { format } from 'date-fns'
@@ -22,6 +22,7 @@ export default function EmployeeDetailPage() {
   const router = useRouter()
   const [employee, setEmployee] = useState<Employee | null>(null)
   const [certs, setCerts] = useState<(Certification & { cert_type: CertType | null })[]>([])
+  const [trainingRecords, setTrainingRecords] = useState<(TrainingEnrollment & { session: (TrainingSession & { course: TrainingCourse | null }) | null })[]>([])
   const [editOpen, setEditOpen] = useState(false)
   const [linkOpen, setLinkOpen] = useState(false)
   const [uploadLink, setUploadLink] = useState('')
@@ -31,7 +32,7 @@ export default function EmployeeDetailPage() {
   const [planTier, setPlanTier] = useState('')
   const [loading, setLoading] = useState(true)
 
-  async function fetchData() {
+  const fetchData = useCallback(async () => {
     const supabase = createClient()
     const { data: { user } } = await supabase.auth.getUser()
     if (!user) { setLoading(false); return }
@@ -59,20 +60,28 @@ export default function EmployeeDetailPage() {
         .single()
       if (company) setPlanTier(getEffectivePlanTier(company.plan_tier, user.email))
 
-      const { data: certData } = await supabase
-        .from('certifications')
-        .select('*, cert_type:cert_types(*)')
-        .eq('employee_id', emp.id)
-        .order('expiry_date', { ascending: true })
-
+      const [{ data: certData }, { data: trainingData }] = await Promise.all([
+        supabase
+          .from('certifications')
+          .select('*, cert_type:cert_types(*)')
+          .eq('employee_id', emp.id)
+          .order('expiry_date', { ascending: true }),
+        supabase
+          .from('training_enrollments')
+          .select('*, session:training_sessions(*, course:training_courses(*))')
+          .eq('employee_id', emp.id)
+          .order('created_at', { ascending: false }),
+      ])
       setCerts(certData || [])
+      setTrainingRecords(trainingData || [])
     }
     setLoading(false)
-  }
+  }, [params.id])
 
   useEffect(() => {
-    fetchData()
-  }, [params.id])
+    const timer = window.setTimeout(() => { void fetchData() }, 0)
+    return () => window.clearTimeout(timer)
+  }, [fetchData])
 
   async function generateUploadLink() {
     if (!employee) return
@@ -260,6 +269,40 @@ export default function EmployeeDetailPage() {
                   </div>
                 )
               })}
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <GraduationCap className="h-5 w-5" />
+            Training & Learning ({trainingRecords.length})
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          {trainingRecords.length === 0 ? (
+            <div className="py-8 text-center text-gray-500 dark:text-gray-400">
+              <p>No training assigned yet.</p>
+              <Link href="/training">
+                <Button variant="outline" size="sm" className="mt-2">Manage Training</Button>
+              </Link>
+            </div>
+          ) : (
+            <div className="divide-y">
+              {trainingRecords.map((record) => (
+                <div key={record.id} className="flex items-center justify-between gap-4 px-2 py-3 -mx-2 rounded-lg transition-colors hover:bg-gray-50 dark:hover:bg-white/5">
+                  <div>
+                    <p className="font-medium text-gray-900 dark:text-white">{record.session?.course?.title || 'Training course'}</p>
+                    <p className="text-sm text-gray-500 dark:text-gray-400">
+                      {record.session ? format(new Date(record.session.starts_at), 'MMM d, yyyy') : 'Class removed'}
+                      {record.completed_at ? ` · Completed ${format(new Date(`${record.completed_at}T00:00:00`), 'MMM d, yyyy')}` : ''}
+                    </p>
+                  </div>
+                  <Badge variant={record.status === 'completed' ? 'default' : 'outline'} className="capitalize">{record.status.replace('_', ' ')}</Badge>
+                </div>
+              ))}
             </div>
           )}
         </CardContent>

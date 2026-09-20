@@ -8,6 +8,11 @@ export type UserRole = 'admin' | 'viewer'
 
 export type EmployeeStatus = 'active' | 'inactive'
 
+export type TrainingDeliveryMethod = 'in_person' | 'online' | 'hybrid' | 'self_paced'
+export type TrainingCourseStatus = 'active' | 'archived'
+export type TrainingSessionStatus = 'scheduled' | 'completed' | 'cancelled'
+export type TrainingEnrollmentStatus = 'assigned' | 'attended' | 'completed' | 'no_show' | 'cancelled'
+
 export interface Company {
   id: string
   name: string
@@ -78,6 +83,52 @@ export interface ReminderLog {
   sent_at: string
   channel: 'email' | 'sms'
   recipient_email: string
+}
+
+export interface TrainingCourse {
+  id: string
+  company_id: string
+  title: string
+  description: string | null
+  category: string | null
+  delivery_method: TrainingDeliveryMethod
+  provider: string | null
+  duration_minutes: number | null
+  validity_months: number | null
+  status: TrainingCourseStatus
+  created_at: string
+  updated_at: string
+}
+
+export interface TrainingSession {
+  id: string
+  company_id: string
+  course_id: string
+  starts_at: string
+  ends_at: string | null
+  location: string | null
+  instructor: string | null
+  capacity: number | null
+  status: TrainingSessionStatus
+  notes: string | null
+  created_at: string
+  updated_at: string
+  course?: TrainingCourse
+}
+
+export interface TrainingEnrollment {
+  id: string
+  company_id: string
+  session_id: string
+  employee_id: string
+  status: TrainingEnrollmentStatus
+  completed_at: string | null
+  score: number | null
+  notes: string | null
+  created_at: string
+  updated_at: string
+  session?: TrainingSession
+  employee?: Employee
 }
 
 export function getCertStatus(expiryDate: string): CertStatus {
