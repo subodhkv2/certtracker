@@ -14,7 +14,7 @@ const nav = [
 ]
 
 const people = [
-  { name: 'Julia Reyes', role: 'People Operations', department: 'Administration', initials: 'JR' },
+  { name: 'Morgan Ellis', role: 'People Operations', department: 'Administration', initials: 'ME' },
   { name: 'Marcus Lee', role: 'Banquet Captain', department: 'Food & Beverage', initials: 'ML' },
   { name: 'Avery Brooks', role: 'Front Desk Manager', department: 'Front Office', initials: 'AB' },
   { name: 'Priya Shah', role: 'Executive Housekeeper', department: 'Housekeeping', initials: 'PS' },
@@ -31,7 +31,7 @@ const matrix = [
   ['Marcus Lee', 'Valid', 'Expired', 'Complete', 'Complete'],
   ['Avery Brooks', 'Missing', 'Valid', 'Complete', 'Assigned'],
   ['Priya Shah', 'Valid', 'Missing', 'Complete', 'Complete'],
-  ['Julia Reyes', 'N/A', 'N/A', 'Complete', 'Complete'],
+  ['Morgan Ellis', 'N/A', 'N/A', 'Complete', 'Complete'],
 ]
 
 function Status({ value }: { value: string }) {
@@ -75,7 +75,7 @@ export function InteractiveDemo({ initialView = 'overview' }: { initialView?: Vi
             </aside>
 
             <div className="bg-slate-50 p-4 dark:bg-slate-950/70 sm:p-7">
-              <div className="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-center"><div><p className="text-xs font-semibold uppercase tracking-[0.18em] text-blue-600">Stanford Park Hotel · Demo</p><h2 className="mt-1 text-2xl font-bold text-slate-950 dark:text-white">{nav.find((item) => item.key === view)?.label}</h2></div><div className="flex items-center gap-2 rounded-xl bg-white px-3 py-2 text-sm text-slate-600 ring-1 ring-slate-200 dark:bg-slate-900 dark:text-slate-300 dark:ring-white/10"><Building2 className="h-4 w-4" />Menlo Park</div></div>
+              <div className="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-center"><div><p className="text-xs font-semibold uppercase tracking-[0.18em] text-blue-600">Harborlight Bay Hotel · Fictional demo</p><h2 className="mt-1 text-2xl font-bold text-slate-950 dark:text-white">{nav.find((item) => item.key === view)?.label}</h2></div><div className="flex items-center gap-2 rounded-xl bg-white px-3 py-2 text-sm text-slate-600 ring-1 ring-slate-200 dark:bg-slate-900 dark:text-slate-300 dark:ring-white/10"><Building2 className="h-4 w-4" />Sample property</div></div>
 
               {view === 'overview' && <Overview setView={setView} />}
               {view === 'certifications' && <Certifications />}
