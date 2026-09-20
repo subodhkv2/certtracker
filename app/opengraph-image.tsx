@@ -72,7 +72,7 @@ export default async function Image() {
               marginBottom: '20px',
             }}
           >
-            Never Get Fined for an Expired Certification Again
+            Keep Every Employee Qualified, Trained, and Ready
           </div>
           <div
             style={{
@@ -81,7 +81,7 @@ export default async function Image() {
               lineHeight: 1.5,
             }}
           >
-            Simple certification tracking for trucking, construction, healthcare, and food service. Automatic reminders. Audit-ready reports.
+            Certifications, required training, classes, renewals, and audit-ready records in one clear workspace.
           </div>
         </div>
 

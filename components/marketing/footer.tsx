@@ -150,6 +150,9 @@ export function Footer() {
                 <StaggerItem>
                   <FooterLink href="/tools/expiry-checker">Expiry Checker</FooterLink>
                 </StaggerItem>
+                <StaggerItem>
+                  <FooterLink href="/resources/hotel-training-matrix-template">Hotel Training Matrix</FooterLink>
+                </StaggerItem>
               </ul>
             </StaggerContainer>
 

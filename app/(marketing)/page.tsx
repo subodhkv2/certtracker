@@ -22,17 +22,17 @@ export const metadata: Metadata = {
     canonical: 'https://getcerttracker.com',
   },
   openGraph: {
-    title: 'CertTracker - Never Get Fined for an Expired Certification Again',
-    description: 'Automatic certification tracking, expiry reminders, and compliance reports for regulated businesses. For trucking, construction, healthcare, and food service.',
+    title: 'CertTracker | Employee Certification & Training Management',
+    description: 'Manage employee certifications, required training, classes, renewals, and audit-ready compliance records in one workspace.',
     url: 'https://getcerttracker.com',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'CertTracker - Employee Certification Tracking Software',
-    description: 'Track certifications, get automatic reminders, generate audit-ready reports. Try free for 14 days.',
+    title: 'CertTracker | Certification & Training Management',
+    description: 'Track employee certifications, training requirements, classes, renewals, and audit-ready compliance records. Try free for 14 days.',
   },
-  keywords: ['certification tracking software', 'employee certification management', 'compliance tracking', 'expiry reminders', 'audit-ready reports'],
+  keywords: ['employee certification tracking software', 'employee training tracker', 'training compliance software', 'training matrix software', 'certification management system', 'expiry reminders', 'audit-ready compliance reports'],
 }
 
 function CTA() {
@@ -127,26 +127,6 @@ export default function LandingPage() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             '@context': 'https://schema.org',
-            '@type': 'Organization',
-            name: 'CertTracker',
-            url: 'https://getcerttracker.com',
-            logo: 'https://getcerttracker.com/favicon.svg',
-            description: 'Employee certification tracking software for regulated industries.',
-            contactPoint: {
-              '@type': 'ContactPoint',
-              email: 'support@getcerttracker.com',
-              contactType: 'customer support',
-              availableLanguage: 'English',
-            },
-            areaServed: 'Worldwide',
-          }),
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
             '@type': 'SoftwareApplication',
             name: 'CertTracker',
             url: 'https://getcerttracker.com',
@@ -154,24 +134,21 @@ export default function LandingPage() {
             operatingSystem: 'Web',
             image: 'https://getcerttracker.com/email-logo.png',
             screenshot: 'https://getcerttracker.com/email-logo.png',
-            description: 'Employee certification tracking software with automatic expiry reminders and audit-ready compliance reports for regulated businesses.',
+            description: 'Employee certification and training management software with automatic renewal reminders, training assignments, classes, and audit-ready compliance reports.',
             brand: {
               '@type': 'Brand',
               name: 'CertTracker',
             },
             provider: {
               '@type': 'Organization',
-              name: 'CertTracker',
-              url: 'https://getcerttracker.com',
+              '@id': 'https://getcerttracker.com/#organization',
             },
             offers: {
-              '@type': 'AggregateOffer',
-              lowPrice: '49',
-              highPrice: '149',
+              '@type': 'Offer',
+              price: '49',
               priceCurrency: 'USD',
-              offerCount: '3',
               availability: 'https://schema.org/InStock',
-              url: 'https://getcerttracker.com/signup',
+              url: 'https://getcerttracker.com/pricing',
             },
           }),
         }}

@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import { Suspense } from 'react'
 import { Navbar } from '@/components/marketing/navbar'
 import { Footer } from '@/components/marketing/footer'
 import { InteractiveDemo } from './interactive-demo'
@@ -10,14 +9,18 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://getcerttracker.com/demo' },
 }
 
-export default function DemoPage() {
+type DemoView = 'overview' | 'certifications' | 'training' | 'matrix'
+
+export default async function DemoPage({ searchParams }: { searchParams: Promise<{ view?: string }> }) {
+  const { view } = await searchParams
+  const validViews: DemoView[] = ['overview', 'certifications', 'training', 'matrix']
+  const initialView: DemoView = validViews.includes(view as DemoView) ? view as DemoView : 'overview'
+
   return (
     <>
       <Navbar />
       <main id="main-content" className="min-h-screen bg-slate-50 dark:bg-slate-950">
-        <Suspense fallback={<div className="min-h-[70vh] animate-pulse bg-slate-50 dark:bg-slate-950" />}>
-          <InteractiveDemo />
-        </Suspense>
+        <InteractiveDemo initialView={initialView} />
       </main>
       <Footer />
     </>

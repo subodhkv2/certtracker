@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'CertTracker',
     short_name: 'CertTracker',
-    description: 'Employee certification tracking for regulated industries',
+    description: 'Employee certification and training management for regulated and operational teams',
     start_url: '/',
     display: 'standalone',
     background_color: '#ffffff',

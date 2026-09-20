@@ -4,8 +4,12 @@ import { createClient } from '@/lib/supabase/server'
 import { Sidebar } from '@/components/dashboard/sidebar'
 import { TrialExpiredNotice } from '@/components/dashboard/trial-expired-notice'
 import { isOwnerEmail } from '@/lib/owner'
+import type { Metadata } from 'next'
 
 export const dynamic = 'force-dynamic'
+export const metadata: Metadata = {
+  robots: { index: false, follow: false, noarchive: true, nosnippet: true },
+}
 
 export default async function DashboardLayout({
   children,

@@ -43,6 +43,7 @@ export default function HospitalityPage() {
                 <Link href="/signup" className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3.5 font-semibold text-white shadow-lg shadow-blue-600/25 transition hover:bg-blue-500">Start free trial<ArrowRight className="h-4 w-4" /></Link>
                 <Link href="/demo?view=matrix" className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3.5 font-semibold text-white transition hover:bg-white/10">Explore hotel demo</Link>
               </div>
+              <Link href="/resources/hotel-training-matrix-template" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-blue-300 hover:text-white"><FileCheck2 className="h-4 w-4" />Download the free hotel training matrix</Link>
               <div className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-400">{['No credit card', 'CSV employee import', 'Setup guidance included'].map((item) => <span key={item} className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-emerald-400" />{item}</span>)}</div>
             </div>
 

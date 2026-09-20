@@ -18,15 +18,15 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://getcerttracker.com"),
-  title: "CertTracker - Employee Certification Tracking Software",
+  title: "CertTracker | Employee Certification & Training Management",
   description: "Track employee certifications, required training, classes, renewals, and audit-ready compliance records in one place.",
   icons: {
     icon: "/favicon.svg",
     apple: "/apple-icon",
   },
   openGraph: {
-    title: "CertTracker - Never Get Fined for an Expired Certification Again",
-    description: "Certification tracking for regulated businesses. Automatic reminders, audit-ready reports. Try free for 14 days.",
+    title: "CertTracker | Employee Certification & Training Management",
+    description: "Track employee certifications, required training, classes, renewals, and audit-ready records in one clear workspace.",
     url: "https://getcerttracker.com",
     siteName: "CertTracker",
     type: "website",
@@ -34,14 +34,17 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "CertTracker - Never Get Fined for an Expired Certification Again",
-    description: "Certification tracking for regulated businesses. Automatic reminders, audit-ready reports. Try free at getcerttracker.com.",
+    title: "CertTracker | Employee Certification & Training Management",
+    description: "Track certifications, training, classes, renewals, and audit-ready employee records.",
     images: ["https://getcerttracker.com/opengraph-image"],
   },
   alternates: {
     canonical: "https://getcerttracker.com",
   },
-  keywords: ['certification tracking software', 'employee certification management', 'compliance tracking', 'expiry reminders', 'audit-ready reports'],
+  keywords: ['employee certification tracking software', 'employee training tracker', 'training matrix software', 'compliance tracking software', 'certification expiry reminders', 'audit-ready employee records'],
+  category: 'business software',
+  creator: 'CertTracker',
+  publisher: 'CertTracker',
   verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ? {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
     other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? {
@@ -73,13 +76,11 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "WebSite",
+              "@id": "https://getcerttracker.com/#website",
               "name": "CertTracker",
-              "url": "https://getcerttracker.com",
-              "potentialAction": {
-                "@type": "SearchAction",
-                "target": "https://getcerttracker.com/blog?q={search_term_string}",
-                "query-input": "required name=search_term_string"
-              }
+              "alternateName": "Cert Tracker",
+              "url": "https://getcerttracker.com/",
+              "publisher": { "@id": "https://getcerttracker.com/#organization" }
             })
           }}
         />
@@ -89,10 +90,11 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Organization",
+              "@id": "https://getcerttracker.com/#organization",
               "name": "CertTracker",
-              "url": "https://getcerttracker.com",
+              "url": "https://getcerttracker.com/",
               "logo": "https://getcerttracker.com/email-logo.png",
-              "description": "Employee certification tracking software for regulated industries. Automatic expiry reminders, document storage, and audit-ready compliance reports.",
+              "description": "Employee certification and training management software with renewal reminders, classes, learning records, and audit-ready reports.",
               "email": "support@getcerttracker.com",
               "founder": [
                 { "@type": "Person", "name": "Subodh Kumar" },

@@ -21,6 +21,7 @@ const resources = [
     items: [
       { name: 'Blog', href: '/blog' },
       { name: 'Glossary', href: '/glossary' },
+      { name: 'Hotel Training Matrix Template', href: '/resources/hotel-training-matrix-template' },
     ],
   },
   {
@@ -48,28 +49,13 @@ const resources = [
   },
 ]
 
-function useDropdown() {
-  const [open, setOpen] = useState(false)
-  const ref = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    function handleClickOutside(e: MouseEvent) {
-      if (ref.current && !ref.current.contains(e.target as Node)) {
-        setOpen(false)
-      }
-    }
-    document.addEventListener('mousedown', handleClickOutside)
-    return () => document.removeEventListener('mousedown', handleClickOutside)
-  }, [])
-
-  return { open, setOpen, ref }
-}
-
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const industriesDropdown = useDropdown()
-  const resourcesDropdown = useDropdown()
+  const [industriesOpen, setIndustriesOpen] = useState(false)
+  const [resourcesOpen, setResourcesOpen] = useState(false)
+  const industriesRef = useRef<HTMLDivElement>(null)
+  const resourcesRef = useRef<HTMLDivElement>(null)
 
   const handleScroll = useCallback(() => {
     setScrolled(window.scrollY > 10)
@@ -80,6 +66,17 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [handleScroll])
 
+  useEffect(() => {
+    function handleClickOutside(e: MouseEvent) {
+      const target = e.target as Node
+      if (industriesRef.current && !industriesRef.current.contains(target)) setIndustriesOpen(false)
+      if (resourcesRef.current && !resourcesRef.current.contains(target)) setResourcesOpen(false)
+    }
+
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [])
+
   return (
     <nav className={`sticky top-0 z-50 bg-white dark:bg-slate-900 transition-shadow duration-300 ${scrolled ? 'shadow-md dark:shadow-lg dark:shadow-black/20 border-b border-gray-100 dark:border-white/10' : 'border-b border-gray-100 dark:border-white/10'}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
@@ -89,20 +86,20 @@ export function Navbar() {
         </Link>
 
         <div className="hidden md:flex items-center gap-6">
-          <div className="relative" ref={industriesDropdown.ref}>
+          <div className="relative" ref={industriesRef}>
             <button
-              onClick={() => industriesDropdown.setOpen(!industriesDropdown.open)}
-              aria-expanded={industriesDropdown.open}
+              onClick={() => setIndustriesOpen(!industriesOpen)}
+              aria-expanded={industriesOpen}
               aria-haspopup="true"
               className="flex items-center gap-1 text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
             >
               Industries
-              <motion.div animate={{ rotate: industriesDropdown.open ? 180 : 0 }} transition={{ duration: 0.2 }}>
+              <motion.div animate={{ rotate: industriesOpen ? 180 : 0 }} transition={{ duration: 0.2 }}>
                 <ChevronDown className="h-3.5 w-3.5" />
               </motion.div>
             </button>
             <AnimatePresence>
-              {industriesDropdown.open && (
+              {industriesOpen && (
                 <motion.div
                   initial={{ opacity: 0, y: -8 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -114,7 +111,7 @@ export function Navbar() {
                     <Link
                       key={ind.href}
                       href={ind.href}
-                      onClick={() => industriesDropdown.setOpen(false)}
+                      onClick={() => setIndustriesOpen(false)}
                       className="block px-4 py-2.5 text-sm text-gray-600 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-blue-500/10 hover:text-blue-700 dark:hover:text-blue-400 transition-colors"
                     >
                       {ind.name}
@@ -125,20 +122,20 @@ export function Navbar() {
             </AnimatePresence>
           </div>
 
-          <div className="relative" ref={resourcesDropdown.ref}>
+          <div className="relative" ref={resourcesRef}>
             <button
-              onClick={() => resourcesDropdown.setOpen(!resourcesDropdown.open)}
-              aria-expanded={resourcesDropdown.open}
+              onClick={() => setResourcesOpen(!resourcesOpen)}
+              aria-expanded={resourcesOpen}
               aria-haspopup="true"
               className="flex items-center gap-1 text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
             >
               Resources
-              <motion.div animate={{ rotate: resourcesDropdown.open ? 180 : 0 }} transition={{ duration: 0.2 }}>
+              <motion.div animate={{ rotate: resourcesOpen ? 180 : 0 }} transition={{ duration: 0.2 }}>
                 <ChevronDown className="h-3.5 w-3.5" />
               </motion.div>
             </button>
             <AnimatePresence>
-              {resourcesDropdown.open && (
+              {resourcesOpen && (
                 <motion.div
                   initial={{ opacity: 0, y: -8 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -156,7 +153,7 @@ export function Navbar() {
                         <Link
                           key={item.href}
                           href={item.href}
-                          onClick={() => resourcesDropdown.setOpen(false)}
+                          onClick={() => setResourcesOpen(false)}
                           className="block px-4 py-2 text-sm text-gray-600 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-blue-500/10 hover:text-blue-700 dark:hover:text-blue-400 transition-colors"
                         >
                           {item.name}

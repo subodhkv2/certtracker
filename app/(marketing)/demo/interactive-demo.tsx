@@ -2,7 +2,6 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { useSearchParams } from 'next/navigation'
 import { AlertTriangle, ArrowRight, Award, Building2, CalendarDays, CheckCircle2, ClipboardCheck, GraduationCap, LayoutDashboard, Play, ShieldCheck, Sparkles, Users, XCircle } from 'lucide-react'
 
 type View = 'overview' | 'certifications' | 'training' | 'matrix'
@@ -46,10 +45,7 @@ function Status({ value }: { value: string }) {
   return <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ${style}`}>{value}</span>
 }
 
-export function InteractiveDemo() {
-  const params = useSearchParams()
-  const requested = params.get('view') as View | null
-  const initialView = requested && nav.some((item) => item.key === requested) ? requested : 'overview'
+export function InteractiveDemo({ initialView = 'overview' }: { initialView?: View }) {
   const [view, setView] = useState<View>(initialView)
 
   return (

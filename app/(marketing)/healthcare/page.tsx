@@ -45,7 +45,7 @@ export default function HealthcarePage() {
           { title: 'Automatic Expiration Alerts', description: 'Email and SMS reminders at 90, 60, 30, 7, and 1 day. No more manual calendar tracking for hundreds of credentials.' },
           { title: 'Multi-License Tracking', description: 'Track nurses with licenses in multiple states, each with different renewal dates and CE requirements.' },
           { title: 'Accreditation-Ready Reports', description: 'Generate compliance reports for Joint Commission surveys, CMS audits, and state inspections with one click.' },
-          { title: 'Secure Document Storage', description: 'Upload and store copies of licenses, certifications, and training records. HIPAA-compliant infrastructure.' },
+          { title: 'Secure Document Storage', description: 'Upload and store copies of licenses, certifications, and training records with encrypted transport and role-based access.' },
           { title: 'Staff Self-Upload Portal', description: 'Staff members upload their own renewed certifications through a secure link. Reduces HR workload dramatically.' },
           { title: 'Healthcare Templates', description: 'Pre-built templates for RN, LPN, CNA, BLS, ACLS, PALS, HIPAA, and more. Your credentialing system is ready in minutes.' },
         ]}

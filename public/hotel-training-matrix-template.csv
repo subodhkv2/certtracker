@@ -1,0 +1,4 @@
+Employee ID,Employee Name,Department,Role,Location,Requirement,Requirement Type,Assigned Date,Completed Date,Expiry Date,Status,Document Link,Notes
+HTL-001,Sample Employee,Food & Beverage,Banquet Captain,Main Hotel,Food Manager Certification,Certification,2026-01-15,2026-01-20,2027-01-20,Current,,Replace this sample row with your employee data
+HTL-002,Sample Employee,Front Office,Front Desk Manager,Main Hotel,Guest Privacy and Data Security,Training,2026-02-01,2026-02-03,2027-02-03,Current,,Use one row per employee requirement
+HTL-003,Sample Employee,Housekeeping,Room Attendant,Main Hotel,Chemical Safety,Training,2026-03-10,,,Assigned,,Add completion evidence or a document link when available
