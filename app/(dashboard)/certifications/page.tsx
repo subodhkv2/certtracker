@@ -15,6 +15,7 @@ import { Badge } from '@/components/ui/badge'
 import { getCertStatus, type Certification, type CertType, type Employee } from '@/types'
 import { format } from 'date-fns'
 import { motion } from 'framer-motion'
+import { getEffectivePlanTier } from '@/lib/owner'
 
 export default function CertificationsPage() {
   const [certs, setCerts] = useState<(Certification & { employee: Employee | null; cert_type: CertType | null })[]>([])
@@ -28,17 +29,29 @@ export default function CertificationsPage() {
   const [statusFilter, setStatusFilter] = useState('all')
   const [loading, setLoading] = useState(true)
   const [page, setPage] = useState(1)
+  const [canManage, setCanManage] = useState(false)
   const PAGE_SIZE = 25
 
   async function fetchData() {
     const supabase = createClient()
+    const { data: { user } } = await supabase.auth.getUser()
     const { data: profile } = await supabase
       .from('profiles')
-      .select('company_id')
+      .select('company_id, role')
       .single()
 
     if (profile) {
       setCompanyId(profile.company_id)
+      const { data: company } = await supabase
+        .from('companies')
+        .select('plan_tier, trial_ends_at')
+        .eq('id', profile.company_id)
+        .single()
+      if (company) {
+        const effectiveTier = getEffectivePlanTier(company.plan_tier, user?.email)
+        const trialExpired = effectiveTier === 'trial' && new Date(company.trial_ends_at) < new Date()
+        setCanManage(profile.role === 'admin' && !trialExpired)
+      }
       const { data } = await supabase
         .from('certifications')
         .select('*, employee:employees(*), cert_type:cert_types(*)')
@@ -135,8 +148,9 @@ export default function CertificationsPage() {
           </h1>
           <p className="text-gray-500 dark:text-gray-400">Track and manage all certifications</p>
         </div>
-        <Dialog open={open} onOpenChange={setOpen}>
+        <Dialog open={open} onOpenChange={(nextOpen) => { if (canManage) setOpen(nextOpen) }}>
           <DialogTrigger
+            disabled={!canManage}
             className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-md hover:shadow-lg h-9 px-4 py-2 transition-all duration-300"
           >
             <Plus className="h-4 w-4 mr-1" /> Add Certification
@@ -282,7 +296,7 @@ export default function CertificationsPage() {
                     </TableCell>
                     <TableCell className="text-right">
                       <div className="flex justify-end gap-1">
-                        <Button
+                        {canManage && <Button
                           variant="ghost"
                           size="sm"
                           aria-label="Edit certification"
@@ -290,8 +304,8 @@ export default function CertificationsPage() {
                           className="hover:bg-blue-50 dark:hover:bg-blue-500/10 hover:text-blue-700 dark:hover:text-blue-400 transition-all duration-200"
                         >
                           <Pencil className="h-4 w-4" />
-                        </Button>
-                        <Button
+                        </Button>}
+                        {canManage && <Button
                           variant="ghost"
                           size="sm"
                           aria-label="Delete certification"
@@ -299,7 +313,7 @@ export default function CertificationsPage() {
                           className="text-red-500 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-500/10 hover:shadow-[0_0_8px_rgba(239,68,68,0.2)] transition-all duration-200"
                         >
                           <Trash2 className="h-4 w-4" />
-                        </Button>
+                        </Button>}
                       </div>
                     </TableCell>
                   </TableRow>

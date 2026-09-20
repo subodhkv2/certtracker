@@ -21,6 +21,7 @@ export default function EmployeesPage() {
   const [loading, setLoading] = useState(true)
   const [planTier, setPlanTier] = useState('')
   const [locationFilter, setLocationFilter] = useState('all')
+  const [canManage, setCanManage] = useState(false)
 
   async function fetchData() {
     const supabase = createClient()
@@ -29,7 +30,7 @@ export default function EmployeesPage() {
 
     const { data: profile } = await supabase
       .from('profiles')
-      .select('company_id')
+      .select('company_id, role')
       .eq('id', user.id)
       .single()
 
@@ -37,10 +38,15 @@ export default function EmployeesPage() {
       setCompanyId(profile.company_id)
       const { data: company } = await supabase
         .from('companies')
-        .select('plan_tier')
+        .select('plan_tier, trial_ends_at')
         .eq('id', profile.company_id)
         .single()
-      if (company) setPlanTier(getEffectivePlanTier(company.plan_tier, user.email))
+      if (company) {
+        const effectiveTier = getEffectivePlanTier(company.plan_tier, user.email)
+        setPlanTier(effectiveTier)
+        const trialExpired = effectiveTier === 'trial' && new Date(company.trial_ends_at) < new Date()
+        setCanManage(profile.role === 'admin' && !trialExpired)
+      }
 
       const { data } = await supabase
         .from('employees')
@@ -118,8 +124,9 @@ export default function EmployeesPage() {
           </p>
         </div>
         <div className="flex gap-2">
-          <Dialog open={csvOpen} onOpenChange={setCsvOpen}>
+          <Dialog open={csvOpen} onOpenChange={(nextOpen) => { if (canManage) setCsvOpen(nextOpen) }}>
             <DialogTrigger
+              disabled={!canManage}
               className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium border border-gray-200 dark:border-white/10 bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm shadow-sm hover:bg-gray-50 dark:hover:bg-white/5 hover:shadow-md h-9 px-4 py-2 transition-all duration-300"
             >
               <Upload className="h-4 w-4 mr-1" /> Import CSV
@@ -132,8 +139,9 @@ export default function EmployeesPage() {
             </DialogContent>
           </Dialog>
 
-          <Dialog open={open} onOpenChange={setOpen}>
+          <Dialog open={open} onOpenChange={(nextOpen) => { if (canManage) setOpen(nextOpen) }}>
             <DialogTrigger
+              disabled={!canManage}
               className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-md hover:shadow-lg h-9 px-4 py-2 transition-all duration-300"
             >
               <Plus className="h-4 w-4 mr-1" /> Add Employee
@@ -170,6 +178,7 @@ export default function EmployeesPage() {
       <EmployeeTable
         employees={locationFilter === 'all' ? employees : employees.filter(e => e.location === locationFilter)}
         onChanged={fetchData}
+        canManage={canManage}
       />
     </motion.div>
   )
