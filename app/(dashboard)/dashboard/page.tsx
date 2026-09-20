@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Plus, AlertTriangle, CheckCircle, ChevronRight } from 'lucide-react'
 import Link from 'next/link'
 import { format } from 'date-fns'
+import { fetchAllRows } from '@/lib/supabase/fetch-all'
 
 export const dynamic = 'force-dynamic'
 
@@ -59,21 +60,17 @@ export default async function DashboardPage() {
     )
   }
 
-  const [employeesRes, certsRes, companyRes] = await Promise.all([
+  const [employeesRes, certsRes] = await Promise.all([
     supabase
       .from('employees')
       .select('id', { count: 'exact' })
       .eq('company_id', profile.company_id)
       .eq('status', 'active'),
-    supabase
+    fetchAllRows((from, to) => supabase
       .from('certifications')
       .select('*, employee:employees(first_name, last_name, job_title), cert_type:cert_types(name)')
-      .eq('company_id', profile.company_id),
-    supabase
-      .from('companies')
-      .select('name, industry, plan_tier, trial_ends_at')
-      .eq('id', profile.company_id)
-      .single(),
+      .eq('company_id', profile.company_id)
+      .range(from, to)),
   ])
 
   const certs = certsRes.data || []

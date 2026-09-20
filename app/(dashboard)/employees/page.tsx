@@ -12,6 +12,7 @@ import { Plus, Upload, Users, MapPin } from 'lucide-react'
 import { type Employee, type PlanTier, PLAN_LIMITS } from '@/types'
 import { getEffectivePlanTier } from '@/lib/owner'
 import { motion } from 'framer-motion'
+import { fetchAllRows } from '@/lib/supabase/fetch-all'
 
 export default function EmployeesPage() {
   const [employees, setEmployees] = useState<Employee[]>([])
@@ -48,12 +49,13 @@ export default function EmployeesPage() {
         setCanManage(profile.role === 'admin' && !trialExpired)
       }
 
-      const { data } = await supabase
+      const { data } = await fetchAllRows((from, to) => supabase
         .from('employees')
         .select('*')
         .eq('company_id', profile.company_id)
         .eq('status', 'active')
         .order('created_at', { ascending: false })
+        .range(from, to))
 
       setEmployees(data || [])
     }

@@ -16,6 +16,7 @@ import { getCertStatus, type Certification, type CertType, type Employee } from 
 import { format } from 'date-fns'
 import { motion } from 'framer-motion'
 import { getEffectivePlanTier } from '@/lib/owner'
+import { fetchAllRows } from '@/lib/supabase/fetch-all'
 
 export default function CertificationsPage() {
   const [certs, setCerts] = useState<(Certification & { employee: Employee | null; cert_type: CertType | null })[]>([])
@@ -52,11 +53,12 @@ export default function CertificationsPage() {
         const trialExpired = effectiveTier === 'trial' && new Date(company.trial_ends_at) < new Date()
         setCanManage(profile.role === 'admin' && !trialExpired)
       }
-      const { data } = await supabase
+      const { data } = await fetchAllRows((from, to) => supabase
         .from('certifications')
         .select('*, employee:employees(*), cert_type:cert_types(*)')
         .eq('company_id', profile.company_id)
         .order('expiry_date', { ascending: true })
+        .range(from, to))
 
       setCerts(data || [])
     }

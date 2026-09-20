@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { createServerClient } from '@supabase/ssr'
 import { isOwnerEmail } from '@/lib/owner'
+import { fetchAllRows } from '@/lib/supabase/fetch-all'
 
 export async function POST() {
   const supabase = await createClient()
@@ -18,10 +19,10 @@ export async function POST() {
   )
 
   const [companiesRes, profilesRes, employeesRes, certsRes] = await Promise.all([
-    serviceClient.from('companies').select('*'),
-    serviceClient.from('profiles').select('*'),
-    serviceClient.from('employees').select('id, company_id, status'),
-    serviceClient.from('certifications').select('id, company_id, expiry_date'),
+    fetchAllRows((from, to) => serviceClient.from('companies').select('*').range(from, to)),
+    fetchAllRows((from, to) => serviceClient.from('profiles').select('*').range(from, to)),
+    fetchAllRows((from, to) => serviceClient.from('employees').select('id, company_id, status').range(from, to)),
+    fetchAllRows((from, to) => serviceClient.from('certifications').select('id, company_id, expiry_date').range(from, to)),
   ])
 
   if (companiesRes.error || profilesRes.error || employeesRes.error || certsRes.error) {
