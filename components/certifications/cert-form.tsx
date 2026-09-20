@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { Select, SelectContent, SelectItem, SelectTrigger } from '@/components/ui/select'
 import { type Employee, type CertType, type Certification } from '@/types'
 import { addMonths, format } from 'date-fns'
 
@@ -153,6 +153,9 @@ export function CertForm({ companyId, certification, onClose }: CertFormProps) {
     onClose?.()
   }
 
+  const selectedEmployee = employees.find(emp => emp.id === employeeId)
+  const selectedCertType = certTypes.find(certType => certType.id === certTypeId)
+
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       {error && (
@@ -165,7 +168,11 @@ export function CertForm({ companyId, certification, onClose }: CertFormProps) {
         <Label>Employee *</Label>
         <Select value={employeeId} onValueChange={(v) => setEmployeeId(v ?? '')} required>
           <SelectTrigger>
-            <SelectValue placeholder="Select employee" />
+            <span className="truncate">
+              {selectedEmployee
+                ? `${selectedEmployee.first_name} ${selectedEmployee.last_name}${selectedEmployee.job_title ? ` (${selectedEmployee.job_title})` : ''}`
+                : 'Select employee'}
+            </span>
           </SelectTrigger>
           <SelectContent>
             {employees.map((emp) => (
@@ -181,7 +188,13 @@ export function CertForm({ companyId, certification, onClose }: CertFormProps) {
         <Label>Certification Type *</Label>
         <Select value={certTypeId} onValueChange={(v) => handleCertTypeChange(v ?? 'custom')}>
           <SelectTrigger>
-            <SelectValue placeholder="Select cert type" />
+            <span className="truncate">
+              {certTypeId === 'custom'
+                ? 'Custom (enter name below)'
+                : selectedCertType
+                  ? `[${selectedCertType.industry}] ${selectedCertType.name}`
+                  : 'Select cert type'}
+            </span>
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="custom">Custom (enter name below)</SelectItem>

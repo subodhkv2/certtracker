@@ -16,11 +16,12 @@ import { toast } from 'sonner'
 interface EmployeeTableProps {
   employees: Employee[]
   onChanged: () => void | Promise<void>
+  canManage: boolean
 }
 
 const PAGE_SIZE = 25
 
-export function EmployeeTable({ employees, onChanged }: EmployeeTableProps) {
+export function EmployeeTable({ employees, onChanged, canManage }: EmployeeTableProps) {
   const [search, setSearch] = useState('')
   const [page, setPage] = useState(1)
   const [editingEmployee, setEditingEmployee] = useState<Employee | null>(null)
@@ -131,23 +132,16 @@ export function EmployeeTable({ employees, onChanged }: EmployeeTableProps) {
                           <Eye className="h-4 w-4" />
                         </Button>
                       </Link>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        title="Edit employee"
-                        onClick={() => setEditingEmployee(emp)}
-                      >
-                        <Pencil className="h-4 w-4" />
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        title="Deactivate employee"
-                        onClick={() => setDeactivatingEmployee(emp)}
-                        className="text-red-500 hover:text-red-700"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </Button>
+                      {canManage && (
+                        <>
+                          <Button variant="ghost" size="sm" title="Edit employee" onClick={() => setEditingEmployee(emp)}>
+                            <Pencil className="h-4 w-4" />
+                          </Button>
+                          <Button variant="ghost" size="sm" title="Deactivate employee" onClick={() => setDeactivatingEmployee(emp)} className="text-red-500 hover:text-red-700">
+                            <Trash2 className="h-4 w-4" />
+                          </Button>
+                        </>
+                      )}
                     </div>
                   </TableCell>
                 </TableRow>
