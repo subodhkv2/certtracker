@@ -11,6 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { FileText, Download, Loader2, Table2, Lock } from 'lucide-react'
 import { toast } from 'sonner'
 import { motion } from 'framer-motion'
+import { fetchAllRows } from '@/lib/supabase/fetch-all'
 
 export default function ReportsPage() {
   const [pdfLoading, setPdfLoading] = useState(false)
@@ -38,11 +39,12 @@ export default function ReportsPage() {
       setPlanTier(tier)
 
       if (['business', 'enterprise'].includes(tier)) {
-        const { data: emps } = await supabase
+        const { data: emps } = await fetchAllRows((from, to) => supabase
           .from('employees')
           .select('location')
           .eq('company_id', profile.company_id)
           .not('location', 'is', null)
+          .range(from, to))
         const locs = [...new Set((emps || []).map(e => e.location as string).filter(Boolean))].sort()
         setLocations(locs)
       }

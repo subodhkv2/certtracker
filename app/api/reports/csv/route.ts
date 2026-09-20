@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { getCertStatus } from '@/types'
 import { getEffectivePlanTier } from '@/lib/owner'
+import { fetchAllRows } from '@/lib/supabase/fetch-all'
 
 export async function GET(request: NextRequest) {
   const supabase = await createClient()
@@ -38,11 +39,12 @@ export async function GET(request: NextRequest) {
   const toDate = searchParams.get('to') || ''
   const locationFilter = searchParams.get('location') || ''
 
-  const { data: certsData, error: certsError } = await supabase
+  const { data: certsData, error: certsError } = await fetchAllRows((from, to) => supabase
     .from('certifications')
     .select('*, employee:employees(first_name, last_name, job_title, location, email, phone, employee_code), cert_type:cert_types(name)')
     .eq('company_id', profile.company_id)
     .order('expiry_date', { ascending: true })
+    .range(from, to))
 
   if (certsError) {
     return NextResponse.json({ error: 'Failed to fetch certifications' }, { status: 500 })

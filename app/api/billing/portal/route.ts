@@ -41,6 +41,35 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Invalid request body' }, { status: 400 })
   }
 
+  if (action === 'manage') {
+    if (!company.paddle_customer_id) {
+      return NextResponse.json({ error: 'No billing customer found' }, { status: 404 })
+    }
+    try {
+      const res = await fetch(
+        `https://api.paddle.com/customers/${company.paddle_customer_id}/portal-sessions`,
+        {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${process.env.PADDLE_API_KEY}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ subscription_ids: [company.paddle_subscription_id] }),
+        }
+      )
+      const result = await res.json() as {
+        data?: { urls?: { general?: { overview?: string } } }
+        error?: { detail?: string }
+      }
+      if (!res.ok || !result.data?.urls?.general?.overview) {
+        return NextResponse.json({ error: result.error?.detail || 'Failed to open billing portal' }, { status: 500 })
+      }
+      return NextResponse.json({ url: result.data.urls.general.overview })
+    } catch {
+      return NextResponse.json({ error: 'Failed to open billing portal' }, { status: 500 })
+    }
+  }
+
   if (action === 'cancel') {
     try {
       const res = await fetch(

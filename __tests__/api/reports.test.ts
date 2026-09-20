@@ -47,6 +47,7 @@ function createChainableMock(result: { data: unknown }, opts?: { thenable?: bool
     select: vi.fn().mockReturnThis(),
     eq: vi.fn().mockReturnThis(),
     order: vi.fn().mockReturnThis(),
+    range: vi.fn().mockResolvedValue(result),
     single: vi.fn().mockResolvedValue(result),
   }
   if (opts?.thenable) {

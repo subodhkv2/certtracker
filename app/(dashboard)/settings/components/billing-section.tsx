@@ -42,9 +42,12 @@ export function BillingSection({ company }: Props) {
   const [cancelOpen, setCancelOpen] = useState(false)
   const [cancelLoading, setCancelLoading] = useState(false)
   const [paddleReady, setPaddleReady] = useState(false)
+  const [portalLoading, setPortalLoading] = useState(false)
+  const [cancellationScheduled, setCancellationScheduled] = useState(false)
+  const [renderedAt] = useState(() => Date.now())
 
   const trialDaysLeft = company.trial_ends_at
-    ? Math.max(0, Math.ceil((new Date(company.trial_ends_at).getTime() - Date.now()) / (1000 * 60 * 60 * 24)))
+    ? Math.max(0, Math.ceil((new Date(company.trial_ends_at).getTime() - renderedAt) / (1000 * 60 * 60 * 24)))
     : 0
   const trialExpired = company.plan_tier === 'trial' && trialDaysLeft === 0
   const trialTotal = 14
@@ -62,8 +65,8 @@ export function BillingSection({ company }: Props) {
 
     if (window.Paddle) {
       window.Paddle.Initialize({ token: clientToken, eventCallback: handlePaddleEvent })
-      setPaddleReady(true)
-      return
+      const timer = window.setTimeout(() => setPaddleReady(true), 0)
+      return () => window.clearTimeout(timer)
     }
 
     const script = document.createElement('script')
@@ -117,7 +120,7 @@ export function BillingSection({ company }: Props) {
       })
       const data = await res.json()
       if (data.cancelled) {
-        window.location.reload()
+        setCancellationScheduled(true)
       } else {
         setError(data.error || 'Failed to cancel subscription.')
       }
@@ -126,6 +129,24 @@ export function BillingSection({ company }: Props) {
     }
     setCancelLoading(false)
     setCancelOpen(false)
+  }
+
+  async function handleManageBilling() {
+    setPortalLoading(true)
+    setError(null)
+    try {
+      const res = await window.fetch('/api/billing/portal', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'manage' }),
+      })
+      const data = await res.json()
+      if (!res.ok || !data.url) throw new Error(data.error || 'Failed to open billing portal.')
+      window.location.assign(data.url)
+    } catch (portalError) {
+      setError(portalError instanceof Error ? portalError.message : 'Failed to open billing portal.')
+      setPortalLoading(false)
+    }
   }
 
   return (
@@ -199,8 +220,16 @@ export function BillingSection({ company }: Props) {
           {company.paddle_subscription_id ? (
             <div className="space-y-3">
               <p className="text-sm text-gray-600 dark:text-gray-300">
-                Your subscription is active. You can manage or cancel your subscription below.
+                Your subscription is active. Open Paddle to change plans, update payment details, download invoices, or review billing history.
               </p>
+              {cancellationScheduled && (
+                <div className="rounded-lg border border-blue-200 bg-blue-50 p-3 text-sm text-blue-800 dark:border-blue-500/20 dark:bg-blue-500/10 dark:text-blue-300">
+                  Cancellation is scheduled for the end of the current billing period. Paid access remains active until then.
+                </div>
+              )}
+              <Button onClick={() => void handleManageBilling()} disabled={portalLoading}>
+                {portalLoading ? 'Opening…' : 'Manage Billing'}
+              </Button>
               <Button
                 variant="outline"
                 onClick={() => setCancelOpen(true)}
@@ -213,7 +242,7 @@ export function BillingSection({ company }: Props) {
                   <DialogHeader>
                     <DialogTitle>Cancel Subscription</DialogTitle>
                     <DialogDescription>
-                      Are you sure? You&apos;ll be downgraded to the free trial plan and may lose access to premium features.
+                      Your paid access will remain active until the end of the current billing period, then premium features will be disabled.
                     </DialogDescription>
                   </DialogHeader>
                   <div className="flex gap-3 mt-4">

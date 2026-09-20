@@ -4,6 +4,7 @@ import { getCertStatus } from '@/types'
 import { getEffectivePlanTier } from '@/lib/owner'
 import jsPDF from 'jspdf'
 import autoTable from 'jspdf-autotable'
+import { fetchAllRows } from '@/lib/supabase/fetch-all'
 
 export async function GET(request: NextRequest) {
   const supabase = await createClient()
@@ -41,11 +42,12 @@ export async function GET(request: NextRequest) {
 
   const [companyRes, certsRes] = await Promise.all([
     supabase.from('companies').select('name, industry').eq('id', profile.company_id).single(),
-    supabase
+    fetchAllRows((from, to) => supabase
       .from('certifications')
       .select('*, employee:employees(first_name, last_name, job_title, location, employee_code), cert_type:cert_types(name)')
       .eq('company_id', profile.company_id)
-      .order('expiry_date', { ascending: true }),
+      .order('expiry_date', { ascending: true })
+      .range(from, to)),
   ])
 
   if (certsRes.error) {

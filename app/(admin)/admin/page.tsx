@@ -3,6 +3,7 @@ import { createClient } from '@/lib/supabase/server'
 import { createServerClient } from '@supabase/ssr'
 import { AdminDashboard } from './admin-dashboard'
 import { isOwnerEmail } from '@/lib/owner'
+import { fetchAllRows } from '@/lib/supabase/fetch-all'
 
 export const metadata = {
   title: 'Admin Console | CertTracker',
@@ -23,10 +24,10 @@ export default async function AdminPage() {
   )
 
   const [companiesRes, profilesRes, employeesRes, certsRes] = await Promise.all([
-    serviceClient.from('companies').select('*'),
-    serviceClient.from('profiles').select('*'),
-    serviceClient.from('employees').select('id, company_id, status, created_at'),
-    serviceClient.from('certifications').select('id, company_id, employee_id, cert_type_id, custom_name, expiry_date, created_at'),
+    fetchAllRows((from, to) => serviceClient.from('companies').select('*').range(from, to)),
+    fetchAllRows((from, to) => serviceClient.from('profiles').select('*').range(from, to)),
+    fetchAllRows((from, to) => serviceClient.from('employees').select('id, company_id, status, created_at').range(from, to)),
+    fetchAllRows((from, to) => serviceClient.from('certifications').select('id, company_id, employee_id, cert_type_id, custom_name, expiry_date, created_at').range(from, to)),
   ])
 
   return (

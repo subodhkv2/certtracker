@@ -19,6 +19,8 @@ export interface Company {
   email_reminders_enabled: boolean
   sms_reminders_enabled: boolean
   reminder_days: number[]
+  timezone: string
+  date_format: 'MM/dd/yyyy' | 'dd/MM/yyyy' | 'yyyy-MM-dd'
   created_at: string
 }
 

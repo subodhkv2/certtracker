@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
@@ -30,16 +30,11 @@ interface Props {
 export function CompanySection({ company, onUpdate }: Props) {
   const [companyName, setCompanyName] = useState(company.name)
   const [industry, setIndustry] = useState(company.industry)
-  const [timezone, setTimezone] = useState('UTC')
-  const [dateFormat, setDateFormat] = useState('MM/dd/yyyy')
+  const [timezone, setTimezone] = useState(company.timezone || 'UTC')
+  const [dateFormat, setDateFormat] = useState(company.date_format || 'MM/dd/yyyy')
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const [success, setSuccess] = useState(false)
-
-  useEffect(() => {
-    setTimezone(localStorage.getItem('certtracker_timezone') || 'UTC')
-    setDateFormat(localStorage.getItem('certtracker_dateformat') || 'MM/dd/yyyy')
-  }, [])
 
   async function handleSave(e: React.FormEvent) {
     e.preventDefault()
@@ -53,15 +48,13 @@ export function CompanySection({ company, onUpdate }: Props) {
     const supabase = createClient()
     const { error: err } = await supabase
       .from('companies')
-      .update({ name: companyName.trim(), industry })
+      .update({ name: companyName.trim(), industry, timezone, date_format: dateFormat })
       .eq('id', company.id)
     setSaving(false)
     if (err) {
       setError(err.message)
       return
     }
-    localStorage.setItem('certtracker_timezone', timezone)
-    localStorage.setItem('certtracker_dateformat', dateFormat)
     setSuccess(true)
     onUpdate()
     setTimeout(() => setSuccess(false), 3000)
@@ -98,7 +91,6 @@ export function CompanySection({ company, onUpdate }: Props) {
           <div className="border-t border-gray-100 dark:border-white/10 pt-4 mt-4">
             <p className="text-sm font-medium text-gray-700 dark:text-gray-200 mb-3 flex items-center gap-2">
               <Globe className="h-4 w-4" /> Display Preferences
-              <span className="text-xs text-gray-400 dark:text-gray-500 font-normal">(saved locally)</span>
             </p>
             <div className="grid sm:grid-cols-2 gap-4">
               <div className="space-y-2">
