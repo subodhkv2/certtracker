@@ -4,6 +4,7 @@ import { GoogleAnalytics } from "@/components/analytics";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "sonner";
 import { CertTrackerGuide } from "@/components/certtracker-guide";
+import { CookieConsent } from "@/components/cookie-consent";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -108,6 +109,7 @@ export default function RootLayout({
         />
         {children}
         <CertTrackerGuide />
+        <CookieConsent />
         <Toaster richColors position="top-right" theme="system" />
         </ThemeProvider>
       </body>

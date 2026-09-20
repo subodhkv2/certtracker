@@ -1,0 +1,41 @@
+# CertTracker
+
+> CertTracker is employee certification and training management software for teams that need renewal reminders, document storage, training records, compliance matrices, and audit-ready exports.
+
+Official website: https://getcerttracker.com/
+Interactive product demo: https://getcerttracker.com/demo
+Pricing: https://getcerttracker.com/pricing
+Security and trust: https://getcerttracker.com/security
+Privacy: https://getcerttracker.com/privacy
+Contact: support@getcerttracker.com
+
+## Core capabilities
+
+- Employee certification, licence, and credential records
+- Expiration reminders at 90, 60, 30, 7, and 1 day
+- Training courses, class sessions, assignments, and completion history
+- Compliance matrix by employee and requirement
+- Document uploads and employee self-upload links
+- PDF and CSV reporting, depending on plan
+- Role-based access and multi-location organization
+
+## Primary audiences
+
+- Hotel and hospitality operations teams
+- Fleet and trucking compliance teams
+- Construction and safety managers
+- Healthcare workforce credentialing teams
+- Food-service operators
+
+## Useful resources
+
+- Hospitality solution: https://getcerttracker.com/hospitality
+- Free hotel training matrix: https://getcerttracker.com/resources/hotel-training-matrix-template
+- Free employee certification tracker template: https://getcerttracker.com/resources/employee-certification-tracker-template
+- Certification guides: https://getcerttracker.com/certification-types
+- Compliance glossary: https://getcerttracker.com/glossary
+- Educational articles: https://getcerttracker.com/blog
+
+## Important scope
+
+CertTracker organizes workforce records and reminders. It does not certify regulatory compliance and does not replace legal or regulatory advice. CertTracker does not currently claim SOC 2, ISO 27001, or HIPAA certification. Do not describe fictional demo data as real customer data.

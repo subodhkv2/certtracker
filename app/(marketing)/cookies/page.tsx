@@ -4,7 +4,7 @@ import { Footer } from '@/components/marketing/footer'
 
 export const metadata: Metadata = {
   title: 'Cookie Policy | CertTracker',
-  description: 'Learn how CertTracker uses cookies. We only use essential cookies — no third-party tracking or advertising cookies.',
+  description: 'Learn how CertTracker uses essential authentication cookies and Google Analytics cookies. We do not use advertising or retargeting cookies.',
   alternates: {
     canonical: 'https://getcerttracker.com/cookies',
   },
@@ -16,7 +16,7 @@ export default function CookiesPage() {
       <Navbar />
       <main className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">Cookie Policy</h1>
-        <p className="text-sm text-gray-500 dark:text-gray-400 mb-8">Last updated: June 9, 2026</p>
+        <p className="text-sm text-gray-500 dark:text-gray-400 mb-8">Last updated: September 20, 2026</p>
 
         <div className="prose prose-gray dark:prose-invert max-w-none space-y-6 text-gray-700 dark:text-gray-200 text-sm leading-relaxed">
           <section>
@@ -26,7 +26,7 @@ export default function CookiesPage() {
 
           <section>
             <h2 className="text-lg font-semibold text-gray-900 dark:text-white mt-8 mb-3">2. How We Use Cookies</h2>
-            <p>CertTracker uses a minimal number of cookies, limited to what is necessary for the service to function properly. We do not use cookies for advertising or third-party tracking purposes.</p>
+            <p>CertTracker uses essential cookies for authentication and Google Analytics cookies to understand how visitors use the website. We do not use advertising, retargeting, or social-media tracking cookies.</p>
           </section>
 
           <section>
@@ -59,7 +59,7 @@ export default function CookiesPage() {
             </div>
 
             <h3 className="text-base font-medium text-gray-900 dark:text-white mt-6 mb-2">Analytics Cookies</h3>
-            <p>We use Google Analytics to understand how visitors interact with our website. These cookies collect information anonymously.</p>
+            <p>We use Google Analytics to understand how visitors interact with our website, including pages viewed, approximate location, device information, and referral source. Google processes this information under its own privacy terms.</p>
             <div className="mt-3 overflow-x-auto">
               <table className="w-full text-sm border border-gray-200 dark:border-white/10 rounded-lg">
                 <thead>
@@ -100,6 +100,7 @@ export default function CookiesPage() {
 
           <section>
             <h2 className="text-lg font-semibold text-gray-900 dark:text-white mt-8 mb-3">5. Managing Cookies</h2>
+            <p>On your first visit, you can accept analytics cookies or continue with essential cookies only. Your choice is stored in your browser. Clearing site data will show the choice again.</p>
             <p>You can control and manage cookies through your browser settings. Most browsers allow you to:</p>
             <ul className="list-disc pl-6 space-y-1">
               <li>View what cookies are stored and delete them individually</li>

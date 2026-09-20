@@ -4,7 +4,7 @@ import { Footer } from '@/components/marketing/footer'
 
 export const metadata: Metadata = {
   title: 'Privacy Policy | CertTracker',
-  description: 'Learn how CertTracker collects, uses, and protects your data. CCPA compliant. 256-bit encryption. No data selling.',
+  description: 'Learn what data CertTracker collects, how it is used, which service providers support the product, and how to request access or deletion.',
   alternates: {
     canonical: 'https://getcerttracker.com/privacy',
   },
@@ -16,7 +16,7 @@ export default function PrivacyPage() {
       <Navbar />
       <main className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">Privacy Policy</h1>
-        <p className="text-sm text-gray-500 dark:text-gray-400 mb-8">Last updated: May 10, 2026</p>
+        <p className="text-sm text-gray-500 dark:text-gray-400 mb-8">Last updated: September 20, 2026</p>
 
         <div className="prose prose-gray dark:prose-invert max-w-none space-y-6 text-gray-700 dark:text-gray-200 text-sm leading-relaxed">
           <section>
@@ -48,14 +48,15 @@ export default function PrivacyPage() {
 
           <section>
             <h2 className="text-lg font-semibold text-gray-900 dark:text-white mt-8 mb-3">4. Data Storage & Security</h2>
-            <p>Your data is stored on Supabase infrastructure (built on PostgreSQL) with enterprise-grade security measures including:</p>
+            <p>Application data is stored using Supabase and protected with controls that include:</p>
             <ul className="list-disc pl-6 space-y-1">
-              <li>256-bit SSL/TLS encryption for all data in transit</li>
-              <li>Encryption at rest for stored data</li>
+              <li>HTTPS/TLS encryption for data in transit</li>
+              <li>Managed cloud encryption at rest</li>
               <li>Row-level security policies ensuring data isolation between companies</li>
-              <li>Regular automated backups</li>
-              <li>Access controls limiting data access to authorized personnel only</li>
+              <li>Role-based application access</li>
+              <li>Restricted administrative access for support and operations</li>
             </ul>
+            <p className="mt-3">Our current controls, subprocessors, and compliance scope are described on the <a href="/security" className="text-blue-600 dark:text-blue-400 hover:underline">Security &amp; Trust page</a>.</p>
           </section>
 
           <section>
@@ -63,7 +64,9 @@ export default function PrivacyPage() {
             <p>We do not sell, trade, or rent your personal information to third parties. We may share your information only with:</p>
             <ul className="list-disc pl-6 space-y-1">
               <li><strong>Payment Processor:</strong> Paddle processes payments on our behalf</li>
-              <li><strong>Email/SMS Providers:</strong> To deliver reminder notifications</li>
+              <li><strong>Infrastructure:</strong> Vercel and Supabase host the website, application, and database</li>
+              <li><strong>Email/SMS Providers:</strong> Resend and Twilio deliver messages when those features are used</li>
+              <li><strong>Analytics:</strong> Google Analytics helps us understand website usage</li>
               <li><strong>Legal Requirements:</strong> When required by law, subpoena, or government request</li>
             </ul>
           </section>
@@ -87,7 +90,7 @@ export default function PrivacyPage() {
 
           <section>
             <h2 className="text-lg font-semibold text-gray-900 dark:text-white mt-8 mb-3">8. Cookies</h2>
-            <p>We use essential cookies to maintain your session and authentication state. We do not use third-party tracking cookies or advertising cookies.</p>
+            <p>We use essential cookies to maintain authentication and Google Analytics cookies to understand website usage. We do not use advertising or retargeting cookies. See our Cookie Policy for details.</p>
           </section>
 
           <section>

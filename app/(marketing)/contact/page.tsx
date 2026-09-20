@@ -48,7 +48,7 @@ export default function ContactPage() {
                 </div>
                 <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">Email Us</h3>
                 <p className="text-sm text-blue-600 font-medium">support@getcerttracker.com</p>
-                <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">We reply within 24 hours</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">Typical response within one business day</p>
               </a>
 
               <LiveChatButton />
@@ -59,7 +59,7 @@ export default function ContactPage() {
                 </div>
                 <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">Business Hours</h3>
                 <p className="text-sm text-gray-600 dark:text-gray-300 font-medium">Monday – Friday</p>
-                <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">9:00 AM – 6:00 PM (EST)</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">Email support for customers and trials</p>
               </div>
             </div>
 
@@ -102,12 +102,6 @@ export default function ContactPage() {
                 contactType: 'customer support',
                 email: 'support@getcerttracker.com',
                 availableLanguage: 'English',
-                hoursAvailable: {
-                  '@type': 'OpeningHoursSpecification',
-                  dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-                  opens: '09:00',
-                  closes: '18:00',
-                },
               },
             },
           }),

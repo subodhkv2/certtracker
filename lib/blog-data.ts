@@ -565,7 +565,7 @@ export const blogPosts: BlogPost[] = [
       {
         paragraphs: [
           'Certification tracking has evolved significantly over the past five years. What used to be a filing cabinet full of photocopied licenses has become a strategic compliance function that touches every department in a regulated organization. The companies that treat certification management as a core competency consistently outperform those that treat it as an afterthought.',
-          'This guide presents the best practices we\'ve observed across thousands of organizations managing employee certifications in trucking, construction, healthcare, food service, and other regulated industries. Whether you\'re building a tracking system from scratch or refining an existing one, these strategies will help you achieve and maintain full compliance with less effort.',
+          'This guide presents practical certification-management patterns for trucking, construction, healthcare, food service, and other regulated industries. Whether you\'re building a tracking system from scratch or refining an existing one, these steps can help you create clearer records and reduce avoidable gaps.',
         ],
       },
       {

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Script from 'next/script'
 import { usePathname } from 'next/navigation'
 
@@ -14,9 +14,17 @@ export function GoogleAnalytics() {
   const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID
   const pathname = usePathname()
   const initialPage = useRef(true)
+  const [hasConsent, setHasConsent] = useState(false)
 
   useEffect(() => {
-    if (initialPage.current) {
+    const updateConsent = () => setHasConsent(window.localStorage.getItem('certtracker-cookie-consent') === 'analytics')
+    updateConsent()
+    window.addEventListener('certtracker-consent-updated', updateConsent)
+    return () => window.removeEventListener('certtracker-consent-updated', updateConsent)
+  }, [])
+
+  useEffect(() => {
+    if (!hasConsent || initialPage.current) {
       initialPage.current = false
       return
     }
@@ -25,9 +33,9 @@ export function GoogleAnalytics() {
       page_path: pathname,
       page_location: window.location.href,
     })
-  }, [gaId, pathname])
+  }, [gaId, hasConsent, pathname])
 
-  if (!gaId) return null
+  if (!gaId || !hasConsent) return null
 
   return (
     <>

@@ -14,7 +14,7 @@ const trustIndicators = [
   '14-day free trial',
   'No credit card required',
   'Cancel anytime',
-  'SOC 2 compliant',
+  'Role-based access',
 ]
 
 const containerVariants = {
@@ -76,7 +76,7 @@ export function LoginForm() {
             <span className="text-blue-600">simplified.</span>
           </h1>
           <p className="text-lg text-gray-600 dark:text-gray-300 mb-10">
-            Track certifications, automate renewals, and stay audit-ready with the platform trusted by thousands of companies.
+            Track certifications, automate renewals, and keep clear records for your team in one focused workspace.
           </p>
 
           <div className="space-y-4">

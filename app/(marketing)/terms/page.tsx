@@ -73,7 +73,7 @@ export default function TermsPage() {
 
           <section>
             <h2 className="text-lg font-semibold text-gray-900 dark:text-white mt-8 mb-3">10. Service Availability</h2>
-            <p>We strive to maintain 99.9% uptime for the Service. However, we do not guarantee uninterrupted availability and are not liable for any downtime or service interruptions. Scheduled maintenance will be communicated in advance when possible.</p>
+            <p>We work to keep the Service reliable and available. We do not currently offer a contractual uptime service-level agreement, and we cannot guarantee uninterrupted availability. Scheduled maintenance will be communicated in advance when practical.</p>
           </section>
 
           <section>

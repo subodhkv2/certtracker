@@ -46,8 +46,8 @@ const reasons = [
   {
     icon: Zap,
     title: 'Up and Running in Minutes',
-    description: 'No complex setup or training required. Add employees, enter certifications, and start getting reminders. Most teams are fully set up in under 15 minutes.',
-    highlight: '15-minute setup',
+    description: 'No complex implementation project is required. Add or import employees, enter certifications, and begin scheduling reminders.',
+    highlight: 'Guided setup',
     color: 'bg-indigo-50 text-indigo-600 dark:bg-indigo-950/50 dark:text-indigo-400',
   },
 ]

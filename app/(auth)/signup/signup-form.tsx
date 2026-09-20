@@ -1,7 +1,6 @@
 'use client'
 
 import { useState } from 'react'
-import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
 import { Button } from '@/components/ui/button'
@@ -24,7 +23,7 @@ const trustIndicators = [
   '14-day free trial',
   'No credit card required',
   'Cancel anytime',
-  'Setup in under 5 minutes',
+  'Guided setup',
 ]
 
 const containerVariants = {
@@ -48,7 +47,6 @@ export function SignupForm() {
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
   const [success, setSuccess] = useState(false)
-  const router = useRouter()
 
   async function handleSignup(e: React.FormEvent) {
     e.preventDefault()
@@ -151,7 +149,7 @@ export function SignupForm() {
             <span className="text-blue-600">minutes.</span>
           </h1>
           <p className="text-lg text-gray-600 dark:text-gray-300 mb-10">
-            Join thousands of companies who trust CertTracker to manage certifications, ensure compliance, and prevent costly lapses.
+            Bring certifications, training records, renewal dates, and employee documents into one clear workspace.
           </p>
 
           <div className="space-y-4">

@@ -1,7 +1,7 @@
 export const faqs = [
   {
     q: 'How long does setup take?',
-    a: 'Most teams are up and running in under 15 minutes. Add your employees, pick cert types from our industry templates, enter expiry dates — done. You can also bulk-import via CSV.',
+    a: 'You can start with a few employees in minutes: add or import your team, choose certification types, and enter renewal dates. Setup time depends on the size and condition of your existing records.',
   },
   {
     q: 'Can I import my existing employee list?',
@@ -13,7 +13,7 @@ export const faqs = [
   },
   {
     q: 'Is my data secure?',
-    a: 'Absolutely. All data is encrypted with 256-bit SSL in transit and at rest. We use Supabase (built on PostgreSQL) with row-level security, hosted on enterprise-grade infrastructure with 99.9% uptime SLA.',
+    a: 'CertTracker uses HTTPS/TLS in transit, managed cloud encryption at rest, tenant-level row security, and role-based access. Payment card details are handled by Paddle and are not stored by CertTracker. See our Security & Trust page for the current controls and subprocessors.',
   },
   {
     q: 'Can I cancel anytime?',
@@ -25,6 +25,6 @@ export const faqs = [
   },
   {
     q: 'Does CertTracker work outside the US?',
-    a: 'Yes. CertTracker is used by businesses in 20+ countries. While we include US-specific templates (OSHA, FMCSA, HIPAA), you can create custom certification types for any regulatory framework — NEBOSH, ISO, EU-OSHA, or any local requirement. The platform works wherever certifications expire.',
+    a: 'Yes. The product can be used by teams in any country. We include US-focused templates, and you can create custom certification types for NEBOSH, ISO, EU-OSHA, or local requirements. Your organization remains responsible for confirming which rules apply in its jurisdiction.',
   },
 ]

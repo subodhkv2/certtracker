@@ -1,6 +1,7 @@
 'use client'
 
 import { Shield, Lock, Users, Headphones } from 'lucide-react'
+import Link from 'next/link'
 import { StaggerContainer, StaggerItem } from '@/components/ui/motion'
 
 const badges = [
@@ -32,6 +33,9 @@ export function TrustBadges() {
             )
           })}
         </StaggerContainer>
+        <div className="mt-7 text-center">
+          <Link href="/security" className="text-sm font-semibold text-blue-600 hover:text-blue-700 hover:underline dark:text-blue-400">Review our security controls and subprocessors</Link>
+        </div>
       </div>
     </section>
   )

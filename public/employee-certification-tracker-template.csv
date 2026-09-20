@@ -1,0 +1,6 @@
+Employee ID,Employee Name,Department,Role,Location,Certification or Training,Record Type,Issuing Body,Issue Date,Expiry Date,Renewal Owner,Status,Document Link,Notes
+EMP-001,Jordan Lee,Operations,Site Supervisor,Location A,First Aid and CPR,Certification,Sample Provider,2026-02-12,2028-02-12,Operations Manager,Current,,Fictional sample row
+EMP-002,Maya Chen,Safety,Safety Coordinator,Location A,Incident Response,Training,Internal,2026-04-03,2027-04-03,Safety Manager,Current,,Use one row for each employee requirement
+EMP-003,Sam Rivera,Warehouse,Forklift Operator,Distribution Center,Forklift Operator,Certification,Sample Provider,2025-10-18,2026-10-18,Warehouse Manager,Renewal Due,,Add a document link when evidence is available
+EMP-004,Alex Morgan,Food Service,Shift Manager,Location B,Food Manager,Certification,Sample Provider,2024-09-30,2026-09-30,General Manager,Expired,,Replace every fictional row with your own controlled data
+EMP-005,Taylor Brooks,Administration,People Operations,Head Office,Data Privacy Awareness,Training,Internal,2026-08-01,,People Operations,Complete,,Leave expiry blank when a requirement has no fixed renewal date

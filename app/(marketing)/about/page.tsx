@@ -123,7 +123,7 @@ export default function AboutPage() {
               {[
                 { icon: Globe, value: '4+', label: 'Industries Served', color: 'blue' },
                 { icon: Award, value: '30+', label: 'Cert Templates', color: 'indigo' },
-                { icon: Clock, value: '15 min', label: 'Average Setup', color: 'purple' },
+                { icon: Clock, value: 'Fast', label: 'Guided Setup', color: 'purple' },
                 { icon: Shield, value: '90 days', label: 'Early Warnings', color: 'emerald' },
               ].map((stat) => (
                 <div key={stat.label} className="text-center">
@@ -156,15 +156,11 @@ export default function AboutPage() {
                   No business should fail because of a missed expiration date
                 </h2>
                 <p className="mt-6 text-gray-600 dark:text-gray-300 leading-relaxed text-lg">
-                  Regulated industries lose{' '}
-                  <strong className="text-gray-900 dark:text-white">billions every year</strong> to
-                  preventable compliance failures. Most small businesses still track
+                  Preventable compliance failures cost teams time, money, and confidence. Many small businesses still track
                   certifications with spreadsheets, sticky notes, and hope.
                 </p>
                 <p className="mt-4 text-gray-600 dark:text-gray-300 leading-relaxed text-lg">
-                  CertTracker exists to change that — giving every 10-person fleet, growing
-                  crew, and local clinic the same compliance protection that Fortune 500
-                  companies take for granted.
+                  CertTracker exists to change that by giving small teams a focused way to organize records, spot gaps, and act before renewal dates pass.
                 </p>
               </div>
 

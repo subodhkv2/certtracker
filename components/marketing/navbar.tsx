@@ -21,6 +21,8 @@ const resources = [
     items: [
       { name: 'Blog', href: '/blog' },
       { name: 'Glossary', href: '/glossary' },
+      { name: 'Security & Trust', href: '/security' },
+      { name: 'Certification Tracker Template', href: '/resources/employee-certification-tracker-template' },
       { name: 'Hotel Training Matrix Template', href: '/resources/hotel-training-matrix-template' },
     ],
   },
