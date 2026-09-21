@@ -6,7 +6,7 @@ import { Footer } from '@/components/marketing/footer'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { blogPosts, getPostBySlug, getRelatedPosts, categoryToIndustryPath } from '@/lib/blog-data'
-import { Clock, ArrowLeft, ArrowRight } from 'lucide-react'
+import { Clock, ArrowRight } from 'lucide-react'
 
 interface Props {
   params: Promise<{ slug: string }>

@@ -101,8 +101,8 @@ export default function HRSoftwarePage() {
           </h1>
           <p className="text-lg text-gray-600 dark:text-gray-300 max-w-3xl">
             BambooHR, Gusto, and ADP are great HR platforms — but tracking employee
-            certifications in custom fields isn't the same as purpose-built compliance
-            management. Here's why regulated businesses use CertTracker alongside their HR software.
+            certifications in custom fields isn&apos;t the same as purpose-built compliance
+            management. Here&apos;s why regulated businesses use CertTracker alongside their HR software.
           </p>
         </div>
       </section>

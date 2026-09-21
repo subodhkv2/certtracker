@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from 'react'
 import { Dialog, DialogContent } from '@/components/ui/dialog'
-import { Button } from '@/components/ui/button'
 import { CheckCircle, X, AlertTriangle, Zap } from 'lucide-react'
 
 const POPUP_INTERVAL = 10 * 60 * 1000
@@ -12,11 +11,12 @@ export function TrialExpiredNotice() {
   const [bannerDismissed, setBannerDismissed] = useState(false)
 
   useEffect(() => {
-    const lastDismissed = sessionStorage.getItem('certtracker_trial_popup')
-    const ts = Number(lastDismissed) || 0
-    if (!lastDismissed || Date.now() - ts > POPUP_INTERVAL) {
-      setShowPopup(true)
-    }
+    const timer = window.setTimeout(() => {
+      const lastDismissed = sessionStorage.getItem('certtracker_trial_popup')
+      const ts = Number(lastDismissed) || 0
+      if (!lastDismissed || Date.now() - ts > POPUP_INTERVAL) setShowPopup(true)
+    }, 0)
+    return () => window.clearTimeout(timer)
   }, [])
 
   useEffect(() => {
@@ -102,7 +102,7 @@ export function TrialExpiredNotice() {
               Maybe later
             </button>
             <p className="text-xs text-center text-gray-400 dark:text-gray-500">
-              30-day money-back guarantee on all plans
+              30-day money-back guarantee for new subscriptions
             </p>
           </div>
         </DialogContent>

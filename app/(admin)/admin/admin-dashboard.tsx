@@ -1,18 +1,17 @@
 'use client'
 
 import { useState, useMemo } from 'react'
-import { PLANS } from '@/lib/plans'
 import {
   Building2, Users, Award, AlertTriangle, DollarSign, TrendingUp,
   Clock, Search, Download, ChevronDown, ChevronUp, ArrowUpDown,
   UserPlus, FileCheck, Activity, BarChart3, PieChart as PieChartIcon,
-  Zap, Target, Eye, Globe, ShieldCheck, ArrowUpRight, ArrowDownRight,
+  Target, Globe, ShieldCheck,
   Layers, CreditCard, CalendarDays, Hash
 } from 'lucide-react'
 import {
   AreaChart, Area, BarChart, Bar, PieChart, Pie, Cell,
   XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
-  Legend, RadialBarChart, RadialBar
+  Legend
 } from 'recharts'
 import { motion, AnimatePresence } from 'framer-motion'
 
@@ -83,6 +82,27 @@ const INDUSTRY_LABELS: Record<string, string> = {
   other: 'Other',
 }
 
+function SortIndicator({ field, activeField, direction }: { field: SortField; activeField: SortField; direction: SortDir }) {
+  if (activeField !== field) return <ArrowUpDown className="h-3.5 w-3.5 text-slate-500" />
+  return direction === 'asc' ? <ChevronUp className="h-3.5 w-3.5 text-blue-400" /> : <ChevronDown className="h-3.5 w-3.5 text-blue-400" />
+}
+
+type TooltipPayloadItem = { color?: string; name?: string; value?: number | string }
+
+function CustomTooltip({ active, payload, label }: { active?: boolean; payload?: TooltipPayloadItem[]; label?: string | number }) {
+  if (!active || !payload?.length) return null
+  return (
+    <div className="bg-slate-800 border border-white/10 rounded-lg px-3 py-2 shadow-xl">
+      <p className="text-xs text-slate-400 mb-1">{label}</p>
+      {payload.map((item, index) => (
+        <p key={`${item.name || 'item'}-${index}`} className="text-sm font-medium" style={{ color: item.color }}>
+          {item.name}: {typeof item.value === 'number' && item.name?.toLowerCase().includes('revenue') ? `$${item.value}` : item.value}
+        </p>
+      ))}
+    </div>
+  )
+}
+
 export function AdminDashboard({
   companies,
   profiles,
@@ -103,10 +123,10 @@ export function AdminDashboard({
   const [exporting, setExporting] = useState(false)
   const [expandedCompany, setExpandedCompany] = useState<string | null>(null)
 
-  const now = new Date()
-  const thirtyDaysFromNow = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000)
-  const sevenDaysFromNow = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000)
-  const thirtyDaysAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000)
+  const [now] = useState(() => new Date())
+  const thirtyDaysFromNow = useMemo(() => new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000), [now])
+  const sevenDaysFromNow = useMemo(() => new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000), [now])
+  const thirtyDaysAgo = useMemo(() => new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000), [now])
 
   const profilesByCompany = useMemo(() => {
     const map = new Map<string, Profile>()
@@ -135,7 +155,7 @@ export function AdminDashboard({
       if (exp <= thirtyDaysFromNow && exp >= now) map.set(c.company_id, (map.get(c.company_id) || 0) + 1)
     })
     return map
-  }, [certifications])
+  }, [certifications, now, thirtyDaysFromNow])
 
   const activeTrials = companies.filter(c => c.plan_tier === 'trial' && new Date(c.trial_ends_at) > now)
   const expiredTrials = companies.filter(c => c.plan_tier === 'trial' && new Date(c.trial_ends_at) <= now)
@@ -219,7 +239,7 @@ export function AdminDashboard({
       })
     }
     return weeks
-  }, [companies, employees, certifications])
+  }, [companies, employees, certifications, now])
 
   const monthlyRevenue = useMemo(() => {
     const months: { label: string; revenue: number; customers: number }[] = []
@@ -235,7 +255,7 @@ export function AdminDashboard({
       months.push({ label, revenue, customers: paidAtTime.length })
     }
     return months
-  }, [companies])
+  }, [companies, now])
 
   const certStatusData = useMemo(() => {
     const valid = certifications.filter(c => new Date(c.expiry_date) > thirtyDaysFromNow).length
@@ -246,7 +266,7 @@ export function AdminDashboard({
       { name: 'Expiring', value: expiring, fill: '#f59e0b' },
       { name: 'Expired', value: expired, fill: '#ef4444' },
     ].filter(d => d.value > 0)
-  }, [certifications, expiringCerts, expiredCerts])
+  }, [certifications, expiringCerts, expiredCerts, thirtyDaysFromNow])
 
   const filteredCompanies = useMemo(() => {
     let result = companies
@@ -288,11 +308,6 @@ export function AdminDashboard({
     else { setSortField(field); setSortDir('desc') }
   }
 
-  function SortIcon({ field }: { field: SortField }) {
-    if (sortField !== field) return <ArrowUpDown className="h-3.5 w-3.5 text-slate-500" />
-    return sortDir === 'asc' ? <ChevronUp className="h-3.5 w-3.5 text-blue-400" /> : <ChevronDown className="h-3.5 w-3.5 text-blue-400" />
-  }
-
   async function handleExport() {
     setExporting(true)
     try {
@@ -315,20 +330,6 @@ export function AdminDashboard({
     { id: 'revenue', label: 'Revenue', icon: DollarSign },
     { id: 'activity', label: 'Activity', icon: Activity },
   ]
-
-  const CustomTooltip = ({ active, payload, label }: any) => {
-    if (!active || !payload?.length) return null
-    return (
-      <div className="bg-slate-800 border border-white/10 rounded-lg px-3 py-2 shadow-xl">
-        <p className="text-xs text-slate-400 mb-1">{label}</p>
-        {payload.map((p: any, i: number) => (
-          <p key={i} className="text-sm font-medium" style={{ color: p.color }}>
-            {p.name}: {typeof p.value === 'number' && p.name.toLowerCase().includes('revenue') ? `$${p.value}` : p.value}
-          </p>
-        ))}
-      </div>
-    )
-  }
 
   return (
     <div className="space-y-6">
@@ -757,23 +758,23 @@ export function AdminDashboard({
                     <thead className="bg-slate-800/30 text-left">
                       <tr>
                         <th className="px-4 py-3 text-slate-400 font-medium cursor-pointer select-none" onClick={() => toggleSort('name')}>
-                          <span className="flex items-center gap-1">Company <SortIcon field="name" /></span>
+                          <span className="flex items-center gap-1">Company <SortIndicator field="name" activeField={sortField} direction={sortDir} /></span>
                         </th>
                         <th className="px-4 py-3 text-slate-400 font-medium">Owner</th>
                         <th className="px-4 py-3 text-slate-400 font-medium">Industry</th>
                         <th className="px-4 py-3 text-slate-400 font-medium cursor-pointer select-none" onClick={() => toggleSort('plan_tier')}>
-                          <span className="flex items-center gap-1">Plan <SortIcon field="plan_tier" /></span>
+                          <span className="flex items-center gap-1">Plan <SortIndicator field="plan_tier" activeField={sortField} direction={sortDir} /></span>
                         </th>
                         <th className="px-4 py-3 text-slate-400 font-medium">Status</th>
                         <th className="px-4 py-3 text-slate-400 font-medium cursor-pointer select-none" onClick={() => toggleSort('employees')}>
-                          <span className="flex items-center gap-1">Employees <SortIcon field="employees" /></span>
+                          <span className="flex items-center gap-1">Employees <SortIndicator field="employees" activeField={sortField} direction={sortDir} /></span>
                         </th>
                         <th className="px-4 py-3 text-slate-400 font-medium cursor-pointer select-none" onClick={() => toggleSort('certs')}>
-                          <span className="flex items-center gap-1">Certs <SortIcon field="certs" /></span>
+                          <span className="flex items-center gap-1">Certs <SortIndicator field="certs" activeField={sortField} direction={sortDir} /></span>
                         </th>
                         <th className="px-4 py-3 text-slate-400 font-medium">Expiring</th>
                         <th className="px-4 py-3 text-slate-400 font-medium cursor-pointer select-none" onClick={() => toggleSort('created_at')}>
-                          <span className="flex items-center gap-1">Joined <SortIcon field="created_at" /></span>
+                          <span className="flex items-center gap-1">Joined <SortIndicator field="created_at" activeField={sortField} direction={sortDir} /></span>
                         </th>
                       </tr>
                     </thead>

@@ -2,7 +2,7 @@ import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { isOwnerEmail } from '@/lib/owner'
 import Link from 'next/link'
-import { Shield, ArrowLeft, Crown } from 'lucide-react'
+import { ArrowLeft, Crown } from 'lucide-react'
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const supabase = await createClient()
