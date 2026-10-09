@@ -15,6 +15,20 @@ interface PaddleItem {
   price_id?: string
 }
 
+type BillingStatus = 'active' | 'trialing' | 'past_due' | 'paused' | 'canceled' | 'unknown'
+
+function billingStatusFromEvent(eventType: string, status: unknown): BillingStatus | null {
+  if (typeof status === 'string' && ['active', 'trialing', 'past_due', 'paused', 'canceled'].includes(status)) {
+    return status as BillingStatus
+  }
+
+  if (eventType === 'subscription.canceled') return 'canceled'
+  if (eventType === 'subscription.past_due') return 'past_due'
+  if (eventType === 'subscription.paused') return 'paused'
+  if (eventType === 'subscription.activated') return 'active'
+  return null
+}
+
 function safeEqual(left: string, right: string): boolean {
   const leftBuffer = Buffer.from(left)
   const rightBuffer = Buffer.from(right)
@@ -114,20 +128,41 @@ export async function POST(request: NextRequest) {
     companyId = customData.company_id
   }
 
-  const subscriptionEvents = ['subscription.created', 'subscription.updated', 'subscription.canceled', 'transaction.completed']
+  const subscriptionEvents = [
+    'subscription.created', 'subscription.updated', 'subscription.activated',
+    'subscription.trialing', 'subscription.past_due', 'subscription.paused',
+    'subscription.canceled', 'transaction.completed',
+  ]
   if (subscriptionEvents.includes(event.event_type) && !companyId) {
     console.error(`Paddle event ${event.event_id || event.event_type} has no verified company association`)
     return NextResponse.json({ error: 'Invalid company metadata' }, { status: 400 })
   }
 
-  if (event.event_type === 'subscription.canceled' ||
-      (event.event_type === 'subscription.updated' && data.status === 'canceled')) {
+  const billingStatus = billingStatusFromEvent(event.event_type, data.status)
+
+  if (billingStatus === 'canceled') {
     const { error } = await supabase
       .from('companies')
-      .update({ plan_tier: 'trial', paddle_subscription_id: null })
+      .update({
+        plan_tier: 'trial',
+        paddle_subscription_id: null,
+        billing_status: 'canceled',
+        billing_status_updated_at: event.occurred_at || new Date().toISOString(),
+      })
       .eq('id', companyId!)
     if (error) return NextResponse.json({ error: 'Database update failed' }, { status: 500 })
-  } else if (event.event_type === 'subscription.created' || event.event_type === 'subscription.updated' || event.event_type === 'transaction.completed') {
+  } else if (billingStatus === 'past_due' || billingStatus === 'paused') {
+    const { error } = await supabase
+      .from('companies')
+      .update({
+        paddle_customer_id: customerId || null,
+        paddle_subscription_id: subscriptionId || null,
+        billing_status: billingStatus,
+        billing_status_updated_at: event.occurred_at || new Date().toISOString(),
+      })
+      .eq('id', companyId!)
+    if (error) return NextResponse.json({ error: 'Database update failed' }, { status: 500 })
+  } else if (event.event_type === 'subscription.created' || event.event_type === 'subscription.updated' || event.event_type === 'subscription.activated' || event.event_type === 'subscription.trialing' || event.event_type === 'transaction.completed') {
     const status = data.status as string | undefined
     if (event.event_type === 'transaction.completed' || status === 'active' || status === 'trialing') {
       const plan = planFromEvent(data)
@@ -142,6 +177,8 @@ export async function POST(request: NextRequest) {
           paddle_customer_id: customerId || null,
           paddle_subscription_id: subscriptionId || null,
           plan_tier: plan,
+          billing_status: billingStatus || 'active',
+          billing_status_updated_at: event.occurred_at || new Date().toISOString(),
         })
         .eq('id', companyId!)
       if (error) return NextResponse.json({ error: 'Database update failed' }, { status: 500 })

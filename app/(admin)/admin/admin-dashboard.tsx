@@ -24,6 +24,8 @@ type Company = {
   created_at: string
   paddle_customer_id: string | null
   paddle_subscription_id: string | null
+  billing_status?: 'unknown' | 'trialing' | 'active' | 'past_due' | 'paused' | 'canceled'
+  billing_status_updated_at?: string | null
 }
 
 type Profile = {
@@ -68,6 +70,15 @@ const TIER_COLORS: Record<string, string> = {
   pro: 'bg-purple-500/10 text-purple-400 border border-purple-500/20',
   business: 'bg-amber-500/10 text-amber-400 border border-amber-500/20',
   enterprise: 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20',
+}
+
+const BILLING_STATUS_LABELS: Record<NonNullable<Company['billing_status']>, string> = {
+  unknown: 'Needs reconciliation',
+  trialing: 'Trialing',
+  active: 'Active',
+  past_due: 'Past due',
+  paused: 'Paused',
+  canceled: 'Canceled',
 }
 
 const CHART_COLORS = ['#3b82f6', '#8b5cf6', '#f59e0b', '#10b981', '#ef4444', '#06b6d4']
@@ -160,6 +171,8 @@ export function AdminDashboard({
   const activeTrials = companies.filter(c => c.plan_tier === 'trial' && new Date(c.trial_ends_at) > now)
   const expiredTrials = companies.filter(c => c.plan_tier === 'trial' && new Date(c.trial_ends_at) <= now)
   const paidCustomers = companies.filter(c => ['starter', 'pro', 'business', 'enterprise'].includes(c.plan_tier))
+  const confirmedPaidCustomers = paidCustomers.filter(c => c.billing_status === 'active' || c.billing_status === 'trialing')
+  const unverifiedPaidCustomers = paidCustomers.filter(c => !c.billing_status || c.billing_status === 'unknown')
   const activeEmployees = employees.filter(e => e.status === 'active')
   const expiringCerts = certifications.filter(c => {
     const exp = new Date(c.expiry_date)
@@ -174,9 +187,6 @@ export function AdminDashboard({
   const newEmployeesLast30Days = employees.filter(e => new Date(e.created_at) >= thirtyDaysAgo).length
   const newCertsLast30Days = certifications.filter(c => new Date(c.created_at) >= thirtyDaysAgo).length
 
-  const avgEmployeesPerCompany = companies.length > 0
-    ? (activeEmployees.length / companies.length).toFixed(1)
-    : '0'
   const avgCertsPerEmployee = activeEmployees.length > 0
     ? (certifications.length / activeEmployees.length).toFixed(1)
     : '0'
@@ -184,6 +194,21 @@ export function AdminDashboard({
   const conversionRate = companies.length > 0
     ? ((paidCustomers.length / companies.length) * 100).toFixed(1)
     : '0'
+
+  const activatedCompanies = companies.filter(c =>
+    (employeeCountByCompany.get(c.id) || 0) > 0 && (certCountByCompany.get(c.id) || 0) > 0
+  )
+  const activationRate = companies.length > 0
+    ? ((activatedCompanies.length / companies.length) * 100).toFixed(1)
+    : '0'
+  const activationRisks = companies
+    .filter(c => {
+      const employeeCount = employeeCountByCompany.get(c.id) || 0
+      const certCount = certCountByCompany.get(c.id) || 0
+      return (['starter', 'pro', 'business', 'enterprise'].includes(c.plan_tier) || new Date(c.trial_ends_at) > now) &&
+        (employeeCount === 0 || certCount === 0)
+    })
+    .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
 
   const trialExpiringIn7Days = companies.filter(c => {
     if (c.plan_tier !== 'trial') return false
@@ -365,9 +390,9 @@ export function AdminDashboard({
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                 <HeroStat
                   icon={DollarSign}
-                  label="Monthly Revenue"
+                  label="Estimated MRR"
                   value={`$${mrr.toLocaleString()}`}
-                  subtext={`$${arr.toLocaleString()} ARR`}
+                  subtext={unverifiedPaidCustomers.length > 0 ? `${unverifiedPaidCustomers.length} needs Paddle reconciliation` : `$${arr.toLocaleString()} ARR`}
                   gradient="from-emerald-500 to-teal-500"
                 />
                 <HeroStat
@@ -395,11 +420,11 @@ export function AdminDashboard({
 
               {/* Secondary Stats */}
               <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-3">
-                <MiniStat label="Paid Customers" value={paidCustomers.length} icon={CreditCard} color="text-emerald-400" />
+                <MiniStat label="Confirmed Paid" value={confirmedPaidCustomers.length} icon={CreditCard} color="text-emerald-400" />
                 <MiniStat label="Active Trials" value={activeTrials.length} icon={Clock} color="text-blue-400" />
                 <MiniStat label="Expired Trials" value={expiredTrials.length} icon={AlertTriangle} color="text-red-400" />
                 <MiniStat label="Conversion Rate" value={`${conversionRate}%`} icon={Target} color="text-green-400" />
-                <MiniStat label="Avg Emp/Company" value={avgEmployeesPerCompany} icon={Users} color="text-indigo-400" />
+                <MiniStat label="Activated" value={`${activationRate}%`} icon={FileCheck} color="text-indigo-400" />
                 <MiniStat label="Avg Cert/Employee" value={avgCertsPerEmployee} icon={Award} color="text-purple-400" />
               </div>
 
@@ -426,6 +451,28 @@ export function AdminDashboard({
                   />
                 </div>
               </GlassCard>
+
+              {activationRisks.length > 0 && (
+                <div className="bg-blue-500/5 border border-blue-500/20 rounded-2xl p-6">
+                  <h3 className="font-semibold text-blue-300 mb-1 flex items-center gap-2">
+                    <AlertTriangle className="h-5 w-5" /> Activation follow-up ({activationRisks.length})
+                  </h3>
+                  <p className="text-sm text-slate-400 mb-4">These accounts have not completed the two steps that create value: employees and their first certification.</p>
+                  <div className="space-y-2">
+                    {activationRisks.slice(0, 5).map(c => {
+                      const profile = profilesByCompany.get(c.id)
+                      const employeeCount = employeeCountByCompany.get(c.id) || 0
+                      const certCount = certCountByCompany.get(c.id) || 0
+                      return (
+                        <div key={c.id} className="flex flex-wrap items-center justify-between gap-3 bg-slate-800/50 rounded-xl p-4 border border-white/5">
+                          <div><span className="font-medium text-white">{c.name}</span><span className="text-sm text-slate-400 ml-3">{profile?.email}</span></div>
+                          <span className="text-sm text-amber-300">{employeeCount} employees · {certCount} certifications</span>
+                        </div>
+                      )
+                    })}
+                  </div>
+                </div>
+              )}
 
               {/* Charts Row */}
               <div className="grid lg:grid-cols-2 gap-6">
@@ -817,7 +864,9 @@ export function AdminDashboard({
                                   ? <span className="text-xs text-red-400 font-medium">Expired</span>
                                   : <span className="text-xs text-emerald-400">{Math.ceil((new Date(c.trial_ends_at).getTime() - now.getTime()) / (1000 * 60 * 60 * 24))}d left</span>
                               ) : (
-                                <span className="text-xs text-emerald-400 font-medium">Active</span>
+                                <span className={`text-xs font-medium ${c.billing_status === 'active' || c.billing_status === 'trialing' ? 'text-emerald-400' : c.billing_status === 'past_due' || c.billing_status === 'paused' || c.billing_status === 'canceled' ? 'text-amber-400' : 'text-slate-400'}`}>
+                                  {BILLING_STATUS_LABELS[c.billing_status || 'unknown']}
+                                </span>
                               )}
                             </td>
                             <td className="px-4 py-3 text-slate-300 font-medium">{empCount}</td>

@@ -323,7 +323,7 @@ export function Hero() {
                 className="hover:shadow-glow rounded-lg transition-shadow duration-300"
               >
                 <Button size="lg" className="text-lg px-8 py-6 shadow-md bg-blue-600 hover:bg-blue-700">
-                  Start Free Trial
+                  Start free — import your team
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
               </motion.div>
@@ -353,7 +353,7 @@ export function Hero() {
             </span>
             <span className="flex items-center gap-1.5">
               <Clock className="h-4 w-4 text-gray-400 dark:text-gray-500" />
-              Import or add records at your pace
+              Import employees from a spreadsheet
             </span>
             <span className="flex items-center gap-1.5">
               <Shield className="h-4 w-4 text-gray-400 dark:text-gray-500" />

@@ -54,7 +54,7 @@ function CTA() {
         <div className="flex flex-col sm:flex-row gap-4 justify-center mb-10 animate-in fade-in slide-in-from-bottom-4 duration-700 delay-300 fill-mode-both">
           <Link href="/signup">
             <Button size="lg" variant="secondary" className="text-lg px-8 py-6 shadow-md bg-white dark:bg-white text-blue-700 hover:bg-gray-50 dark:hover:bg-gray-100 transition-all duration-200">
-              Start Your Free Trial
+              Start Free — Import Your Team
               <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
           </Link>
@@ -72,7 +72,7 @@ function CTA() {
           </span>
           <span className="flex items-center gap-2">
             <Clock className="h-4 w-4" />
-            Add or import records at your pace
+            Import your existing employee spreadsheet
           </span>
           <span className="flex items-center gap-2">
             <CheckCircle className="h-4 w-4" />
