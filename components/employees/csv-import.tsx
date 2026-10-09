@@ -1,12 +1,13 @@
 'use client'
 
 import { useState, useRef } from 'react'
+import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
-import { Button } from '@/components/ui/button'
+import { Button, buttonVariants } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Badge } from '@/components/ui/badge'
-import { Upload, AlertCircle, CheckCircle2, Download } from 'lucide-react'
+import { Upload, AlertCircle, CheckCircle2, Download, ArrowRight } from 'lucide-react'
 import { PLAN_LIMITS, type PlanTier } from '@/types'
 
 interface ParsedRow {
@@ -251,7 +252,18 @@ export function CsvImport({ companyId, currentCount, onClose }: CsvImportProps) 
             </div>
           )}
         </div>
-        <Button onClick={onClose} className="w-full">Done</Button>
+        {result.imported > 0 && (
+          <div className="rounded-lg border border-blue-200 bg-blue-50 p-3 dark:border-blue-500/20 dark:bg-blue-500/10">
+            <p className="text-sm font-semibold text-blue-900 dark:text-blue-100">Next: track a certification</p>
+            <p className="mt-1 text-xs leading-5 text-blue-800 dark:text-blue-200">Add one certification now to activate compliance alerts and see your dashboard working.</p>
+            <Link href="/certifications" onClick={onClose} className={buttonVariants({ className: 'mt-3 w-full' })}>
+              Add the first certification <ArrowRight className="ml-2 h-4 w-4" />
+            </Link>
+          </div>
+        )}
+        <Button onClick={onClose} variant={result.imported > 0 ? 'outline' : 'default'} className="w-full">
+          {result.imported > 0 ? 'I’ll do this later' : 'Done'}
+        </Button>
       </div>
     )
   }
