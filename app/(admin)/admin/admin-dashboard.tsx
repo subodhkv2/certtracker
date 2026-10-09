@@ -899,6 +899,7 @@ export function AdminDashboard({
             <div className="space-y-6">
               {/* Revenue Hero */}
               <div className="grid lg:grid-cols-3 gap-4">
+                <RevenueCard label="Paddle Balance (snapshot)" value="-$5.45" icon={DollarSign} gradient="from-rose-500 to-orange-500" />
                 <RevenueCard
                   label="Monthly Recurring Revenue"
                   value={`$${mrr.toLocaleString()}`}
