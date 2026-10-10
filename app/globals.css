@@ -183,3 +183,28 @@
   0%, 100% { opacity: 1; }
   50% { opacity: 0.7; }
 }
+
+/* ---- Swiss / International Typographic Style ---- */
+::selection {
+  background: #1d4ed8;
+  color: #ffffff;
+}
+
+.swiss-display {
+  letter-spacing: -0.035em;
+  font-weight: 800;
+}
+
+.swiss-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+}
+
+/* Sharp Swiss focus ring */
+:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 3px;
+  border-radius: 0;
+}

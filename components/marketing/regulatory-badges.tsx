@@ -1,7 +1,7 @@
 'use client'
 
-import { Shield } from 'lucide-react'
-import { ScrollReveal, StaggerContainer, StaggerItem } from '@/components/ui/motion'
+import { ScrollReveal } from '@/components/ui/motion'
+import { Kicker } from './swiss'
 
 const regulations = [
   { acronym: 'OSHA', name: 'Occupational Safety & Health' },
@@ -18,36 +18,40 @@ const regulations = [
 
 export function RegulatoryBadges() {
   return (
-    <section className="py-12 bg-gray-50 dark:bg-slate-800/50">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <section className="py-16 sm:py-20 bg-white dark:bg-neutral-950">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollReveal>
-          <div className="flex items-center justify-center gap-2 mb-8">
-            <div className="h-8 w-8 rounded-lg bg-blue-600 flex items-center justify-center">
-              <Shield className="h-4 w-4 text-white" />
+          <div className="grid grid-cols-12 gap-6 items-end mb-8">
+            <div className="col-span-12 lg:col-span-8">
+              <Kicker>Coverage index</Kicker>
+              <h2 className="swiss-display mt-3 text-3xl sm:text-4xl text-neutral-950 dark:text-white">
+                Supports recordkeeping across regulated industries
+              </h2>
             </div>
-            <p className="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
-              Supports recordkeeping across regulated industries
-            </p>
+            <div className="col-span-12 lg:col-span-4">
+              <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                Track requirements from any issuing body using templates or your own custom records.
+              </p>
+            </div>
           </div>
         </ScrollReveal>
-        <StaggerContainer className="flex flex-wrap justify-center gap-3" staggerDelay={0.04}>
-          {regulations.map((reg) => (
-            <StaggerItem key={reg.acronym}>
-              <div
-                className="inline-flex items-center gap-2 bg-white dark:bg-slate-900 border border-gray-200 dark:border-white/10 rounded-full px-4 py-2.5 shadow-sm hover:shadow-md hover:border-blue-200 transition-all duration-200 cursor-default"
-                title={reg.name}
-              >
-                <span className="text-sm font-bold text-blue-600">{reg.acronym}</span>
-                <span className="text-xs text-gray-400 dark:text-gray-500 hidden sm:inline">{reg.name}</span>
-              </div>
-            </StaggerItem>
+        <div className="border-t-2 border-neutral-900 dark:border-white">
+          {regulations.map((reg, i) => (
+            <div
+              key={reg.acronym}
+              className="grid grid-cols-12 gap-4 items-baseline py-3.5 border-b border-neutral-200 dark:border-white/10 hover:bg-neutral-50 dark:hover:bg-white/[0.02] transition-colors px-1"
+              title={reg.name}
+            >
+              <span className="col-span-2 sm:col-span-1 text-[11px] font-mono text-neutral-400 tabular-nums">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <span className="col-span-4 sm:col-span-3 text-base font-extrabold tracking-tight text-neutral-900 dark:text-white">
+                {reg.acronym}
+              </span>
+              <span className="col-span-6 sm:col-span-8 text-sm text-neutral-500">{reg.name}</span>
+            </div>
           ))}
-        </StaggerContainer>
-        <ScrollReveal delay={0.3}>
-          <p className="mt-6 text-xs text-gray-400 dark:text-gray-500">
-            Track requirements from any issuing body using templates or your own custom records.
-          </p>
-        </ScrollReveal>
+        </div>
       </div>
     </section>
   )

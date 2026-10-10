@@ -1,97 +1,73 @@
 'use client'
 
-import { Shield, Bell, FileText, Users, Globe, Zap } from 'lucide-react'
-import {
-  StaggerContainer,
-  StaggerItem,
-  motion,
-} from '@/components/ui/motion'
+import { ScrollReveal, StaggerContainer, StaggerItem } from '@/components/ui/motion'
+import { SectionHead } from './swiss'
 
 const reasons = [
   {
-    icon: Bell,
+    highlight: '90-day advance warning',
     title: 'See Renewals Before They Are Due',
     description: 'Automatic reminders at 90, 60, 30, 7, and 1 day before any certification expires. Email and SMS alerts keep your entire team in the loop.',
-    highlight: '90-day advance warning',
-    color: 'bg-blue-50 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400',
   },
   {
-    icon: FileText,
+    highlight: 'One-click reports',
     title: 'Audit-Ready in Seconds',
     description: 'Generate compliance reports instantly — filterable by employee, certification type, status, or location. No more scrambling before inspections.',
-    highlight: 'One-click reports',
-    color: 'bg-emerald-50 text-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-400',
   },
   {
-    icon: Shield,
+    highlight: 'Clear status',
     title: 'Spot Gaps Earlier',
     description: 'Status views and scheduled reminders help managers find expired, expiring, or missing records before the next review.',
-    highlight: 'Clear status',
-    color: 'bg-red-50 text-red-600 dark:bg-red-950/50 dark:text-red-400',
   },
   {
-    icon: Users,
+    highlight: 'Role-based access',
     title: 'Built for Teams',
     description: 'Admin and viewer roles, employee self-upload portal, and multi-location support. Everyone stays on the same page without the email chains.',
-    highlight: 'Role-based access',
-    color: 'bg-purple-50 text-purple-600 dark:bg-purple-950/50 dark:text-purple-400',
   },
   {
-    icon: Globe,
+    highlight: 'Industry templates',
     title: 'Works Across Industries',
     description: 'Pre-built templates for trucking (CDL, DOT), construction (OSHA), healthcare, and food service. Create custom certification types for any requirement.',
-    highlight: 'Industry templates',
-    color: 'bg-amber-50 text-amber-600 dark:bg-amber-950/50 dark:text-amber-400',
   },
   {
-    icon: Zap,
+    highlight: 'Guided setup',
     title: 'Up and Running in Minutes',
     description: 'No complex implementation project is required. Add or import employees, enter certifications, and begin scheduling reminders.',
-    highlight: 'Guided setup',
-    color: 'bg-indigo-50 text-indigo-600 dark:bg-indigo-950/50 dark:text-indigo-400',
   },
 ]
 
 export function Testimonials() {
   return (
-    <section className="py-16 bg-gray-50 dark:bg-slate-800/50">
+    <section className="py-16 sm:py-24 bg-neutral-50 dark:bg-neutral-900/40 border-y border-neutral-200 dark:border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-gray-900 dark:text-white">
-            Why Teams Consider CertTracker
-          </h2>
-          <p className="mt-4 text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-            Purpose-built for regulated industries that can&apos;t afford to let certifications slip
-          </p>
-        </div>
+        <ScrollReveal>
+          <SectionHead
+            index="05"
+            kicker="Why CertTracker"
+            title="Why teams consider CertTracker"
+            lede="Purpose-built for regulated industries that can't afford to let certifications slip."
+          />
+        </ScrollReveal>
 
-        <StaggerContainer className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto" staggerDelay={0.1}>
-          {reasons.map((r) => {
-            const Icon = r.icon
-            return (
-              <StaggerItem key={r.title}>
-                <motion.div
-                  whileHover={{ y: -4, transition: { duration: 0.3 } }}
-                  className="bg-white dark:bg-slate-900 rounded-xl p-6 shadow-sm border border-gray-100 dark:border-white/10 flex flex-col hover:shadow-md transition-shadow h-full"
-                >
-                  <div className="flex items-center gap-3 mb-4">
-                    <div
-                      className={`h-10 w-10 rounded-lg ${r.color} flex items-center justify-center`}
-                    >
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <span className="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50 px-2.5 py-1 rounded-full">
-                      {r.highlight}
-                    </span>
-                  </div>
-                  <h3 className="text-base font-semibold text-gray-900 dark:text-white mb-2">{r.title}</h3>
-                  <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed flex-1">
-                    {r.description}
-                  </p>
-                </motion.div>
-              </StaggerItem>
-            )
-          })}
+        <StaggerContainer className="mt-10 border-t-2 border-neutral-900 dark:border-white" staggerDelay={0.07}>
+          {reasons.map((r, i) => (
+            <StaggerItem key={r.title}>
+              <div className="grid grid-cols-12 gap-4 items-baseline py-6 border-b border-neutral-200 dark:border-white/10 px-1">
+                <span className="col-span-2 sm:col-span-1 text-[11px] font-mono text-neutral-400 tabular-nums">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <div className="col-span-10 sm:col-span-4">
+                  <span className="inline-block text-[10px] font-bold uppercase tracking-[0.18em] text-blue-700 dark:text-blue-400 border border-blue-700/30 dark:border-blue-400/30 px-2 py-1 mb-2">
+                    {r.highlight}
+                  </span>
+                  <h3 className="text-lg font-extrabold tracking-tight text-neutral-900 dark:text-white">{r.title}</h3>
+                </div>
+                <p className="col-span-10 col-start-3 sm:col-span-7 sm:col-start-auto text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+                  {r.description}
+                </p>
+              </div>
+            </StaggerItem>
+          ))}
         </StaggerContainer>
       </div>
     </section>

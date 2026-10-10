@@ -24,35 +24,31 @@ export function StickyCTA() {
     <AnimatePresence>
       {!dismissed && visible && (
         <motion.div
-          initial={{ y: 100, opacity: 0 }}
+          initial={{ y: 80, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          exit={{ y: 100, opacity: 0 }}
+          exit={{ y: 80, opacity: 0 }}
           transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-          className="fixed bottom-0 left-0 right-0 z-50 bg-white dark:bg-slate-900 border-t border-gray-200 dark:border-white/10 shadow-lg"
+          className="fixed bottom-0 left-0 right-0 z-50 bg-neutral-950 dark:bg-black border-t-2 border-neutral-900 dark:border-white"
         >
           <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
-            <p className="text-sm text-gray-600 dark:text-gray-300 hidden sm:block">
-              <span className="font-semibold text-gray-900 dark:text-white">Try CertTracker free for 14 days.</span>{' '}
-              No credit card required.
+            <p className="text-sm text-neutral-300 hidden sm:block">
+              <span className="font-extrabold uppercase tracking-[0.08em] text-white">Try CertTracker free for 14 days.</span>{' '}
+              <span className="font-mono text-[12px] text-neutral-500">No credit card required.</span>
             </p>
             <div className="flex items-center gap-3 flex-1 sm:flex-none justify-end">
               <Link href="/signup">
-                <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
-                  <Button size="sm" className="bg-blue-600 hover:bg-blue-700 shadow-sm transition-all duration-200">
-                    Start Free Trial
-                    <ArrowRight className="ml-1.5 h-4 w-4" />
-                  </Button>
-                </motion.div>
+                <Button size="sm" className="rounded-none bg-blue-700 hover:bg-blue-600 text-white text-[12px] font-bold uppercase tracking-[0.12em] px-5 shadow-none">
+                  Start Free Trial
+                  <ArrowRight className="ml-1.5 h-4 w-4" />
+                </Button>
               </Link>
-              <motion.button
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.9 }}
+              <button
                 onClick={() => setDismissed(true)}
-                className="p-1.5 text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors rounded-full hover:bg-gray-100 dark:hover:bg-white/5"
+                className="p-1.5 text-neutral-500 hover:text-white transition-colors"
                 aria-label="Dismiss"
               >
                 <X className="h-4 w-4" />
-              </motion.button>
+              </button>
             </div>
           </div>
         </motion.div>

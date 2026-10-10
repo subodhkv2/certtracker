@@ -13,7 +13,7 @@ import { StickyCTA } from '@/components/marketing/sticky-cta'
 import { Footer } from '@/components/marketing/footer'
 import { ProductPlatform } from '@/components/marketing/product-platform'
 import { faqs } from '@/lib/faq-data'
-import { ArrowRight, Shield, Clock, CreditCard, CheckCircle } from 'lucide-react'
+import { ArrowRight, Clock, CreditCard, CheckCircle } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'CertTracker - Employee Certification & Training Management',
@@ -37,45 +37,47 @@ export const metadata: Metadata = {
 
 function CTA() {
   return (
-    <section className="py-28 bg-blue-600">
-      <div className="max-w-4xl mx-auto px-4 text-center">
-        <div className="inline-flex items-center gap-2 bg-blue-500 text-blue-100 px-5 py-2 rounded-full text-sm font-medium mb-8 animate-in fade-in slide-in-from-bottom-4 duration-700 fill-mode-both">
-          <Shield className="h-4 w-4" />
-          Bring your records together
+    <section className="bg-neutral-950 dark:bg-black border-y-2 border-neutral-900 dark:border-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+        <div className="grid grid-cols-12 gap-8">
+          <div className="col-span-12 lg:col-span-8">
+            <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-blue-400">
+              Bring your records together
+            </p>
+            <h2 className="swiss-display mt-4 text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.02]">
+              Stop tracking certifications in spreadsheets.
+            </h2>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-neutral-400">
+              See certification and training status clearly, schedule reminders before
+              renewal dates, and keep supporting records ready for review.
+            </p>
+          </div>
+          <div className="col-span-12 lg:col-span-4 flex flex-col justify-end gap-4">
+            <Link href="/signup">
+              <Button size="lg" className="w-full rounded-none bg-white hover:bg-neutral-200 text-neutral-950 text-[13px] font-bold uppercase tracking-[0.14em] px-8 py-6 shadow-none">
+                Start Free — Import Your Team
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+            </Link>
+            <Link href="/pricing">
+              <Button size="lg" variant="outline" className="w-full rounded-none text-[13px] font-bold uppercase tracking-[0.14em] px-8 py-6 text-white border-white/30 hover:bg-white/10 hover:text-white shadow-none">
+                View Pricing
+              </Button>
+            </Link>
+          </div>
         </div>
-        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6 leading-tight animate-in fade-in slide-in-from-bottom-4 duration-700 delay-100 fill-mode-both">
-          Stop Tracking Certifications<br className="hidden sm:block" /> in Spreadsheets
-        </h2>
-        <p className="text-blue-100 text-lg sm:text-xl mb-12 max-w-2xl mx-auto leading-relaxed animate-in fade-in slide-in-from-bottom-4 duration-700 delay-200 fill-mode-both">
-          See certification and training status clearly, schedule reminders before
-          renewal dates, and keep supporting records ready for review.
-        </p>
 
-        <div className="flex flex-col sm:flex-row gap-4 justify-center mb-10 animate-in fade-in slide-in-from-bottom-4 duration-700 delay-300 fill-mode-both">
-          <Link href="/signup">
-            <Button size="lg" variant="secondary" className="text-lg px-8 py-6 shadow-md bg-white dark:bg-white text-blue-700 hover:bg-gray-50 dark:hover:bg-gray-100 transition-all duration-200">
-              Start Free — Import Your Team
-              <ArrowRight className="ml-2 h-5 w-5" />
-            </Button>
-          </Link>
-          <Link href="/pricing">
-            <Button size="lg" variant="ghost" className="text-lg px-8 py-6 text-white border border-white/30 hover:bg-white/10 transition-all duration-200">
-              View Pricing
-            </Button>
-          </Link>
-        </div>
-
-        <div className="flex flex-wrap justify-center gap-8 text-blue-200 text-sm animate-in fade-in duration-700 delay-500 fill-mode-both">
-          <span className="flex items-center gap-2">
-            <CreditCard className="h-4 w-4" />
+        <div className="mt-12 grid grid-cols-1 sm:grid-cols-3 border-t border-white/15 pt-6 gap-4">
+          <span className="flex items-center gap-2.5 text-sm text-neutral-400">
+            <CreditCard className="h-4 w-4 text-neutral-500" />
             No credit card required
           </span>
-          <span className="flex items-center gap-2">
-            <Clock className="h-4 w-4" />
+          <span className="flex items-center gap-2.5 text-sm text-neutral-400">
+            <Clock className="h-4 w-4 text-neutral-500" />
             Import your existing employee spreadsheet
           </span>
-          <span className="flex items-center gap-2">
-            <CheckCircle className="h-4 w-4" />
+          <span className="flex items-center gap-2.5 text-sm text-neutral-400">
+            <CheckCircle className="h-4 w-4 text-neutral-500" />
             30-day money-back guarantee
           </span>
         </div>
