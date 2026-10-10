@@ -22,7 +22,7 @@ export default function TruckingPage() {
         industry="Trucking"
         headline="Know Every Driver Expiry Before It Grounds a Truck"
         subheadline="Get a free Driver Compliance Gap Check. Send your fleet CSV and see expiring DOT medical cards, CDLs, and required documents before they become a roadside problem."
-        primaryCta={{ label: 'Get Free Compliance Gap Check', href: '/contact' }}
+        primaryCta={{ label: 'Get Free Compliance Gap Check', href: '/contact?intent=driver-compliance-gap-check' }}
         painPoints={[
           { stat: '$16,864', description: 'Maximum FMCSA fine per violation for unqualified drivers' },
           { stat: '72 hours', description: 'Average time lost when a driver is pulled off the road for expired credentials' },
