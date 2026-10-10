@@ -38,10 +38,10 @@ const itemVariants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.25, 0.4, 0.25, 1] as const } },
 }
 
-export function SignupForm() {
+export function SignupForm({ initialIndustry = '' }: { initialIndustry?: string }) {
   const [fullName, setFullName] = useState('')
   const [companyName, setCompanyName] = useState('')
-  const [industry, setIndustry] = useState('')
+  const [industry, setIndustry] = useState(initialIndustry)
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')

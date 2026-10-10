@@ -85,7 +85,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                   {isDriverComplianceGapCheck ? 'Explore the driver certification workflow, then start a 14-day trial when you are ready. No credit card required.' : 'Try the Starter plan free for 14 days. No credit card required.'}
                 </p>
                 <Link
-                  href={isDriverComplianceGapCheck ? '/demo?view=certifications' : '/signup'}
+                  href={isDriverComplianceGapCheck ? '/demo?view=certifications&industry=trucking' : '/signup'}
                   className="inline-flex items-center gap-2 bg-blue-600 text-white font-semibold px-7 py-3.5 rounded-xl hover:bg-blue-500 transition-colors shadow-lg shadow-blue-600/25"
                 >
                   {isDriverComplianceGapCheck ? 'See the Driver Workflow' : 'Start Free Trial'} <ArrowRight className="h-4 w-4" />
