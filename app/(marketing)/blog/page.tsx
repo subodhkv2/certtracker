@@ -2,10 +2,9 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import { Navbar } from '@/components/marketing/navbar'
 import { Footer } from '@/components/marketing/footer'
+import { PageHero, PageCTA, SoftCard, Pill } from '@/components/marketing/soft'
 import { blogPosts } from '@/lib/blog-data'
-import { Badge } from '@/components/ui/badge'
-import { Card, CardContent } from '@/components/ui/card'
-import { Clock, ArrowRight } from 'lucide-react'
+import { Clock, ArrowRight, CalendarDays } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'Compliance Blog | CertTracker',
@@ -21,55 +20,101 @@ export const metadata: Metadata = {
   keywords: ['compliance blog', 'certification tracking guides', 'OSHA compliance articles', 'CDL compliance tips'],
 }
 
-const categoryColors: Record<string, string> = {
-  Trucking: 'bg-blue-100 dark:bg-blue-900/50 text-blue-800 dark:text-blue-200',
-  Construction: 'bg-orange-100 dark:bg-orange-900/50 text-orange-800 dark:text-orange-200',
-  Healthcare: 'bg-green-100 dark:bg-green-900/50 text-green-800 dark:text-green-200',
-  'Food Service': 'bg-purple-100 dark:bg-purple-900/50 text-purple-800 dark:text-purple-200',
-  General: 'bg-gray-100 text-gray-800 dark:bg-slate-800 dark:text-gray-200',
-  International: 'bg-cyan-100 dark:bg-cyan-900/50 text-cyan-800 dark:text-cyan-200',
+const categoryPills: Record<string, 'blue' | 'violet' | 'emerald' | 'amber' | 'rose'> = {
+  Trucking: 'blue',
+  Construction: 'amber',
+  Healthcare: 'emerald',
+  'Food Service': 'violet',
+  General: 'blue',
+  International: 'violet',
+}
+
+function PostMeta({ post }: { post: (typeof blogPosts)[number] }) {
+  return (
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-400">
+      <span className="flex items-center gap-1.5 font-medium">
+        <Clock className="h-4 w-4" />
+        {post.readTime}
+      </span>
+      <span className="flex items-center gap-1.5 font-medium">
+        <CalendarDays className="h-4 w-4" />
+        {post.date}
+      </span>
+    </div>
+  )
 }
 
 export default function BlogPage() {
+  const [featured, ...rest] = blogPosts
+
   return (
     <>
       <Navbar />
-      <main className="py-16 bg-white dark:bg-slate-900">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h1 className="text-4xl font-bold text-gray-900 dark:text-white">Compliance Blog</h1>
-            <p className="mt-4 text-lg text-gray-600 dark:text-gray-300">
-              Expert guides to help you stay compliant and avoid costly fines.
-            </p>
-          </div>
-
-          <div className="space-y-6">
-            {blogPosts.map((post) => (
-              <Link key={post.slug} href={`/blog/${post.slug}`}>
-                <Card className="hover:shadow-lg transition-shadow cursor-pointer">
-                  <CardContent className="p-6">
-                    <div className="flex items-center gap-3 mb-3">
-                      <Badge className={categoryColors[post.category] || categoryColors.General}>
-                        {post.category}
-                      </Badge>
-                      <span className="flex items-center gap-1 text-sm text-gray-500 dark:text-gray-400">
-                        <Clock className="h-3.5 w-3.5" />
-                        {post.readTime}
-                      </span>
-                      <span className="text-sm text-gray-400 dark:text-gray-500">{post.date}</span>
-                    </div>
-                    <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-2">{post.title}</h2>
-                    <p className="text-gray-600 dark:text-gray-300 mb-4">{post.description}</p>
-                    <span className="inline-flex items-center text-sm font-medium text-blue-600">
-                      Read article <ArrowRight className="h-4 w-4 ml-1" />
+      <PageHero
+        pill="Blog"
+        title="Compliance Blog"
+        lede="Expert guides to help you stay compliant and avoid costly fines."
+      />
+      <main className="bg-white pb-24">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          {featured && (
+            <Link href={`/blog/${featured.slug}`} className="group block">
+              <SoftCard className="relative overflow-hidden p-8 sm:p-12">
+                <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-gradient-to-br from-blue-100 to-violet-100 blur-2xl" />
+                <div className="relative">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <Pill color={categoryPills[featured.category] || 'blue'}>{featured.category}</Pill>
+                    <span className="rounded-full bg-slate-900 px-3.5 py-1.5 text-xs font-bold text-white">
+                      Featured
                     </span>
-                  </CardContent>
-                </Card>
+                  </div>
+                  <h2 className="mt-5 max-w-3xl text-3xl font-black tracking-tight text-slate-900 transition-colors group-hover:text-indigo-700 sm:text-4xl">
+                    {featured.title}
+                  </h2>
+                  <p className="mt-4 max-w-2xl text-lg leading-relaxed text-slate-500">
+                    {featured.description}
+                  </p>
+                  <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
+                    <PostMeta post={featured} />
+                    <span className="inline-flex items-center gap-1.5 text-sm font-bold text-indigo-600">
+                      Read article
+                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </span>
+                  </div>
+                </div>
+              </SoftCard>
+            </Link>
+          )}
+
+          <div className="mt-6 grid gap-6 sm:grid-cols-2">
+            {rest.map((post) => (
+              <Link key={post.slug} href={`/blog/${post.slug}`} className="group block h-full">
+                <SoftCard className="flex h-full flex-col p-7">
+                  <Pill color={categoryPills[post.category] || 'blue'}>{post.category}</Pill>
+                  <h2 className="mt-4 text-xl font-extrabold tracking-tight text-slate-900 transition-colors group-hover:text-indigo-700">
+                    {post.title}
+                  </h2>
+                  <p className="mt-3 flex-1 text-[15px] leading-relaxed text-slate-500">
+                    {post.description}
+                  </p>
+                  <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-5">
+                    <PostMeta post={post} />
+                    <span className="inline-flex items-center gap-1 text-sm font-bold text-indigo-600">
+                      Read
+                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </span>
+                  </div>
+                </SoftCard>
               </Link>
             ))}
           </div>
         </div>
       </main>
+      <PageCTA
+        title="Stop tracking certifications in spreadsheets."
+        copy="CertTracker automates expiration reminders, stores documents, and generates audit-ready reports. Start your free 14-day trial today."
+      />
+      <Footer />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -96,7 +141,6 @@ export default function BlogPage() {
           }),
         }}
       />
-      <Footer />
     </>
   )
 }

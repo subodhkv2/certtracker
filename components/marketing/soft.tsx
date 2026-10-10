@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
@@ -111,5 +112,127 @@ export function GradientButton({
     >
       {children}
     </motion.a>
+  )
+}
+
+/** Consistent inner-page hero: pastel mesh, pill, title, lede, CTAs. Use on every marketing subpage. */
+export function PageHero({
+  pill,
+  title,
+  lede,
+  primaryCta = { label: 'Start free trial', href: '/signup' },
+  secondaryCta,
+  children,
+}: {
+  pill: ReactNode
+  title: ReactNode
+  lede?: ReactNode
+  primaryCta?: { label: ReactNode; href: string }
+  secondaryCta?: { label: ReactNode; href: string }
+  children?: ReactNode
+}) {
+  return (
+    <section className="mesh-hero relative overflow-hidden pt-32 pb-16 sm:pt-40 sm:pb-20">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-white" />
+      <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="flex justify-center"
+        >
+          {typeof pill === 'string' ? <Pill>{pill}</Pill> : pill}
+        </motion.div>
+        <motion.h1
+          initial={{ opacity: 0, y: 26 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.08 }}
+          className="mt-6 text-4xl font-black leading-[1.06] tracking-tight text-slate-900 sm:text-5xl lg:text-6xl text-balance"
+        >
+          {title}
+        </motion.h1>
+        {lede && (
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.16 }}
+            className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-slate-500 text-pretty"
+          >
+            {lede}
+          </motion.p>
+        )}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.24 }}
+          className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row"
+        >
+          <Link
+            href={primaryCta.href}
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 px-8 py-4 text-base font-bold text-white shadow-glow-blue transition-transform hover:-translate-y-0.5 sm:w-auto"
+          >
+            {primaryCta.label}
+          </Link>
+          {secondaryCta && (
+            <Link
+              href={secondaryCta.href}
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-slate-200 bg-white/80 px-8 py-4 text-base font-bold text-slate-800 shadow-soft backdrop-blur transition-colors hover:border-slate-300 sm:w-auto"
+            >
+              {secondaryCta.label}
+            </Link>
+          )}
+        </motion.div>
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.5, delay: 0.4 }}
+          className="mt-5 text-sm font-medium text-slate-400"
+        >
+          No credit card required · Cancel anytime
+        </motion.p>
+        {children}
+      </div>
+    </section>
+  )
+}
+
+/** Gradient CTA band for the bottom of inner pages. */
+export function PageCTA({
+  title,
+  copy,
+  primaryLabel = 'Start free trial',
+}: {
+  title: ReactNode
+  copy?: ReactNode
+  primaryLabel?: string
+}) {
+  return (
+    <section className="bg-white px-4 py-20 sm:px-6 sm:py-28">
+      <motion.div
+        initial={{ opacity: 0, y: 32 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-80px' }}
+        transition={{ duration: 0.7 }}
+        className="mesh-cta relative mx-auto max-w-5xl overflow-hidden rounded-[2.5rem] px-6 py-16 text-center shadow-soft-lg sm:px-12 sm:py-20"
+      >
+        <div className="animate-floaty pointer-events-none absolute -left-10 top-8 h-40 w-40 rounded-full bg-white/15 blur-2xl" />
+        <div className="animate-floaty-slow pointer-events-none absolute -right-12 bottom-6 h-56 w-56 rounded-full bg-white/10 blur-2xl" />
+        <div className="relative">
+          <h2 className="mx-auto max-w-2xl text-3xl font-black leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl text-balance">
+            {title}
+          </h2>
+          {copy && <p className="mx-auto mt-5 max-w-xl text-lg text-indigo-100">{copy}</p>}
+          <div className="mt-9">
+            <Link
+              href="/signup"
+              className="inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 text-base font-extrabold text-indigo-700 shadow-soft-lg transition-transform hover:-translate-y-0.5 hover:scale-[1.02]"
+            >
+              {primaryLabel}
+            </Link>
+          </div>
+          <p className="mt-5 text-sm font-medium text-indigo-200">14-day free trial · No credit card · 30-day money-back guarantee</p>
+        </div>
+      </motion.div>
+    </section>
   )
 }

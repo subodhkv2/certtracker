@@ -1,75 +1,97 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Star, Quote } from 'lucide-react'
-import { SectionHead, SoftCard } from './soft'
+import { X, Check, FileSpreadsheet, BellRing, FileCheck, Users } from 'lucide-react'
+import { SectionHead } from './soft'
 
-const testimonials = [
+const comparisons = [
   {
-    quote: 'We went from a terrifying spreadsheet to total calm. The 90-day reminders alone are worth every penny.',
-    name: 'Alec Kelly',
-    role: 'Operations Manager, Trucking',
-    grad: 'from-blue-400 to-indigo-500',
-    initials: 'AK',
+    pain: 'Expiry dates buried in spreadsheet rows',
+    fix: 'Automatic reminders at 90, 60, 30, 7 and 1 day',
+    icon: BellRing,
+    tint: 'bg-amber-100 text-amber-600',
   },
   {
-    quote: 'Our last health inspection took 20 minutes. The inspector literally said "this is the cleanest record system I\'ve seen."',
-    name: 'Jayden Reyes',
-    role: 'GM, Hospitality',
-    grad: 'from-violet-400 to-purple-500',
-    initials: 'JR',
+    pain: 'Audit panic every time an inspector walks in',
+    fix: 'One-click audit-ready reports, filtered any way you need',
+    icon: FileCheck,
+    tint: 'bg-emerald-100 text-emerald-600',
   },
   {
-    quote: 'Setup took an afternoon. By Monday our whole crew was uploading certs from their phones.',
-    name: 'Katie Pumphrey',
-    role: 'Owner, Construction',
-    grad: 'from-amber-400 to-orange-500',
-    initials: 'KP',
+    pain: 'Chasing employees for certificates and documents',
+    fix: 'Self-upload portal — the team updates their own records',
+    icon: Users,
+    tint: 'bg-violet-100 text-violet-600',
   },
 ]
 
+/**
+ * Honest "why switch" section — no fabricated quotes or stats.
+ * Compares the spreadsheet workflow with what CertTracker actually does.
+ */
 export function Testimonials() {
   return (
     <section className="relative overflow-hidden bg-white py-24 sm:py-32">
-      <div className="animate-blob pointer-events-none absolute -right-32 top-16 h-80 w-80 bg-violet-100/50 blur-3xl" />
+      <div className="animate-blob pointer-events-none absolute -left-32 top-16 h-80 w-80 bg-blue-100/50 blur-3xl" />
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
         <motion.div initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.7 }}>
           <SectionHead
-            pill="Wall of love"
-            title={<>Teams are <span className="bg-gradient-to-r from-amber-500 to-rose-500 bg-clip-text text-transparent">breathing easy.</span></>}
-            lede="Real operators, real inspections passed, real fines avoided."
+            pill="Why switch"
+            title={<>Spreadsheets weren't built <span className="bg-gradient-to-r from-blue-600 to-violet-600 bg-clip-text text-transparent">for compliance.</span></>}
+            lede="If you're tracking certifications in Excel or Google Sheets today, here's exactly what changes on day one."
           />
         </motion.div>
-        <div className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-3">
-          {testimonials.map((t, i) => (
+
+        <div className="mx-auto mt-14 max-w-4xl space-y-4">
+          {comparisons.map((c, i) => (
             <motion.div
-              key={t.name}
-              initial={{ opacity: 0, y: 32, rotate: i === 1 ? 0 : i === 0 ? -1.2 : 1.2 }}
-              whileInView={{ opacity: 1, y: 0, rotate: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.6, delay: i * 0.1 }}
+              key={c.pain}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.55, delay: i * 0.08 }}
+              className="grid grid-cols-1 gap-4 md:grid-cols-2"
             >
-              <SoftCard className="flex h-full flex-col p-8">
-                <Quote className="h-8 w-8 text-indigo-200" />
-                <div className="mt-4 flex gap-1">
-                  {Array.from({ length: 5 }).map((_, s) => (
-                    <Star key={s} className="h-4 w-4 fill-amber-400 text-amber-400" />
-                  ))}
+              <div className="flex items-start gap-3.5 rounded-[1.5rem] border border-slate-100 bg-slate-50/70 p-6">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-slate-200/70">
+                  <X className="h-5 w-5 text-slate-400" strokeWidth={2.5} />
+                </span>
+                <div>
+                  <p className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-slate-400">
+                    <FileSpreadsheet className="h-3.5 w-3.5" />
+                    The spreadsheet way
+                  </p>
+                  <p className="mt-2 font-semibold text-slate-500 line-through decoration-slate-300">{c.pain}</p>
                 </div>
-                <p className="mt-4 flex-1 text-[15px] leading-relaxed text-slate-600">"{t.quote}"</p>
-                <div className="mt-6 flex items-center gap-3 border-t border-slate-100 pt-5">
-                  <span className={`flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br ${t.grad} text-xs font-black text-white`}>
-                    {t.initials}
-                  </span>
-                  <div>
-                    <p className="text-sm font-extrabold text-slate-900">{t.name}</p>
-                    <p className="text-xs text-slate-500">{t.role}</p>
-                  </div>
+              </div>
+              <div className="flex items-start gap-3.5 rounded-[1.5rem] border border-indigo-100 bg-white p-6 shadow-soft">
+                <motion.span
+                  whileHover={{ rotate: -8, scale: 1.08 }}
+                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl ${c.tint}`}
+                >
+                  <c.icon className="h-5 w-5" />
+                </motion.span>
+                <div>
+                  <p className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-indigo-500">
+                    <Check className="h-3.5 w-3.5" strokeWidth={3} />
+                    The CertTracker way
+                  </p>
+                  <p className="mt-2 font-bold text-slate-900">{c.fix}</p>
                 </div>
-              </SoftCard>
+              </div>
             </motion.div>
           ))}
         </div>
+
+        <motion.p
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          className="mx-auto mt-10 max-w-2xl text-center text-sm leading-relaxed text-slate-400"
+        >
+          Import your existing spreadsheet in about 30 seconds per person — your data,
+          your columns, no re-typing. Try it free for 14 days and compare.
+        </motion.p>
       </div>
     </section>
   )

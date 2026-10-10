@@ -19,7 +19,7 @@ export default async function DemoPage({ searchParams }: { searchParams: Promise
   return (
     <>
       <Navbar />
-      <main id="main-content" className="min-h-screen bg-slate-50 dark:bg-slate-950">
+      <main id="main-content" className="min-h-screen bg-white dark:bg-slate-950">
       <InteractiveDemo initialView={initialView} industry={industry === 'trucking' ? 'trucking' : undefined} signupSource={source === 'trucking-gap-check' ? 'trucking-gap-check' : undefined} />
       </main>
       <Footer />

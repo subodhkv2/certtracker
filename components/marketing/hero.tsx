@@ -2,7 +2,7 @@
 
 import dynamic from 'next/dynamic'
 import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion'
-import { ArrowRight, Play, Star, BellRing, BadgeCheck, Users, Sparkles } from 'lucide-react'
+import { ArrowRight, Play, BellRing, BadgeCheck, Users, Sparkles, Check } from 'lucide-react'
 import { GradientButton } from './soft'
 
 const Shapes3D = dynamic(() => import('./shapes3d').then((m) => m.Shapes3D), { ssr: false })
@@ -240,24 +240,16 @@ export function Hero() {
             initial="hidden"
             animate="visible"
             custom={4}
-            className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4"
+            className="mt-9 flex flex-wrap items-center justify-center gap-x-7 gap-y-2.5"
           >
-            <div className="flex -space-x-2.5">
-              {['from-blue-400 to-indigo-500', 'from-violet-400 to-purple-500', 'from-amber-400 to-orange-500', 'from-emerald-400 to-teal-500', 'from-rose-400 to-pink-500'].map((g, i) => (
-                <span key={i} className={`flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br ${g} text-[10px] font-black text-white ring-2 ring-white`}>
-                  {['AK', 'JM', 'RS', 'TP', '+'][i]}
+            {['14-day free trial', 'No credit card required', 'Cancel anytime'].map((t) => (
+              <span key={t} className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500">
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-100">
+                  <Check className="h-3 w-3 text-emerald-600" strokeWidth={3} />
                 </span>
-              ))}
-            </div>
-            <div className="text-left">
-              <div className="flex items-center gap-1">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-                ))}
-                <span className="ml-1 text-xs font-bold text-slate-700">4.9/5</span>
-              </div>
-              <p className="text-xs text-slate-500">Loved by 500+ operations teams</p>
-            </div>
+                {t}
+              </span>
+            ))}
           </motion.div>
         </div>
 
