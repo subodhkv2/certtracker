@@ -10,7 +10,8 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 }
 
-export default async function SignupPage({ searchParams }: { searchParams: Promise<{ industry?: string }> }) {
-  const { industry } = await searchParams
-  return <SignupForm initialIndustry={industry === 'trucking' ? 'trucking' : undefined} />
+export default async function SignupPage({ searchParams }: { searchParams: Promise<{ industry?: string; source?: string }> }) {
+  const { industry, source } = await searchParams
+  const initialSource = source === 'trucking-gap-check' || source === 'trucking-demo' ? source : undefined
+  return <SignupForm initialIndustry={industry === 'trucking' ? 'trucking' : undefined} initialSource={initialSource} />
 }

@@ -11,8 +11,8 @@ export const metadata: Metadata = {
 
 type DemoView = 'overview' | 'certifications' | 'training' | 'matrix'
 
-export default async function DemoPage({ searchParams }: { searchParams: Promise<{ view?: string; industry?: string }> }) {
-  const { view, industry } = await searchParams
+export default async function DemoPage({ searchParams }: { searchParams: Promise<{ view?: string; industry?: string; source?: string }> }) {
+  const { view, industry, source } = await searchParams
   const validViews: DemoView[] = ['overview', 'certifications', 'training', 'matrix']
   const initialView: DemoView = validViews.includes(view as DemoView) ? view as DemoView : 'overview'
 
@@ -20,7 +20,7 @@ export default async function DemoPage({ searchParams }: { searchParams: Promise
     <>
       <Navbar />
       <main id="main-content" className="min-h-screen bg-slate-50 dark:bg-slate-950">
-      <InteractiveDemo initialView={initialView} industry={industry === 'trucking' ? 'trucking' : undefined} />
+      <InteractiveDemo initialView={initialView} industry={industry === 'trucking' ? 'trucking' : undefined} signupSource={source === 'trucking-gap-check' ? 'trucking-gap-check' : undefined} />
       </main>
       <Footer />
     </>

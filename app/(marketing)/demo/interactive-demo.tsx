@@ -54,7 +54,7 @@ function Status({ value }: { value: string }) {
   return <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ${style}`}>{value}</span>
 }
 
-export function InteractiveDemo({ initialView = 'overview', industry }: { initialView?: View; industry?: 'trucking' }) {
+export function InteractiveDemo({ initialView = 'overview', industry, signupSource }: { initialView?: View; industry?: 'trucking'; signupSource?: 'trucking-gap-check' }) {
   const [view, setView] = useState<View>(initialView)
   const isTrucking = industry === 'trucking'
 
@@ -97,7 +97,7 @@ export function InteractiveDemo({ initialView = 'overview', industry }: { initia
 
         <div className="mt-8 flex flex-col items-center justify-between gap-5 rounded-3xl bg-blue-600 px-6 py-7 text-white sm:flex-row sm:px-9">
           <div><p className="text-xl font-semibold">Ready to use this with your own team?</p><p className="mt-1 text-blue-100">{isTrucking ? 'Import drivers and see every credential deadline in one place.' : 'Import employees and begin tracking in minutes.'}</p></div>
-          <Link href={isTrucking ? '/signup?industry=trucking' : '/signup'} className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 font-semibold text-blue-700 shadow-lg transition hover:-translate-y-0.5">Start free trial<ArrowRight className="h-4 w-4" /></Link>
+          <Link href={isTrucking ? `/signup?industry=trucking&source=${signupSource || 'trucking-demo'}` : '/signup'} className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 font-semibold text-blue-700 shadow-lg transition hover:-translate-y-0.5">Start free trial<ArrowRight className="h-4 w-4" /></Link>
         </div>
       </section>
     </div>

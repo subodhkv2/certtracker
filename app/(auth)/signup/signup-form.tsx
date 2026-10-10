@@ -38,7 +38,7 @@ const itemVariants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.25, 0.4, 0.25, 1] as const } },
 }
 
-export function SignupForm({ initialIndustry = '' }: { initialIndustry?: string }) {
+export function SignupForm({ initialIndustry = '', initialSource = 'direct' }: { initialIndustry?: string; initialSource?: string }) {
   const [fullName, setFullName] = useState('')
   const [companyName, setCompanyName] = useState('')
   const [industry, setIndustry] = useState(initialIndustry)
@@ -63,6 +63,7 @@ export function SignupForm({ initialIndustry = '' }: { initialIndustry?: string 
           full_name: fullName,
           company_name: companyName,
           industry: industry,
+          signup_source: initialSource,
         },
       },
     })

@@ -19,6 +19,7 @@ type Company = {
   id: string
   name: string
   industry: string
+  signup_source?: string
   plan_tier: string
   trial_ends_at: string
   created_at: string
@@ -700,7 +701,7 @@ export function AdminDashboard({
                             </div>
                             <div>
                               <span className="text-sm font-medium text-white">{c.name}</span>
-                              <p className="text-xs text-slate-400">{profile?.email}</p>
+                              <p className="text-xs text-slate-400">{profile?.email} · {c.signup_source || 'direct'}</p>
                             </div>
                           </div>
                           <div className="flex items-center gap-2">
