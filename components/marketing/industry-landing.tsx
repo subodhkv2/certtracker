@@ -38,6 +38,7 @@ interface IndustryLandingProps {
   testimonial?: { quote: string; name: string; role: string; company: string }
   features: Feature[]
   faqs?: IndustryFAQItem[]
+  primaryCta?: { label: string; href: string }
 }
 
 const highlights = [
@@ -55,6 +56,7 @@ export function IndustryLanding({
   certTypes,
   features,
   faqs,
+  primaryCta = { label: 'Start Free Trial', href: '/signup' },
 }: IndustryLandingProps) {
   return (
     <>
@@ -92,10 +94,10 @@ export function IndustryLanding({
             transition={{ duration: 0.6, delay: 0.3 }}
             className="flex flex-col sm:flex-row gap-4 justify-center"
           >
-            <Link href="/signup">
+            <Link href={primaryCta.href}>
               <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.98 }}>
                 <Button size="lg" className="text-lg px-8 py-6 bg-blue-600 hover:bg-blue-700 shadow-md transition-all duration-300">
-                  Start Free Trial
+                  {primaryCta.label}
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
               </motion.div>

@@ -20,8 +20,9 @@ export default function TruckingPage() {
     <>
       <IndustryLanding
         industry="Trucking"
-        headline="Never Let an Expired CDL Ground Your Fleet Again"
-        subheadline="CertTracker keeps every driver's CDL, DOT medical card, HAZMAT endorsement, and drug test current — so you avoid FMCSA fines and keep trucks moving."
+        headline="Know Every Driver Expiry Before It Grounds a Truck"
+        subheadline="Get a free Driver Compliance Gap Check. Send your fleet CSV and see expiring DOT medical cards, CDLs, and required documents before they become a roadside problem."
+        primaryCta={{ label: 'Get Free Compliance Gap Check', href: '/contact' }}
         painPoints={[
           { stat: '$16,864', description: 'Maximum FMCSA fine per violation for unqualified drivers' },
           { stat: '72 hours', description: 'Average time lost when a driver is pulled off the road for expired credentials' },
