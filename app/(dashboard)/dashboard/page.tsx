@@ -61,7 +61,7 @@ export default async function DashboardPage() {
     )
   }
 
-  const [employeesRes, certsRes, coursesRes] = await Promise.all([
+  const [employeesRes, certsRes, coursesRes, companyRes] = await Promise.all([
     supabase
       .from('employees')
       .select('id', { count: 'exact' })
@@ -77,6 +77,11 @@ export default async function DashboardPage() {
       .select('id', { count: 'exact', head: true })
       .eq('company_id', profile.company_id)
       .eq('status', 'active'),
+    supabase
+      .from('companies')
+      .select('industry')
+      .eq('id', profile.company_id)
+      .single(),
   ])
 
   const certs = certsRes.data || []
@@ -92,6 +97,7 @@ export default async function DashboardPage() {
     .slice(0, 10)
 
   const firstName = profile.full_name?.split(' ')[0] || 'there'
+  const isTrucking = companyRes.data?.industry === 'trucking'
 
   return (
     <div className="space-y-6">
@@ -106,12 +112,12 @@ export default async function DashboardPage() {
         <div className="flex gap-3">
           <Link href="/employees">
             <Button variant="outline" size="sm" className="shadow-sm hover:shadow-md transition-shadow duration-200">
-              <Plus className="h-4 w-4 mr-1" /> Add Employee
+              <Plus className="h-4 w-4 mr-1" /> {isTrucking ? 'Add Driver' : 'Add Employee'}
             </Button>
           </Link>
           <Link href="/certifications">
             <Button size="sm" className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 shadow-md shadow-blue-500/20 hover:shadow-lg hover:shadow-blue-500/30 transition-all duration-200">
-              <Plus className="h-4 w-4 mr-1" /> Add Certification
+              <Plus className="h-4 w-4 mr-1" /> {isTrucking ? 'Add Driver Credential' : 'Add Certification'}
             </Button>
           </Link>
         </div>
@@ -125,7 +131,7 @@ export default async function DashboardPage() {
         expired={expired}
       />
 
-      <OnboardingChecklist employees={totalEmployees} certifications={totalCerts} courses={coursesRes.count || 0} />
+      <OnboardingChecklist employees={totalEmployees} certifications={totalCerts} courses={coursesRes.count || 0} industry={companyRes.data?.industry} />
 
       {/* Attention Required */}
       <Card className="relative overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-500 delay-300 fill-mode-both bg-white/60 dark:bg-slate-900/60 backdrop-blur-sm">
