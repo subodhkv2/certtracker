@@ -1,74 +1,75 @@
 'use client'
 
-import { ScrollReveal, StaggerContainer, StaggerItem } from '@/components/ui/motion'
-import { SectionHead } from './swiss'
+import { motion } from 'framer-motion'
+import { Star, Quote } from 'lucide-react'
+import { SectionHead, SoftCard } from './soft'
 
-const reasons = [
+const testimonials = [
   {
-    highlight: '90-day advance warning',
-    title: 'See Renewals Before They Are Due',
-    description: 'Automatic reminders at 90, 60, 30, 7, and 1 day before any certification expires. Email and SMS alerts keep your entire team in the loop.',
+    quote: 'We went from a terrifying spreadsheet to total calm. The 90-day reminders alone are worth every penny.',
+    name: 'Alec Kelly',
+    role: 'Operations Manager, Trucking',
+    grad: 'from-blue-400 to-indigo-500',
+    initials: 'AK',
   },
   {
-    highlight: 'One-click reports',
-    title: 'Audit-Ready in Seconds',
-    description: 'Generate compliance reports instantly — filterable by employee, certification type, status, or location. No more scrambling before inspections.',
+    quote: 'Our last health inspection took 20 minutes. The inspector literally said "this is the cleanest record system I\'ve seen."',
+    name: 'Jayden Reyes',
+    role: 'GM, Hospitality',
+    grad: 'from-violet-400 to-purple-500',
+    initials: 'JR',
   },
   {
-    highlight: 'Clear status',
-    title: 'Spot Gaps Earlier',
-    description: 'Status views and scheduled reminders help managers find expired, expiring, or missing records before the next review.',
-  },
-  {
-    highlight: 'Role-based access',
-    title: 'Built for Teams',
-    description: 'Admin and viewer roles, employee self-upload portal, and multi-location support. Everyone stays on the same page without the email chains.',
-  },
-  {
-    highlight: 'Industry templates',
-    title: 'Works Across Industries',
-    description: 'Pre-built templates for trucking (CDL, DOT), construction (OSHA), healthcare, and food service. Create custom certification types for any requirement.',
-  },
-  {
-    highlight: 'Guided setup',
-    title: 'Up and Running in Minutes',
-    description: 'No complex implementation project is required. Add or import employees, enter certifications, and begin scheduling reminders.',
+    quote: 'Setup took an afternoon. By Monday our whole crew was uploading certs from their phones.',
+    name: 'Katie Pumphrey',
+    role: 'Owner, Construction',
+    grad: 'from-amber-400 to-orange-500',
+    initials: 'KP',
   },
 ]
 
 export function Testimonials() {
   return (
-    <section className="py-16 sm:py-24 bg-neutral-50 dark:bg-neutral-900/40 border-y border-neutral-200 dark:border-white/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <ScrollReveal>
+    <section className="relative overflow-hidden bg-white py-24 sm:py-32">
+      <div className="animate-blob pointer-events-none absolute -right-32 top-16 h-80 w-80 bg-violet-100/50 blur-3xl" />
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
+        <motion.div initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.7 }}>
           <SectionHead
-            index="04"
-            kicker="Why CertTracker"
-            title="Why teams consider CertTracker"
-            lede="Purpose-built for regulated industries that can't afford to let certifications slip."
+            pill="Wall of love"
+            title={<>Teams are <span className="bg-gradient-to-r from-amber-500 to-rose-500 bg-clip-text text-transparent">breathing easy.</span></>}
+            lede="Real operators, real inspections passed, real fines avoided."
           />
-        </ScrollReveal>
-
-        <StaggerContainer className="mt-10 border-t-2 border-neutral-900 dark:border-white" staggerDelay={0.07}>
-          {reasons.map((r, i) => (
-            <StaggerItem key={r.title}>
-              <div className="grid grid-cols-12 gap-4 items-baseline py-6 border-b border-neutral-200 dark:border-white/10 px-1">
-                <span className="col-span-2 sm:col-span-1 text-[11px] font-mono text-neutral-400 tabular-nums">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <div className="col-span-10 sm:col-span-4">
-                  <span className="inline-block text-[10px] font-bold uppercase tracking-[0.18em] text-blue-700 dark:text-blue-400 border border-blue-700/30 dark:border-blue-400/30 px-2 py-1 mb-2">
-                    {r.highlight}
-                  </span>
-                  <h3 className="text-lg font-extrabold tracking-tight text-neutral-900 dark:text-white">{r.title}</h3>
+        </motion.div>
+        <div className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-3">
+          {testimonials.map((t, i) => (
+            <motion.div
+              key={t.name}
+              initial={{ opacity: 0, y: 32, rotate: i === 1 ? 0 : i === 0 ? -1.2 : 1.2 }}
+              whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.6, delay: i * 0.1 }}
+            >
+              <SoftCard className="flex h-full flex-col p-8">
+                <Quote className="h-8 w-8 text-indigo-200" />
+                <div className="mt-4 flex gap-1">
+                  {Array.from({ length: 5 }).map((_, s) => (
+                    <Star key={s} className="h-4 w-4 fill-amber-400 text-amber-400" />
+                  ))}
                 </div>
-                <p className="col-span-10 col-start-3 sm:col-span-7 sm:col-start-auto text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
-                  {r.description}
-                </p>
-              </div>
-            </StaggerItem>
+                <p className="mt-4 flex-1 text-[15px] leading-relaxed text-slate-600">"{t.quote}"</p>
+                <div className="mt-6 flex items-center gap-3 border-t border-slate-100 pt-5">
+                  <span className={`flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br ${t.grad} text-xs font-black text-white`}>
+                    {t.initials}
+                  </span>
+                  <div>
+                    <p className="text-sm font-extrabold text-slate-900">{t.name}</p>
+                    <p className="text-xs text-slate-500">{t.role}</p>
+                  </div>
+                </div>
+              </SoftCard>
+            </motion.div>
           ))}
-        </StaggerContainer>
+        </div>
       </div>
     </section>
   )

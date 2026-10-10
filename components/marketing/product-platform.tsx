@@ -1,47 +1,101 @@
-import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
-import { Kicker } from './swiss'
+'use client'
+
+import { motion } from 'framer-motion'
+import { Users, Award, GraduationCap, LayoutDashboard, ArrowRight } from 'lucide-react'
+import { SectionHead, SoftCard } from './soft'
 
 const pillars = [
-  { no: '01', title: 'Employee records', copy: 'Organize people, roles, departments, locations, and documents.' },
-  { no: '02', title: 'Certifications', copy: 'Track credentials, renewal dates, evidence, and automatic reminders.' },
-  { no: '03', title: 'Training & classes', copy: 'Manage courses, class rosters, attendance, and completion history.' },
-  { no: '04', title: 'Compliance matrix', copy: 'See current, expiring, missing, and incomplete requirements together.' },
+  {
+    icon: Users,
+    tint: 'bg-blue-100 text-blue-600',
+    glow: 'group-hover:shadow-[0_20px_50px_-12px_rgba(59,130,246,0.35)]',
+    title: 'Employee records',
+    copy: 'Organize people, roles, departments, locations, and documents in one happy place.',
+    span: 'sm:col-span-3',
+  },
+  {
+    icon: Award,
+    tint: 'bg-violet-100 text-violet-600',
+    glow: 'group-hover:shadow-[0_20px_50px_-12px_rgba(139,92,246,0.35)]',
+    title: 'Certifications',
+    copy: 'Track credentials, renewal dates, and evidence with automatic reminders.',
+    span: 'sm:col-span-3',
+  },
+  {
+    icon: GraduationCap,
+    tint: 'bg-emerald-100 text-emerald-600',
+    glow: 'group-hover:shadow-[0_20px_50px_-12px_rgba(16,185,129,0.35)]',
+    title: 'Training & classes',
+    copy: 'Manage courses, class rosters, attendance, and completion history.',
+    span: 'sm:col-span-3',
+  },
+  {
+    icon: LayoutDashboard,
+    tint: 'bg-amber-100 text-amber-600',
+    glow: 'group-hover:shadow-[0_20px_50px_-12px_rgba(245,158,11,0.35)]',
+    title: 'Compliance matrix',
+    copy: 'See current, expiring, missing, and incomplete requirements together.',
+    span: 'sm:col-span-3',
+  },
 ]
 
 export function ProductPlatform() {
   return (
-    <section className="bg-neutral-950 dark:bg-black py-16 sm:py-24 text-white border-y-2 border-neutral-900 dark:border-white">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-end mb-12">
-          <div className="lg:col-span-7">
-            <Kicker className="text-blue-400">One connected workspace</Kicker>
-            <h2 className="swiss-display mt-4 text-3xl sm:text-4xl lg:text-5xl text-white">
-              Certifications and employee learning, finally working together
-            </h2>
-          </div>
-          <div className="lg:col-span-5">
-            <p className="text-base leading-relaxed text-neutral-400">
-              Follow every employee from assignment through completion, renewal, and audit evidence.
-            </p>
-            <Link
-              href="/demo"
-              className="mt-6 inline-flex items-center gap-2 bg-blue-700 hover:bg-blue-600 px-6 py-3.5 text-[13px] font-bold uppercase tracking-[0.14em] text-white transition-colors"
+    <section className="relative overflow-hidden bg-gradient-to-b from-white via-indigo-50/40 to-white py-24 sm:py-32">
+      {/* decorative blobs */}
+      <div className="animate-blob pointer-events-none absolute -left-24 top-24 h-72 w-72 bg-blue-100/60 blur-3xl" />
+      <div className="animate-blob pointer-events-none absolute -right-24 bottom-24 h-72 w-72 bg-violet-100/60 blur-3xl" style={{ animationDelay: '4s' }} />
+
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.7 }}
+        >
+          <SectionHead
+            pill="One connected workspace"
+            title={<>Certifications and training, <span className="bg-gradient-to-r from-blue-600 to-violet-600 bg-clip-text text-transparent">finally together.</span></>}
+            lede="Follow every employee from assignment through completion, renewal, and audit evidence — without the spreadsheet chaos."
+          />
+        </motion.div>
+
+        <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-6">
+          {pillars.map((p, i) => (
+            <motion.div
+              key={p.title}
+              initial={{ opacity: 0, y: 32 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.6, delay: i * 0.08 }}
+              className={p.span}
             >
-              Explore interactive demo
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-        </div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 border-t-2 border-white">
-          {pillars.map((pillar) => (
-            <div key={pillar.title} className="border-b sm:border-b-0 border-white/10 sm:border-r last:border-r-0 px-6 py-8 first:pl-0 lg:first:pl-0">
-              <div className="text-[11px] font-mono text-neutral-500 tabular-nums">{pillar.no}</div>
-              <h3 className="mt-3 text-lg font-extrabold tracking-tight text-white">{pillar.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-neutral-400">{pillar.copy}</p>
-            </div>
+              <SoftCard className={`group h-full p-7 transition-shadow duration-300 ${p.glow}`}>
+                <motion.span
+                  whileHover={{ rotate: -8, scale: 1.1 }}
+                  className={`inline-flex h-13 w-13 items-center justify-center rounded-2xl ${p.tint} p-3.5`}
+                >
+                  <p.icon className="h-6 w-6" />
+                </motion.span>
+                <h3 className="mt-5 text-lg font-extrabold text-slate-900">{p.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-500">{p.copy}</p>
+              </SoftCard>
+            </motion.div>
           ))}
         </div>
+
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.2 }}
+          className="mt-10 text-center"
+        >
+          <a href="/demo" className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-7 py-3.5 text-sm font-bold text-white shadow-soft transition-transform hover:-translate-y-0.5">
+            Explore the interactive demo
+            <ArrowRight className="h-4 w-4" />
+          </a>
+        </motion.div>
       </div>
     </section>
   )

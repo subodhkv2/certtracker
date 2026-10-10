@@ -2,139 +2,129 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { Button } from '@/components/ui/button'
-import { Check, ArrowRight } from 'lucide-react'
+import { motion } from 'framer-motion'
+import { Check, ArrowRight, Sparkles } from 'lucide-react'
 import { PLANS, type PlanKey } from '@/lib/plans'
-import { ScrollReveal, StaggerContainer, StaggerItem } from '@/components/ui/motion'
-import { SectionHead } from './swiss'
+import { SectionHead } from './soft'
+import { cn } from '@/lib/utils'
+
+const order: PlanKey[] = ['starter', 'pro', 'business']
 
 export function PricingCards() {
   const [interval, setInterval] = useState<'monthly' | 'annual'>('monthly')
 
-  const planKeys = Object.keys(PLANS) as PlanKey[]
-
   return (
-    <section id="pricing" className="py-16 sm:py-24 bg-white dark:bg-neutral-950">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <ScrollReveal>
+    <section className="relative overflow-hidden bg-gradient-to-b from-white via-blue-50/50 to-white py-24 sm:py-32">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <motion.div initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.7 }}>
           <SectionHead
-            index="06"
-            kicker="Pricing"
-            title="Simple, transparent pricing"
-            lede="Starting at $49/month with clear employee limits and included features. Starter plan includes a 14-day free trial. No credit card required."
+            pill="Pricing"
+            title={<>Simple pricing, <span className="bg-gradient-to-r from-blue-600 to-violet-600 bg-clip-text text-transparent">serious savings.</span></>}
+            lede="Start free for 14 days. No credit card. Cancel anytime. Every plan includes unlimited reminders."
           />
-        </ScrollReveal>
+        </motion.div>
 
-        <ScrollReveal className="mt-8">
-          <div className="inline-grid grid-cols-2 border-2 border-neutral-900 dark:border-white">
-            <button
-              onClick={() => setInterval('monthly')}
-              className={`px-6 py-2.5 text-[12px] font-bold uppercase tracking-[0.14em] transition-colors ${
-                interval === 'monthly'
-                  ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-950'
-                  : 'text-neutral-500 hover:text-neutral-900 dark:hover:text-white'
-              }`}
-            >
-              Monthly
-            </button>
-            <button
-              onClick={() => setInterval('annual')}
-              className={`px-6 py-2.5 text-[12px] font-bold uppercase tracking-[0.14em] transition-colors border-l-2 border-neutral-900 dark:border-white ${
-                interval === 'annual'
-                  ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-950'
-                  : 'text-neutral-500 hover:text-neutral-900 dark:hover:text-white'
-              }`}
-            >
-              Annual — Save 17%
-            </button>
-          </div>
-        </ScrollReveal>
-
-        <StaggerContainer className="mt-10 grid md:grid-cols-3 border-t-2 border-l-2 border-neutral-900 dark:border-white" staggerDelay={0.12}>
-          {planKeys.map((key) => {
-            const plan = PLANS[key]
-            const isPopular = 'popular' in plan && plan.popular
-            const price = interval === 'monthly' ? `$${plan.price / 100}` : `$${plan.annualPrice / 100}`
-            const period = interval === 'monthly' ? '/mo' : '/yr'
-            const savings = plan.annualSavings / 100
-
-            return (
-              <StaggerItem
-                key={key}
-                className={`border-b-2 border-r-2 border-neutral-900 dark:border-white flex flex-col ${
-                  isPopular ? 'bg-neutral-950 text-white dark:bg-white dark:text-neutral-950' : 'bg-white dark:bg-neutral-950'
-                }`}
+        {/* interval toggle */}
+        <div className="mt-10 flex justify-center">
+          <div className="relative flex rounded-full border border-slate-200 bg-white p-1.5 shadow-soft">
+            {(['monthly', 'annual'] as const).map((v) => (
+              <button
+                key={v}
+                onClick={() => setInterval(v)}
+                className={cn(
+                  'relative z-10 rounded-full px-6 py-2.5 text-sm font-bold transition-colors',
+                  interval === v ? 'text-white' : 'text-slate-500 hover:text-slate-800'
+                )}
               >
-                <div className="p-7 sm:p-8 flex flex-col h-full">
-                  <div className="flex items-center justify-between">
-                    <h3 className={`text-[13px] font-bold uppercase tracking-[0.18em] ${isPopular ? 'text-white dark:text-neutral-950' : 'text-neutral-900 dark:text-white'}`}>
-                      {plan.name}
-                    </h3>
-                    {isPopular && (
-                      <span className="text-[10px] font-bold uppercase tracking-[0.16em] bg-blue-700 text-white px-2.5 py-1">
-                        Most popular
-                      </span>
-                    )}
-                  </div>
-                  <p className={`mt-1 text-sm ${isPopular ? 'text-neutral-400 dark:text-neutral-600' : 'text-neutral-500'}`}>
-                    {plan.description}
-                  </p>
+                {interval === v && (
+                  <motion.span
+                    layoutId="billing-pill"
+                    className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-blue-600 to-violet-600 shadow-glow-blue"
+                    transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                  />
+                )}
+                {v === 'monthly' ? 'Monthly' : 'Annual'}
+                {v === 'annual' && (
+                  <span className={cn('ml-1.5 rounded-full px-2 py-0.5 text-[10px] font-black', interval === 'annual' ? 'bg-white/20 text-white' : 'bg-emerald-100 text-emerald-700')}>
+                    -17%
+                  </span>
+                )}
+              </button>
+            ))}
+          </div>
+        </div>
 
-                  <div className="mt-6 flex items-baseline gap-1">
-                    <span className={`swiss-display text-5xl tabular-nums ${isPopular ? 'text-white dark:text-neutral-950' : 'text-neutral-950 dark:text-white'}`}>
-                      {price}
+        <div className="mt-12 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-3">
+          {order.map((key, i) => {
+            const plan = PLANS[key]
+            const popular = 'popular' in plan && plan.popular
+            const price = interval === 'monthly' ? plan.price / 100 : Math.round(plan.annualPrice / 12 / 100)
+            return (
+              <motion.div
+                key={key}
+                initial={{ opacity: 0, y: 36 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-60px' }}
+                transition={{ duration: 0.6, delay: i * 0.1 }}
+                className={cn('relative', popular && 'lg:-my-4')}
+              >
+                {popular && (
+                  <div className="absolute -top-4 left-1/2 z-10 -translate-x-1/2">
+                    <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-blue-600 to-violet-600 px-4 py-1.5 text-xs font-black uppercase tracking-wide text-white shadow-glow-blue">
+                      <Sparkles className="h-3.5 w-3.5" />
+                      Most popular
                     </span>
-                    <span className={`text-sm font-mono ${isPopular ? 'text-neutral-400' : 'text-neutral-500'}`}>{period}</span>
                   </div>
-                  {interval === 'annual' ? (
-                    <p className="mt-2 text-xs font-bold uppercase tracking-[0.12em] text-emerald-600 dark:text-emerald-400">
-                      Save ${savings}/year
-                    </p>
-                  ) : key === 'starter' ? (
-                    <p className="mt-2 text-xs font-bold uppercase tracking-[0.12em] text-blue-700 dark:text-blue-400">
-                      14-day free trial included
-                    </p>
-                  ) : (
-                    <p className="mt-2 text-xs text-transparent select-none">—</p>
+                )}
+                <div
+                  className={cn(
+                    'flex h-full flex-col rounded-[2rem] p-8 transition-transform duration-300 hover:-translate-y-1.5',
+                    popular
+                      ? 'bg-slate-900 text-white shadow-soft-lg'
+                      : 'border border-slate-100 bg-white shadow-soft'
                   )}
-
-                  <ul className={`mt-6 space-y-2.5 border-t pt-6 flex-1 ${isPopular ? 'border-white/15 dark:border-neutral-950/15' : 'border-neutral-200 dark:border-white/10'}`}>
-                    {plan.features.map((feature) => (
-                      <li key={feature} className="flex items-start gap-2.5">
-                        <Check className={`h-4 w-4 flex-shrink-0 mt-0.5 ${isPopular ? 'text-blue-400' : 'text-blue-700 dark:text-blue-400'}`} strokeWidth={3} />
-                        <span className={`text-sm ${isPopular ? 'text-neutral-300 dark:text-neutral-700' : 'text-neutral-600 dark:text-neutral-400'}`}>
-                          {feature}
+                >
+                  <h3 className={cn('text-lg font-extrabold', popular ? 'text-white' : 'text-slate-900')}>{plan.name}</h3>
+                  <p className={cn('mt-1 text-sm', popular ? 'text-slate-400' : 'text-slate-500')}>{plan.description}</p>
+                  <div className="mt-6 flex items-end gap-1.5">
+                    <span className={cn('text-5xl font-black tracking-tight', popular ? 'text-white' : 'text-slate-900')}>${price}</span>
+                    <span className={cn('pb-1.5 text-sm font-semibold', popular ? 'text-slate-400' : 'text-slate-400')}>/mo</span>
+                  </div>
+                  <p className={cn('mt-1 text-xs font-semibold', popular ? 'text-indigo-300' : 'text-indigo-600')}>
+                    {interval === 'annual' ? 'Billed annually' : 'Billed monthly'} · 14-day free trial
+                  </p>
+                  <ul className="mt-7 flex-1 space-y-3">
+                    {plan.features.map((f) => (
+                      <li key={f} className="flex items-start gap-2.5 text-sm">
+                        <span className={cn('mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full', popular ? 'bg-indigo-500/20' : 'bg-emerald-100')}>
+                          <Check className={cn('h-3 w-3', popular ? 'text-indigo-300' : 'text-emerald-600')} strokeWidth={3} />
                         </span>
+                        <span className={popular ? 'text-slate-300' : 'text-slate-600'}>{f}</span>
                       </li>
                     ))}
                   </ul>
-
-                  <Link href="/signup" className="mt-8">
-                    <Button
-                      size="lg"
-                      className={`w-full rounded-none text-[13px] font-bold uppercase tracking-[0.14em] py-6 shadow-none ${
-                        isPopular
-                          ? 'bg-blue-700 hover:bg-blue-600 text-white dark:bg-blue-700 dark:hover:bg-blue-600'
-                          : 'bg-transparent border-2 border-neutral-900 text-neutral-900 hover:bg-neutral-900 hover:text-white dark:border-white dark:text-white dark:hover:bg-white dark:hover:text-neutral-950'
-                      }`}
-                    >
-                      {key === 'starter' ? 'Start Free Trial' : 'Get Started'}
-                      <ArrowRight className="ml-2 h-4 w-4" />
-                    </Button>
+                  <Link
+                    href="/signup"
+                    className={cn(
+                      'mt-8 inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold transition-transform hover:-translate-y-0.5',
+                      popular
+                        ? 'bg-gradient-to-r from-blue-500 to-violet-500 text-white shadow-glow-blue'
+                        : 'border border-slate-200 bg-slate-50 text-slate-800 hover:border-slate-300'
+                    )}
+                  >
+                    Start free trial
+                    <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
-              </StaggerItem>
+              </motion.div>
             )
           })}
-        </StaggerContainer>
-
-        <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-2 text-[12px] font-mono text-neutral-500">
-          <span>30-day money-back guarantee</span>
-          <span>Cancel anytime</span>
-          <Link href="/security" className="font-bold uppercase tracking-[0.12em] text-blue-700 dark:text-blue-400 hover:underline">
-            Review security practices
-          </Link>
         </div>
+
+        <p className="mt-10 text-center text-sm text-slate-400">
+          30-day money-back guarantee · Cancel anytime ·{' '}
+          <Link href="/security" className="font-semibold text-indigo-600 hover:underline">Review security practices</Link>
+        </p>
       </div>
     </section>
   )

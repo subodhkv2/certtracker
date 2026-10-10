@@ -1,155 +1,53 @@
 'use client'
 
 import Link from 'next/link'
-import { ArrowRight, ArrowUpRight } from 'lucide-react'
-import { ScrollReveal, StaggerContainer, StaggerItem } from '@/components/ui/motion'
-import { SectionHead } from './swiss'
+import { motion } from 'framer-motion'
+import {
+  ArrowRight, ArrowUpRight, BellRing, FileCheck, Users, UploadCloud,
+  LayoutDashboard, GraduationCap, TrendingDown, PartyPopper,
+} from 'lucide-react'
+import { SectionHead, SoftCard, Pill } from './soft'
 
+/* ---------- The cost of waiting ---------- */
 const problems = [
-  {
-    industry: 'Trucking',
-    fine: '$16,000+',
-    description: 'An expired CDL medical card can cost up to $16,864 per FMCSA violation',
-    source: 'FMCSA penalty schedule',
-  },
-  {
-    industry: 'Construction',
-    fine: '$165,514',
-    description: 'OSHA willful violation fines can reach $165,514 per incident',
-    source: 'OSHA penalty schedule',
-  },
-  {
-    industry: 'Healthcare',
-    fine: '$1.5M/yr',
-    description: 'HIPAA violations can cost up to $1.5 million per year per category',
-    source: 'HHS enforcement tiers',
-  },
-  {
-    industry: 'Food Service',
-    fine: 'Shut Down',
-    description: 'An expired food handler permit can close your establishment immediately',
-    source: 'State health dept regulations',
-  },
-]
-
-const features = [
-  {
-    no: '01',
-    title: 'Employee Management',
-    description: 'Add employees in seconds. Track all their certifications in one organized place.',
-  },
-  {
-    no: '02',
-    title: 'Automatic Reminders',
-    description: 'Email alerts at 90, 60, 30, 7, and 1 day before any certification expires.',
-  },
-  {
-    no: '03',
-    title: 'Document Upload',
-    description: 'Upload photos or PDFs of certificates. Access them anytime, anywhere.',
-  },
-  {
-    no: '04',
-    title: 'Training & Classes',
-    description: 'Create courses, schedule classes, assign employees, and record attendance or completion.',
-  },
-  {
-    no: '05',
-    title: 'Audit-Ready Reports',
-    description: 'Generate professional PDF reports in one click when auditors arrive.',
-  },
-  {
-    no: '06',
-    title: 'Compliance Matrix',
-    description: 'See certification and training status for every employee in one operational view.',
-  },
-]
-
-const steps = [
-  {
-    number: '01',
-    title: 'Add Your Employees',
-    description: 'Enter employee names, roles, and departments. Takes 30 seconds per person.',
-  },
-  {
-    number: '02',
-    title: 'Add Requirements',
-    description: 'Track certifications, create required courses, schedule classes, and assign employees.',
-  },
-  {
-    number: '03',
-    title: 'Get Alerts Automatically',
-    description: 'See missing records, expiring credentials, and incomplete training before deadlines.',
-  },
-]
-
-const industries = [
-  { name: 'Hospitality & Hotels', href: '/hospitality', certs: 'Food Safety, CPR, Guest Privacy' },
-  { name: 'Trucking & DOT', href: '/trucking', certs: 'CDL, DOT Medical, HAZMAT' },
-  { name: 'Construction & OSHA', href: '/construction', certs: 'OSHA 10/30, Fall Protection' },
-  { name: 'Healthcare', href: '/healthcare', certs: 'BLS, ACLS, RN License' },
-  { name: 'Food Service', href: '/food-service', certs: 'ServSafe, Food Handler' },
+  { industry: 'Trucking', fine: '$16,000+', copy: 'An expired CDL medical card can cost up to $16,864 per FMCSA violation.', tint: 'bg-blue-100 text-blue-700', emoji: '🚚' },
+  { industry: 'Construction', fine: '$165,514', copy: 'OSHA willful violation fines can reach $165,514 per incident.', tint: 'bg-amber-100 text-amber-700', emoji: '🏗️' },
+  { industry: 'Healthcare', fine: '$1.5M/yr', copy: 'HIPAA violations can cost up to $1.5 million per year per category.', tint: 'bg-rose-100 text-rose-700', emoji: '🏥' },
+  { industry: 'Food Service', fine: 'Shutdown', copy: 'An expired food handler permit can close your establishment immediately.', tint: 'bg-emerald-100 text-emerald-700', emoji: '🍽️' },
 ]
 
 export function ProblemSection() {
   return (
-    <section className="py-16 sm:py-24 bg-white dark:bg-neutral-950">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <ScrollReveal>
+    <section className="bg-white py-24 sm:py-32">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <motion.div initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.7 }}>
           <SectionHead
-            index="01"
-            kicker="The cost of inaction"
-            title="Expired certifications cost real money"
+            pill="The cost of inaction"
+            title={<>Expired certifications <span className="bg-gradient-to-r from-rose-500 to-orange-500 bg-clip-text text-transparent">cost real money.</span></>}
             lede="One missed expiration date can mean massive fines, shutdowns, or worse. Most businesses track this in spreadsheets — until it's too late."
           />
-        </ScrollReveal>
-
-        <StaggerContainer className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 border-t-2 border-neutral-900 dark:border-white" staggerDelay={0.1}>
-          {problems.map((problem) => (
-            <StaggerItem
-              key={problem.industry}
-              className="px-6 py-8 border-b sm:border-b-0 border-neutral-200 dark:border-white/10 sm:border-r last:border-r-0 first:pl-0 lg:first:pl-0"
+        </motion.div>
+        <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {problems.map((p, i) => (
+            <motion.div
+              key={p.industry}
+              initial={{ opacity: 0, y: 32, rotate: i % 2 === 0 ? -1.5 : 1.5 }}
+              whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.6, delay: i * 0.08 }}
             >
-              <div className="text-[11px] font-bold uppercase tracking-[0.2em] text-neutral-500">
-                {problem.industry}
-              </div>
-              <div className="swiss-display mt-3 text-4xl text-red-700 dark:text-red-400 tabular-nums">
-                {problem.fine}
-              </div>
-              <p className="mt-3 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">{problem.description}</p>
-              <p className="mt-3 text-[11px] font-mono text-neutral-400">{problem.source}</p>
-            </StaggerItem>
-          ))}
-        </StaggerContainer>
-      </div>
-    </section>
-  )
-}
-
-export function HowItWorks() {
-  return (
-    <section id="how-it-works" className="py-16 sm:py-24 bg-neutral-50 dark:bg-neutral-900/40 border-y border-neutral-200 dark:border-white/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <ScrollReveal>
-          <SectionHead
-            index="02"
-            kicker="Method"
-            title="How it works"
-            lede="Add your team, define requirements, and begin tracking from one workspace."
-          />
-        </ScrollReveal>
-
-        <div className="mt-10 grid md:grid-cols-3 border-t-2 border-neutral-900 dark:border-white">
-          {steps.map((step, i) => (
-            <ScrollReveal key={step.number} delay={i * 0.12} className={`py-8 pr-8 ${i > 0 ? 'md:border-l md:border-neutral-200 dark:md:border-white/10 md:pl-8' : ''} ${i > 0 ? 'border-t md:border-t-0 border-neutral-200 dark:border-white/10' : ''}`}>
-              <div className="text-6xl font-extrabold tracking-[-0.04em] text-neutral-200 dark:text-white/10 tabular-nums">
-                {step.number}
-              </div>
-              <h3 className="mt-4 text-xl font-extrabold tracking-tight text-neutral-900 dark:text-white">
-                {step.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">{step.description}</p>
-            </ScrollReveal>
+              <SoftCard className="h-full p-7">
+                <div className="flex items-center justify-between">
+                  <span className={`rounded-full px-3 py-1 text-xs font-bold ${p.tint}`}>{p.industry}</span>
+                  <span className="text-2xl">{p.emoji}</span>
+                </div>
+                <p className="mt-4 flex items-center gap-2 text-3xl font-black tracking-tight text-slate-900">
+                  <TrendingDown className="h-6 w-6 text-rose-400" />
+                  {p.fine}
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-slate-500">{p.copy}</p>
+              </SoftCard>
+            </motion.div>
           ))}
         </div>
       </div>
@@ -157,81 +55,160 @@ export function HowItWorks() {
   )
 }
 
-export function FeaturesGrid() {
-  return (
-    <section className="py-16 sm:py-24 bg-white dark:bg-neutral-950">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <ScrollReveal>
-          <SectionHead
-            index="03"
-            kicker="Capabilities"
-            title="Everything you need to stay compliant"
-            lede="Simple tools that save you time and protect your business."
-          />
-        </ScrollReveal>
+/* ---------- How it works ---------- */
+const steps = [
+  { icon: Users, tint: 'bg-blue-100 text-blue-600', title: 'Add your team', copy: 'Enter names, roles, departments. Or import a spreadsheet in 30 seconds.' },
+  { icon: BellRing, tint: 'bg-violet-100 text-violet-600', title: 'Set requirements', copy: 'Pick certifications & training from templates, assign to roles, set reminder schedules.' },
+  { icon: PartyPopper, tint: 'bg-emerald-100 text-emerald-600', title: 'Relax — we watch dates', copy: 'Automatic reminders at 90, 60, 30, 7 and 1 day. Audit reports in one click.' },
+]
 
-        <StaggerContainer className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 border-t-2 border-l border-neutral-900 dark:border-white dark:border-l-white" staggerDelay={0.08}>
-          {features.map((feature) => (
-            <StaggerItem
-              key={feature.title}
-              className="p-7 border-b border-r border-neutral-200 dark:border-white/10 hover:bg-neutral-50 dark:hover:bg-white/[0.03] transition-colors"
+export function HowItWorks() {
+  return (
+    <section className="relative overflow-hidden bg-gradient-to-b from-indigo-50/60 via-white to-white py-24 sm:py-32">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <motion.div initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.7 }}>
+          <SectionHead
+            pill="How it works"
+            title="Up and running in minutes"
+            lede="No implementation project. No consultants. Just add your team and breathe easy."
+          />
+        </motion.div>
+        <div className="relative mt-14 grid grid-cols-1 gap-5 md:grid-cols-3">
+          {/* connector line */}
+          <div className="pointer-events-none absolute left-[16%] right-[16%] top-16 hidden border-t-2 border-dashed border-indigo-200 md:block" />
+          {steps.map((s, i) => (
+            <motion.div
+              key={s.title}
+              initial={{ opacity: 0, y: 32 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.6, delay: i * 0.12 }}
+              className="relative"
             >
-              <div className="text-[11px] font-mono text-neutral-400 tabular-nums">{feature.no}</div>
-              <h3 className="mt-3 text-lg font-extrabold tracking-tight text-neutral-900 dark:text-white">
-                {feature.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">{feature.description}</p>
-            </StaggerItem>
+              <SoftCard className="h-full p-8 text-center">
+                <div className="relative mx-auto w-fit">
+                  <motion.span
+                    whileHover={{ rotate: 10, scale: 1.1 }}
+                    className={`inline-flex h-16 w-16 items-center justify-center rounded-[1.4rem] ${s.tint} shadow-soft`}
+                  >
+                    <s.icon className="h-7 w-7" />
+                  </motion.span>
+                  <span className="absolute -right-3 -top-3 flex h-8 w-8 items-center justify-center rounded-full bg-slate-900 text-sm font-black text-white shadow-soft">
+                    {i + 1}
+                  </span>
+                </div>
+                <h3 className="mt-6 text-xl font-extrabold text-slate-900">{s.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-slate-500">{s.copy}</p>
+              </SoftCard>
+            </motion.div>
           ))}
-        </StaggerContainer>
+        </div>
       </div>
     </section>
   )
 }
 
+/* ---------- Feature bento ---------- */
+const features = [
+  { icon: BellRing, tint: 'bg-amber-100 text-amber-600', title: 'Automatic reminders', copy: 'Email + SMS alerts at 90, 60, 30, 7 and 1 day before anything expires. Nobody slips through.' },
+  { icon: FileCheck, tint: 'bg-emerald-100 text-emerald-600', title: 'Audit-ready reports', copy: 'Generate professional PDF reports in one click when auditors arrive. Filterable by anything.' },
+  { icon: UploadCloud, tint: 'bg-blue-100 text-blue-600', title: 'Document upload', copy: 'Snap photos or upload PDFs of certificates. Access them anywhere, anytime.' },
+  { icon: Users, tint: 'bg-violet-100 text-violet-600', title: 'Employee self-portal', copy: 'Employees upload their own certs and complete training. Less admin work for you.' },
+  { icon: LayoutDashboard, tint: 'bg-rose-100 text-rose-600', title: 'Compliance matrix', copy: 'One live view of every employee × every requirement. Gaps glow before they hurt.' },
+  { icon: GraduationCap, tint: 'bg-sky-100 text-sky-600', title: 'Training & classes', copy: 'Create courses, schedule classes, track attendance and completion history.' },
+]
+
+export function FeaturesGrid() {
+  return (
+    <section className="bg-white py-24 sm:py-32">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <motion.div initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.7 }}>
+          <SectionHead
+            pill="Capabilities"
+            title={<>Everything you need to <span className="bg-gradient-to-r from-blue-600 to-violet-600 bg-clip-text text-transparent">stay compliant.</span></>}
+            lede="Simple tools that save you time and protect your business."
+          />
+        </motion.div>
+        <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {features.map((f, i) => (
+            <motion.div
+              key={f.title}
+              initial={{ opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.55, delay: (i % 3) * 0.08 }}
+            >
+              <SoftCard className="group h-full p-7">
+                <motion.span whileHover={{ y: -4, rotate: -6 }} className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl ${f.tint}`}>
+                  <f.icon className="h-6 w-6" />
+                </motion.span>
+                <h3 className="mt-5 text-lg font-extrabold text-slate-900">{f.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-500">{f.copy}</p>
+              </SoftCard>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ---------- Industries ---------- */
+const industries = [
+  { name: 'Hospitality & Hotels', href: '/hospitality', emoji: '🏨', tags: 'Food Safety, CPR, Guest Privacy', grad: 'from-amber-100 to-orange-50' },
+  { name: 'Trucking & DOT', href: '/trucking', emoji: '🚚', tags: 'CDL, DOT Medical, HAZMAT', grad: 'from-blue-100 to-sky-50' },
+  { name: 'Construction & OSHA', href: '/construction', emoji: '🏗️', tags: 'OSHA 10/30, Fall Protection', grad: 'from-orange-100 to-amber-50' },
+  { name: 'Healthcare', href: '/healthcare', emoji: '🏥', tags: 'BLS, ACLS, RN License', grad: 'from-rose-100 to-pink-50' },
+  { name: 'Food Service', href: '/food-service', emoji: '🍽️', tags: 'ServSafe, Food Handler', grad: 'from-emerald-100 to-teal-50' },
+]
+
 export function Industries() {
   return (
-    <section className="py-16 sm:py-24 bg-white dark:bg-neutral-950 border-t border-neutral-200 dark:border-white/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <ScrollReveal>
+    <section className="bg-gradient-to-b from-white to-indigo-50/50 py-24 sm:py-32">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <motion.div initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.7 }}>
           <SectionHead
-            index="05"
-            kicker="Sectors"
-            title="Built for regulated industries"
+            pill="Industries"
+            title="Made for your world"
             lede="Pre-loaded templates for your industry — or create custom cert types for any requirement."
           />
-        </ScrollReveal>
-
-        <StaggerContainer className="mt-10 border-t-2 border-neutral-900 dark:border-white" staggerDelay={0.08}>
+        </motion.div>
+        <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {industries.map((ind, i) => (
-            <StaggerItem key={ind.name}>
-              <Link
-                href={ind.href}
-                className="group grid grid-cols-12 gap-4 items-center py-5 border-b border-neutral-200 dark:border-white/10 hover:bg-neutral-50 dark:hover:bg-white/[0.03] transition-colors px-1"
-              >
-                <span className="col-span-2 sm:col-span-1 text-[11px] font-mono text-neutral-400 tabular-nums">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <span className="col-span-10 sm:col-span-5 text-lg font-extrabold tracking-tight text-neutral-900 dark:text-white group-hover:text-blue-700 dark:group-hover:text-blue-400 transition-colors">
-                  {ind.name}
-                </span>
-                <span className="col-span-8 sm:col-span-5 text-sm text-neutral-500 pl-8 sm:pl-0">{ind.certs}</span>
-                <span className="col-span-4 sm:col-span-1 flex sm:justify-end">
-                  <ArrowRight className="h-5 w-5 text-neutral-400 group-hover:text-blue-700 group-hover:translate-x-1 transition-all" />
-                </span>
+            <motion.div
+              key={ind.name}
+              initial={{ opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.55, delay: (i % 3) * 0.08 }}
+            >
+              <Link href={ind.href} className="group block">
+                <div className={`h-full rounded-[1.75rem] border border-white bg-gradient-to-br ${ind.grad} p-7 shadow-soft transition-all duration-300 group-hover:-translate-y-1.5 group-hover:shadow-card-hover`}>
+                  <span className="text-4xl transition-transform duration-300 group-hover:scale-110 inline-block">{ind.emoji}</span>
+                  <h3 className="mt-4 flex items-center justify-between text-lg font-extrabold text-slate-900">
+                    {ind.name}
+                    <ArrowUpRight className="h-5 w-5 text-slate-400 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-indigo-600" />
+                  </h3>
+                  <p className="mt-1.5 text-sm text-slate-500">{ind.tags}</p>
+                </div>
               </Link>
-            </StaggerItem>
+            </motion.div>
           ))}
-        </StaggerContainer>
-
-        <div className="mt-8">
-          <Link
-            href="/demo"
-            className="inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.14em] text-neutral-900 dark:text-white border-b-2 border-neutral-900 dark:border-white pb-1 hover:text-blue-700 dark:hover:text-blue-400 hover:border-blue-700 transition-colors"
+          <motion.div
+            initial={{ opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.55, delay: 0.16 }}
           >
-            See it in action
-            <ArrowUpRight className="h-4 w-4" />
-          </Link>
+            <Link href="/demo" className="group flex h-full min-h-[190px] flex-col justify-center rounded-[1.75rem] bg-slate-900 p-7 shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:shadow-card-hover">
+              <Pill color="violet" className="w-fit border-white/15 bg-white/10 text-indigo-200">Custom</Pill>
+              <h3 className="mt-4 flex items-center justify-between text-lg font-extrabold text-white">
+                Another industry?
+                <ArrowRight className="h-5 w-5 text-indigo-300 transition-transform group-hover:translate-x-1" />
+              </h3>
+              <p className="mt-1.5 text-sm text-slate-400">Create custom certification types for any requirement.</p>
+            </Link>
+          </motion.div>
         </div>
       </div>
     </section>

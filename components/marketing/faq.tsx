@@ -1,94 +1,102 @@
 'use client'
 
 import { useState } from 'react'
-import { Plus } from 'lucide-react'
-import { AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
+import { Plus, MessageCircle } from 'lucide-react'
 import { faqs } from '@/lib/faq-data'
-import { ScrollReveal, StaggerContainer, StaggerItem, motion } from '@/components/ui/motion'
-import { SectionHead } from './swiss'
+import { SectionHead, Pill } from './soft'
+import { cn } from '@/lib/utils'
 
 export function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
 
   return (
-    <section id="faq" className="py-16 sm:py-24 bg-white dark:bg-neutral-950">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <ScrollReveal>
+    <section className="bg-white py-24 sm:py-32">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <motion.div initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.7 }}>
           <SectionHead
-            index="07"
-            kicker="Questions"
-            title="Frequently asked questions"
-            lede="Everything you need to know before getting started."
+            pill="Questions"
+            title="Everything you're wondering"
+            lede="Quick answers. Still curious? We reply to every email personally."
           />
-        </ScrollReveal>
+        </motion.div>
 
-        <div className="mt-10 grid grid-cols-12 gap-8">
-          <StaggerContainer className="col-span-12 lg:col-span-8 border-t-2 border-neutral-900 dark:border-white" staggerDelay={0.06}>
+        <div className="mx-auto mt-14 grid max-w-5xl grid-cols-1 gap-8 lg:grid-cols-3">
+          <div className="space-y-3 lg:col-span-2">
             {faqs.map((faq, i) => {
-              const isOpen = openIndex === i
+              const open = openIndex === i
               return (
-                <StaggerItem key={i}>
-                  <div className="border-b border-neutral-200 dark:border-white/10">
-                    <button
-                      id={`faq-btn-${i}`}
-                      aria-expanded={isOpen}
-                      aria-controls={`faq-panel-${i}`}
-                      onClick={() => setOpenIndex(isOpen ? null : i)}
-                      className="w-full flex items-center gap-5 py-5 text-left px-1"
-                    >
-                      <span className="text-[11px] font-mono text-neutral-400 tabular-nums shrink-0">
-                        {String(i + 1).padStart(2, '0')}
-                      </span>
-                      <span className={`flex-1 text-base sm:text-lg font-extrabold tracking-tight ${isOpen ? 'text-blue-700 dark:text-blue-400' : 'text-neutral-900 dark:text-white'}`}>
-                        {faq.q}
-                      </span>
-                      <motion.span
-                        animate={{ rotate: isOpen ? 45 : 0 }}
-                        transition={{ duration: 0.25 }}
-                        className="shrink-0"
-                      >
-                        <Plus className={`h-5 w-5 ${isOpen ? 'text-blue-700 dark:text-blue-400' : 'text-neutral-400'}`} strokeWidth={2.5} />
-                      </motion.span>
-                    </button>
-
-                    <AnimatePresence initial={false}>
-                      {isOpen && (
-                        <motion.div
-                          id={`faq-panel-${i}`}
-                          role="region"
-                          aria-labelledby={`faq-btn-${i}`}
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: 'auto', opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
-                          className="overflow-hidden"
-                        >
-                          <p className="pl-10 sm:pl-12 pr-4 pb-6 text-[15px] leading-relaxed text-neutral-600 dark:text-neutral-400 max-w-3xl">
-                            {faq.a}
-                          </p>
-                        </motion.div>
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-40px' }}
+                  transition={{ duration: 0.5, delay: i * 0.04 }}
+                  className={cn(
+                    'overflow-hidden rounded-3xl border transition-all duration-300',
+                    open ? 'border-indigo-100 bg-indigo-50/40 shadow-soft' : 'border-slate-100 bg-white hover:border-slate-200 hover:shadow-soft'
+                  )}
+                >
+                  <button
+                    onClick={() => setOpenIndex(open ? null : i)}
+                    aria-expanded={open}
+                    className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
+                  >
+                    <span className="text-[15px] font-bold text-slate-900">{faq.q}</span>
+                    <motion.span
+                      animate={{ rotate: open ? 45 : 0 }}
+                      transition={{ duration: 0.25 }}
+                      className={cn(
+                        'flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors',
+                        open ? 'bg-gradient-to-br from-blue-600 to-violet-600 text-white' : 'bg-slate-100 text-slate-500'
                       )}
-                    </AnimatePresence>
-                  </div>
-                </StaggerItem>
+                    >
+                      <Plus className="h-4 w-4" strokeWidth={2.5} />
+                    </motion.span>
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {open && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                      >
+                        <p className="px-6 pb-6 text-sm leading-relaxed text-slate-500">{faq.a}</p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </motion.div>
               )
             })}
-          </StaggerContainer>
+          </div>
 
-          <div className="col-span-12 lg:col-span-4">
-            <div className="border-2 border-neutral-900 dark:border-white p-6 lg:sticky lg:top-24">
-              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-neutral-500">Still have questions?</p>
-              <p className="mt-3 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
-                Talk to a human — we answer every email personally.
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-40px' }}
+            transition={{ duration: 0.6, delay: 0.15 }}
+          >
+            <div className="rounded-[1.75rem] bg-gradient-to-br from-indigo-500 via-blue-600 to-violet-600 p-8 text-white shadow-soft-lg">
+              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15">
+                <MessageCircle className="h-6 w-6" />
+              </span>
+              <h3 className="mt-5 text-xl font-extrabold">Still have questions?</h3>
+              <p className="mt-2 text-sm leading-relaxed text-indigo-100">
+                Talk to a human — we answer every email personally, usually within a day.
               </p>
               <a
                 href="mailto:support@getcerttracker.com"
-                className="mt-5 inline-block text-[13px] font-bold uppercase tracking-[0.14em] text-blue-700 dark:text-blue-400 border-b-2 border-blue-700 dark:border-blue-400 pb-1 hover:opacity-80 transition-opacity"
+                className="mt-6 inline-flex rounded-full bg-white px-5 py-2.5 text-sm font-bold text-indigo-700 shadow-soft transition-transform hover:-translate-y-0.5"
               >
                 support@getcerttracker.com
               </a>
+              <div className="mt-6 flex flex-wrap gap-2">
+                <Pill color="blue" className="border-white/20 bg-white/10 text-indigo-100">No bots</Pill>
+                <Pill color="blue" className="border-white/20 bg-white/10 text-indigo-100">Real humans</Pill>
+              </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
