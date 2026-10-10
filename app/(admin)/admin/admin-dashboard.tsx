@@ -94,6 +94,12 @@ const INDUSTRY_LABELS: Record<string, string> = {
   other: 'Other',
 }
 
+const SIGNUP_SOURCE_LABELS: Record<string, string> = {
+  'trucking-gap-check': 'Trucking gap check',
+  'trucking-demo': 'Trucking demo',
+  direct: 'Direct / other',
+}
+
 function SortIndicator({ field, activeField, direction }: { field: SortField; activeField: SortField; direction: SortDir }) {
   if (activeField !== field) return <ArrowUpDown className="h-3.5 w-3.5 text-slate-500" />
   return direction === 'asc' ? <ChevronUp className="h-3.5 w-3.5 text-blue-400" /> : <ChevronDown className="h-3.5 w-3.5 text-blue-400" />
@@ -248,6 +254,17 @@ export function AdminDashboard({
         value: count,
       })),
   [industryDistribution])
+
+  const signupSourceData = useMemo(() => {
+    const sources: Record<string, number> = {}
+    companies.forEach(c => {
+      const source = c.signup_source || 'direct'
+      sources[source] = (sources[source] || 0) + 1
+    })
+    return Object.entries(sources)
+      .sort((a, b) => b[1] - a[1])
+      .map(([source, count]) => ({ name: SIGNUP_SOURCE_LABELS[source] || source, value: count }))
+  }, [companies])
 
   const weeklySignups = useMemo(() => {
     const weeks: { label: string; signups: number; employees: number; certs: number }[] = []
@@ -451,6 +468,29 @@ export function AdminDashboard({
                     className="bg-gradient-to-r from-green-500 to-emerald-400 h-2.5 rounded-full"
                   />
                 </div>
+              </GlassCard>
+
+              <GlassCard>
+                <div className="flex items-center justify-between gap-4 mb-4">
+                  <div>
+                    <h3 className="text-sm font-semibold text-white flex items-center gap-2"><Target className="h-4 w-4 text-cyan-400" /> Signup sources</h3>
+                    <p className="mt-1 text-xs text-slate-400">First-touch source saved when an account is created.</p>
+                  </div>
+                  <span className="text-xs text-slate-500">New tracking starts now</span>
+                </div>
+                {signupSourceData.length > 0 ? (
+                  <div className="h-44">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart data={signupSourceData} layout="vertical" margin={{ left: 8 }}>
+                        <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" horizontal={false} />
+                        <XAxis type="number" allowDecimals={false} stroke="#64748b" fontSize={11} tickLine={false} axisLine={false} />
+                        <YAxis type="category" dataKey="name" stroke="#94a3b8" fontSize={12} tickLine={false} axisLine={false} width={125} />
+                        <Tooltip content={<CustomTooltip />} />
+                        <Bar dataKey="value" name="Signups" fill="#06b6d4" radius={[0, 6, 6, 0]} />
+                      </BarChart>
+                    </ResponsiveContainer>
+                  </div>
+                ) : <p className="py-10 text-center text-sm text-slate-500">No signups recorded yet.</p>}
               </GlassCard>
 
               {activationRisks.length > 0 && (
