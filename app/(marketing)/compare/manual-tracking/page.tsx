@@ -93,28 +93,28 @@ const manualMethods = [
     problem:
       'Information is visible only in one location, easily erased or covered up, and impossible to search or report on.',
     icon: StickyNote,
-    tint: 'bg-amber-100 text-amber-600',
+    tint: 'bg-amber-100 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400',
   },
   {
     name: 'Calendar Reminders',
     problem:
       'Someone has to create every reminder manually. When employees join, leave, or renew, every calendar entry needs updating. Entries get dismissed and forgotten.',
     icon: CalendarDays,
-    tint: 'bg-blue-100 text-blue-600',
+    tint: 'bg-blue-100 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400',
   },
   {
     name: 'Email Chains',
     problem:
       'Renewal confirmations buried in inboxes. No way to see overall status. Information is lost when employees leave or change email addresses.',
     icon: Mail,
-    tint: 'bg-violet-100 text-violet-600',
+    tint: 'bg-violet-100 text-violet-600 dark:bg-violet-500/15 dark:text-violet-400',
   },
   {
     name: 'Whiteboard Tracking',
     problem:
       'Only useful if everyone is in the same building. Data can’t be backed up, searched, or shared with remote team members or auditors.',
     icon: Presentation,
-    tint: 'bg-emerald-100 text-emerald-600',
+    tint: 'bg-emerald-100 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400',
   },
 ]
 
@@ -138,7 +138,7 @@ export default function ManualTrackingPage() {
       />
 
       {/* Manual Methods Breakdown */}
-      <section className="bg-white py-20 sm:py-24">
+      <section className="bg-white py-20 dark:bg-slate-950 sm:py-24">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <SectionHead
             pill="What you're doing now"
@@ -151,8 +151,8 @@ export default function ManualTrackingPage() {
                 <span className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl ${method.tint}`}>
                   <method.icon className="h-6 w-6" />
                 </span>
-                <h3 className="mt-4 text-lg font-extrabold text-slate-900">{method.name}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-500">{method.problem}</p>
+                <h3 className="mt-4 text-lg font-extrabold text-slate-900 dark:text-white">{method.name}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{method.problem}</p>
               </SoftCard>
             ))}
           </div>
@@ -160,14 +160,14 @@ export default function ManualTrackingPage() {
       </section>
 
       {/* Comparison Table */}
-      <section className="bg-gradient-to-b from-white to-indigo-50/50 py-20 sm:py-24">
+      <section className="bg-gradient-to-b from-white to-indigo-50/50 py-20 dark:from-slate-950 dark:to-indigo-950/30 sm:py-24">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <SectionHead
             pill="Side by side"
             title="Feature Comparison"
             lede="What automation gives you that sticky notes never will."
           />
-          <div className="mt-12 overflow-hidden rounded-[1.75rem] border border-slate-100 bg-white shadow-soft-lg">
+          <div className="mt-12 overflow-hidden rounded-[1.75rem] border border-slate-100 bg-white shadow-soft-lg dark:border-white/10 dark:bg-slate-900">
             <div className="overflow-x-auto">
               <table className="w-full min-w-[640px]">
                 <thead>
@@ -186,22 +186,22 @@ export default function ManualTrackingPage() {
                 </thead>
                 <tbody>
                   {comparisonRows.map((row, i) => (
-                    <tr key={row.feature} className={i % 2 === 0 ? 'bg-white' : 'bg-slate-50/70'}>
-                      <td className="px-6 py-5 text-sm font-bold text-slate-900">{row.feature}</td>
+                    <tr key={row.feature} className={i % 2 === 0 ? 'bg-white dark:bg-slate-900' : 'bg-slate-50/70 dark:bg-white/5'}>
+                      <td className="px-6 py-5 text-sm font-bold text-slate-900 dark:text-white">{row.feature}</td>
                       <td className="px-6 py-5">
                         <div className="flex items-start gap-2.5">
-                          <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-rose-100">
-                            <XCircle className="h-4 w-4 text-rose-500" />
+                          <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-rose-100 dark:bg-rose-500/15">
+                            <XCircle className="h-4 w-4 text-rose-500 dark:text-rose-400" />
                           </span>
-                          <span className="text-sm text-slate-500">{row.manual}</span>
+                          <span className="text-sm text-slate-500 dark:text-slate-400">{row.manual}</span>
                         </div>
                       </td>
                       <td className="px-6 py-5">
                         <div className="flex items-start gap-2.5">
-                          <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-100">
-                            <CheckCircle className="h-4 w-4 text-emerald-600" />
+                          <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-100 dark:bg-emerald-500/15">
+                            <CheckCircle className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                           </span>
-                          <span className="text-sm font-medium text-slate-800">{row.certtracker}</span>
+                          <span className="text-sm font-medium text-slate-800 dark:text-slate-100">{row.certtracker}</span>
                         </div>
                       </td>
                     </tr>
@@ -214,7 +214,7 @@ export default function ManualTrackingPage() {
       </section>
 
       {/* Pain Points */}
-      <section className="bg-white py-20 sm:py-24">
+      <section className="bg-white py-20 dark:bg-slate-950 sm:py-24">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <SectionHead
             pill="The problem"
@@ -227,8 +227,8 @@ export default function ManualTrackingPage() {
                 <span className={`inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br ${numGrads[i % numGrads.length]} text-sm font-black text-white`}>
                   {i + 1}
                 </span>
-                <h3 className="mt-4 text-lg font-extrabold text-slate-900">{point.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-500">{point.description}</p>
+                <h3 className="mt-4 text-lg font-extrabold text-slate-900 dark:text-white">{point.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{point.description}</p>
               </SoftCard>
             ))}
           </div>

@@ -13,19 +13,19 @@ export const metadata: Metadata = {
 }
 
 const departments = [
-  { name: 'Food & Beverage', description: 'Food safety, allergen awareness, alcohol service', tint: 'bg-amber-100 text-amber-600' },
-  { name: 'Front Office', description: 'Guest privacy, emergency response, service standards', tint: 'bg-blue-100 text-blue-600' },
-  { name: 'Housekeeping', description: 'Chemical safety, bloodborne pathogens, ergonomics', tint: 'bg-emerald-100 text-emerald-600' },
-  { name: 'Engineering', description: 'Equipment safety, lockout/tagout, pool operations', tint: 'bg-violet-100 text-violet-600' },
-  { name: 'Security', description: 'CPR, first aid, emergency and incident response', tint: 'bg-rose-100 text-rose-600' },
-  { name: 'People Operations', description: 'Onboarding, harassment prevention, policy acknowledgements', tint: 'bg-sky-100 text-sky-600' },
+  { name: 'Food & Beverage', description: 'Food safety, allergen awareness, alcohol service', tint: 'bg-amber-100 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400' },
+  { name: 'Front Office', description: 'Guest privacy, emergency response, service standards', tint: 'bg-blue-100 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400' },
+  { name: 'Housekeeping', description: 'Chemical safety, bloodborne pathogens, ergonomics', tint: 'bg-emerald-100 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400' },
+  { name: 'Engineering', description: 'Equipment safety, lockout/tagout, pool operations', tint: 'bg-violet-100 text-violet-600 dark:bg-violet-500/15 dark:text-violet-400' },
+  { name: 'Security', description: 'CPR, first aid, emergency and incident response', tint: 'bg-rose-100 text-rose-600 dark:bg-rose-500/15 dark:text-rose-400' },
+  { name: 'People Operations', description: 'Onboarding, harassment prevention, policy acknowledgements', tint: 'bg-sky-100 text-sky-600 dark:bg-sky-500/15 dark:text-sky-400' },
 ]
 
 const workflow = [
-  { icon: Users, tint: 'bg-blue-100 text-blue-600', title: 'Organize every employee', copy: 'Import your team and filter records by department, role, status, or hotel location.' },
-  { icon: GraduationCap, tint: 'bg-violet-100 text-violet-600', title: 'Assign required learning', copy: 'Create courses and classes, enroll employees, and record attendance and completion.' },
-  { icon: BellRing, tint: 'bg-amber-100 text-amber-600', title: 'Act before deadlines', copy: 'Receive reminders for expiring credentials and see incomplete learning records early.' },
-  { icon: ClipboardCheck, tint: 'bg-emerald-100 text-emerald-600', title: 'Answer audit requests', copy: 'Export certification and training histories without rebuilding records from spreadsheets.' },
+  { icon: Users, tint: 'bg-blue-100 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400', title: 'Organize every employee', copy: 'Import your team and filter records by department, role, status, or hotel location.' },
+  { icon: GraduationCap, tint: 'bg-violet-100 text-violet-600 dark:bg-violet-500/15 dark:text-violet-400', title: 'Assign required learning', copy: 'Create courses and classes, enroll employees, and record attendance and completion.' },
+  { icon: BellRing, tint: 'bg-amber-100 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400', title: 'Act before deadlines', copy: 'Receive reminders for expiring credentials and see incomplete learning records early.' },
+  { icon: ClipboardCheck, tint: 'bg-emerald-100 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400', title: 'Answer audit requests', copy: 'Export certification and training histories without rebuilding records from spreadsheets.' },
 ]
 
 export default function HospitalityPage() {
@@ -41,16 +41,16 @@ export default function HospitalityPage() {
           secondaryCta={{ label: 'Explore hotel demo', href: '/demo?view=matrix' }}
         >
           <div className="mt-6 flex flex-col items-center gap-4">
-            <Link href="/resources/hotel-training-matrix-template" className="inline-flex items-center gap-2 text-sm font-bold text-indigo-600 hover:text-indigo-700"><FileCheck2 className="h-4 w-4" />Download the free hotel training matrix</Link>
-            <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-medium text-slate-500">{['No credit card', 'CSV employee import', 'Setup guidance included'].map((item) => <span key={item} className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-emerald-500" />{item}</span>)}</div>
+            <Link href="/resources/hotel-training-matrix-template" className="inline-flex items-center gap-2 text-sm font-bold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300"><FileCheck2 className="h-4 w-4" />Download the free hotel training matrix</Link>
+            <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-medium text-slate-500 dark:text-slate-400">{['No credit card', 'CSV employee import', 'Setup guidance included'].map((item) => <span key={item} className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-emerald-500" />{item}</span>)}</div>
           </div>
-          <div className="mx-auto mt-12 max-w-3xl rounded-[2rem] border border-slate-100 bg-white p-6 text-left shadow-soft-lg sm:p-7">
+          <div className="mx-auto mt-12 max-w-3xl rounded-[2rem] border border-slate-100 bg-white p-6 text-left shadow-soft-lg dark:border-white/10 dark:bg-slate-900 sm:p-7">
             <div className="flex items-center justify-between">
-              <div><p className="text-xs font-bold uppercase tracking-[0.16em] text-indigo-500">Today&rsquo;s compliance · Fictional example</p><h2 className="mt-1 text-xl font-extrabold tracking-tight text-slate-900">Harborlight Bay Hotel</h2></div>
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-100 text-indigo-600"><Building2 className="h-6 w-6" /></span>
+              <div><p className="text-xs font-bold uppercase tracking-[0.16em] text-indigo-500 dark:text-indigo-400">Today&rsquo;s compliance · Fictional example</p><h2 className="mt-1 text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">Harborlight Bay Hotel</h2></div>
+              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-100 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-400"><Building2 className="h-6 w-6" /></span>
             </div>
-            <div className="mt-5 grid grid-cols-3 gap-3">{[['92%', 'Current'], ['7', 'Need action'], ['3', 'Classes']].map(([value, label]) => <div key={label} className="rounded-2xl bg-slate-50 p-4"><p className="text-2xl font-extrabold tracking-tight text-slate-900">{value}</p><p className="mt-1 text-xs font-medium text-slate-500">{label}</p></div>)}</div>
-            <div className="mt-4 space-y-2">{[['Food Manager Certification', 'Expires in 42 days', 'amber'], ['Annual Safety Training', '18 of 20 complete', 'blue'], ['Guest Privacy', 'All current', 'green']].map(([title, copy, color]) => <div key={title} className="flex items-center gap-3 rounded-2xl border border-slate-100 p-3.5"><span className={`h-2.5 w-2.5 rounded-full ${color === 'amber' ? 'bg-amber-400' : color === 'blue' ? 'bg-blue-500' : 'bg-emerald-500'}`} /><div><p className="text-sm font-bold text-slate-900">{title}</p><p className="text-xs text-slate-500">{copy}</p></div></div>)}</div>
+            <div className="mt-5 grid grid-cols-3 gap-3">{[['92%', 'Current'], ['7', 'Need action'], ['3', 'Classes']].map(([value, label]) => <div key={label} className="rounded-2xl bg-slate-50 p-4 dark:bg-white/5"><p className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">{value}</p><p className="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">{label}</p></div>)}</div>
+            <div className="mt-4 space-y-2">{[['Food Manager Certification', 'Expires in 42 days', 'amber'], ['Annual Safety Training', '18 of 20 complete', 'blue'], ['Guest Privacy', 'All current', 'green']].map(([title, copy, color]) => <div key={title} className="flex items-center gap-3 rounded-2xl border border-slate-100 p-3.5 dark:border-white/10"><span className={`h-2.5 w-2.5 rounded-full ${color === 'amber' ? 'bg-amber-400' : color === 'blue' ? 'bg-blue-500' : 'bg-emerald-500'}`} /><div><p className="text-sm font-bold text-slate-900 dark:text-white">{title}</p><p className="text-xs text-slate-500 dark:text-slate-400">{copy}</p></div></div>)}</div>
           </div>
         </PageHero>
 
@@ -83,13 +83,13 @@ export default function HospitalityPage() {
                   title="A workflow your team can understand immediately"
                   lede="CertTracker keeps operational details visible while reducing the manual work required to maintain them."
                 />
-                <Link href="/demo" className="mt-6 inline-flex items-center gap-2 font-bold text-indigo-600 hover:text-indigo-700">Try the interactive workflow <ArrowRight className="h-4 w-4" /></Link>
+                <Link href="/demo" className="mt-6 inline-flex items-center gap-2 font-bold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300">Try the interactive workflow <ArrowRight className="h-4 w-4" /></Link>
               </div>
               <div className="space-y-4">
                 {workflow.map((item, index) => (
                   <SoftCard key={item.title} hover={false} className="flex gap-5 p-6">
                     <span className={`flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl ${item.tint} p-3.5`}><item.icon className="h-6 w-6" /></span>
-                    <div><p className="text-xs font-bold uppercase tracking-wider text-indigo-500">Step {index + 1}</p><h3 className="mt-1 text-lg font-extrabold text-slate-900 dark:text-white">{item.title}</h3><p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">{item.copy}</p></div>
+                    <div><p className="text-xs font-bold uppercase tracking-wider text-indigo-500 dark:text-indigo-400">Step {index + 1}</p><h3 className="mt-1 text-lg font-extrabold text-slate-900 dark:text-white">{item.title}</h3><p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">{item.copy}</p></div>
                   </SoftCard>
                 ))}
               </div>

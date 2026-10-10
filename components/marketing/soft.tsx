@@ -8,11 +8,11 @@ import { cn } from '@/lib/utils'
 /** Small rounded pill badge */
 export function Pill({ children, className, color = 'blue' }: { children: ReactNode; className?: string; color?: 'blue' | 'violet' | 'emerald' | 'amber' | 'rose' }) {
   const colors = {
-    blue: 'bg-blue-50 text-blue-700 border-blue-100',
-    violet: 'bg-violet-50 text-violet-700 border-violet-100',
-    emerald: 'bg-emerald-50 text-emerald-700 border-emerald-100',
-    amber: 'bg-amber-50 text-amber-700 border-amber-100',
-    rose: 'bg-rose-50 text-rose-700 border-rose-100',
+    blue: 'bg-blue-50 text-blue-700 border-blue-100 dark:bg-blue-500/15 dark:text-blue-300 dark:border-blue-400/25',
+    violet: 'bg-violet-50 text-violet-700 border-violet-100 dark:bg-violet-500/15 dark:text-violet-300 dark:border-violet-400/25',
+    emerald: 'bg-emerald-50 text-emerald-700 border-emerald-100 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-400/25',
+    amber: 'bg-amber-50 text-amber-700 border-amber-100 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-400/25',
+    rose: 'bg-rose-50 text-rose-700 border-rose-100 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-400/25',
   }
   return (
     <span className={cn('inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold', colors[color], className)}>
@@ -40,11 +40,11 @@ export function SectionHead({
       <div className={cn('flex', align === 'center' ? 'justify-center' : 'justify-start')}>
         {typeof pill === 'string' ? <Pill>{pill}</Pill> : pill}
       </div>
-      <h2 className={cn('mt-5 text-4xl sm:text-5xl font-extrabold tracking-tight text-balance', dark ? 'text-white' : 'text-slate-900')}>
+      <h2 className={cn('mt-5 text-4xl sm:text-5xl font-extrabold tracking-tight text-balance', dark ? 'text-white' : 'text-slate-900 dark:text-white')}>
         {title}
       </h2>
       {lede && (
-        <p className={cn('mt-5 text-lg leading-relaxed text-pretty', dark ? 'text-indigo-100/80' : 'text-slate-500')}>
+        <p className={cn('mt-5 text-lg leading-relaxed text-pretty', dark ? 'text-indigo-100/80' : 'text-slate-500 dark:text-slate-400')}>
           {lede}
         </p>
       )}
@@ -66,7 +66,7 @@ export function SoftCard({
     <motion.div
       whileHover={hover ? { y: -6, scale: 1.01 } : undefined}
       transition={{ type: 'spring', stiffness: 300, damping: 22 }}
-      className={cn('rounded-[1.75rem] border border-slate-100 bg-white shadow-soft', className)}
+      className={cn('rounded-[1.75rem] border border-slate-100 bg-white shadow-soft dark:border-white/10 dark:bg-slate-900', className)}
     >
       {children}
     </motion.div>
@@ -92,7 +92,7 @@ export function GradientButton({
         whileHover={{ y: -2 }}
         whileTap={{ scale: 0.97 }}
         className={cn(
-          'inline-flex items-center justify-center gap-2 rounded-full border border-slate-200 bg-white/80 px-7 py-3.5 text-sm font-bold text-slate-800 shadow-soft backdrop-blur transition-colors hover:border-slate-300',
+          'inline-flex items-center justify-center gap-2 rounded-full border border-slate-200 bg-white/80 px-7 py-3.5 text-sm font-bold text-slate-800 shadow-soft backdrop-blur transition-colors hover:border-slate-300 dark:border-white/15 dark:bg-slate-900/80 dark:text-slate-100 dark:hover:border-white/25',
           className
         )}
       >
@@ -133,7 +133,7 @@ export function PageHero({
 }) {
   return (
     <section className="mesh-hero relative overflow-hidden pt-32 pb-16 sm:pt-40 sm:pb-20">
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-white" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-white dark:to-slate-950" />
       <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -147,7 +147,7 @@ export function PageHero({
           initial={{ opacity: 0, y: 26 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.08 }}
-          className="mt-6 text-4xl font-black leading-[1.06] tracking-tight text-slate-900 sm:text-5xl lg:text-6xl text-balance"
+          className="mt-6 text-4xl font-black leading-[1.06] tracking-tight text-slate-900 dark:text-white sm:text-5xl lg:text-6xl text-balance"
         >
           {title}
         </motion.h1>
@@ -156,7 +156,7 @@ export function PageHero({
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.16 }}
-            className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-slate-500 text-pretty"
+            className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-slate-500 dark:text-slate-400 text-pretty"
           >
             {lede}
           </motion.p>
@@ -176,7 +176,7 @@ export function PageHero({
           {secondaryCta && (
             <Link
               href={secondaryCta.href}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-slate-200 bg-white/80 px-8 py-4 text-base font-bold text-slate-800 shadow-soft backdrop-blur transition-colors hover:border-slate-300 sm:w-auto"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-slate-200 bg-white/80 px-8 py-4 text-base font-bold text-slate-800 shadow-soft backdrop-blur transition-colors hover:border-slate-300 dark:border-white/15 dark:bg-slate-900/80 dark:text-slate-100 dark:hover:border-white/25 sm:w-auto"
             >
               {secondaryCta.label}
             </Link>
@@ -186,7 +186,7 @@ export function PageHero({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.4 }}
-          className="mt-5 text-sm font-medium text-slate-400"
+          className="mt-5 text-sm font-medium text-slate-400 dark:text-slate-500"
         >
           No credit card required · Cancel anytime
         </motion.p>
@@ -207,7 +207,7 @@ export function PageCTA({
   primaryLabel?: string
 }) {
   return (
-    <section className="bg-white px-4 py-20 sm:px-6 sm:py-28">
+    <section className="bg-white px-4 py-20 dark:bg-slate-950 sm:px-6 sm:py-28">
       <motion.div
         initial={{ opacity: 0, y: 32 }}
         whileInView={{ opacity: 1, y: 0 }}

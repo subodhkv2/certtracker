@@ -40,17 +40,17 @@ export const metadata: Metadata = {
 }
 
 const metrics = [
-  { icon: Globe, value: '4+', label: 'Industries Served', tint: 'bg-blue-100 text-blue-600' },
-  { icon: Award, value: '30+', label: 'Cert Templates', tint: 'bg-indigo-100 text-indigo-600' },
-  { icon: Clock, value: 'Fast', label: 'Guided Setup', tint: 'bg-violet-100 text-violet-600' },
-  { icon: Shield, value: '90 days', label: 'Early Warnings', tint: 'bg-emerald-100 text-emerald-600' },
+  { icon: Globe, value: '4+', label: 'Industries Served', tint: 'bg-blue-100 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400' },
+  { icon: Award, value: '30+', label: 'Cert Templates', tint: 'bg-indigo-100 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-400' },
+  { icon: Clock, value: 'Fast', label: 'Guided Setup', tint: 'bg-violet-100 text-violet-600 dark:bg-violet-500/15 dark:text-violet-400' },
+  { icon: Shield, value: '90 days', label: 'Early Warnings', tint: 'bg-emerald-100 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400' },
 ]
 
 const missionCards = [
-  { icon: FileCheck, title: 'Track Everything', desc: 'Every cert, license, and credential in one place', tint: 'bg-blue-100 text-blue-600' },
-  { icon: Bell, title: 'See Dates Early', desc: '90/60/30 day automated expiry reminders', tint: 'bg-amber-100 text-amber-600' },
-  { icon: Shield, title: 'Audit-Ready', desc: 'Generate compliance reports in seconds', tint: 'bg-emerald-100 text-emerald-600' },
-  { icon: TrendingUp, title: 'Simple Setup', desc: 'Add or import records at your pace', tint: 'bg-violet-100 text-violet-600' },
+  { icon: FileCheck, title: 'Track Everything', desc: 'Every cert, license, and credential in one place', tint: 'bg-blue-100 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400' },
+  { icon: Bell, title: 'See Dates Early', desc: '90/60/30 day automated expiry reminders', tint: 'bg-amber-100 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400' },
+  { icon: Shield, title: 'Audit-Ready', desc: 'Generate compliance reports in seconds', tint: 'bg-emerald-100 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400' },
+  { icon: TrendingUp, title: 'Simple Setup', desc: 'Add or import records at your pace', tint: 'bg-violet-100 text-violet-600 dark:bg-violet-500/15 dark:text-violet-400' },
 ]
 
 const values = [
@@ -58,19 +58,19 @@ const values = [
     icon: Heart,
     title: 'Simplicity First',
     desc: "Compliance is already complicated. Your tools shouldn't be. If it's not simple enough to use without training, we haven't done our job.",
-    tile: 'bg-gradient-to-br from-rose-100 to-rose-200 text-rose-500',
+    tile: 'bg-gradient-to-br from-rose-100 to-rose-200 text-rose-500 dark:from-rose-500/20 dark:to-rose-500/10 dark:text-rose-400',
   },
   {
     icon: Target,
     title: 'Prevention Over Panic',
     desc: 'We give you 90 days of warning, not a frantic email the day before. Catching problems early means they never become emergencies — or fines.',
-    tile: 'bg-gradient-to-br from-amber-100 to-amber-200 text-amber-500',
+    tile: 'bg-gradient-to-br from-amber-100 to-amber-200 text-amber-500 dark:from-amber-500/20 dark:to-amber-500/10 dark:text-amber-400',
   },
   {
     icon: Users,
     title: 'Built for Real Businesses',
     desc: 'Not Fortune 500 companies with compliance departments. We serve the 10-person fleet, the growing construction crew, the local clinic.',
-    tile: 'bg-gradient-to-br from-emerald-100 to-emerald-200 text-emerald-500',
+    tile: 'bg-gradient-to-br from-emerald-100 to-emerald-200 text-emerald-500 dark:from-emerald-500/20 dark:to-emerald-500/10 dark:text-emerald-400',
   },
 ]
 
@@ -100,8 +100,8 @@ export default function AboutPage() {
       <main id="main-content">
         <PageHero
           pill={<Pill><Zap className="h-3.5 w-3.5" />Meet the founder</Pill>}
-          title={<>Protecting businesses,<br /><span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 bg-clip-text text-transparent">one cert at a time.</span></>}
-          lede={<>I&rsquo;m <strong className="font-bold text-slate-900">Subodh Kumar</strong> — software engineer turned entrepreneur. I built CertTracker because I saw too many good businesses get crushed by a problem that should have been solved years ago.</>}
+          title={<>Protecting businesses,<br /><span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 bg-clip-text text-transparent dark:from-blue-400 dark:via-indigo-400 dark:to-violet-400">one cert at a time.</span></>}
+          lede={<>I&rsquo;m <strong className="font-bold text-slate-900 dark:text-white">Subodh Kumar</strong> — software engineer turned entrepreneur. I built CertTracker because I saw too many good businesses get crushed by a problem that should have been solved years ago.</>}
           primaryCta={{ label: <>Try CertTracker free <ArrowRight className="h-4 w-4" /></>, href: '/signup' }}
           secondaryCta={{ label: <><Mail className="h-4 w-4" />Get in touch</>, href: '/contact' }}
         >
@@ -137,7 +137,7 @@ export default function AboutPage() {
                     <stat.icon className="h-6 w-6" />
                   </span>
                   <p className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">{stat.value}</p>
-                  <p className="mt-1 text-xs font-bold uppercase tracking-wider text-slate-400">{stat.label}</p>
+                  <p className="mt-1 text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">{stat.label}</p>
                 </SoftCard>
               ))}
             </div>
@@ -182,12 +182,12 @@ export default function AboutPage() {
               {/* Card 1 */}
               <SoftCard hover={false} className="p-8 sm:p-10">
                 <div className="mb-4 flex items-start gap-4">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-rose-100 text-rose-500">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-rose-100 text-rose-500 dark:bg-rose-500/15 dark:text-rose-400">
                     <Building2 className="h-5 w-5" />
                   </span>
                   <div>
                     <h3 className="font-extrabold text-slate-900 dark:text-white">The $16,000 Wake-Up Call</h3>
-                    <p className="mt-0.5 text-xs font-medium text-slate-400">A family trucking company&rsquo;s story</p>
+                    <p className="mt-0.5 text-xs font-medium text-slate-400 dark:text-slate-500">A family trucking company&rsquo;s story</p>
                   </div>
                 </div>
                 <p className="leading-[1.85] text-slate-600 dark:text-slate-300">
@@ -253,7 +253,7 @@ export default function AboutPage() {
               {/* Card 3 — conclusion */}
               <SoftCard hover={false} className="p-8 sm:p-10">
                 <div className="mb-4 flex items-start gap-4">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-blue-100 text-blue-600">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-blue-100 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400">
                     <Lightbulb className="h-5 w-5" />
                   </span>
                   <h3 className="pt-2 font-extrabold text-slate-900 dark:text-white">The Same Story, Every Time</h3>
@@ -342,7 +342,7 @@ export default function AboutPage() {
                       href="https://www.linkedin.com/company/getcerttracker/?viewAsMember=true"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-indigo-600 hover:text-indigo-700"
+                      className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300"
                     >
                       Connect on LinkedIn <ArrowRight className="h-3.5 w-3.5" />
                     </a>
@@ -361,7 +361,7 @@ export default function AboutPage() {
                   </div>
                   <div className="flex-1 text-center sm:text-left">
                     <h3 className="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">Shubham Singh</h3>
-                    <span className="mb-5 mt-2 inline-block rounded-full bg-indigo-100 px-3.5 py-1 text-xs font-bold text-indigo-700">Co-Founder</span>
+                    <span className="mb-5 mt-2 inline-block rounded-full bg-indigo-100 px-3.5 py-1 text-xs font-bold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">Co-Founder</span>
                     <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                       Shubham spearheads CertTracker&rsquo;s go-to-market strategy, leading
                       efforts across marketing, brand development, and strategic partnerships.

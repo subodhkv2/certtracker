@@ -55,45 +55,45 @@ export default async function GlossaryTermPage({ params }: Props) {
     <>
       <Navbar />
       <header className="mesh-hero relative overflow-hidden pt-32 pb-14 sm:pt-40 sm:pb-16">
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-white" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-white dark:to-slate-950" />
         <div className="relative mx-auto max-w-3xl px-4 sm:px-6">
-          <nav className="mb-8 flex items-center gap-1.5 text-sm font-medium text-slate-400" aria-label="Breadcrumb">
-            <Link href="/" className="transition-colors hover:text-indigo-600">Home</Link>
+          <nav className="mb-8 flex items-center gap-1.5 text-sm font-medium text-slate-400 dark:text-slate-500" aria-label="Breadcrumb">
+            <Link href="/" className="transition-colors hover:text-indigo-600 dark:hover:text-indigo-400">Home</Link>
             <ChevronRight className="h-3.5 w-3.5" />
-            <Link href="/glossary" className="transition-colors hover:text-indigo-600">Glossary</Link>
+            <Link href="/glossary" className="transition-colors hover:text-indigo-600 dark:hover:text-indigo-400">Glossary</Link>
             <ChevronRight className="h-3.5 w-3.5" />
-            <span className="truncate font-semibold text-slate-700 max-w-[220px]">{term.title}</span>
+            <span className="truncate font-semibold text-slate-700 dark:text-slate-200 max-w-[220px]">{term.title}</span>
           </nav>
 
           <Pill color={industryPills[term.industry] || 'blue'}>{term.industry}</Pill>
 
-          <h1 className="mt-5 text-4xl font-black leading-[1.08] tracking-tight text-slate-900 text-balance sm:text-5xl">
+          <h1 className="mt-5 text-4xl font-black leading-[1.08] tracking-tight text-slate-900 text-balance sm:text-5xl dark:text-white">
             {term.title}
           </h1>
         </div>
       </header>
 
-      <main className="bg-white pb-24">
+      <main className="bg-white pb-24 dark:bg-slate-950">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
-          <div className="rounded-[1.75rem] border border-indigo-100 bg-gradient-to-br from-blue-50 to-indigo-50 p-6 shadow-soft sm:p-8">
-            <p className="text-lg font-medium leading-relaxed text-slate-800">{term.definition}</p>
+          <div className="rounded-[1.75rem] border border-indigo-100 bg-gradient-to-br from-blue-50 to-indigo-50 p-6 shadow-soft sm:p-8 dark:border-indigo-400/20 dark:from-indigo-500/15 dark:to-blue-500/10">
+            <p className="text-lg font-medium leading-relaxed text-slate-800 dark:text-slate-100">{term.definition}</p>
           </div>
 
           <div className="mt-10">
             {term.details.split('\n\n').map((paragraph, i) => (
-              <p key={i} className="mb-5 text-[17px] leading-relaxed text-slate-600">{paragraph}</p>
+              <p key={i} className="mb-5 text-[17px] leading-relaxed text-slate-600 dark:text-slate-300">{paragraph}</p>
             ))}
           </div>
 
           {term.relatedLinks.length > 0 && (
             <div className="mt-12">
-              <h2 className="text-lg font-extrabold text-slate-900">Learn More</h2>
+              <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">Learn More</h2>
               <div className="mt-4 flex flex-wrap gap-3">
                 {term.relatedLinks.map((link) => (
                   <Link
                     key={link.href}
                     href={link.href}
-                    className="rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-indigo-700 shadow-soft transition-all hover:-translate-y-0.5 hover:border-indigo-200"
+                    className="rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-indigo-700 shadow-soft transition-all hover:-translate-y-0.5 hover:border-indigo-200 dark:border-white/15 dark:bg-slate-800 dark:text-indigo-300 dark:hover:border-indigo-400/40"
                   >
                     {link.label} →
                   </Link>
@@ -104,7 +104,7 @@ export default async function GlossaryTermPage({ params }: Props) {
 
           {relatedTerms.length > 0 && (
             <div className="mt-12">
-              <h2 className="text-lg font-extrabold text-slate-900">Related Terms</h2>
+              <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">Related Terms</h2>
               <div className="mt-5 grid gap-4 sm:grid-cols-3">
                 {relatedTerms.map((related) => related && (
                   <Link
@@ -113,7 +113,7 @@ export default async function GlossaryTermPage({ params }: Props) {
                     className="block h-full"
                   >
                     <SoftCard className="h-full p-5">
-                      <div className="font-bold text-slate-900">{related.title}</div>
+                      <div className="font-bold text-slate-900 dark:text-white">{related.title}</div>
                       <div className="mt-1.5">
                         <Pill color={industryPills[related.industry] || 'blue'}>{related.industry}</Pill>
                       </div>

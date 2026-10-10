@@ -48,7 +48,7 @@ export default function BuyersGuidePage() {
           primaryCta={{ label: <>Explore the demo<ArrowRight className="h-4 w-4" /></>, href: '/demo' }}
           secondaryCta={{ label: 'Review pricing', href: '/pricing' }}
         >
-          <p className="mt-6 text-sm font-medium text-slate-400">Updated September 2026 · 10 minute read · No email required</p>
+          <p className="mt-6 text-sm font-medium text-slate-400 dark:text-slate-500">Updated September 2026 · 10 minute read · No email required</p>
         </PageHero>
 
         {/* Operational problem + aside */}

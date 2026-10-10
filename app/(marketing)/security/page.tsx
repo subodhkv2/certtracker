@@ -20,10 +20,10 @@ export const metadata: Metadata = {
 }
 
 const controls = [
-  { icon: LockKeyhole, tint: 'bg-blue-100 text-blue-600', title: 'Encryption', copy: 'HTTPS/TLS protects data in transit. Our managed cloud providers encrypt stored application data at rest.' },
-  { icon: Database, tint: 'bg-emerald-100 text-emerald-600', title: 'Tenant isolation', copy: 'Database row-level security and company-scoped queries separate customer records between organizations.' },
-  { icon: KeyRound, tint: 'bg-violet-100 text-violet-600', title: 'Access controls', copy: 'Application roles limit administrative actions. Sensitive service credentials remain server-side and are not exposed to browsers.' },
-  { icon: Server, tint: 'bg-amber-100 text-amber-600', title: 'Managed infrastructure', copy: 'The application runs on Vercel with authentication and PostgreSQL data services provided by Supabase.' },
+  { icon: LockKeyhole, tint: 'bg-blue-100 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400', title: 'Encryption', copy: 'HTTPS/TLS protects data in transit. Our managed cloud providers encrypt stored application data at rest.' },
+  { icon: Database, tint: 'bg-emerald-100 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400', title: 'Tenant isolation', copy: 'Database row-level security and company-scoped queries separate customer records between organizations.' },
+  { icon: KeyRound, tint: 'bg-violet-100 text-violet-600 dark:bg-violet-500/15 dark:text-violet-400', title: 'Access controls', copy: 'Application roles limit administrative actions. Sensitive service credentials remain server-side and are not exposed to browsers.' },
+  { icon: Server, tint: 'bg-amber-100 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400', title: 'Managed infrastructure', copy: 'The application runs on Vercel with authentication and PostgreSQL data services provided by Supabase.' },
 ]
 
 const providers = [
@@ -56,7 +56,7 @@ export default function SecurityPage() {
           primaryCta={{ label: 'Start free trial', href: '/signup' }}
           secondaryCta={{ label: 'Read privacy policy', href: '/privacy' }}
         >
-          <p className="mt-4 text-sm font-medium text-slate-400">Last reviewed September 20, 2026</p>
+          <p className="mt-4 text-sm font-medium text-slate-400 dark:text-slate-500">Last reviewed September 20, 2026</p>
         </PageHero>
 
         <section className="bg-white py-20 sm:py-28 dark:bg-slate-950">
@@ -88,7 +88,7 @@ export default function SecurityPage() {
                   {providers.map(([name, purpose, href]) => (
                     <a key={name} href={href} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between gap-4 px-6 py-4 transition hover:bg-indigo-50/50 dark:hover:bg-white/5">
                       <div><p className="font-bold text-slate-900 dark:text-white">{name}</p><p className="mt-0.5 text-sm text-slate-500">{purpose}</p></div>
-                      <ExternalLink className="h-4 w-4 shrink-0 text-slate-300" />
+                      <ExternalLink className="h-4 w-4 shrink-0 text-slate-300 dark:text-slate-600" />
                     </a>
                   ))}
                 </div>
@@ -124,7 +124,7 @@ export default function SecurityPage() {
               <a href="mailto:support@getcerttracker.com?subject=Security%20question" className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 px-7 py-3.5 text-sm font-bold text-white shadow-glow-blue transition-transform hover:-translate-y-0.5">
                 <Mail className="h-4 w-4" />Email security contact
               </a>
-              <Link href="/privacy" className="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white/80 px-7 py-3.5 text-sm font-bold text-slate-800 shadow-soft transition-colors hover:border-slate-300">
+              <Link href="/privacy" className="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white/80 px-7 py-3.5 text-sm font-bold text-slate-800 shadow-soft transition-colors hover:border-slate-300 dark:border-white/15 dark:bg-slate-900/80 dark:text-slate-100 dark:hover:border-white/25">
                 Read privacy policy
               </Link>
             </div>

@@ -64,14 +64,14 @@ export default async function CertificationPage({ params }: Props) {
           <div className="mx-auto max-w-4xl px-4 sm:px-6">
             <div className="grid gap-5 md:grid-cols-2">
               <SoftCard className="p-7 dark:bg-slate-900 dark:border-white/10">
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-100 text-blue-600 dark:bg-blue-500/10">
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-100 text-blue-600 dark:bg-blue-500/10 dark:text-blue-400">
                   <Users className="h-6 w-6" />
                 </span>
                 <h2 className="mt-4 text-lg font-extrabold text-slate-900 dark:text-white">Who needs this</h2>
                 <p className="mt-2.5 text-sm leading-6 text-slate-600 dark:text-slate-300">{cert.whoNeeds}</p>
               </SoftCard>
               <SoftCard className="border-rose-100 p-7 dark:border-rose-500/20 dark:bg-slate-900">
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-100 text-rose-600 dark:bg-rose-500/10">
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-100 text-rose-600 dark:bg-rose-500/10 dark:text-rose-400">
                   <AlertTriangle className="h-6 w-6" />
                 </span>
                 <h2 className="mt-4 text-lg font-extrabold text-slate-900 dark:text-white">Penalties for non-compliance</h2>

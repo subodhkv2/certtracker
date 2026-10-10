@@ -76,7 +76,7 @@ export default function CertificationsPage() {
                           <div className={`w-fit rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider ${tint}`}>
                             {cert.industry}
                           </div>
-                          <h3 className="mt-4 text-lg font-extrabold text-slate-900 transition-colors group-hover:text-blue-700 dark:text-white">
+                          <h3 className="mt-4 text-lg font-extrabold text-slate-900 transition-colors group-hover:text-blue-700 dark:text-white dark:group-hover:text-blue-400">
                             {cert.name}
                           </h3>
                           <p className="mt-2 flex-1 text-sm leading-6 text-slate-500 dark:text-slate-400">{cert.description}</p>

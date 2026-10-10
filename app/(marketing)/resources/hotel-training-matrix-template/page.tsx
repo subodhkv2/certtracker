@@ -96,7 +96,7 @@ export default function HotelTrainingMatrixTemplatePage() {
                   </div>
                   <div>
                     <p className="font-bold text-slate-900 dark:text-white">hotel-training-matrix-template.csv</p>
-                    <p className="text-sm text-slate-500">13 organized columns · 3 sample rows</p>
+                    <p className="text-sm text-slate-500 dark:text-slate-400">13 organized columns · 3 sample rows</p>
                   </div>
                 </div>
                 <a
@@ -114,12 +114,12 @@ export default function HotelTrainingMatrixTemplatePage() {
                 {previewRows.map((row) => (
                   <div key={row[0]} className="grid grid-cols-[1.2fr_1fr_.8fr] border-t border-slate-100 px-4 py-3.5 dark:border-white/5">
                     <span className="font-semibold text-slate-800 dark:text-slate-100">{row[0]}</span>
-                    <span className="text-slate-500">{row[1]}</span>
+                    <span className="text-slate-500 dark:text-slate-400">{row[1]}</span>
                     <span className={row[2] === 'Current' ? 'font-semibold text-emerald-600' : 'font-semibold text-amber-600'}>{row[2]}</span>
                   </div>
                 ))}
               </div>
-              <p className="mt-5 text-center text-sm text-slate-500">No email required. Open in Excel, Google Sheets, or any spreadsheet application.</p>
+              <p className="mt-5 text-center text-sm text-slate-500 dark:text-slate-400">No email required. Open in Excel, Google Sheets, or any spreadsheet application.</p>
             </SoftCard>
           </div>
         </section>

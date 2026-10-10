@@ -34,7 +34,7 @@ const itemVariants = {
   }),
 }
 
-const inputCls = 'h-12 rounded-2xl border-slate-200 pl-11 transition-all focus:border-indigo-300 focus:ring-4 focus:ring-indigo-100'
+const inputCls = 'h-12 rounded-2xl border-slate-200 dark:border-white/15 dark:bg-slate-800 pl-11 transition-all focus:border-indigo-300 focus:ring-4 focus:ring-indigo-100 dark:focus:ring-indigo-500/20'
 const iconCls = 'absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400'
 
 export function SignupForm({ initialIndustry = '', initialSource = 'direct' }: { initialIndustry?: string; initialSource?: string }) {
@@ -81,7 +81,7 @@ export function SignupForm({ initialIndustry = '', initialSource = 'direct' }: {
     return (
       <div className="mesh-hero flex min-h-screen items-center justify-center px-4">
         <motion.div
-          className="w-full max-w-md rounded-[2rem] border border-slate-100 bg-white p-10 text-center shadow-soft-lg"
+          className="w-full max-w-md rounded-[2rem] border border-slate-100 dark:border-white/10 bg-white dark:bg-slate-900 p-10 text-center shadow-soft-lg"
           initial={{ opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
@@ -95,14 +95,14 @@ export function SignupForm({ initialIndustry = '', initialSource = 'direct' }: {
               <CheckCircle className="h-9 w-9 text-emerald-500" />
             </span>
           </motion.div>
-          <h2 className="text-2xl font-black tracking-tight text-slate-900">Check your email</h2>
-          <p className="mt-2 leading-relaxed text-slate-500">
-            We&apos;ve sent a confirmation link to <strong className="text-slate-900">{email}</strong>.
+          <h2 className="text-2xl font-black tracking-tight text-slate-900 dark:text-white">Check your email</h2>
+          <p className="mt-2 leading-relaxed text-slate-500 dark:text-slate-400">
+            We&apos;ve sent a confirmation link to <strong className="text-slate-900 dark:text-white">{email}</strong>.
             Click the link to activate your account.
           </p>
           <Link
             href="/login"
-            className="mt-6 inline-flex w-full items-center justify-center rounded-full border border-slate-200 px-6 py-3 text-sm font-bold text-slate-700 transition-colors hover:border-slate-300"
+            className="mt-6 inline-flex w-full items-center justify-center rounded-full border border-slate-200 dark:border-white/15 px-6 py-3 text-sm font-bold text-slate-700 dark:text-slate-200 transition-colors hover:border-slate-300"
           >
             Back to login
           </Link>
@@ -127,27 +127,27 @@ export function SignupForm({ initialIndustry = '', initialSource = 'direct' }: {
             <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500 via-indigo-500 to-violet-500 shadow-glow-blue">
               <ShieldCheck className="h-7 w-7 text-white" strokeWidth={2.5} />
             </span>
-            <span className="text-3xl font-extrabold tracking-tight text-slate-900">CertTracker</span>
+            <span className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">CertTracker</span>
           </Link>
 
-          <h1 className="mt-10 text-4xl font-black leading-tight tracking-tight text-slate-900">
+          <h1 className="mt-10 text-4xl font-black leading-tight tracking-tight text-slate-900 dark:text-white">
             Start tracking in{' '}
             <span className="bg-gradient-to-r from-blue-600 to-violet-600 bg-clip-text text-transparent">
               minutes.
             </span>
           </h1>
-          <p className="mt-4 text-lg leading-relaxed text-slate-500">
+          <p className="mt-4 text-lg leading-relaxed text-slate-500 dark:text-slate-400">
             Bring certifications, training records, renewal dates, and employee documents into one calm workspace.
           </p>
 
-          <div className="mt-8 rounded-[1.75rem] border border-white/70 bg-white/80 p-5 shadow-soft backdrop-blur">
+          <div className="mt-8 rounded-[1.75rem] border border-white/70 dark:border-white/10 bg-white/80 dark:bg-slate-900/80 p-5 shadow-soft backdrop-blur">
             <div className="flex items-center gap-3">
               <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-violet-100">
                 <PartyPopper className="h-5 w-5 text-violet-600" />
               </span>
-              <p className="text-sm font-bold text-slate-800">Join teams ditching spreadsheet chaos</p>
+              <p className="text-sm font-bold text-slate-800 dark:text-slate-100">Join teams ditching spreadsheet chaos</p>
             </div>
-            <p className="mt-2 text-sm leading-relaxed text-slate-500">
+            <p className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
               Import your existing spreadsheet in about 30 seconds per person. Your data, your columns — no re-typing.
             </p>
           </div>
@@ -164,7 +164,7 @@ export function SignupForm({ initialIndustry = '', initialSource = 'direct' }: {
                 <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-100">
                   <Check className="h-3.5 w-3.5 text-emerald-600" strokeWidth={3} />
                 </span>
-                <span className="font-medium text-slate-600">{item}</span>
+                <span className="font-medium text-slate-600 dark:text-slate-300">{item}</span>
               </motion.div>
             ))}
           </div>
@@ -172,14 +172,14 @@ export function SignupForm({ initialIndustry = '', initialSource = 'direct' }: {
       </div>
 
       {/* Right panel - form */}
-      <div className="flex flex-1 items-center justify-center bg-white p-6 py-10 sm:p-8">
+      <div className="flex flex-1 items-center justify-center bg-white dark:bg-slate-950 p-6 py-10 sm:p-8">
         <div className="w-full max-w-md">
           <motion.div variants={itemVariants} initial="hidden" animate="visible" custom={0} className="mb-6 flex justify-center lg:hidden">
             <Link href="/" className="flex items-center gap-2.5">
               <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500 via-indigo-500 to-violet-500 shadow-glow-blue">
                 <ShieldCheck className="h-6 w-6 text-white" strokeWidth={2.5} />
               </span>
-              <span className="text-2xl font-extrabold tracking-tight text-slate-900">CertTracker</span>
+              <span className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">CertTracker</span>
             </Link>
           </motion.div>
 
@@ -188,11 +188,11 @@ export function SignupForm({ initialIndustry = '', initialSource = 'direct' }: {
             initial="hidden"
             animate="visible"
             custom={1}
-            className="rounded-[2rem] border border-slate-100 bg-white p-8 shadow-soft-lg"
+            className="rounded-[2rem] border border-slate-100 dark:border-white/10 bg-white dark:bg-slate-900 p-8 shadow-soft-lg"
           >
             <div className="mb-6 text-center">
-              <h2 className="text-3xl font-black tracking-tight text-slate-900">Start your free trial</h2>
-              <p className="mt-2 text-slate-500">14 days free. No credit card required.</p>
+              <h2 className="text-3xl font-black tracking-tight text-slate-900 dark:text-white">Start your free trial</h2>
+              <p className="mt-2 text-slate-500 dark:text-slate-400">14 days free. No credit card required.</p>
             </div>
 
             <form onSubmit={handleSignup} className="space-y-4">
@@ -208,7 +208,7 @@ export function SignupForm({ initialIndustry = '', initialSource = 'direct' }: {
               )}
 
               <div className="space-y-2">
-                <Label htmlFor="fullName" className="text-sm font-bold text-slate-700">Your Name</Label>
+                <Label htmlFor="fullName" className="text-sm font-bold text-slate-700 dark:text-slate-200">Your Name</Label>
                 <div className="relative">
                   <User className={iconCls} />
                   <Input id="fullName" placeholder="John Smith" value={fullName} onChange={(e) => setFullName(e.target.value)} required className={inputCls} />
@@ -216,7 +216,7 @@ export function SignupForm({ initialIndustry = '', initialSource = 'direct' }: {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="companyName" className="text-sm font-bold text-slate-700">Company Name</Label>
+                <Label htmlFor="companyName" className="text-sm font-bold text-slate-700 dark:text-slate-200">Company Name</Label>
                 <div className="relative">
                   <Building2 className={iconCls} />
                   <Input id="companyName" placeholder="ABC Trucking LLC" value={companyName} onChange={(e) => setCompanyName(e.target.value)} required className={inputCls} />
@@ -224,9 +224,9 @@ export function SignupForm({ initialIndustry = '', initialSource = 'direct' }: {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="industry" className="text-sm font-bold text-slate-700">Industry</Label>
+                <Label htmlFor="industry" className="text-sm font-bold text-slate-700 dark:text-slate-200">Industry</Label>
                 <Select value={industry} onValueChange={(v) => setIndustry(v ?? '')} required>
-                  <SelectTrigger className="h-12 rounded-2xl border-slate-200 focus:ring-4 focus:ring-indigo-100">
+                  <SelectTrigger className="h-12 rounded-2xl border-slate-200 dark:border-white/15 dark:bg-slate-800 focus:ring-4 focus:ring-indigo-100 dark:focus:ring-indigo-500/20">
                     <SelectValue placeholder="Select your industry" />
                   </SelectTrigger>
                   <SelectContent className="rounded-2xl">
@@ -238,7 +238,7 @@ export function SignupForm({ initialIndustry = '', initialSource = 'direct' }: {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="email" className="text-sm font-bold text-slate-700">Work Email</Label>
+                <Label htmlFor="email" className="text-sm font-bold text-slate-700 dark:text-slate-200">Work Email</Label>
                 <div className="relative">
                   <Mail className={iconCls} />
                   <Input id="email" type="email" placeholder="you@company.com" value={email} onChange={(e) => setEmail(e.target.value)} required className={inputCls} />
@@ -246,7 +246,7 @@ export function SignupForm({ initialIndustry = '', initialSource = 'direct' }: {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="password" className="text-sm font-bold text-slate-700">Password</Label>
+                <Label htmlFor="password" className="text-sm font-bold text-slate-700 dark:text-slate-200">Password</Label>
                 <div className="relative">
                   <Lock className={iconCls} />
                   <Input id="password" type="password" placeholder="At least 8 characters" value={password} onChange={(e) => setPassword(e.target.value)} minLength={8} required className={inputCls} />
@@ -277,15 +277,15 @@ export function SignupForm({ initialIndustry = '', initialSource = 'direct' }: {
 
               <p className="text-center text-xs leading-relaxed text-slate-400">
                 By signing up, you agree to our{' '}
-                <Link href="/terms" className="font-semibold text-indigo-600 hover:underline">Terms of Service</Link>
+                <Link href="/terms" className="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">Terms of Service</Link>
                 {' '}and{' '}
-                <Link href="/privacy" className="font-semibold text-indigo-600 hover:underline">Privacy Policy</Link>.
+                <Link href="/privacy" className="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">Privacy Policy</Link>.
               </p>
             </form>
 
-            <div className="mt-6 border-t border-slate-100 pt-6 text-center text-sm text-slate-500">
+            <div className="mt-6 border-t border-slate-100 dark:border-white/10 pt-6 text-center text-sm text-slate-500 dark:text-slate-400">
               Already have an account?{' '}
-              <Link href="/login" className="font-bold text-indigo-600 hover:underline">
+              <Link href="/login" className="font-bold text-indigo-600 dark:text-indigo-400 hover:underline">
                 Sign in
               </Link>
             </div>

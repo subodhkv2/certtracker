@@ -11,7 +11,7 @@ export function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
 
   return (
-    <section className="bg-white py-24 sm:py-32">
+    <section className="bg-white dark:bg-slate-950 py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <motion.div initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.7 }}>
           <SectionHead
@@ -34,7 +34,7 @@ export function FAQ() {
                   transition={{ duration: 0.5, delay: i * 0.04 }}
                   className={cn(
                     'overflow-hidden rounded-3xl border transition-all duration-300',
-                    open ? 'border-indigo-100 bg-indigo-50/40 shadow-soft' : 'border-slate-100 bg-white hover:border-slate-200 hover:shadow-soft'
+                    open ? 'border-indigo-100 dark:border-indigo-500/20 bg-indigo-50/40 dark:bg-indigo-500/10 shadow-soft' : 'border-slate-100 dark:border-white/10 bg-white dark:bg-slate-900 hover:border-slate-200 dark:hover:border-white/20 hover:shadow-soft'
                   )}
                 >
                   <button
@@ -42,13 +42,13 @@ export function FAQ() {
                     aria-expanded={open}
                     className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
                   >
-                    <span className="text-[15px] font-bold text-slate-900">{faq.q}</span>
+                    <span className="text-[15px] font-bold text-slate-900 dark:text-white">{faq.q}</span>
                     <motion.span
                       animate={{ rotate: open ? 45 : 0 }}
                       transition={{ duration: 0.25 }}
                       className={cn(
                         'flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors',
-                        open ? 'bg-gradient-to-br from-blue-600 to-violet-600 text-white' : 'bg-slate-100 text-slate-500'
+                        open ? 'bg-gradient-to-br from-blue-600 to-violet-600 text-white' : 'bg-slate-100 dark:bg-white/10 text-slate-500 dark:text-slate-400'
                       )}
                     >
                       <Plus className="h-4 w-4" strokeWidth={2.5} />
@@ -62,7 +62,7 @@ export function FAQ() {
                         exit={{ height: 0, opacity: 0 }}
                         transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                       >
-                        <p className="px-6 pb-6 text-sm leading-relaxed text-slate-500">{faq.a}</p>
+                        <p className="px-6 pb-6 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{faq.a}</p>
                       </motion.div>
                     )}
                   </AnimatePresence>

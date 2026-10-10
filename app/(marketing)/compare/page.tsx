@@ -27,21 +27,21 @@ const comparisons = [
     description:
       'Spreadsheets break when your team grows. See how CertTracker eliminates version conflicts, missed reminders, and manual data entry with purpose-built certification tracking.',
     icon: Table2,
-    tint: 'bg-emerald-100 text-emerald-600',
+    tint: 'bg-emerald-100 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400',
   },
   {
     slug: 'manual-tracking',
     title: 'CertTracker vs Manual Tracking',
     description: 'Calendar reminders, sticky notes, and email chains leave gaps. Compare manual tracking methods to automated alerts, centralized dashboard, and audit-ready reports.',
     icon: ClipboardList,
-    tint: 'bg-amber-100 text-amber-600',
+    tint: 'bg-amber-100 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400',
   },
   {
     slug: 'paper-records',
     title: 'CertTracker vs Paper Records',
     description: 'Filing cabinets cannot send reminders or survive a flood. See how CertTracker replaces paper-based certification records with secure, searchable, always-accessible digital tracking.',
     icon: Archive,
-    tint: 'bg-rose-100 text-rose-600',
+    tint: 'bg-rose-100 text-rose-600 dark:bg-rose-500/15 dark:text-rose-400',
   },
   {
     slug: 'compliance-software',
@@ -49,7 +49,7 @@ const comparisons = [
     description:
       'Compare a focused certification and training system with broader compliance platforms across scope, implementation, reporting, and pricing.',
     icon: Building2,
-    tint: 'bg-violet-100 text-violet-600',
+    tint: 'bg-violet-100 text-violet-600 dark:bg-violet-500/15 dark:text-violet-400',
   },
   {
     slug: 'hr-software',
@@ -57,7 +57,7 @@ const comparisons = [
     description:
       'BambooHR, Gusto, and ADP track payroll — not certifications. See why regulated businesses use CertTracker alongside their HR platform for compliance-grade certification tracking.',
     icon: Users,
-    tint: 'bg-blue-100 text-blue-600',
+    tint: 'bg-blue-100 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400',
   },
 ]
 
@@ -73,7 +73,7 @@ export default function ComparePage() {
         secondaryCta={{ label: 'See pricing', href: '/pricing' }}
       />
 
-      <section className="bg-white py-20 sm:py-24">
+      <section className="bg-white py-20 dark:bg-slate-950 sm:py-24">
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
           <SectionHead
             pill="Five head-to-head comparisons"
@@ -88,11 +88,11 @@ export default function ComparePage() {
                     <comparison.icon className="h-6 w-6" />
                   </span>
                   <div className="min-w-0 flex-1">
-                    <h2 className="text-xl font-extrabold text-slate-900 transition-colors group-hover:text-indigo-700">
+                    <h2 className="text-xl font-extrabold text-slate-900 transition-colors group-hover:text-indigo-700 dark:text-white dark:group-hover:text-indigo-400">
                       {comparison.title}
                     </h2>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-500">{comparison.description}</p>
-                    <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-indigo-600">
+                    <p className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{comparison.description}</p>
+                    <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-indigo-600 dark:text-indigo-400">
                       Read comparison
                       <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                     </span>

@@ -40,10 +40,10 @@ interface IndustryLandingProps {
 }
 
 const highlights = [
-  { icon: Bell, title: '90-Day Advance Alerts', description: 'Reminders at 90, 60, 30, 7, and 1 day before expiry via email and SMS', tint: 'bg-amber-100 text-amber-600' },
-  { icon: FileText, title: 'One-Click Reports', description: 'Generate audit-ready compliance reports instantly when inspectors arrive', tint: 'bg-emerald-100 text-emerald-600' },
-  { icon: Upload, title: 'Document Storage', description: 'Upload and access certification documents anytime — photos, PDFs, or scans', tint: 'bg-blue-100 text-blue-600' },
-  { icon: Clock, title: '15-Minute Setup', description: 'Add your team and start tracking in minutes — no training required', tint: 'bg-violet-100 text-violet-600' },
+  { icon: Bell, title: '90-Day Advance Alerts', description: 'Reminders at 90, 60, 30, 7, and 1 day before expiry via email and SMS', tint: 'bg-amber-100 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400' },
+  { icon: FileText, title: 'One-Click Reports', description: 'Generate audit-ready compliance reports instantly when inspectors arrive', tint: 'bg-emerald-100 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400' },
+  { icon: Upload, title: 'Document Storage', description: 'Upload and access certification documents anytime — photos, PDFs, or scans', tint: 'bg-blue-100 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400' },
+  { icon: Clock, title: '15-Minute Setup', description: 'Add your team and start tracking in minutes — no training required', tint: 'bg-violet-100 text-violet-600 dark:bg-violet-500/15 dark:text-violet-400' },
 ]
 
 export function IndustryLanding({
@@ -69,7 +69,7 @@ export function IndustryLanding({
       />
 
       {/* Pain points */}
-      <section className="bg-white py-20 sm:py-24">
+      <section className="bg-white py-20 sm:py-24 dark:bg-slate-950">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <ScrollReveal>
             <SectionHead
@@ -82,12 +82,12 @@ export function IndustryLanding({
             {painPoints.map((point, i) => (
               <StaggerItem key={i}>
                 <motion.div whileHover={{ y: -6, rotate: i % 2 === 0 ? -0.6 : 0.6 }} transition={{ duration: 0.25 }} className="h-full">
-                  <div className="h-full rounded-[1.75rem] border border-rose-100 bg-gradient-to-b from-rose-50/60 to-white p-7 text-center shadow-soft">
-                    <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-100">
-                      <AlertTriangle className="h-6 w-6 text-rose-500" />
+                  <div className="h-full rounded-[1.75rem] border border-rose-100 bg-gradient-to-b from-rose-50/60 to-white p-7 text-center shadow-soft dark:border-rose-500/20 dark:from-rose-950/30 dark:to-slate-900">
+                    <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-100 dark:bg-rose-500/15">
+                      <AlertTriangle className="h-6 w-6 text-rose-500 dark:text-rose-400" />
                     </span>
                     <p className="mt-4 bg-gradient-to-r from-rose-500 to-orange-500 bg-clip-text text-3xl font-black tracking-tight text-transparent">{point.stat}</p>
-                    <p className="mt-3 text-sm leading-relaxed text-slate-500">{point.description}</p>
+                    <p className="mt-3 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{point.description}</p>
                   </div>
                 </motion.div>
               </StaggerItem>
@@ -97,7 +97,7 @@ export function IndustryLanding({
       </section>
 
       {/* Cert types */}
-      <section className="bg-gradient-to-b from-indigo-50/50 to-white py-20 sm:py-24">
+      <section className="bg-gradient-to-b from-indigo-50/50 to-white py-20 sm:py-24 dark:from-indigo-950/40 dark:to-slate-950">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <ScrollReveal>
             <SectionHead
@@ -109,8 +109,8 @@ export function IndustryLanding({
           <StaggerContainer className="mt-10 flex flex-wrap justify-center gap-3" staggerDelay={0.03}>
             {certTypes.map((cert) => (
               <StaggerItem key={cert}>
-                <span className="inline-flex cursor-default items-center gap-2 rounded-full border border-slate-100 bg-white px-5 py-2.5 text-sm font-bold text-slate-600 shadow-soft transition-all hover:-translate-y-0.5 hover:border-indigo-200">
-                  <Shield className="h-4 w-4 text-indigo-500" />
+                <span className="inline-flex cursor-default items-center gap-2 rounded-full border border-slate-100 bg-white px-5 py-2.5 text-sm font-bold text-slate-600 shadow-soft transition-all hover:-translate-y-0.5 hover:border-indigo-200 dark:border-white/10 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-indigo-400/40">
+                  <Shield className="h-4 w-4 text-indigo-500 dark:text-indigo-400" />
                   {cert}
                 </span>
               </StaggerItem>
@@ -120,7 +120,7 @@ export function IndustryLanding({
       </section>
 
       {/* Features */}
-      <section className="bg-white py-20 sm:py-24">
+      <section className="bg-white py-20 sm:py-24 dark:bg-slate-950">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <ScrollReveal>
             <SectionHead
@@ -132,12 +132,12 @@ export function IndustryLanding({
             {features.map((feature, i) => (
               <StaggerItem key={i}>
                 <SoftCard className="flex h-full gap-4 p-6">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-100">
-                    <CheckCircle className="h-5 w-5 text-emerald-600" />
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-100 dark:bg-emerald-500/15">
+                    <CheckCircle className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
                   </span>
                   <div>
-                    <h3 className="font-extrabold text-slate-900">{feature.title}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-slate-500">{feature.description}</p>
+                    <h3 className="font-extrabold text-slate-900 dark:text-white">{feature.title}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{feature.description}</p>
                   </div>
                 </SoftCard>
               </StaggerItem>
@@ -147,7 +147,7 @@ export function IndustryLanding({
       </section>
 
       {/* Value highlights */}
-      <section className="bg-gradient-to-b from-white to-blue-50/50 py-20 sm:py-24">
+      <section className="bg-gradient-to-b from-white to-blue-50/50 py-20 sm:py-24 dark:from-slate-950 dark:to-indigo-950/25">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <ScrollReveal>
             <SectionHead
@@ -167,8 +167,8 @@ export function IndustryLanding({
                     >
                       <Icon className="h-6 w-6" />
                     </motion.span>
-                    <h3 className="mt-4 text-sm font-extrabold text-slate-900">{h.title}</h3>
-                    <p className="mt-2 text-xs leading-relaxed text-slate-500">{h.description}</p>
+                    <h3 className="mt-4 text-sm font-extrabold text-slate-900 dark:text-white">{h.title}</h3>
+                    <p className="mt-2 text-xs leading-relaxed text-slate-500 dark:text-slate-400">{h.description}</p>
                   </SoftCard>
                 </StaggerItem>
               )
@@ -179,7 +179,7 @@ export function IndustryLanding({
 
       {/* FAQ */}
       {faqs && faqs.length > 0 && (
-        <section className="bg-white py-20 sm:py-24">
+        <section className="bg-white py-20 sm:py-24 dark:bg-slate-950">
           <div className="mx-auto max-w-3xl px-4 sm:px-6">
             <ScrollReveal>
               <SectionHead

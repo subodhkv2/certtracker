@@ -51,24 +51,24 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
             <div className="grid gap-5 sm:grid-cols-3">
               <a href={emailHref} className="block">
                 <SoftCard className="h-full p-8 text-center">
-                  <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-100 text-blue-600">
+                  <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-100 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400">
                     <Mail className="h-7 w-7" />
                   </span>
                   <h3 className="mt-5 text-lg font-extrabold text-slate-900 dark:text-white">{isDriverComplianceGapCheck ? 'Request your check' : 'Email us'}</h3>
-                  <p className="mt-1 text-sm font-bold text-indigo-600">support@getcerttracker.com</p>
-                  <p className="mt-2 text-xs text-slate-400">{isDriverComplianceGapCheck ? 'A pre-filled request opens in your email app' : 'Typical response within one business day'}</p>
+                  <p className="mt-1 text-sm font-bold text-indigo-600 dark:text-indigo-400">support@getcerttracker.com</p>
+                  <p className="mt-2 text-xs text-slate-400 dark:text-slate-500">{isDriverComplianceGapCheck ? 'A pre-filled request opens in your email app' : 'Typical response within one business day'}</p>
                 </SoftCard>
               </a>
 
               <LiveChatButton />
 
               <SoftCard hover={false} className="p-8 text-center">
-                <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-violet-100 text-violet-600">
+                <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-violet-100 text-violet-600 dark:bg-violet-500/15 dark:text-violet-400">
                   <Clock className="h-7 w-7" />
                 </span>
                 <h3 className="mt-5 text-lg font-extrabold text-slate-900 dark:text-white">Business hours</h3>
                 <p className="mt-1 text-sm font-semibold text-slate-600 dark:text-slate-300">Monday – Friday</p>
-                <p className="mt-2 text-xs text-slate-400">Email support for customers and trials</p>
+                <p className="mt-2 text-xs text-slate-400 dark:text-slate-500">Email support for customers and trials</p>
               </SoftCard>
             </div>
 

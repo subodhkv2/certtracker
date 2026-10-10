@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 
 function CTA() {
   return (
-    <section className="bg-white px-4 py-24 sm:px-6 sm:py-32">
+    <section className="bg-white dark:bg-slate-950 px-4 py-24 sm:px-6 sm:py-32">
       <div className="mesh-cta relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] px-6 py-20 text-center shadow-soft-lg sm:px-12 sm:py-28">
         {/* floating decorative shapes */}
         <div className="animate-floaty pointer-events-none absolute -left-10 top-10 h-40 w-40 rounded-full bg-white/15 blur-2xl" />

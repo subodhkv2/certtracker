@@ -17,12 +17,12 @@ export const metadata: Metadata = {
 }
 
 const capabilities = [
-  { icon: BellRing, tint: 'bg-amber-100 text-amber-600', title: 'Renewal visibility', description: 'See active, expiring, and expired records and schedule email reminders at defined intervals.' },
-  { icon: BookOpenCheck, tint: 'bg-emerald-100 text-emerald-600', title: 'Training operations', description: 'Create courses and classes, assign employees, record completion, and view training status with certification data.' },
-  { icon: ClipboardCheck, tint: 'bg-blue-100 text-blue-600', title: 'Compliance matrix', description: 'Compare requirements with employee records so gaps are visible by role, department, or location.' },
-  { icon: Upload, tint: 'bg-violet-100 text-violet-600', title: 'Document collection', description: 'Keep supporting files with each record and use a secure self-upload flow on eligible plans.' },
-  { icon: FileText, tint: 'bg-sky-100 text-sky-600', title: 'Reviewable history', description: 'Use activity history and record details to understand what changed and keep evidence organized.' },
-  { icon: FileDown, tint: 'bg-rose-100 text-rose-600', title: 'Portable reporting', description: 'Generate PDF reports and, on eligible plans, export CSV data for review or work in other systems.' },
+  { icon: BellRing, tint: 'bg-amber-100 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400', title: 'Renewal visibility', description: 'See active, expiring, and expired records and schedule email reminders at defined intervals.' },
+  { icon: BookOpenCheck, tint: 'bg-emerald-100 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400', title: 'Training operations', description: 'Create courses and classes, assign employees, record completion, and view training status with certification data.' },
+  { icon: ClipboardCheck, tint: 'bg-blue-100 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400', title: 'Compliance matrix', description: 'Compare requirements with employee records so gaps are visible by role, department, or location.' },
+  { icon: Upload, tint: 'bg-violet-100 text-violet-600 dark:bg-violet-500/15 dark:text-violet-400', title: 'Document collection', description: 'Keep supporting files with each record and use a secure self-upload flow on eligible plans.' },
+  { icon: FileText, tint: 'bg-sky-100 text-sky-600 dark:bg-sky-500/15 dark:text-sky-400', title: 'Reviewable history', description: 'Use activity history and record details to understand what changed and keep evidence organized.' },
+  { icon: FileDown, tint: 'bg-rose-100 text-rose-600 dark:bg-rose-500/15 dark:text-rose-400', title: 'Portable reporting', description: 'Generate PDF reports and, on eligible plans, export CSV data for review or work in other systems.' },
 ]
 
 const checks = [
@@ -46,7 +46,7 @@ export default function WhyCertTrackerPage() {
           primaryCta={{ label: <>Explore the demo <ArrowRight className="h-4 w-4" /></>, href: '/demo' }}
           secondaryCta={{ label: 'View plans and limits', href: '/pricing' }}
         >
-          <p className="mt-4 text-sm font-medium text-slate-400">Interactive sample data · No booking required · No credit card for the Starter trial</p>
+          <p className="mt-4 text-sm font-medium text-slate-400 dark:text-slate-500">Interactive sample data · No booking required · No credit card for the Starter trial</p>
         </PageHero>
 
         <section className="bg-white py-20 sm:py-28 dark:bg-slate-950">
@@ -77,7 +77,7 @@ export default function WhyCertTrackerPage() {
                 title="Six questions to ask before choosing a tracker"
                 lede="Use the same questions for CertTracker and every alternative. A clear buying process is more useful than vague comparison claims."
               />
-              <Link href="/resources/certification-tracking-software-buyers-guide" className="mt-6 inline-flex items-center gap-2 font-bold text-indigo-600 hover:text-indigo-700">Read the complete buyer&apos;s guide <ArrowRight className="h-4 w-4" /></Link>
+              <Link href="/resources/certification-tracking-software-buyers-guide" className="mt-6 inline-flex items-center gap-2 font-bold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300">Read the complete buyer&apos;s guide <ArrowRight className="h-4 w-4" /></Link>
             </div>
             <div className="grid gap-4">
               {checks.map(([question, answer]) => (

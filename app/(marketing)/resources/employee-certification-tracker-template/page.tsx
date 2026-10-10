@@ -78,7 +78,7 @@ export default function EmployeeCertificationTrackerTemplatePage() {
                 </div>
                 <div>
                   <p className="font-bold text-slate-900 dark:text-white">employee-certification-tracker-template.csv</p>
-                  <p className="text-sm text-slate-500">14 organized columns · 5 fictional examples</p>
+                  <p className="text-sm text-slate-500 dark:text-slate-400">14 organized columns · 5 fictional examples</p>
                 </div>
               </div>
               <a
@@ -96,12 +96,12 @@ export default function EmployeeCertificationTrackerTemplatePage() {
               {previewRows.map((row) => (
                 <div key={row[0]} className="grid grid-cols-[1.1fr_1.2fr_.8fr] border-t border-slate-100 px-4 py-3.5 dark:border-white/5">
                   <span className="font-semibold text-slate-800 dark:text-slate-100">{row[0]}</span>
-                  <span className="text-slate-500">{row[1]}</span>
+                  <span className="text-slate-500 dark:text-slate-400">{row[1]}</span>
                   <span className={row[2] === 'Current' ? 'font-semibold text-emerald-600' : row[2] === 'Expired' ? 'font-semibold text-rose-600' : 'font-semibold text-amber-600'}>{row[2]}</span>
                 </div>
               ))}
             </div>
-            <p className="mt-5 text-center text-sm text-slate-500">No signup or email required. Opens in Excel, Google Sheets, and other spreadsheet tools.</p>
+            <p className="mt-5 text-center text-sm text-slate-500 dark:text-slate-400">No signup or email required. Opens in Excel, Google Sheets, and other spreadsheet tools.</p>
           </SoftCard>
         </div>
       </section>
