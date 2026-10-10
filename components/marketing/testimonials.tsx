@@ -42,7 +42,7 @@ export function Testimonials() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollReveal>
           <SectionHead
-            index="05"
+            index="04"
             kicker="Why CertTracker"
             title="Why teams consider CertTracker"
             lede="Purpose-built for regulated industries that can't afford to let certifications slip."

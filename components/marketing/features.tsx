@@ -195,7 +195,7 @@ export function Industries() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollReveal>
           <SectionHead
-            index="04"
+            index="05"
             kicker="Sectors"
             title="Built for regulated industries"
             lede="Pre-loaded templates for your industry — or create custom cert types for any requirement."
