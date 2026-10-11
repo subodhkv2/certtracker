@@ -3,15 +3,13 @@
 import { useEffect, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { getEffectivePlanTier } from '@/lib/owner'
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
+import { DashCard, PageHeader, CardTitle, DashButton, DashGhostButton, labelClass, inputClass } from '@/components/dashboard/ui'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { FileText, Download, Loader2, Table2, Lock } from 'lucide-react'
 import { toast } from 'sonner'
 import { motion } from 'framer-motion'
 import { fetchAllRows } from '@/lib/supabase/fetch-all'
+import { cn } from '@/lib/utils'
 
 export default function ReportsPage() {
   const [pdfLoading, setPdfLoading] = useState(false)
@@ -129,60 +127,51 @@ export default function ReportsPage() {
       transition={{ duration: 0.5 }}
       className="space-y-6"
     >
-      <div>
-        <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
-          <div className="bg-gradient-to-br from-blue-500 to-indigo-600 p-1.5 rounded-lg">
-            <FileText className="h-5 w-5 text-white" />
-          </div>
-          Reports
-        </h1>
-        <p className="text-gray-500 dark:text-gray-400">Generate compliance reports for audits and inspections</p>
-      </div>
+      <PageHeader
+        title={<span className="flex items-center gap-2"><span className="rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 p-1.5"><FileText className="h-5 w-5 text-white" /></span>Reports</span>}
+        description="Generate compliance reports for audits and inspections"
+      />
 
       {isAdvanced && (
-        <Card className="border-0 bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm shadow-elevated hover:shadow-elevated-lg transition-all duration-300">
-          <CardHeader>
-            <CardTitle className="text-base">Report Filters</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="space-y-1">
-                <Label className="text-xs text-gray-500 dark:text-gray-400">Status</Label>
-                <Select value={statusFilter} onValueChange={(v) => setStatusFilter(v ?? 'all')}>
-                  <SelectTrigger className="focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-200"><SelectValue /></SelectTrigger>
+        <DashCard className="p-5">
+          <CardTitle>Report Filters</CardTitle>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div>
+              <label className={labelClass}>Status</label>
+              <Select value={statusFilter} onValueChange={(v) => setStatusFilter(v ?? 'all')}>
+                <SelectTrigger className="rounded-2xl"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All Status</SelectItem>
+                  <SelectItem value="valid">Valid</SelectItem>
+                  <SelectItem value="expiring_soon">Expiring Soon</SelectItem>
+                  <SelectItem value="expired">Expired</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div>
+              <label htmlFor="report-from-date" className={labelClass}>Expiry From</label>
+              <input id="report-from-date" type="date" value={fromDate} onChange={(e) => setFromDate(e.target.value)} className={inputClass} />
+            </div>
+            <div>
+              <label htmlFor="report-to-date" className={labelClass}>Expiry To</label>
+              <input id="report-to-date" type="date" value={toDate} onChange={(e) => setToDate(e.target.value)} className={inputClass} />
+            </div>
+            {isBusiness && locations.length > 0 && (
+              <div>
+                <label className={labelClass}>Location</label>
+                <Select value={locationFilter} onValueChange={(v) => setLocationFilter(v === 'all' ? '' : (v ?? ''))}>
+                  <SelectTrigger className="rounded-2xl"><SelectValue placeholder="All Locations" /></SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">All Status</SelectItem>
-                    <SelectItem value="valid">Valid</SelectItem>
-                    <SelectItem value="expiring_soon">Expiring Soon</SelectItem>
-                    <SelectItem value="expired">Expired</SelectItem>
+                    <SelectItem value="all">All Locations</SelectItem>
+                    {locations.map(loc => (
+                      <SelectItem key={loc} value={loc}>{loc}</SelectItem>
+                    ))}
                   </SelectContent>
                 </Select>
               </div>
-              <div className="space-y-1">
-                <Label htmlFor="report-from-date" className="text-xs text-gray-500 dark:text-gray-400">Expiry From</Label>
-                <Input id="report-from-date" type="date" value={fromDate} onChange={(e) => setFromDate(e.target.value)} className="focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-200" />
-              </div>
-              <div className="space-y-1">
-                <Label htmlFor="report-to-date" className="text-xs text-gray-500 dark:text-gray-400">Expiry To</Label>
-                <Input id="report-to-date" type="date" value={toDate} onChange={(e) => setToDate(e.target.value)} className="focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-200" />
-              </div>
-              {isBusiness && locations.length > 0 && (
-                <div className="space-y-1">
-                  <Label className="text-xs text-gray-500 dark:text-gray-400">Location</Label>
-                  <Select value={locationFilter} onValueChange={(v) => setLocationFilter(v === 'all' ? '' : (v ?? ''))}>
-                    <SelectTrigger className="focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-200"><SelectValue placeholder="All Locations" /></SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="all">All Locations</SelectItem>
-                      {locations.map(loc => (
-                        <SelectItem key={loc} value={loc}>{loc}</SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
-              )}
-            </div>
-          </CardContent>
-        </Card>
+            )}
+          </div>
+        </DashCard>
       )}
 
       <div className="grid md:grid-cols-2 gap-6">
@@ -191,49 +180,43 @@ export default function ReportsPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.1 }}
         >
-          <Card className="border-0 bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm shadow-elevated hover:shadow-elevated-lg transition-all duration-300 overflow-hidden relative">
-            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 to-indigo-500" />
-            <CardHeader>
-              <div className="flex items-center gap-3">
-                <div className="bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-500/10 dark:to-indigo-500/10 p-2.5 rounded-xl">
+          <DashCard className="relative overflow-hidden">
+            <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-blue-500 to-indigo-500" />
+            <div className="p-6">
+              <div className="mb-4 flex items-center gap-3">
+                <div className="bg-gradient-to-br from-blue-100 to-indigo-100 dark:from-blue-500/15 dark:to-indigo-500/15 p-2.5 rounded-2xl">
                   <FileText className="h-6 w-6 text-blue-600 dark:text-blue-400" />
                 </div>
                 <div>
-                  <CardTitle className="text-lg">Full Compliance Report</CardTitle>
-                  <CardDescription>All employees and their certification status</CardDescription>
+                  <h2 className="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">Full Compliance Report</h2>
+                  <p className="text-sm text-slate-500 dark:text-slate-400">All employees and their certification status</p>
                 </div>
               </div>
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm text-gray-600 dark:text-gray-300 mb-4">
+              <p className="text-sm text-slate-600 dark:text-slate-300 mb-5">
                 Generates a professional PDF report showing every employee&apos;s certifications,
                 their status (valid, expiring, expired), issue dates, and expiry dates.
                 Suitable for FMCSA, OSHA, and health department auditors.
               </p>
               <div className="flex flex-wrap gap-2">
-                <Button
-                  onClick={handleDownloadPdf}
-                  disabled={pdfLoading}
-                  className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 shadow-md hover:shadow-lg transition-all duration-300 group"
-                >
+                <DashButton onClick={handleDownloadPdf} disabled={pdfLoading}>
                   {pdfLoading ? (
-                    <><Loader2 className="h-4 w-4 mr-2 animate-spin" /> Generating...</>
+                    <><Loader2 className="h-4 w-4 animate-spin" /> Generating...</>
                   ) : (
-                    <><Download className="h-4 w-4 mr-2 group-hover:translate-y-0.5 transition-transform duration-200" /> Download PDF</>
+                    <><Download className="h-4 w-4" /> Download PDF</>
                   )}
-                </Button>
+                </DashButton>
                 {isAdvanced && (
-                  <Button variant="outline" onClick={handleDownloadCsv} disabled={csvLoading} className="hover:bg-blue-50 dark:hover:bg-blue-500/10 hover:border-blue-300 transition-all duration-200 group">
+                  <DashGhostButton onClick={handleDownloadCsv} className={cn(csvLoading && 'pointer-events-none opacity-60')}>
                     {csvLoading ? (
-                      <><Loader2 className="h-4 w-4 mr-2 animate-spin" /> Exporting...</>
+                      <><Loader2 className="h-4 w-4 animate-spin" /> Exporting...</>
                     ) : (
-                      <><Table2 className="h-4 w-4 mr-2 group-hover:translate-y-0.5 transition-transform duration-200" /> Export CSV</>
+                      <><Table2 className="h-4 w-4" /> Export CSV</>
                     )}
-                  </Button>
+                  </DashGhostButton>
                 )}
               </div>
-            </CardContent>
-          </Card>
+            </div>
+          </DashCard>
         </motion.div>
 
         <motion.div
@@ -241,49 +224,43 @@ export default function ReportsPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.25 }}
         >
-          <Card className={`border-0 bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm shadow-elevated hover:shadow-elevated-lg transition-all duration-300 overflow-hidden relative ${isAdvanced ? '' : 'opacity-60'}`}>
-            <div className={`absolute top-0 left-0 right-0 h-1 ${isAdvanced ? 'bg-gradient-to-r from-amber-400 to-orange-500' : 'bg-gradient-to-r from-gray-300 to-gray-400 dark:from-gray-600 dark:to-gray-500'}`} />
+          <DashCard className={cn('relative overflow-hidden', !isAdvanced && 'opacity-60')}>
+            <div className={cn('absolute top-0 left-0 right-0 h-1.5', isAdvanced ? 'bg-gradient-to-r from-amber-400 to-orange-500' : 'bg-gradient-to-r from-slate-300 to-slate-400 dark:from-slate-600 dark:to-slate-500')} />
             {!isAdvanced && (
               <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-white/60 dark:to-slate-900/60 z-10 pointer-events-none" />
             )}
-            <CardHeader>
-              <div className="flex items-center gap-3">
-                <div className={`${isAdvanced ? 'bg-gradient-to-br from-amber-50 to-orange-50 dark:from-amber-500/10 dark:to-orange-500/10' : 'bg-gray-50 dark:bg-slate-800/50'} p-2.5 rounded-xl`}>
-                  <FileText className={`h-6 w-6 ${isAdvanced ? 'text-amber-600 dark:text-amber-400' : 'text-gray-400 dark:text-gray-500'}`} />
+            <div className="p-6">
+              <div className="mb-4 flex items-center gap-3">
+                <div className={cn('p-2.5 rounded-2xl', isAdvanced ? 'bg-gradient-to-br from-amber-100 to-orange-100 dark:from-amber-500/15 dark:to-orange-500/15' : 'bg-slate-100 dark:bg-white/5')}>
+                  <FileText className={cn('h-6 w-6', isAdvanced ? 'text-amber-600 dark:text-amber-400' : 'text-slate-400 dark:text-slate-500')} />
                 </div>
                 <div>
-                  <CardTitle className="text-lg">Expiring Certifications Report</CardTitle>
-                  <CardDescription>Only certs expiring within 90 days</CardDescription>
+                  <h2 className="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">Expiring Certifications Report</h2>
+                  <p className="text-sm text-slate-500 dark:text-slate-400">Only certs expiring within 90 days</p>
                 </div>
               </div>
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm text-gray-600 dark:text-gray-300 mb-4">
+              <p className="text-sm text-slate-600 dark:text-slate-300 mb-5">
                 A focused report showing only the certifications that need attention.
                 Useful for weekly compliance meetings and action planning.
               </p>
               {isAdvanced ? (
-                <Button
-                  onClick={handleDownloadExpiring}
-                  disabled={expiringLoading}
-                  className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 shadow-md hover:shadow-lg transition-all duration-300 group"
-                >
+                <DashButton onClick={handleDownloadExpiring} disabled={expiringLoading}>
                   {expiringLoading ? (
-                    <><Loader2 className="h-4 w-4 mr-2 animate-spin" /> Generating...</>
+                    <><Loader2 className="h-4 w-4 animate-spin" /> Generating...</>
                   ) : (
-                    <><Download className="h-4 w-4 mr-2 group-hover:translate-y-0.5 transition-transform duration-200" /> Download PDF</>
+                    <><Download className="h-4 w-4" /> Download PDF</>
                   )}
-                </Button>
+                </DashButton>
               ) : (
-                <Button disabled variant="outline" className="gap-2">
-                  <div className="bg-gray-200 dark:bg-slate-700 p-1 rounded">
-                    <Lock className="h-3 w-3 text-gray-500 dark:text-gray-400" />
-                  </div>
+                <DashGhostButton className="pointer-events-none opacity-70">
+                  <span className="bg-slate-200 dark:bg-white/10 p-1 rounded-lg">
+                    <Lock className="h-3 w-3 text-slate-500 dark:text-slate-400" />
+                  </span>
                   Pro Plan Required
-                </Button>
+                </DashGhostButton>
               )}
-            </CardContent>
-          </Card>
+            </div>
+          </DashCard>
         </motion.div>
       </div>
     </motion.div>

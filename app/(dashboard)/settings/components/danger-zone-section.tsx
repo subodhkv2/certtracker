@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
+import { DashCard, DashButton, DashGhostButton } from '@/components/dashboard/ui'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog'
 import { AlertTriangle, Trash2, Download } from 'lucide-react'
@@ -15,33 +15,35 @@ export function DangerZoneSection({ companyName, onNavigateToData }: Props) {
   const [deleteOpen, setDeleteOpen] = useState(false)
 
   return (
-    <Card className="border-red-200 dark:border-red-500/20">
-      <CardHeader className="bg-red-50 dark:bg-red-500/10 rounded-t-lg border-b border-red-200 dark:border-red-500/20">
-        <CardTitle className="flex items-center gap-2 text-red-800 dark:text-red-400">
-          <AlertTriangle className="h-5 w-5" /> Danger Zone
-        </CardTitle>
-        <CardDescription className="text-red-600 dark:text-red-400/80">Irreversible actions for your account</CardDescription>
-      </CardHeader>
-      <CardContent className="pt-6 space-y-4">
-        <div className="flex items-center justify-between p-4 border border-red-200 dark:border-red-500/20 rounded-lg">
+    <DashCard className="p-6 sm:p-8 border-rose-200/70 bg-rose-50/40 dark:border-rose-500/20 dark:bg-rose-500/5">
+      <div className="mb-6 flex items-center gap-3">
+        <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-rose-100 text-rose-600 dark:bg-rose-500/15 dark:text-rose-400">
+          <AlertTriangle className="h-5 w-5" />
+        </span>
+        <div>
+          <h2 className="text-lg font-extrabold tracking-tight text-rose-900 dark:text-rose-300">Danger Zone</h2>
+          <p className="text-sm text-rose-600/80 dark:text-rose-400/70">Irreversible actions for your account</p>
+        </div>
+      </div>
+
+      <div className="space-y-4">
+        <div className="flex items-center justify-between gap-3 p-4 border border-rose-200/70 dark:border-rose-500/20 rounded-2xl bg-white/60 dark:bg-white/5">
           <div>
-            <p className="text-sm font-medium text-gray-900 dark:text-white">Delete Account</p>
-            <p className="text-xs text-gray-500 dark:text-gray-400">Permanently delete your company account and all associated data</p>
+            <p className="text-sm font-bold text-slate-900 dark:text-white">Delete Account</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">Permanently delete your company account and all associated data</p>
           </div>
-          <Button
-            size="sm"
-            variant="outline"
-            className="text-red-600 border-red-200 dark:border-red-500/20 hover:bg-red-50 dark:hover:bg-red-500/10 hover:text-red-700"
+          <DashGhostButton
+            className="px-4 py-2 text-xs text-rose-600 border-rose-200 hover:border-rose-300 dark:border-rose-500/20 dark:text-rose-300"
             onClick={() => setDeleteOpen(true)}
           >
-            <Trash2 className="h-4 w-4 mr-1.5" /> Delete
-          </Button>
+            <Trash2 className="h-4 w-4" /> Delete
+          </DashGhostButton>
         </div>
 
         <Dialog open={deleteOpen} onOpenChange={setDeleteOpen}>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle className="flex items-center gap-2 text-red-800">
+              <DialogTitle className="flex items-center gap-2 text-rose-700 dark:text-rose-300">
                 <AlertTriangle className="h-5 w-5" /> Delete Account
               </DialogTitle>
               <DialogDescription>
@@ -50,41 +52,39 @@ export function DangerZoneSection({ companyName, onNavigateToData }: Props) {
               </DialogDescription>
             </DialogHeader>
 
-            <div className="bg-yellow-50 dark:bg-yellow-500/10 border border-yellow-200 dark:border-yellow-500/20 rounded-lg p-4 mt-2">
-              <p className="text-sm text-yellow-800 dark:text-yellow-400">
+            <div className="bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/20 rounded-2xl p-4 mt-2">
+              <p className="text-sm font-medium text-amber-800 dark:text-amber-300">
                 Before deleting, we recommend exporting your data.
               </p>
-              <Button
-                size="sm"
-                variant="outline"
-                className="mt-2"
+              <DashGhostButton
+                className="mt-2 px-4 py-2 text-xs"
                 onClick={() => { setDeleteOpen(false); onNavigateToData(); }}
               >
-                <Download className="h-4 w-4 mr-1.5" /> Go to Data & Export
-              </Button>
+                <Download className="h-4 w-4" /> Go to Data & Export
+              </DashGhostButton>
             </div>
 
-            <div className="bg-gray-50 dark:bg-slate-800/50 border border-gray-200 dark:border-white/10 rounded-lg p-4 mt-2">
-              <p className="text-sm text-gray-700 dark:text-gray-200">
+            <div className="bg-slate-50 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 rounded-2xl p-4 mt-2">
+              <p className="text-sm font-medium text-slate-700 dark:text-slate-200">
                 To delete your account, please contact our support team:
               </p>
               <a
                 href="mailto:support@getcerttracker.com?subject=Account Deletion Request"
-                className="text-sm text-blue-600 underline mt-1 inline-block"
+                className="text-sm text-blue-600 dark:text-blue-400 underline mt-1 inline-block"
               >
                 support@getcerttracker.com
               </a>
-              <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">
                 We&apos;ll verify your identity and process the deletion within 48 hours.
               </p>
             </div>
 
-            <Button variant="outline" onClick={() => setDeleteOpen(false)} className="w-full mt-2">
+            <DashGhostButton onClick={() => setDeleteOpen(false)} className="w-full mt-2">
               Cancel
-            </Button>
+            </DashGhostButton>
           </DialogContent>
         </Dialog>
-      </CardContent>
-    </Card>
+      </div>
+    </DashCard>
   )
 }

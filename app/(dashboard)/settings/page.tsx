@@ -13,8 +13,8 @@ import { BillingSection } from './components/billing-section'
 import { DataExportSection } from './components/data-export-section'
 import { SecuritySection } from './components/security-section'
 import { DangerZoneSection } from './components/danger-zone-section'
+import { PageHeader, EmptyState, statTints, DashButton } from '@/components/dashboard/ui'
 import { AlertTriangle, Settings } from 'lucide-react'
-import { Button } from '@/components/ui/button'
 import { motion, AnimatePresence } from 'framer-motion'
 
 export default function SettingsPage() {
@@ -86,8 +86,8 @@ export default function SettingsPage() {
     return (
       <div className="flex items-center justify-center py-20">
         <div className="text-center">
-          <div className="h-8 w-8 rounded-full mx-auto mb-3 border-2 border-transparent bg-gradient-to-r from-blue-500 to-indigo-500 bg-clip-border animate-spin" style={{ borderTopColor: 'transparent', background: `conic-gradient(from 0deg, transparent 30%, #3b82f6 100%)`, WebkitMask: 'radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px))' }} />
-          <p className="text-sm text-gray-500 dark:text-gray-400">Loading settings...</p>
+          <div className="h-8 w-8 rounded-full mx-auto mb-3 border-2 border-transparent animate-spin" style={{ background: `conic-gradient(from 0deg, transparent 30%, #3b82f6 100%)`, WebkitMask: 'radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px))' }} />
+          <p className="text-sm text-slate-500 dark:text-slate-400">Loading settings...</p>
         </div>
       </div>
     )
@@ -95,13 +95,14 @@ export default function SettingsPage() {
 
   if (loadError || !company || !profile) {
     return (
-      <div className="flex items-center justify-center py-20">
-        <div className="max-w-md text-center">
-          <AlertTriangle className="mx-auto mb-3 h-8 w-8 text-red-500" />
-          <p className="font-medium text-foreground">Settings could not be loaded</p>
-          <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">{loadError || 'Please try again.'}</p>
-          <Button className="mt-4" onClick={() => void fetchData()}>Try again</Button>
-        </div>
+      <div className="py-10">
+        <EmptyState
+          icon={AlertTriangle}
+          tint={statTints.rose}
+          title="Settings could not be loaded"
+          copy={loadError || 'Please try again.'}
+          action={<DashButton onClick={() => void fetchData()}>Try again</DashButton>}
+        />
       </div>
     )
   }
@@ -113,15 +114,10 @@ export default function SettingsPage() {
       transition={{ duration: 0.5 }}
       className="space-y-6"
     >
-      <div>
-        <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
-          <div className="bg-gradient-to-br from-blue-500 to-indigo-600 p-1.5 rounded-lg">
-            <Settings className="h-5 w-5 text-white" />
-          </div>
-          Settings
-        </h1>
-        <p className="text-gray-500 dark:text-gray-400">Manage your account, company, billing, and preferences</p>
-      </div>
+      <PageHeader
+        title={<span className="flex items-center gap-2"><span className="rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 p-1.5"><Settings className="h-5 w-5 text-white" /></span>Settings</span>}
+        description="Manage your account, company, billing, and preferences"
+      />
 
       <div className="flex flex-col lg:flex-row gap-6">
         <SettingsNav active={activeSection} onChange={handleSectionChange} />

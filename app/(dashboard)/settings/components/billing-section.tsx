@@ -1,13 +1,13 @@
 'use client'
 
 import { useState, useEffect, useCallback } from 'react'
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
+import { DashCard, Badge, DashButton, DashGhostButton } from '@/components/dashboard/ui'
 import { Button } from '@/components/ui/button'
-import { Badge } from '@/components/ui/badge'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog'
 import { CreditCard, CheckCircle, AlertTriangle, Mail } from 'lucide-react'
 import { type Company } from '@/types'
 import { PLANS, type PlanKey } from '@/lib/plans'
+import { cn } from '@/lib/utils'
 
 declare global {
   interface Window {
@@ -152,47 +152,49 @@ export function BillingSection({ company }: Props) {
   return (
     <div className="space-y-6">
       {company.plan_tier === 'trial' && (
-        <Card className={trialExpired ? 'border-red-200 dark:border-red-500/20 bg-red-50 dark:bg-red-500/10' : 'border-yellow-200 dark:border-yellow-500/20 bg-yellow-50 dark:bg-yellow-500/10'}>
-          <CardContent className="py-4">
-            <div className="flex items-start gap-3">
-              <AlertTriangle className={`h-5 w-5 shrink-0 mt-0.5 ${trialExpired ? 'text-red-500' : 'text-yellow-500'}`} />
-              <div className="flex-1">
-                <p className={`text-sm font-medium ${trialExpired ? 'text-red-900 dark:text-red-400' : 'text-yellow-900 dark:text-yellow-400'}`}>
-                  {trialExpired ? 'Your Starter trial has expired' : `${trialDaysLeft} days left in your Starter trial`}
-                </p>
-                <p className={`text-xs mt-1 ${trialExpired ? 'text-red-700 dark:text-red-400/80' : 'text-yellow-700 dark:text-yellow-400/80'}`}>
-                  {trialExpired
-                    ? 'Choose a plan below to continue tracking certifications. Your data is safe.'
-                    : 'Choose a plan to keep your data and unlock all features.'}
-                </p>
-                {!trialExpired && (
-                  <div className="mt-3 h-2 bg-yellow-200 dark:bg-yellow-500/20 rounded-full overflow-hidden">
-                    <div className="h-full bg-yellow-500 rounded-full transition-all" style={{ width: `${trialProgress}%` }} />
-                  </div>
-                )}
-              </div>
+        <DashCard className={cn('p-5', trialExpired ? 'border-rose-200/70 bg-rose-50/60 dark:border-rose-500/20 dark:bg-rose-500/5' : 'border-amber-200/70 bg-amber-50/60 dark:border-amber-500/20 dark:bg-amber-500/5')}>
+          <div className="flex items-start gap-3">
+            <AlertTriangle className={cn('h-5 w-5 shrink-0 mt-0.5', trialExpired ? 'text-rose-500' : 'text-amber-500')} />
+            <div className="flex-1">
+              <p className={cn('text-sm font-extrabold', trialExpired ? 'text-rose-900 dark:text-rose-300' : 'text-amber-900 dark:text-amber-300')}>
+                {trialExpired ? 'Your Starter trial has expired' : `${trialDaysLeft} days left in your Starter trial`}
+              </p>
+              <p className={cn('text-xs mt-1', trialExpired ? 'text-rose-700 dark:text-rose-400/80' : 'text-amber-700 dark:text-amber-400/80')}>
+                {trialExpired
+                  ? 'Choose a plan below to continue tracking certifications. Your data is safe.'
+                  : 'Choose a plan to keep your data and unlock all features.'}
+              </p>
+              {!trialExpired && (
+                <div className="mt-3 h-2 bg-amber-200 dark:bg-amber-500/20 rounded-full overflow-hidden">
+                  <div className="h-full bg-gradient-to-r from-amber-400 to-orange-500 rounded-full transition-all" style={{ width: `${trialProgress}%` }} />
+                </div>
+              )}
             </div>
-          </CardContent>
-        </Card>
+          </div>
+        </DashCard>
       )}
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <CreditCard className="h-5 w-5" /> Billing & Subscription
-          </CardTitle>
-          <CardDescription>Manage your plan and payment details</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-6">
+      <DashCard className="p-6 sm:p-8">
+        <div className="mb-6 flex items-center gap-3">
+          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400">
+            <CreditCard className="h-5 w-5" />
+          </span>
+          <div>
+            <h2 className="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">Billing & Subscription</h2>
+            <p className="text-sm text-slate-500 dark:text-slate-400">Manage your plan and payment details</p>
+          </div>
+        </div>
+
+        <div className="space-y-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-medium text-gray-600 dark:text-gray-300">Current Plan</p>
-              <div className="flex items-center gap-2 mt-1">
-                <Badge className="bg-blue-100 dark:bg-blue-500/10 text-blue-800 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-500/10">
+              <p className="text-sm font-bold text-slate-600 dark:text-slate-300">Current Plan</p>
+              <div className="flex items-center gap-2 mt-1.5">
+                <Badge color="blue">
                   {company.plan_tier.charAt(0).toUpperCase() + company.plan_tier.slice(1)}
                 </Badge>
                 {company.paddle_subscription_id && (
-                  <span className="text-xs text-green-600 flex items-center gap-1">
+                  <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
                     <CheckCircle className="h-3 w-3" /> Active
                   </span>
                 )}
@@ -201,14 +203,14 @@ export function BillingSection({ company }: Props) {
           </div>
 
           {error && (
-            <div className="bg-yellow-50 dark:bg-yellow-500/10 border border-yellow-200 dark:border-yellow-500/20 rounded-lg p-4">
+            <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 dark:border-amber-500/20 dark:bg-amber-500/10">
               <div className="flex gap-3">
-                <Mail className="h-5 w-5 text-yellow-600 shrink-0 mt-0.5" />
+                <Mail className="h-5 w-5 text-amber-600 shrink-0 mt-0.5" />
                 <div>
-                  <p className="text-sm text-yellow-800 dark:text-yellow-400">{error}</p>
+                  <p className="text-sm font-medium text-amber-800 dark:text-amber-300">{error}</p>
                   <a
                     href="mailto:support@getcerttracker.com"
-                    className="text-xs text-yellow-700 dark:text-yellow-400/80 underline mt-1 inline-block"
+                    className="text-xs text-amber-700 dark:text-amber-400/80 underline mt-1 inline-block"
                   >
                     support@getcerttracker.com
                   </a>
@@ -219,24 +221,25 @@ export function BillingSection({ company }: Props) {
 
           {company.paddle_subscription_id ? (
             <div className="space-y-3">
-              <p className="text-sm text-gray-600 dark:text-gray-300">
+              <p className="text-sm text-slate-600 dark:text-slate-300">
                 Your subscription is active. Open Paddle to change plans, update payment details, download invoices, or review billing history.
               </p>
               {cancellationScheduled && (
-                <div className="rounded-lg border border-blue-200 bg-blue-50 p-3 text-sm text-blue-800 dark:border-blue-500/20 dark:bg-blue-500/10 dark:text-blue-300">
+                <div className="rounded-2xl border border-blue-200 bg-blue-50 p-3 text-sm font-medium text-blue-800 dark:border-blue-500/20 dark:bg-blue-500/10 dark:text-blue-300">
                   Cancellation is scheduled for the end of the current billing period. Paid access remains active until then.
                 </div>
               )}
-              <Button onClick={() => void handleManageBilling()} disabled={portalLoading}>
-                {portalLoading ? 'Opening…' : 'Manage Billing'}
-              </Button>
-              <Button
-                variant="outline"
-                onClick={() => setCancelOpen(true)}
-                className="text-red-600 hover:text-red-700"
-              >
-                Cancel Subscription
-              </Button>
+              <div className="flex flex-wrap gap-2">
+                <DashButton onClick={() => void handleManageBilling()} disabled={portalLoading}>
+                  {portalLoading ? 'Opening…' : 'Manage Billing'}
+                </DashButton>
+                <DashGhostButton
+                  onClick={() => setCancelOpen(true)}
+                  className="text-rose-600 border-rose-200 hover:border-rose-300 dark:border-rose-500/20 dark:text-rose-300"
+                >
+                  Cancel Subscription
+                </DashGhostButton>
+              </div>
               <Dialog open={cancelOpen} onOpenChange={setCancelOpen}>
                 <DialogContent>
                   <DialogHeader>
@@ -246,14 +249,14 @@ export function BillingSection({ company }: Props) {
                     </DialogDescription>
                   </DialogHeader>
                   <div className="flex gap-3 mt-4">
-                    <Button variant="outline" onClick={() => setCancelOpen(false)} className="flex-1">
+                    <DashGhostButton onClick={() => setCancelOpen(false)} className="flex-1">
                       Keep Subscription
-                    </Button>
+                    </DashGhostButton>
                     <Button
                       variant="destructive"
                       onClick={handleCancel}
                       disabled={cancelLoading}
-                      className="flex-1"
+                      className="flex-1 rounded-full"
                     >
                       {cancelLoading ? 'Cancelling...' : 'Yes, Cancel'}
                     </Button>
@@ -263,27 +266,27 @@ export function BillingSection({ company }: Props) {
             </div>
           ) : (
             <div className="space-y-4">
-              <p className="text-sm text-gray-600 dark:text-gray-300">
+              <p className="text-sm text-slate-600 dark:text-slate-300">
                 Choose a plan to unlock all features and keep tracking certifications.
               </p>
 
               <div className="flex justify-center">
-                <div className="inline-flex items-center bg-gray-100 dark:bg-slate-800 rounded-full p-1">
+                <div className="inline-flex items-center bg-slate-100 dark:bg-white/5 rounded-full p-1">
                   <button
                     onClick={() => setBillingInterval('monthly')}
-                    className={`px-4 py-1.5 text-xs font-medium rounded-full transition-all ${
-                      billingInterval === 'monthly' ? 'bg-white dark:bg-slate-900 text-gray-900 dark:text-white shadow-sm' : 'text-gray-600 dark:text-gray-300'
-                    }`}
+                    className={cn('px-4 py-1.5 text-xs font-bold rounded-full transition-all',
+                      billingInterval === 'monthly' ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-soft' : 'text-slate-500 dark:text-slate-400'
+                    )}
                   >
                     Monthly
                   </button>
                   <button
                     onClick={() => setBillingInterval('annual')}
-                    className={`px-4 py-1.5 text-xs font-medium rounded-full transition-all ${
-                      billingInterval === 'annual' ? 'bg-white dark:bg-slate-900 text-gray-900 dark:text-white shadow-sm' : 'text-gray-600 dark:text-gray-300'
-                    }`}
+                    className={cn('px-4 py-1.5 text-xs font-bold rounded-full transition-all',
+                      billingInterval === 'annual' ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-soft' : 'text-slate-500 dark:text-slate-400'
+                    )}
                   >
-                    Annual <span className="text-green-600 font-semibold">Save 17%</span>
+                    Annual <span className="text-emerald-600 font-bold">Save 17%</span>
                   </button>
                 </div>
               </div>
@@ -302,54 +305,65 @@ export function BillingSection({ company }: Props) {
                     <div
                       key={key}
                       onClick={() => setSelectedPlan(key)}
-                      className={`relative overflow-visible rounded-xl border p-4 space-y-3 cursor-pointer transition-all ${
-                        isSelected ? 'border-blue-500 border-2 shadow-md bg-blue-50 dark:bg-blue-500/10' : 'border-gray-200 dark:border-white/10 hover:border-gray-300 dark:hover:border-white/20'
-                      }`}
+                      className={cn('relative rounded-3xl border p-4 space-y-3 cursor-pointer transition-all',
+                        isSelected ? 'border-indigo-500 border-2 bg-indigo-50/50 shadow-glow-blue dark:border-indigo-400 dark:bg-indigo-500/10' : 'border-slate-200/70 bg-white hover:border-slate-300 dark:border-white/10 dark:bg-slate-900 dark:hover:border-white/20'
+                      )}
                     >
                       {'popular' in plan && plan.popular && (
-                        <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-blue-600 text-white text-[10px] font-semibold px-2.5 py-0.5 rounded-full">
+                        <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-blue-600 to-violet-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-glow-blue">
                           Most Popular
                         </span>
                       )}
                       <div className="text-center">
-                        <p className="text-sm font-semibold text-gray-700 dark:text-gray-200">{plan.name}</p>
-                        <p className="text-sm text-gray-500 dark:text-gray-400 mb-1">{plan.description}</p>
-                        <p className="text-2xl font-bold text-gray-900 dark:text-white">
-                          {price}<span className="text-sm font-normal text-gray-500 dark:text-gray-400">{period}</span>
+                        <p className="text-sm font-extrabold text-slate-700 dark:text-slate-200">{plan.name}</p>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 mb-1">{plan.description}</p>
+                        <p className="text-2xl font-black text-slate-900 dark:text-white">
+                          {price}<span className="text-sm font-medium text-slate-500 dark:text-slate-400">{period}</span>
                         </p>
                         {billingInterval === 'annual' && (
-                          <p className="text-xs text-green-600 font-medium mt-0.5">Save ${plan.annualSavings / 100}/year</p>
+                          <p className="text-xs text-emerald-600 font-bold mt-0.5">Save ${plan.annualSavings / 100}/year</p>
                         )}
                       </div>
                       <ul className="space-y-1.5">
                         {plan.features.map((f) => (
-                          <li key={f} className="flex items-start gap-1.5 text-xs text-gray-600 dark:text-gray-300">
-                            <CheckCircle className="h-3.5 w-3.5 text-green-500 shrink-0 mt-0.5" />
+                          <li key={f} className="flex items-start gap-1.5 text-xs text-slate-600 dark:text-slate-300">
+                            <CheckCircle className="h-3.5 w-3.5 text-emerald-500 shrink-0 mt-0.5" />
                             {f}
                           </li>
                         ))}
                       </ul>
-                      <Button
-                        size="sm"
-                        variant={isSelected ? 'default' : 'outline'}
-                        className="w-full"
-                        onClick={(e) => { e.stopPropagation(); handleUpgrade(key); }}
-                        disabled={loading || isCurrent}
-                      >
-                        {isCurrent ? 'Current Plan' : loading && isSelected ? 'Processing...' : 'Upgrade'}
-                      </Button>
+                      {isSelected ? (
+                        <span onClick={(e) => e.stopPropagation()}>
+                          <DashButton
+                            className="w-full"
+                            onClick={() => handleUpgrade(key)}
+                            disabled={loading || isCurrent}
+                          >
+                            {isCurrent ? 'Current Plan' : loading ? 'Processing...' : 'Upgrade'}
+                          </DashButton>
+                        </span>
+                      ) : (
+                        <span onClick={(e) => e.stopPropagation()}>
+                          <DashGhostButton
+                            className={cn('w-full', (loading || isCurrent) && 'pointer-events-none opacity-60')}
+                            onClick={() => handleUpgrade(key)}
+                          >
+                            {isCurrent ? 'Current Plan' : 'Upgrade'}
+                          </DashGhostButton>
+                        </span>
+                      )}
                     </div>
                   )
                 })}
               </div>
 
-              <p className="text-xs text-center text-gray-400 dark:text-gray-500 mt-2">
+              <p className="text-xs text-center text-slate-400 dark:text-slate-500 mt-2">
                 30-day money-back guarantee on all plans. Cancel anytime.
               </p>
             </div>
           )}
-        </CardContent>
-      </Card>
+        </div>
+      </DashCard>
     </div>
   )
 }

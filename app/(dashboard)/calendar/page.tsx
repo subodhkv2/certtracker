@@ -3,8 +3,7 @@
 import { useEffect, useState, useMemo } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { CertStatusBadge } from '@/components/dashboard/cert-status-badge'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
+import { DashCard, PageHeader, CardTitle, DashGhostButton } from '@/components/dashboard/ui'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { ChevronLeft, ChevronRight, Calendar } from 'lucide-react'
 import { getCertStatus, type Certification, type CertType, type Employee } from '@/types'
@@ -96,21 +95,21 @@ export default function CalendarPage() {
   if (loading) return (
     <div className="space-y-6">
       <div>
-        <div className="h-7 w-52 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 dark:from-slate-800 dark:via-slate-700/70 dark:to-slate-800 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded-lg" />
-        <div className="h-4 w-64 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 dark:from-slate-800 dark:via-slate-700/70 dark:to-slate-800 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded-lg mt-2" />
+        <div className="h-7 w-52 animate-pulse rounded-2xl bg-slate-200/70 dark:bg-white/5" />
+        <div className="mt-2 h-4 w-64 animate-pulse rounded-2xl bg-slate-200/70 dark:bg-white/5" />
       </div>
       <div className="flex gap-4">
-        <div className="h-9 w-56 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 dark:from-slate-800 dark:via-slate-700/70 dark:to-slate-800 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded-lg" />
-        <div className="h-9 w-56 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 dark:from-slate-800 dark:via-slate-700/70 dark:to-slate-800 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded-lg" />
+        <div className="h-11 w-56 animate-pulse rounded-2xl bg-slate-200/70 dark:bg-white/5" />
+        <div className="h-11 w-56 animate-pulse rounded-2xl bg-slate-200/70 dark:bg-white/5" />
       </div>
-      <div className="rounded-xl border-0 bg-white dark:bg-slate-900 shadow-sm border border-gray-100 dark:border-white/10 p-6">
-        <div className="h-6 w-40 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 dark:from-slate-800 dark:via-slate-700/70 dark:to-slate-800 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded mb-4" />
+      <DashCard className="p-6">
+        <div className="mb-4 h-6 w-40 animate-pulse rounded-2xl bg-slate-200/70 dark:bg-white/5" />
         <div className="grid grid-cols-7 gap-1">
           {[...Array(35)].map((_, i) => (
-            <div key={i} className="h-[72px] bg-gradient-to-r from-gray-50 via-gray-100/50 to-gray-50 dark:from-slate-800/50 dark:via-slate-800 dark:to-slate-800/50 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded-lg" />
+            <div key={i} className="h-[72px] animate-pulse rounded-xl bg-slate-200/50 dark:bg-white/5" />
           ))}
         </div>
-      </div>
+      </DashCard>
     </div>
   )
 
@@ -121,19 +120,14 @@ export default function CalendarPage() {
       transition={{ duration: 0.5 }}
       className="space-y-6"
     >
-      <div>
-        <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
-          <div className="bg-gradient-to-br from-blue-500 to-indigo-600 p-1.5 rounded-lg">
-            <Calendar className="h-5 w-5 text-white" />
-          </div>
-          Compliance Calendar
-        </h1>
-        <p className="text-gray-500 dark:text-gray-400">Visual overview of certification expirations</p>
-      </div>
+      <PageHeader
+        title={<span className="flex items-center gap-2"><span className="rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 p-1.5"><Calendar className="h-5 w-5 text-white" /></span>Compliance Calendar</span>}
+        description="Visual overview of certification expirations"
+      />
 
       <div className="flex flex-col sm:flex-row gap-4">
         <Select value={employeeFilter} onValueChange={(v) => setEmployeeFilter(v ?? 'all')}>
-          <SelectTrigger className="w-full sm:w-56 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-200">
+          <SelectTrigger className="w-full sm:w-56 rounded-2xl focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-200">
             <SelectValue placeholder="All Employees" />
           </SelectTrigger>
           <SelectContent>
@@ -146,7 +140,7 @@ export default function CalendarPage() {
           </SelectContent>
         </Select>
         <Select value={certTypeFilter} onValueChange={(v) => setCertTypeFilter(v ?? 'all')}>
-          <SelectTrigger className="w-full sm:w-56 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-200">
+          <SelectTrigger className="w-full sm:w-56 rounded-2xl focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-200">
             <SelectValue placeholder="All Cert Types" />
           </SelectTrigger>
           <SelectContent>
@@ -158,30 +152,30 @@ export default function CalendarPage() {
         </Select>
       </div>
 
-      <Card className="border-0 bg-white dark:bg-slate-900 shadow-sm border border-gray-100 dark:border-white/10 hover:shadow-md transition-all duration-300">
-        <CardHeader className="pb-2">
-          <div className="flex items-center justify-between">
-            <CardTitle className="flex items-center gap-2">
-              <Calendar className="h-5 w-5 text-blue-600" />
+      <DashCard>
+        <div className="flex items-center justify-between px-5 pt-5 pb-2">
+          <CardTitle>
+            <span className="flex items-center gap-2">
+              <Calendar className="h-5 w-5 text-blue-600 dark:text-blue-400" />
               {format(currentMonth, 'MMMM yyyy')}
-            </CardTitle>
-            <div className="flex items-center gap-2">
-              <Button variant="outline" size="sm" onClick={() => setCurrentMonth(new Date())} className="hover:bg-blue-50 dark:hover:bg-blue-500/10 hover:border-blue-300 transition-all duration-200">
-                Today
-              </Button>
-              <Button variant="outline" size="sm" aria-label="Previous month" onClick={() => setCurrentMonth(subMonths(currentMonth, 1))} className="hover:bg-blue-50 dark:hover:bg-blue-500/10 hover:border-blue-300 transition-all duration-200">
-                <ChevronLeft className="h-4 w-4" />
-              </Button>
-              <Button variant="outline" size="sm" aria-label="Next month" onClick={() => setCurrentMonth(addMonths(currentMonth, 1))} className="hover:bg-blue-50 dark:hover:bg-blue-500/10 hover:border-blue-300 transition-all duration-200">
-                <ChevronRight className="h-4 w-4" />
-              </Button>
-            </div>
+            </span>
+          </CardTitle>
+          <div className="flex items-center gap-2">
+            <DashGhostButton onClick={() => setCurrentMonth(new Date())} className="px-4 py-2 text-xs">
+              Today
+            </DashGhostButton>
+            <DashGhostButton onClick={() => setCurrentMonth(subMonths(currentMonth, 1))} className="px-3 py-2">
+              <ChevronLeft className="h-4 w-4" />
+            </DashGhostButton>
+            <DashGhostButton onClick={() => setCurrentMonth(addMonths(currentMonth, 1))} className="px-3 py-2">
+              <ChevronRight className="h-4 w-4" />
+            </DashGhostButton>
           </div>
-        </CardHeader>
-        <CardContent>
+        </div>
+        <div className="px-5 pb-5">
           <div className="grid grid-cols-7 mb-2">
             {DAY_NAMES.map((day) => (
-              <div key={day} className="text-center text-xs font-semibold text-gray-500 dark:text-gray-400 py-2 uppercase tracking-wider">
+              <div key={day} className="text-center text-xs font-bold text-slate-400 dark:text-slate-500 py-2 uppercase tracking-wider">
                 {day}
               </div>
             ))}
@@ -207,23 +201,23 @@ export default function CalendarPage() {
                   key={dateKey}
                   onClick={() => setSelectedDate(day)}
                   className={`
-                    relative rounded-lg p-2 min-h-[72px] text-left transition-all duration-200 border
-                    ${inMonth ? 'bg-white dark:bg-slate-900 hover:bg-blue-50/50 dark:hover:bg-blue-500/5 hover:shadow-sm border-gray-100 dark:border-white/10' : 'bg-gray-50/50 dark:bg-slate-800/30 border-gray-50 dark:border-white/5'}
-                    ${isSelected ? 'ring-2 ring-blue-500 shadow-md bg-blue-50/30 dark:bg-blue-500/10' : ''}
-                    ${today && !isSelected ? 'border-blue-200 bg-blue-50/40 dark:bg-blue-500/10' : ''}
+                    relative rounded-xl p-2 min-h-[72px] text-left transition-all duration-200 border
+                    ${inMonth ? 'bg-white dark:bg-slate-900 hover:bg-blue-50/50 dark:hover:bg-blue-500/5 border-slate-200/70 dark:border-white/10' : 'bg-slate-50/50 dark:bg-slate-800/30 border-slate-100 dark:border-white/5'}
+                    ${isSelected ? 'ring-2 ring-indigo-500 shadow-glow-blue bg-indigo-50/40 dark:bg-indigo-500/10' : ''}
+                    ${today && !isSelected ? 'border-indigo-300 dark:border-indigo-500/40 bg-indigo-50/40 dark:bg-indigo-500/10' : ''}
                   `}
                 >
-                  <span className={`text-sm font-medium ${inMonth ? 'text-gray-900 dark:text-white' : 'text-gray-400 dark:text-gray-500'} ${today ? 'text-white bg-blue-600 inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-semibold' : ''}`}>
+                  <span className={`text-sm font-medium ${inMonth ? 'text-slate-900 dark:text-white' : 'text-slate-400 dark:text-slate-500'} ${today ? 'text-white bg-gradient-to-br from-blue-600 to-violet-600 inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-bold shadow-glow-blue' : ''}`}>
                     {format(day, 'd')}
                   </span>
                   {dayCerts.length > 0 && (
                     <div className="mt-1 flex items-center gap-1">
                       <span className={`inline-block w-2.5 h-2.5 rounded-full shadow-sm ${
-                        worstStatus === 'expired' ? 'bg-red-500 shadow-red-500/30' :
-                        worstStatus === 'expiring_soon' ? 'bg-yellow-500 shadow-yellow-500/30' :
-                        'bg-green-500 shadow-green-500/30'
+                        worstStatus === 'expired' ? 'bg-rose-500 shadow-rose-500/30' :
+                        worstStatus === 'expiring_soon' ? 'bg-amber-500 shadow-amber-500/30' :
+                        'bg-emerald-500 shadow-emerald-500/30'
                       }`} />
-                      <span className="text-xs text-gray-600 dark:text-gray-300">{dayCerts.length}</span>
+                      <span className="text-xs text-slate-600 dark:text-slate-300">{dayCerts.length}</span>
                     </div>
                   )}
                 </button>
@@ -231,13 +225,13 @@ export default function CalendarPage() {
             })}
           </div>
 
-          <div className="flex items-center justify-center gap-6 mt-4 py-3 px-4 bg-gray-50/80 dark:bg-slate-800/50 rounded-lg text-xs text-gray-600 dark:text-gray-300">
-            <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-red-500 shadow-sm shadow-red-500/30" /> Expired</span>
-            <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-yellow-500 shadow-sm shadow-yellow-500/30" /> Expiring Soon</span>
-            <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-green-500 shadow-sm shadow-green-500/30" /> Valid</span>
+          <div className="flex items-center justify-center gap-6 mt-4 py-3 px-4 bg-slate-100/70 dark:bg-white/5 rounded-2xl text-xs text-slate-600 dark:text-slate-300">
+            <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-rose-500 shadow-sm shadow-rose-500/30" /> Expired</span>
+            <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-amber-500 shadow-sm shadow-amber-500/30" /> Expiring Soon</span>
+            <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-sm shadow-emerald-500/30" /> Valid</span>
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </DashCard>
 
       <AnimatePresence mode="wait">
         {selectedDate && (
@@ -248,49 +242,47 @@ export default function CalendarPage() {
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.3 }}
           >
-            <Card className="border-0 bg-white dark:bg-slate-900 shadow-sm border border-gray-100 dark:border-white/10">
-              <CardHeader>
-                <CardTitle className="text-lg">
+            <DashCard className="p-5">
+              <CardTitle>
+                <span>
                   {format(selectedDate, 'EEEE, MMMM d, yyyy')}
                   {selectedDateCerts.length > 0 && (
-                    <span className="text-sm font-normal text-gray-500 dark:text-gray-400 ml-2">
+                    <span className="text-sm font-medium text-slate-500 dark:text-slate-400 ml-2">
                       ({selectedDateCerts.length} certification{selectedDateCerts.length !== 1 ? 's' : ''})
                     </span>
                   )}
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                {selectedDateCerts.length === 0 ? (
-                  <div className="text-center py-6">
-                    <div className="bg-gradient-to-br from-gray-50 to-gray-100 dark:from-slate-800/50 dark:to-slate-800 rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-2">
-                      <Calendar className="h-6 w-6 text-gray-300 dark:text-gray-600" />
-                    </div>
-                    <p className="text-gray-500 dark:text-gray-400 text-sm">No certifications expiring on this date.</p>
+                </span>
+              </CardTitle>
+              {selectedDateCerts.length === 0 ? (
+                <div className="text-center py-6">
+                  <div className="bg-gradient-to-br from-slate-100 to-slate-200/60 dark:from-white/5 dark:to-white/10 rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-2">
+                    <Calendar className="h-6 w-6 text-slate-300 dark:text-slate-500" />
                   </div>
-                ) : (
-                  <div className="space-y-3">
-                    {selectedDateCerts.map((cert) => {
-                      const status = getCertStatus(cert.expiry_date)
-                      return (
-                        <div key={cert.id} className="flex items-center justify-between p-3 bg-gray-50/80 dark:bg-slate-800/50 rounded-lg hover:bg-gray-100 dark:hover:bg-white/5 hover:shadow-sm transition-all duration-200">
-                          <div>
-                            <p className="font-medium text-gray-900 dark:text-white">
-                              {cert.cert_type?.name || cert.custom_name}
-                            </p>
-                            <p className="text-sm text-gray-500 dark:text-gray-400">
-                              {cert.employee
-                                ? `${cert.employee.first_name} ${cert.employee.last_name}`
-                                : 'Unassigned'}
-                            </p>
-                          </div>
-                          <CertStatusBadge status={status} expiryDate={cert.expiry_date} />
+                  <p className="text-slate-500 dark:text-slate-400 text-sm">No certifications expiring on this date.</p>
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  {selectedDateCerts.map((cert) => {
+                    const status = getCertStatus(cert.expiry_date)
+                    return (
+                      <div key={cert.id} className="flex items-center justify-between p-3 bg-slate-50/80 dark:bg-white/5 rounded-2xl hover:bg-slate-100 dark:hover:bg-white/10 transition-all duration-200">
+                        <div>
+                          <p className="font-bold text-slate-900 dark:text-white">
+                            {cert.cert_type?.name || cert.custom_name}
+                          </p>
+                          <p className="text-sm text-slate-500 dark:text-slate-400">
+                            {cert.employee
+                              ? `${cert.employee.first_name} ${cert.employee.last_name}`
+                              : 'Unassigned'}
+                          </p>
                         </div>
-                      )
-                    })}
-                  </div>
-                )}
-              </CardContent>
-            </Card>
+                        <CertStatusBadge status={status} expiryDate={cert.expiry_date} />
+                      </div>
+                    )
+                  })}
+                </div>
+              )}
+            </DashCard>
           </motion.div>
         )}
       </AnimatePresence>

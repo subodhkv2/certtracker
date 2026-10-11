@@ -3,6 +3,7 @@ import { AlertTriangle, CheckCircle2, ClipboardCheck, GraduationCap, ShieldAlert
 import { createClient } from '@/lib/supabase/server'
 import { fetchAllRows } from '@/lib/supabase/fetch-all'
 import { getCertStatus, type Certification, type CertType, type Employee, type TrainingCourse, type TrainingEnrollment, type TrainingSession } from '@/types'
+import { Badge, PageHeader, StatCard, statTints, DashLinkButton, EmptyState } from '@/components/dashboard/ui'
 
 export const dynamic = 'force-dynamic'
 
@@ -11,19 +12,21 @@ type EnrollmentRow = TrainingEnrollment & { session: (Pick<TrainingSession, 'cou
 type MatrixStatus = 'Current' | 'Expiring' | 'Expired' | 'Complete' | 'Assigned' | 'Missing'
 
 function Status({ value }: { value: MatrixStatus }) {
-  const style = value === 'Current' || value === 'Complete'
-    ? 'bg-emerald-50 text-emerald-700 ring-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-300 dark:ring-emerald-500/20'
+  const color = value === 'Current' || value === 'Complete'
+    ? 'emerald' as const
     : value === 'Expiring' || value === 'Assigned'
-      ? 'bg-amber-50 text-amber-700 ring-amber-200 dark:bg-amber-500/10 dark:text-amber-300 dark:ring-amber-500/20'
-      : 'bg-red-50 text-red-700 ring-red-200 dark:bg-red-500/10 dark:text-red-300 dark:ring-red-500/20'
-  return <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ${style}`}>{value}</span>
+      ? 'amber' as const
+      : 'rose' as const
+  return <Badge color={color}>{value}</Badge>
 }
+
+const ghostLinkClass = 'inline-flex items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 shadow-soft transition-all hover:-translate-y-0.5 hover:border-slate-300 dark:border-white/15 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-white/25'
 
 export default async function ComplianceMatrixPage() {
   const supabase = await createClient()
   const { data: profile } = await supabase.from('profiles').select('company_id').single()
 
-  if (!profile) return <div className="rounded-xl border bg-card p-8 text-center text-muted-foreground">Unable to load your company workspace.</div>
+  if (!profile) return <div className="rounded-3xl border border-slate-200/70 bg-white p-8 text-center text-slate-500 shadow-soft dark:border-white/10 dark:bg-slate-900 dark:text-slate-400">Unable to load your company workspace.</div>
 
   const [employeeResult, certResult, courseResult, enrollmentResult] = await Promise.all([
     fetchAllRows<Employee>((from, to) => supabase.from('employees').select('*').eq('company_id', profile.company_id).eq('status', 'active').order('first_name').range(from, to)),
@@ -64,26 +67,47 @@ export default async function ComplianceMatrixPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div><div className="flex items-center gap-2 text-sm font-semibold text-blue-600"><ClipboardCheck className="h-4 w-4" />Organization view</div><h1 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">Compliance matrix</h1><p className="mt-1 text-sm text-muted-foreground">See certification and training status across every active employee.</p></div>
-        <div className="flex gap-2"><Link href="/certifications" className="inline-flex items-center rounded-lg border border-border bg-background px-3 py-2 text-sm font-medium hover:bg-muted">Add certification</Link><Link href="/training" className="inline-flex items-center rounded-lg bg-blue-600 px-3 py-2 text-sm font-medium text-white hover:bg-blue-700">Manage training</Link></div>
+      <PageHeader
+        title="Compliance matrix"
+        description="See certification and training status across every active employee."
+        actions={
+          <>
+            <Link href="/certifications" className={ghostLinkClass}>Add certification</Link>
+            <DashLinkButton href="/training">Manage training</DashLinkButton>
+          </>
+        }
+      />
+      <div className="flex items-center gap-2 text-sm font-bold text-blue-600 dark:text-blue-400 -mt-4">
+        <ClipboardCheck className="h-4 w-4" />Organization view
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-3">
-        <div className="rounded-2xl border bg-card p-5"><div className="flex items-center gap-3"><span className="rounded-xl bg-blue-50 p-2.5 text-blue-600 dark:bg-blue-500/10"><CheckCircle2 className="h-5 w-5" /></span><div><p className="text-2xl font-bold">{employees.length}</p><p className="text-xs text-muted-foreground">Active employees</p></div></div></div>
-        <div className="rounded-2xl border bg-card p-5"><div className="flex items-center gap-3"><span className="rounded-xl bg-emerald-50 p-2.5 text-emerald-600 dark:bg-emerald-500/10"><GraduationCap className="h-5 w-5" /></span><div><p className="text-2xl font-bold">{completeCells}</p><p className="text-xs text-muted-foreground">Current records</p></div></div></div>
-        <div className="rounded-2xl border bg-card p-5"><div className="flex items-center gap-3"><span className="rounded-xl bg-amber-50 p-2.5 text-amber-600 dark:bg-amber-500/10"><AlertTriangle className="h-5 w-5" /></span><div><p className="text-2xl font-bold">{attentionCells}</p><p className="text-xs text-muted-foreground">Missing or need attention</p></div></div></div>
+      <div className="grid gap-4 sm:grid-cols-3">
+        <StatCard icon={CheckCircle2} tint={statTints.blue} label="Active employees" value={employees.length} />
+        <StatCard icon={GraduationCap} tint={statTints.emerald} label="Current records" value={completeCells} />
+        <StatCard icon={AlertTriangle} tint={statTints.amber} label="Missing or need attention" value={attentionCells} />
       </div>
 
       {employees.length === 0 ? (
-        <div className="rounded-2xl border border-dashed bg-card px-6 py-16 text-center"><ShieldAlert className="mx-auto h-10 w-10 text-muted-foreground/40" /><h2 className="mt-4 font-semibold">Add employees to build your matrix</h2><p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">The matrix fills automatically from employee certifications and learning records.</p><Link href="/employees" className="mt-5 inline-flex rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white">Add employees</Link></div>
+        <EmptyState
+          icon={ShieldAlert}
+          tint={statTints.blue}
+          title="Add employees to build your matrix"
+          copy="The matrix fills automatically from employee certifications and learning records."
+          action={<DashLinkButton href="/employees">Add employees</DashLinkButton>}
+        />
       ) : certificationNames.length === 0 && courseColumns.length === 0 ? (
-        <div className="rounded-2xl border border-dashed bg-card px-6 py-16 text-center"><ClipboardCheck className="mx-auto h-10 w-10 text-muted-foreground/40" /><h2 className="mt-4 font-semibold">Your compliance matrix is ready to populate</h2><p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">Add certifications or create training courses to see requirements across your team.</p><div className="mt-5 flex justify-center gap-2"><Link href="/certifications" className="rounded-lg border px-4 py-2 text-sm font-semibold">Add certification</Link><Link href="/training" className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white">Create course</Link></div></div>
+        <EmptyState
+          icon={ClipboardCheck}
+          tint={statTints.violet}
+          title="Your compliance matrix is ready to populate"
+          copy="Add certifications or create training courses to see requirements across your team."
+          action={<div className="flex justify-center gap-2"><Link href="/certifications" className={ghostLinkClass}>Add certification</Link><DashLinkButton href="/training">Create course</DashLinkButton></div>}
+        />
       ) : (
-        <div className="overflow-hidden rounded-2xl border bg-card">
-          <div className="border-b px-5 py-4"><h2 className="font-semibold">Team requirements</h2><p className="mt-1 text-xs text-muted-foreground">Columns are generated from the certifications and active courses in your workspace.</p></div>
-          <div className="overflow-x-auto"><table className="w-full min-w-max text-sm"><thead><tr className="bg-muted/50 text-left text-xs uppercase tracking-wider text-muted-foreground"><th className="sticky left-0 z-10 min-w-52 bg-muted px-5 py-3 font-medium">Employee</th>{certificationNames.map((name) => <th key={`cert-${name}`} className="max-w-48 px-4 py-3 font-medium"><span className="line-clamp-2">{name}</span><span className="mt-1 block text-[10px] font-normal text-blue-600">Certification</span></th>)}{courseColumns.map((course) => <th key={`course-${course.id}`} className="max-w-48 px-4 py-3 font-medium"><span className="line-clamp-2">{course.title}</span><span className="mt-1 block text-[10px] font-normal text-violet-600">Training</span></th>)}</tr></thead><tbody>{employees.map((employee) => <tr key={employee.id} className="border-t hover:bg-muted/30"><td className="sticky left-0 z-10 bg-card px-5 py-4"><Link href={`/employees/${employee.id}`} className="font-medium hover:text-blue-600">{employee.first_name} {employee.last_name}</Link><p className="mt-0.5 text-xs text-muted-foreground">{employee.job_title || employee.location || 'Employee'}</p></td>{certificationNames.map((name) => <td key={`${employee.id}-${name}`} className="px-4 py-4"><Status value={certificationStatus(employee.id, name)} /></td>)}{courseColumns.map((course) => <td key={`${employee.id}-${course.id}`} className="px-4 py-4"><Status value={trainingStatus(employee.id, course.id)} /></td>)}</tr>)}</tbody></table></div>
-          {(certificationNames.length === 8 || courseColumns.length === 8) && <p className="border-t px-5 py-3 text-xs text-muted-foreground">Showing the first eight certification types and eight active courses.</p>}
+        <div className="overflow-hidden rounded-3xl border border-slate-200/70 bg-white shadow-soft dark:border-white/10 dark:bg-slate-900">
+          <div className="border-b border-slate-100 px-5 py-4 dark:border-white/5"><h2 className="font-extrabold text-slate-900 dark:text-white">Team requirements</h2><p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Columns are generated from the certifications and active courses in your workspace.</p></div>
+          <div className="overflow-x-auto"><table className="w-full min-w-max text-sm"><thead><tr className="bg-slate-50/80 text-left text-xs uppercase tracking-wider text-slate-400 dark:bg-white/5 dark:text-slate-500"><th className="sticky left-0 z-10 min-w-52 bg-slate-100 px-5 py-3 font-bold dark:bg-slate-800">Employee</th>{certificationNames.map((name) => <th key={`cert-${name}`} className="max-w-48 px-4 py-3 font-bold"><span className="line-clamp-2">{name}</span><span className="mt-1 block text-[10px] font-bold normal-case text-blue-600 dark:text-blue-400">Certification</span></th>)}{courseColumns.map((course) => <th key={`course-${course.id}`} className="max-w-48 px-4 py-3 font-bold"><span className="line-clamp-2">{course.title}</span><span className="mt-1 block text-[10px] font-bold normal-case text-violet-600 dark:text-violet-400">Training</span></th>)}</tr></thead><tbody>{employees.map((employee) => <tr key={employee.id} className="border-t border-slate-100 hover:bg-slate-50/70 dark:border-white/5 dark:hover:bg-white/5"><td className="sticky left-0 z-10 bg-white px-5 py-4 dark:bg-slate-900"><Link href={`/employees/${employee.id}`} className="font-bold text-slate-900 hover:text-blue-600 dark:text-white dark:hover:text-blue-400">{employee.first_name} {employee.last_name}</Link><p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{employee.job_title || employee.location || 'Employee'}</p></td>{certificationNames.map((name) => <td key={`${employee.id}-${name}`} className="px-4 py-4"><Status value={certificationStatus(employee.id, name)} /></td>)}{courseColumns.map((course) => <td key={`${employee.id}-${course.id}`} className="px-4 py-4"><Status value={trainingStatus(employee.id, course.id)} /></td>)}</tr>)}</tbody></table></div>
+          {(certificationNames.length === 8 || courseColumns.length === 8) && <p className="border-t border-slate-100 px-5 py-3 text-xs text-slate-500 dark:border-white/5 dark:text-slate-400">Showing the first eight certification types and eight active courses.</p>}
         </div>
       )}
     </div>

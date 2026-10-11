@@ -6,17 +6,22 @@ import { CertForm } from '@/components/certifications/cert-form'
 import { CertStatusBadge } from '@/components/dashboard/cert-status-badge'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { Card, CardContent } from '@/components/ui/card'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from '@/components/ui/dialog'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Plus, Search, Trash2, FileText, Pencil, AlertTriangle, Award } from 'lucide-react'
-import { Badge } from '@/components/ui/badge'
 import { getCertStatus, type Certification, type CertType, type Employee } from '@/types'
 import { format } from 'date-fns'
 import { motion } from 'framer-motion'
 import { getEffectivePlanTier } from '@/lib/owner'
 import { fetchAllRows } from '@/lib/supabase/fetch-all'
+import { cn } from '@/lib/utils'
+import { PageHeader, Badge, EmptyState, DashGhostButton, statTints, tableWrap, tableHeadCell, tableCell, tableRow, inputClass } from '@/components/dashboard/ui'
+
+const dialogPanelClass =
+  'rounded-[1.75rem] border border-slate-200/70 bg-white shadow-soft-lg dark:border-white/10 dark:bg-slate-900'
+const shimmer =
+  'bg-gradient-to-r from-slate-100 via-slate-200/70 to-slate-100 dark:from-slate-800 dark:via-slate-700/70 dark:to-slate-800 animate-[shimmer_2s_infinite] bg-[length:200%_100%]'
 
 export default function CertificationsPage() {
   const [certs, setCerts] = useState<(Certification & { employee: Employee | null; cert_type: CertType | null })[]>([])
@@ -109,23 +114,23 @@ export default function CertificationsPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="h-7 w-40 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 dark:from-slate-800 dark:via-slate-700/70 dark:to-slate-800 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded-lg" />
-          <div className="h-4 w-28 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 dark:from-slate-800 dark:via-slate-700/70 dark:to-slate-800 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded-lg mt-2" />
+          <div className={`h-7 w-44 rounded-2xl ${shimmer}`} />
+          <div className={`h-4 w-28 rounded-lg mt-2 ${shimmer}`} />
         </div>
-        <div className="h-9 w-36 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 dark:from-slate-800 dark:via-slate-700/70 dark:to-slate-800 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded-lg" />
+        <div className={`h-10 w-40 rounded-full ${shimmer}`} />
       </div>
       <div className="flex gap-4">
-        <div className="h-10 flex-1 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 dark:from-slate-800 dark:via-slate-700/70 dark:to-slate-800 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded-lg" />
-        <div className="h-10 w-40 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 dark:from-slate-800 dark:via-slate-700/70 dark:to-slate-800 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded-lg" />
+        <div className={`h-11 flex-1 rounded-2xl ${shimmer}`} />
+        <div className={`h-11 w-40 rounded-2xl ${shimmer}`} />
       </div>
-      <div className="border rounded-lg overflow-hidden bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm">
+      <div className="overflow-hidden rounded-3xl border border-slate-200/70 bg-white shadow-soft dark:border-white/10 dark:bg-slate-900">
         {[...Array(5)].map((_, i) => (
-          <div key={i} className="flex items-center gap-4 px-4 py-3 border-b border-gray-100 dark:border-white/10 last:border-0">
+          <div key={i} className="flex items-center gap-4 px-5 py-4 border-b border-slate-100 dark:border-white/10 last:border-0">
             <div className="flex-1">
-              <div className="h-4 w-36 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 dark:from-slate-800 dark:via-slate-700/70 dark:to-slate-800 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded" />
-              <div className="h-3 w-24 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 dark:from-slate-800 dark:via-slate-700/70 dark:to-slate-800 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded mt-1" />
+              <div className={`h-4 w-36 rounded ${shimmer}`} />
+              <div className={`h-3 w-24 rounded mt-1.5 ${shimmer}`} />
             </div>
-            <div className="h-5 w-24 bg-gradient-to-r from-gray-100 via-gray-200/70 to-gray-100 dark:from-slate-800 dark:via-slate-700/70 dark:to-slate-800 animate-[shimmer_2s_infinite] bg-[length:200%_100%] rounded-full" />
+            <div className={`h-6 w-24 rounded-full ${shimmer}`} />
           </div>
         ))}
       </div>
@@ -139,47 +144,49 @@ export default function CertificationsPage() {
       transition={{ duration: 0.5 }}
       className="space-y-6"
     >
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
-            <div className="bg-gradient-to-br from-blue-500 to-indigo-600 p-1.5 rounded-lg">
+      <PageHeader
+        title={
+          <span className="flex items-center gap-3">
+            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500 via-indigo-500 to-violet-500 shadow-glow-blue">
               <Award className="h-5 w-5 text-white" />
-            </div>
+            </span>
             Certifications
-            <Badge className="bg-gradient-to-r from-blue-500 to-indigo-500 text-white hover:from-blue-600 hover:to-indigo-600 text-sm font-semibold">{certs.length}</Badge>
-          </h1>
-          <p className="text-gray-500 dark:text-gray-400">Track and manage all certifications</p>
-        </div>
-        <Dialog open={open} onOpenChange={(nextOpen) => { if (canManage) setOpen(nextOpen) }}>
-          <DialogTrigger
-            disabled={!canManage}
-            className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-md hover:shadow-lg h-9 px-4 py-2 transition-all duration-300"
-          >
-            <Plus className="h-4 w-4 mr-1" /> Add Certification
-          </DialogTrigger>
-          <DialogContent className="max-w-lg">
-            <DialogHeader>
-              <DialogTitle>Add New Certification</DialogTitle>
-              <DialogDescription className="sr-only">Form to add a new certification</DialogDescription>
-            </DialogHeader>
-            <CertForm companyId={companyId} onClose={() => { setOpen(false); fetchData() }} />
-          </DialogContent>
-        </Dialog>
-      </div>
+            <Badge color="blue">{certs.length}</Badge>
+          </span>
+        }
+        description="Track and manage all certifications"
+        actions={
+          <Dialog open={open} onOpenChange={(nextOpen) => { if (canManage) setOpen(nextOpen) }}>
+            <DialogTrigger
+              disabled={!canManage}
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 px-5 py-2.5 text-sm font-bold text-white shadow-glow-blue transition-all hover:-translate-y-0.5 disabled:opacity-60 disabled:hover:translate-y-0"
+            >
+              <Plus className="h-4 w-4" /> Add Certification
+            </DialogTrigger>
+            <DialogContent className={`max-w-lg ${dialogPanelClass}`}>
+              <DialogHeader>
+                <DialogTitle>Add New Certification</DialogTitle>
+                <DialogDescription className="sr-only">Form to add a new certification</DialogDescription>
+              </DialogHeader>
+              <CertForm companyId={companyId} onClose={() => { setOpen(false); fetchData() }} />
+            </DialogContent>
+          </Dialog>
+        }
+      />
 
       <div className="flex flex-col sm:flex-row gap-4">
         <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 dark:text-gray-500" />
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
           <Input
             placeholder="Search by cert name or employee..."
             value={search}
             onChange={(e) => { setSearch(e.target.value); setPage(1) }}
             aria-label="Search certifications"
-            className="pl-9 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-200"
+            className={cn(inputClass, 'pl-11')}
           />
         </div>
         <Select value={statusFilter} onValueChange={(v) => { setStatusFilter(v ?? 'all'); setPage(1) }}>
-          <SelectTrigger className="w-full sm:w-40 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-200">
+          <SelectTrigger className="w-full sm:w-44 rounded-2xl border-slate-200 dark:border-white/15 dark:bg-slate-800">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -207,67 +214,62 @@ export default function CertificationsPage() {
       </div>
 
       {docError && (
-        <div className="flex items-center gap-3 bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-white/10 rounded-lg p-4">
+        <div className="flex items-center gap-3 rounded-2xl border border-red-200 bg-red-50 p-4 shadow-soft dark:border-red-500/25 dark:bg-red-500/10">
           <AlertTriangle className="h-5 w-5 text-red-500 shrink-0" />
-          <p className="text-sm text-red-800 dark:text-red-400 flex-1">{docError}</p>
-          <Button variant="ghost" size="sm" onClick={() => setDocError(null)} className="text-red-600 shrink-0">
+          <p className="text-sm font-medium text-red-800 dark:text-red-300 flex-1">{docError}</p>
+          <DashGhostButton onClick={() => setDocError(null)} className="h-8 shrink-0 px-3 text-xs text-red-600 dark:text-red-300">
             Dismiss
-          </Button>
+          </DashGhostButton>
         </div>
       )}
 
       {filtered.length === 0 ? (
-        <Card className="border-0 bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm shadow-elevated">
-          <CardContent className="text-center py-16">
-            <div className="bg-gradient-to-br from-gray-50 to-gray-100 dark:from-slate-800/50 dark:to-slate-800 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
-              <Award className="h-10 w-10 text-gray-300 dark:text-gray-600" />
-            </div>
-            <p className="text-lg font-medium text-gray-500 dark:text-gray-400">No certifications found</p>
-            <p className="text-sm mt-1 text-gray-400 dark:text-gray-500">
-              {certs.length === 0
-                ? 'Add your first certification to start tracking.'
-                : 'Try clearing your search or status filter.'}
-            </p>
-          </CardContent>
-        </Card>
+        <EmptyState
+          icon={Award}
+          tint={statTints.blue}
+          title="No certifications found"
+          copy={certs.length === 0
+            ? 'Add your first certification to start tracking.'
+            : 'Try clearing your search or status filter.'}
+        />
       ) : (
-        <div className="border-0 rounded-lg overflow-x-auto bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm shadow-elevated">
+        <div className={tableWrap}>
           <Table>
             <TableHeader>
-              <TableRow>
-                <TableHead>Certification</TableHead>
-                <TableHead>Employee</TableHead>
-                <TableHead className="hidden md:table-cell">Issue Date</TableHead>
-                <TableHead>Expiry Date</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead className="hidden sm:table-cell">Document</TableHead>
-                <TableHead className="text-right">Actions</TableHead>
+              <TableRow className="border-b border-slate-200/70 dark:border-white/10 hover:bg-transparent">
+                <TableHead className={tableHeadCell}>Certification</TableHead>
+                <TableHead className={tableHeadCell}>Employee</TableHead>
+                <TableHead className={cn(tableHeadCell, 'hidden md:table-cell')}>Issue Date</TableHead>
+                <TableHead className={tableHeadCell}>Expiry Date</TableHead>
+                <TableHead className={tableHeadCell}>Status</TableHead>
+                <TableHead className={cn(tableHeadCell, 'hidden sm:table-cell')}>Document</TableHead>
+                <TableHead className={cn(tableHeadCell, 'text-right')}>Actions</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {paginated.map((cert) => {
                 const status = getCertStatus(cert.expiry_date)
                 return (
-                  <TableRow key={cert.id} className="hover:bg-blue-50/50 dark:hover:bg-blue-500/5 transition-colors duration-150">
-                    <TableCell className="font-medium">
+                  <TableRow key={cert.id} className={tableRow}>
+                    <TableCell className={cn(tableCell, 'font-semibold text-slate-900 dark:text-white')}>
                       {cert.cert_type?.name || cert.custom_name}
                     </TableCell>
-                    <TableCell>
+                    <TableCell className={tableCell}>
                       {cert.employee
                         ? `${cert.employee.first_name} ${cert.employee.last_name}`
                         : '-'}
                     </TableCell>
-                    <TableCell className="hidden md:table-cell">{cert.issue_date ? format(new Date(cert.issue_date), 'MMM d, yyyy') : '—'}</TableCell>
-                    <TableCell>{cert.expiry_date ? format(new Date(cert.expiry_date), 'MMM d, yyyy') : '—'}</TableCell>
-                    <TableCell>
+                    <TableCell className={cn(tableCell, 'hidden md:table-cell')}>{cert.issue_date ? format(new Date(cert.issue_date), 'MMM d, yyyy') : '—'}</TableCell>
+                    <TableCell className={tableCell}>{cert.expiry_date ? format(new Date(cert.expiry_date), 'MMM d, yyyy') : '—'}</TableCell>
+                    <TableCell className={tableCell}>
                       <CertStatusBadge status={status} expiryDate={cert.expiry_date} />
                     </TableCell>
-                    <TableCell className="hidden sm:table-cell">
+                    <TableCell className={cn(tableCell, 'hidden sm:table-cell')}>
                       {cert.document_url ? (
                         <Button
                           variant="ghost"
                           size="sm"
-                          className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 hover:bg-blue-50/80 dark:hover:bg-blue-500/10 backdrop-blur-sm cursor-pointer transition-all duration-200"
+                          className="text-indigo-600 hover:text-indigo-800 hover:bg-indigo-500/10 dark:text-indigo-400 dark:hover:text-indigo-300 dark:hover:bg-indigo-500/10 cursor-pointer transition-all duration-200"
                           onClick={async () => {
                             setDocError(null)
                             const preview = window.open('', '_blank')
@@ -293,17 +295,17 @@ export default function CertificationsPage() {
                           <FileText className="h-4 w-4 mr-1" /> View
                         </Button>
                       ) : (
-                        <span className="text-gray-400 dark:text-gray-500 text-sm">None</span>
+                        <span className="text-slate-400 dark:text-slate-500 text-sm">None</span>
                       )}
                     </TableCell>
-                    <TableCell className="text-right">
+                    <TableCell className={cn(tableCell, 'text-right')}>
                       <div className="flex justify-end gap-1">
                         {canManage && <Button
                           variant="ghost"
                           size="sm"
                           aria-label="Edit certification"
                           onClick={() => setEditingCert(cert)}
-                          className="hover:bg-blue-50 dark:hover:bg-blue-500/10 hover:text-blue-700 dark:hover:text-blue-400 transition-all duration-200"
+                          className="hover:bg-indigo-500/10 hover:text-indigo-700 dark:hover:text-indigo-400 transition-all duration-200"
                         >
                           <Pencil className="h-4 w-4" />
                         </Button>}
@@ -312,7 +314,7 @@ export default function CertificationsPage() {
                           size="sm"
                           aria-label="Delete certification"
                           onClick={() => setDeletingCertId(cert.id)}
-                          className="text-red-500 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-500/10 hover:shadow-[0_0_8px_rgba(239,68,68,0.2)] transition-all duration-200"
+                          className="text-rose-500 hover:text-rose-700 hover:bg-rose-500/10 dark:text-rose-400 dark:hover:text-rose-300 transition-all duration-200"
                         >
                           <Trash2 className="h-4 w-4" />
                         </Button>}
@@ -328,34 +330,30 @@ export default function CertificationsPage() {
 
       {totalPages > 1 && (
         <div className="flex items-center justify-between pt-2">
-          <p className="text-sm text-gray-500 dark:text-gray-400">
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Showing {(page - 1) * PAGE_SIZE + 1}–{Math.min(page * PAGE_SIZE, filtered.length)} of {filtered.length}
           </p>
           <div className="flex gap-2">
-            <Button
-              variant="outline"
-              size="sm"
+            <button
               disabled={page === 1}
               onClick={() => setPage(page - 1)}
-              className="hover:bg-blue-50 dark:hover:bg-blue-500/10 hover:border-blue-300 transition-all duration-200 disabled:opacity-40"
+              className="inline-flex h-9 items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-4 text-xs font-bold text-slate-700 shadow-soft transition-all hover:-translate-y-0.5 hover:border-slate-300 disabled:opacity-40 disabled:hover:translate-y-0 dark:border-white/15 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-white/25"
             >
               Previous
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
+            </button>
+            <button
               disabled={page === totalPages}
               onClick={() => setPage(page + 1)}
-              className="hover:bg-blue-50 dark:hover:bg-blue-500/10 hover:border-blue-300 transition-all duration-200 disabled:opacity-40"
+              className="inline-flex h-9 items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-4 text-xs font-bold text-slate-700 shadow-soft transition-all hover:-translate-y-0.5 hover:border-slate-300 disabled:opacity-40 disabled:hover:translate-y-0 dark:border-white/15 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-white/25"
             >
               Next
-            </Button>
+            </button>
           </div>
         </div>
       )}
 
       <Dialog open={!!editingCert} onOpenChange={(open) => { if (!open) setEditingCert(null) }}>
-        <DialogContent className="max-w-lg">
+        <DialogContent className={`max-w-lg ${dialogPanelClass}`}>
           <DialogHeader>
             <DialogTitle>Edit Certification</DialogTitle>
           </DialogHeader>
@@ -370,22 +368,22 @@ export default function CertificationsPage() {
       </Dialog>
 
       <Dialog open={!!deletingCertId} onOpenChange={(open) => { if (!open) setDeletingCertId(null) }}>
-        <DialogContent>
+        <DialogContent className={dialogPanelClass}>
           <DialogHeader>
             <DialogTitle>Delete Certification</DialogTitle>
-            <DialogDescription>
+            <DialogDescription className="text-slate-500 dark:text-slate-400">
               Are you sure you want to delete this certification? This action cannot be undone.
             </DialogDescription>
           </DialogHeader>
           <div className="flex gap-3 mt-4">
-            <Button variant="outline" onClick={() => setDeletingCertId(null)} className="flex-1">
+            <DashGhostButton onClick={() => setDeletingCertId(null)} className="flex-1">
               Cancel
-            </Button>
+            </DashGhostButton>
             <Button
               variant="destructive"
               onClick={handleDelete}
               disabled={deleting}
-              className="flex-1"
+              className="flex-1 rounded-full font-bold"
             >
               {deleting ? 'Deleting...' : 'Delete'}
             </Button>
