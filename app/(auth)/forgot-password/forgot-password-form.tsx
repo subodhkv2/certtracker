@@ -3,10 +3,9 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
-import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { Shield, CheckCircle, Check, ArrowLeft, Loader2, Mail } from 'lucide-react'
+import { ShieldCheck, Check, CheckCircle, Loader2, Mail, ArrowLeft, ArrowRight, Clock, Lock } from 'lucide-react'
 import { motion } from 'framer-motion'
 
 const trustIndicators = [
@@ -15,16 +14,19 @@ const trustIndicators = [
   'No account data shared',
 ]
 
-const containerVariants = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.1, delayChildren: 0.2 },
-  },
-}
+const miniFeatures = [
+  { icon: Lock, tint: 'bg-blue-100 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400', label: 'Secure reset' },
+  { icon: Clock, tint: 'bg-amber-100 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400', label: '1-hour link' },
+  { icon: Mail, tint: 'bg-violet-100 text-violet-600 dark:bg-violet-500/15 dark:text-violet-400', label: 'Email link' },
+]
 
 const itemVariants = {
   hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.25, 0.4, 0.25, 1] as const } },
+  visible: (i: number = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.55, delay: 0.08 * i, ease: [0.22, 1, 0.36, 1] as const },
+  }),
 }
 
 export function ForgotPasswordForm() {
@@ -53,80 +55,47 @@ export function ForgotPasswordForm() {
     setLoading(false)
   }
 
-  if (sent) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-slate-800/50 px-4">
-        <motion.div
-          className="w-full max-w-md bg-white dark:bg-slate-900 shadow-md rounded-2xl p-10 text-center border border-gray-100 dark:border-white/10"
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5, ease: [0.25, 0.4, 0.25, 1] }}
-        >
-          <motion.div
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            transition={{ delay: 0.2, type: 'spring', stiffness: 200, damping: 15 }}
-          >
-            <div className="flex items-center justify-center w-16 h-16 rounded-full bg-green-100 dark:bg-green-500/10 mx-auto mb-6">
-              <CheckCircle className="h-9 w-9 text-green-500" />
-            </div>
-          </motion.div>
-          <motion.h2
-            className="text-2xl font-bold text-gray-900 dark:text-white mb-2"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.35 }}
-          >
-            Check your email
-          </motion.h2>
-          <motion.p
-            className="text-gray-600 dark:text-gray-300 mb-6"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.45 }}
-          >
-            We&apos;ve sent a password reset link to <strong className="text-gray-900 dark:text-white">{email}</strong>.
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.55 }}
-          >
-            <Link href="/login">
-              <Button variant="outline" className="w-full h-11 rounded-xl cursor-pointer">Back to login</Button>
-            </Link>
-          </motion.div>
-        </motion.div>
-      </div>
-    )
-  }
-
   return (
-    <div className="min-h-screen flex">
+    <div className="flex min-h-screen">
       {/* Left panel - branding */}
-      <div className="hidden lg:flex lg:w-1/2 bg-blue-50 dark:bg-blue-500/10 items-center justify-center p-12">
+      <div className="mesh-hero relative hidden w-1/2 items-center justify-center overflow-hidden p-12 lg:flex">
+        <div className="animate-blob pointer-events-none absolute -left-20 top-20 h-72 w-72 bg-blue-200/50 blur-3xl" />
+        <div className="animate-blob pointer-events-none absolute -right-16 bottom-16 h-72 w-72 bg-violet-200/50 blur-3xl" style={{ animationDelay: '5s' }} />
         <motion.div
-          className="max-w-md"
+          className="relative max-w-md"
           initial={{ opacity: 0, x: -30 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, ease: [0.25, 0.4, 0.25, 1] }}
+          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
         >
-          <div className="flex items-center gap-3 mb-8">
-            <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-blue-600 shadow-sm">
-              <Shield className="h-7 w-7 text-white" />
-            </div>
-            <span className="text-3xl font-bold text-blue-700">CertTracker</span>
-          </div>
+          <Link href="/" className="flex items-center gap-3">
+            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500 via-indigo-500 to-violet-500 shadow-glow-blue">
+              <ShieldCheck className="h-7 w-7 text-white" strokeWidth={2.5} />
+            </span>
+            <span className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">CertTracker</span>
+          </Link>
 
-          <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4 leading-tight">
+          <h1 className="mt-10 text-4xl font-black leading-tight tracking-tight text-slate-900 dark:text-white">
             We&apos;ll get you{' '}
-            <span className="text-blue-600">back in.</span>
+            <span className="bg-gradient-to-r from-blue-600 to-violet-600 bg-clip-text text-transparent">
+              back in.
+            </span>
           </h1>
-          <p className="text-lg text-gray-600 dark:text-gray-300 mb-10">
-            No worries -- it happens to the best of us. Enter your email and we&apos;ll send you a secure link to reset your password.
+          <p className="mt-4 text-lg leading-relaxed text-slate-500 dark:text-slate-400">
+            No worries — it happens to the best of us. Enter your email and we&apos;ll send you a secure link to reset your password.
           </p>
 
-          <div className="space-y-4">
+          <div className="mt-8 flex gap-3">
+            {miniFeatures.map((f) => (
+              <div key={f.label} className="flex items-center gap-2 rounded-2xl border border-white/70 dark:border-white/10 bg-white/80 dark:bg-slate-900/80 px-4 py-2.5 shadow-soft backdrop-blur">
+                <span className={`flex h-8 w-8 items-center justify-center rounded-xl ${f.tint}`}>
+                  <f.icon className="h-4 w-4" />
+                </span>
+                <span className="text-xs font-bold text-slate-700 dark:text-slate-200">{f.label}</span>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-8 space-y-3">
             {trustIndicators.map((item, i) => (
               <motion.div
                 key={item}
@@ -135,10 +104,10 @@ export function ForgotPasswordForm() {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.5 + i * 0.1, duration: 0.5 }}
               >
-                <div className="flex items-center justify-center w-6 h-6 rounded-full bg-green-100 dark:bg-green-500/10">
-                  <Check className="h-3.5 w-3.5 text-green-600" />
-                </div>
-                <span className="text-gray-700 dark:text-gray-200 font-medium">{item}</span>
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-100 dark:bg-emerald-500/15">
+                  <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" strokeWidth={3} />
+                </span>
+                <span className="font-medium text-slate-600 dark:text-slate-300">{item}</span>
               </motion.div>
             ))}
           </div>
@@ -146,88 +115,113 @@ export function ForgotPasswordForm() {
       </div>
 
       {/* Right panel - form */}
-      <div className="flex-1 flex items-center justify-center p-6 sm:p-8 bg-white dark:bg-slate-900">
-        <div className="absolute top-0 left-0 right-0 h-1 bg-blue-600 lg:hidden" />
-
-        <motion.div
-          className="w-full max-w-md"
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-        >
-          {/* Logo (mobile only) */}
-          <motion.div variants={itemVariants} className="flex justify-center mb-8 lg:hidden">
-            <div className="flex items-center gap-2.5">
-              <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-blue-600">
-                <Shield className="h-6 w-6 text-white" />
-              </div>
-              <span className="text-2xl font-bold text-gray-900 dark:text-white">CertTracker</span>
-            </div>
+      <div className="flex flex-1 items-center justify-center bg-white dark:bg-slate-950 p-6 sm:p-8">
+        <div className="w-full max-w-md">
+          <motion.div variants={itemVariants} initial="hidden" animate="visible" custom={0} className="mb-8 flex justify-center lg:hidden">
+            <Link href="/" className="flex items-center gap-2.5">
+              <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500 via-indigo-500 to-violet-500 shadow-glow-blue">
+                <ShieldCheck className="h-6 w-6 text-white" strokeWidth={2.5} />
+              </span>
+              <span className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">CertTracker</span>
+            </Link>
           </motion.div>
 
-          {/* Card */}
           <motion.div
             variants={itemVariants}
-            className="bg-white dark:bg-slate-900 shadow-md rounded-2xl p-8 border border-gray-100 dark:border-white/10"
+            initial="hidden"
+            animate="visible"
+            custom={1}
+            className="rounded-[2rem] border border-slate-100 dark:border-white/10 bg-white dark:bg-slate-900 p-8 shadow-soft-lg sm:p-10"
           >
-            <motion.div variants={itemVariants} className="text-center mb-8">
-              <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-1">Reset your password</h2>
-              <p className="text-gray-500 dark:text-gray-400">Enter your email and we&apos;ll send you a reset link</p>
-            </motion.div>
-
-            <form onSubmit={handleSubmit} className="space-y-5">
-              {error && (
+            {sent ? (
+              <div className="text-center">
                 <motion.div
-                  initial={{ opacity: 0, y: -10, height: 0 }}
-                  animate={{ opacity: 1, y: 0, height: 'auto' }}
-                  role="alert"
-                  className="bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 text-red-700 dark:text-red-400 px-4 py-3 rounded-xl text-sm"
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1 }}
+                  transition={{ type: 'spring', stiffness: 200, damping: 15 }}
+                  className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 dark:bg-emerald-500/15"
                 >
-                  {error}
+                  <CheckCircle className="h-9 w-9 text-emerald-500 dark:text-emerald-400" />
                 </motion.div>
-              )}
-
-              <motion.div variants={itemVariants} className="space-y-2">
-                <Label htmlFor="email" className="text-sm font-medium text-gray-700 dark:text-gray-200">Email</Label>
-                <div className="relative">
-                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 dark:text-gray-500" />
-                  <Input
-                    id="email"
-                    type="email"
-                    placeholder="you@company.com"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required
-                    className="pl-10 h-11 rounded-xl transition-all duration-200 focus:ring-2 focus:ring-blue-500 border-gray-200 dark:border-white/10 focus:border-blue-400"
-                  />
-                </div>
-              </motion.div>
-
-              <motion.div variants={itemVariants}>
-                <Button
-                  type="submit"
-                  className="w-full h-11 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-medium transition-colors duration-200 cursor-pointer"
-                  disabled={loading}
+                <h2 className="text-3xl font-black tracking-tight text-slate-900 dark:text-white">Check your email</h2>
+                <p className="mt-3 text-slate-500 dark:text-slate-400">
+                  We&apos;ve sent a password reset link to{' '}
+                  <strong className="text-slate-900 dark:text-white">{email}</strong>.
+                </p>
+                <Link
+                  href="/login"
+                  className="mt-8 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 font-bold text-white shadow-glow-blue transition-transform hover:-translate-y-0.5"
                 >
-                  {loading ? (
-                    <span className="flex items-center gap-2">
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                      Sending...
-                    </span>
-                  ) : (
-                    'Send Reset Link'
-                  )}
-                </Button>
-              </motion.div>
-            </form>
+                  Back to login
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            ) : (
+              <>
+                <div className="mb-8 text-center">
+                  <h2 className="text-3xl font-black tracking-tight text-slate-900 dark:text-white">Reset your password</h2>
+                  <p className="mt-2 text-slate-500 dark:text-slate-400">Enter your email and we&apos;ll send you a reset link</p>
+                </div>
 
-            <motion.div variants={itemVariants} className="mt-6 text-center">
-              <Link href="/login" className="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 inline-flex items-center gap-1.5 transition-colors">
-                <ArrowLeft className="h-3.5 w-3.5" /> Back to login
-              </Link>
-            </motion.div>
+                <form onSubmit={handleSubmit} className="space-y-5">
+                  {error && (
+                    <motion.div
+                      initial={{ opacity: 0, y: -10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      role="alert"
+                      className="rounded-2xl border border-rose-200 dark:border-rose-500/25 bg-rose-50 dark:bg-rose-500/10 px-4 py-3 text-sm font-medium text-rose-700 dark:text-rose-300"
+                    >
+                      {error}
+                    </motion.div>
+                  )}
+
+                  <div className="space-y-2">
+                    <Label htmlFor="email" className="text-sm font-bold text-slate-700 dark:text-slate-200">Email</Label>
+                    <div className="relative">
+                      <Mail className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                      <Input
+                        id="email"
+                        type="email"
+                        placeholder="you@company.com"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        required
+                        className="h-12 rounded-2xl border-slate-200 dark:border-white/15 dark:bg-slate-800 pl-11 transition-all focus:border-indigo-300 focus:ring-4 focus:ring-indigo-100 dark:focus:ring-indigo-500/20"
+                      />
+                    </div>
+                  </div>
+
+                  <motion.button
+                    type="submit"
+                    whileHover={{ y: -1 }}
+                    whileTap={{ scale: 0.98 }}
+                    disabled={loading}
+                    className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 font-bold text-white shadow-glow-blue transition-opacity disabled:opacity-70"
+                  >
+                    {loading ? (
+                      <>
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                        Sending...
+                      </>
+                    ) : (
+                      <>
+                        Send reset link
+                        <ArrowRight className="h-4 w-4" />
+                      </>
+                    )}
+                  </motion.button>
+                </form>
+
+                <div className="mt-6 border-t border-slate-100 dark:border-white/10 pt-6 text-center text-sm text-slate-500 dark:text-slate-400">
+                  <Link href="/login" className="inline-flex items-center gap-1.5 font-bold text-indigo-600 dark:text-indigo-400 hover:underline">
+                    <ArrowLeft className="h-3.5 w-3.5" />
+                    Back to login
+                  </Link>
+                </div>
+              </>
+            )}
           </motion.div>
-        </motion.div>
+        </div>
       </div>
     </div>
   )
