@@ -29,6 +29,15 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async redirects() {
+    return [
+      {
+        source: '/refund',
+        destination: '/refund-policy',
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

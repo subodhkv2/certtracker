@@ -62,6 +62,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/privacy`, lastModified: releaseDate, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${siteUrl}/terms`, lastModified: releaseDate, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${siteUrl}/cookies`, lastModified: releaseDate, changeFrequency: 'yearly', priority: 0.3 },
-    { url: `${siteUrl}/refund`, lastModified: releaseDate, changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${siteUrl}/refund-policy`, lastModified: releaseDate, changeFrequency: 'yearly', priority: 0.3 },
   ]
 }

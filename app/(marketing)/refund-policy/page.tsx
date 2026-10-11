@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: 'Refund Policy | CertTracker',
   description: 'CertTracker refund policy. 30-day money-back guarantee on all paid plans. Cancel anytime, no questions asked.',
   alternates: {
-    canonical: 'https://getcerttracker.com/refund',
+    canonical: 'https://getcerttracker.com/refund-policy',
   },
 }
 
