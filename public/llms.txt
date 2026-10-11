@@ -48,6 +48,7 @@ CertTracker is a focused certification and training compliance tracker — not a
 - Compliance glossary: https://getcerttracker.com/glossary
 - Educational articles: https://getcerttracker.com/blog
 - Comparisons: https://getcerttracker.com/compare (vs spreadsheets, vs Expiration Reminder, vs Remindax, vs Trainual, vs HR software, vs manual tracking, vs paper records)
+- Guides: https://getcerttracker.com/guides — 7 best certification tracking software 2026 (https://getcerttracker.com/guides/best-certification-tracking-software), DOT compliance checklist for trucking (https://getcerttracker.com/guides/dot-compliance-checklist)
 
 ## Important scope
 

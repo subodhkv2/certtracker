@@ -1,0 +1,91 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { Navbar } from '@/components/marketing/navbar'
+import { Footer } from '@/components/marketing/footer'
+import { PageHero, PageCTA, SectionHead, SoftCard } from '@/components/marketing/soft'
+import { ArrowRight, BookOpen, Truck } from 'lucide-react'
+
+export const metadata: Metadata = {
+  title: 'Guides — CertTracker',
+  description:
+    'Practical guides for certification tracking, DOT compliance, and choosing the right compliance software — written for busy operations teams.',
+  alternates: {
+    canonical: 'https://getcerttracker.com/guides',
+  },
+  openGraph: {
+    title: 'Guides — CertTracker',
+    description: 'Practical guides for certification tracking and compliance.',
+    url: 'https://getcerttracker.com/guides',
+  },
+}
+
+const guides = [
+  {
+    href: '/guides/best-certification-tracking-software',
+    icon: BookOpen,
+    pill: 'Software comparison',
+    title: '7 Best Certification Tracking Software in 2026',
+    lede: 'An honest, no-hype comparison of the top tools — features, pricing, and who each one is actually best for.',
+  },
+  {
+    href: '/guides/dot-compliance-checklist',
+    icon: Truck,
+    pill: 'Trucking',
+    title: 'DOT Compliance Checklist for Trucking Companies',
+    lede: 'Every document, deadline, and record a DOT auditor checks — plus the four violations that sink most small carriers.',
+  },
+]
+
+export default function GuidesPage() {
+  return (
+    <>
+      <Navbar />
+
+      <PageHero
+        pill="Guides"
+        title="Practical Compliance Guides"
+        lede="No fluff, no gated PDFs. Just the checklists and comparisons operations teams actually use."
+      />
+
+      <section className="bg-gradient-to-b from-white to-indigo-50/50 py-20 dark:from-slate-950 dark:to-indigo-950/30 sm:py-24">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6">
+          <SectionHead
+            pill="All guides"
+            title="Browse the Library"
+            lede="New guides added regularly — bookmark this page."
+          />
+          <div className="mt-12 grid gap-5 md:grid-cols-2">
+            {guides.map((guide) => (
+              <Link key={guide.href} href={guide.href}>
+                <SoftCard className="group h-full p-7 transition-transform hover:scale-[1.01]">
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white">
+                      <guide.icon className="h-5 w-5" />
+                    </span>
+                    <span className="text-xs font-black uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                      {guide.pill}
+                    </span>
+                  </div>
+                  <h2 className="mt-4 text-xl font-extrabold text-slate-900 dark:text-white">{guide.title}</h2>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{guide.lede}</p>
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-extrabold text-indigo-600 dark:text-indigo-400">
+                    Read guide
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </SoftCard>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <PageCTA
+        title="Put the Checklists on Autopilot"
+        copy="Guides tell you what to track. CertTracker tracks it for you — with reminders, reports, and audit-ready records."
+        primaryLabel="Start Your Free 14-Day Trial"
+      />
+
+      <Footer />
+    </>
+  )
+}
