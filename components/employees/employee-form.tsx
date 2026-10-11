@@ -3,9 +3,9 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
-import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { DashButton, DashGhostButton, inputClass, labelClass } from '@/components/dashboard/ui'
 import { type Employee, type PlanTier, PLAN_LIMITS } from '@/types'
 
 interface EmployeeFormProps {
@@ -118,13 +118,14 @@ export function EmployeeForm({ companyId, employee, onClose }: EmployeeFormProps
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       {error && (
-        <div className="bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 text-red-700 dark:text-red-400 px-4 py-3 rounded text-sm">
+        <div className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700 dark:border-rose-500/25 dark:bg-rose-500/10 dark:text-rose-300">
           {error}
         </div>
       )}
       <div className="space-y-2">
-        <Label htmlFor="employeeCode">Employee ID</Label>
+        <Label htmlFor="employeeCode" className={labelClass}>Employee ID</Label>
         <Input
+          className={inputClass}
           id="employeeCode"
           placeholder="e.g. EMP-001, DRV-042"
           value={employeeCode}
@@ -133,8 +134,9 @@ export function EmployeeForm({ companyId, employee, onClose }: EmployeeFormProps
       </div>
       <div className="grid grid-cols-2 gap-4">
         <div className="space-y-2">
-          <Label htmlFor="firstName">First Name *</Label>
+          <Label htmlFor="firstName" className={labelClass}>First Name *</Label>
           <Input
+          className={inputClass}
             id="firstName"
             value={firstName}
             onChange={(e) => setFirstName(e.target.value)}
@@ -142,8 +144,9 @@ export function EmployeeForm({ companyId, employee, onClose }: EmployeeFormProps
           />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="lastName">Last Name *</Label>
+          <Label htmlFor="lastName" className={labelClass}>Last Name *</Label>
           <Input
+          className={inputClass}
             id="lastName"
             value={lastName}
             onChange={(e) => setLastName(e.target.value)}
@@ -152,8 +155,9 @@ export function EmployeeForm({ companyId, employee, onClose }: EmployeeFormProps
         </div>
       </div>
       <div className="space-y-2">
-        <Label htmlFor="email">Email</Label>
+        <Label htmlFor="email" className={labelClass}>Email</Label>
         <Input
+          className={inputClass}
           id="email"
           type="email"
           value={email}
@@ -161,16 +165,18 @@ export function EmployeeForm({ companyId, employee, onClose }: EmployeeFormProps
         />
       </div>
       <div className="space-y-2">
-        <Label htmlFor="phone">Phone</Label>
+        <Label htmlFor="phone" className={labelClass}>Phone</Label>
         <Input
+          className={inputClass}
           id="phone"
           value={phone}
           onChange={(e) => setPhone(e.target.value)}
         />
       </div>
       <div className="space-y-2">
-        <Label htmlFor="jobTitle">Job Title / Role</Label>
+        <Label htmlFor="jobTitle" className={labelClass}>Job Title / Role</Label>
         <Input
+          className={inputClass}
           id="jobTitle"
           placeholder="e.g. CDL Driver, Electrician, RN"
           value={jobTitle}
@@ -178,8 +184,9 @@ export function EmployeeForm({ companyId, employee, onClose }: EmployeeFormProps
         />
       </div>
       <div className="space-y-2">
-        <Label htmlFor="location">Location</Label>
+        <Label htmlFor="location" className={labelClass}>Location</Label>
         <Input
+          className={inputClass}
           id="location"
           placeholder="e.g. Dallas Warehouse, NYC Office"
           value={location}
@@ -187,13 +194,13 @@ export function EmployeeForm({ companyId, employee, onClose }: EmployeeFormProps
         />
       </div>
       <div className="flex gap-3 pt-2">
-        <Button type="submit" disabled={loading}>
+        <DashButton type="submit" disabled={loading}>
           {loading ? 'Saving...' : employee ? 'Update Employee' : 'Add Employee'}
-        </Button>
+        </DashButton>
         {onClose && (
-          <Button type="button" variant="outline" onClick={onClose}>
+          <DashGhostButton onClick={onClose}>
             Cancel
-          </Button>
+          </DashGhostButton>
         )}
       </div>
     </form>

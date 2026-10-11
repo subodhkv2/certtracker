@@ -1,41 +1,47 @@
 'use client'
 
-import { Shield, Lock, Users, Headphones } from 'lucide-react'
-import Link from 'next/link'
-import { StaggerContainer, StaggerItem } from '@/components/ui/motion'
+import { motion } from 'framer-motion'
+import { ShieldCheck, Cloud, KeyRound, Headset, CreditCard, X } from 'lucide-react'
 
 const badges = [
-  { icon: Shield, label: 'Encrypted Data', description: 'Protected in transit' },
-  { icon: Lock, label: 'Secure Hosting', description: 'Modern cloud infrastructure' },
-  { icon: Users, label: 'Role-Based Access', description: 'Admin and viewer roles' },
-  { icon: Headphones, label: 'Email Support', description: 'Real human help' },
+  { icon: ShieldCheck, label: 'Encrypted data', tint: 'bg-blue-100 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400' },
+  { icon: Cloud, label: 'Secure cloud hosting', tint: 'bg-violet-100 text-violet-600 dark:bg-violet-500/15 dark:text-violet-400' },
+  { icon: KeyRound, label: 'Role-based access', tint: 'bg-emerald-100 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400' },
+  { icon: Headset, label: 'Real human support', tint: 'bg-amber-100 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400' },
 ]
 
 export function TrustBadges() {
   return (
-    <section className="py-10 bg-white dark:bg-slate-900 border-b border-gray-100 dark:border-white/10">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <StaggerContainer className="grid grid-cols-2 sm:grid-cols-4 gap-6 text-center" staggerDelay={0.08}>
-          {badges.map((badge) => {
-            const Icon = badge.icon
-            return (
-              <StaggerItem key={badge.label}>
-                <div className="flex flex-col items-center gap-3 group">
-                  <div className="h-12 w-12 rounded-2xl bg-blue-50 dark:bg-blue-500/10 flex items-center justify-center shadow-sm group-hover:shadow-md transition-all duration-200">
-                    <Icon className="h-5 w-5 text-blue-600" />
-                  </div>
-                  <div>
-                    <div className="text-sm font-semibold text-gray-900 dark:text-white">{badge.label}</div>
-                    <div className="text-xs text-gray-500 dark:text-gray-400">{badge.description}</div>
-                  </div>
-                </div>
-              </StaggerItem>
-            )
-          })}
-        </StaggerContainer>
-        <div className="mt-7 text-center">
-          <Link href="/security" className="text-sm font-semibold text-blue-600 hover:text-blue-700 hover:underline dark:text-blue-400">Review our security controls and subprocessors</Link>
-        </div>
+    <section className="relative bg-white dark:bg-slate-950 py-10">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.6 }}
+          className="flex flex-col items-center justify-between gap-6 rounded-[2rem] border border-slate-100 dark:border-white/10 bg-gradient-to-br from-slate-50 to-indigo-50/50 dark:from-white/5 dark:to-indigo-950/20 px-8 py-7 shadow-soft sm:flex-row"
+        >
+          <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
+            {badges.map((b) => (
+              <div key={b.label} className="flex items-center gap-2.5">
+                <span className={`flex h-9 w-9 items-center justify-center rounded-2xl ${b.tint}`}>
+                  <b.icon className="h-[18px] w-[18px]" />
+                </span>
+                <span className="text-sm font-bold text-slate-700 dark:text-slate-200">{b.label}</span>
+              </div>
+            ))}
+          </div>
+          <div className="flex items-center gap-5 text-sm font-semibold text-slate-500 dark:text-slate-400">
+            <span className="flex items-center gap-1.5">
+              <CreditCard className="h-4 w-4 text-slate-400 dark:text-slate-500" />
+              No credit card required
+            </span>
+            <span className="flex items-center gap-1.5">
+              <X className="h-4 w-4 text-slate-400 dark:text-slate-500" />
+              Cancel anytime
+            </span>
+          </div>
+        </motion.div>
       </div>
     </section>
   )

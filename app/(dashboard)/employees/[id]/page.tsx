@@ -5,9 +5,6 @@ import { useParams, useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import { EmployeeForm } from '@/components/employees/employee-form'
 import { CertStatusBadge } from '@/components/dashboard/cert-status-badge'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
-import { Badge } from '@/components/ui/badge'
 import { Input } from '@/components/ui/input'
 import { ArrowLeft, Award, Edit, Link2, Copy, User, GraduationCap, History } from 'lucide-react'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
@@ -15,7 +12,14 @@ import { getCertStatus, type Employee, type Certification, type CertType, type T
 import { getEffectivePlanTier } from '@/lib/owner'
 import { cn } from '@/lib/utils'
 import { format } from 'date-fns'
-import Link from 'next/link'
+import { DashCard, CardTitle as DashCardTitle, EmptyState, Badge, DashGhostButton, DashLinkButton, statTints, inputClass } from '@/components/dashboard/ui'
+
+const dialogPanelClass =
+  'rounded-[1.75rem] border border-slate-200/70 bg-white shadow-soft-lg dark:border-white/10 dark:bg-slate-900'
+const shimmer =
+  'bg-gradient-to-r from-slate-100 via-slate-200/70 to-slate-100 dark:from-slate-800 dark:via-slate-700/70 dark:to-slate-800 animate-[shimmer_2s_infinite] bg-[length:200%_100%]'
+const ghostTriggerClass =
+  'inline-flex items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 shadow-soft transition-all hover:-translate-y-0.5 hover:border-slate-300 dark:border-white/15 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-white/25'
 
 export default function EmployeeDetailPage() {
   const params = useParams()
@@ -114,33 +118,33 @@ export default function EmployeeDetailPage() {
   }
 
   if (loading) return (
-    <div className="space-y-6 animate-in fade-in duration-500 fill-mode-both">
-      <div className="h-8 w-16 bg-gray-100 dark:bg-slate-800 rounded animate-pulse" />
+    <div className="space-y-6">
+      <div className={`h-9 w-24 rounded-full ${shimmer}`} />
       <div className="flex items-center gap-4">
-        <div className="h-16 w-16 rounded-full bg-gray-200 dark:bg-slate-700 animate-pulse" />
+        <div className={`h-16 w-16 rounded-full ${shimmer}`} />
         <div>
-          <div className="h-6 w-48 bg-gray-200 dark:bg-slate-700 rounded animate-pulse" />
-          <div className="h-4 w-32 bg-gray-100 dark:bg-slate-800 rounded animate-pulse mt-2" />
+          <div className={`h-7 w-48 rounded-lg ${shimmer}`} />
+          <div className={`h-4 w-32 rounded mt-2 ${shimmer}`} />
         </div>
       </div>
-      <div className="rounded-xl border bg-card p-6">
-        <div className="h-5 w-40 bg-gray-200 dark:bg-slate-700 rounded animate-pulse mb-4" />
+      <DashCard className="p-6">
+        <div className={`h-5 w-40 rounded mb-4 ${shimmer}`} />
         {[...Array(3)].map((_, i) => (
-          <div key={i} className="py-3 flex items-center justify-between border-b border-gray-100 dark:border-white/10 last:border-0">
+          <div key={i} className="py-3 flex items-center justify-between border-b border-slate-100 dark:border-white/10 last:border-0">
             <div className="flex items-center gap-3">
-              <div className="h-2 w-2 rounded-full bg-gray-200 dark:bg-slate-700 animate-pulse" />
+              <div className={`h-2 w-2 rounded-full ${shimmer}`} />
               <div>
-                <div className="h-4 w-36 bg-gray-200 dark:bg-slate-700 rounded animate-pulse" />
-                <div className="h-3 w-48 bg-gray-100 dark:bg-slate-800 rounded animate-pulse mt-1" />
+                <div className={`h-4 w-36 rounded ${shimmer}`} />
+                <div className={`h-3 w-48 rounded mt-1.5 ${shimmer}`} />
               </div>
             </div>
-            <div className="h-5 w-24 bg-gray-100 dark:bg-slate-800 rounded-full animate-pulse" />
+            <div className={`h-6 w-24 rounded-full ${shimmer}`} />
           </div>
         ))}
-      </div>
+      </DashCard>
     </div>
   )
-  if (!employee) return <div className="p-8 text-red-500">Employee not found</div>
+  if (!employee) return <div className="p-8 text-rose-500 font-medium">Employee not found</div>
 
   const activity = [
     ...certs.map((cert) => ({
@@ -160,30 +164,30 @@ export default function EmployeeDetailPage() {
   ].filter((item) => item.date).sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
 
   return (
-    <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500 fill-mode-both">
+    <div className="space-y-6">
       <div className="flex items-center gap-4">
-        <Button variant="ghost" size="sm" onClick={() => router.back()}>
-          <ArrowLeft className="h-4 w-4 mr-1" /> Back
-        </Button>
+        <DashGhostButton onClick={() => router.back()} className="h-9 px-4 text-xs">
+          <ArrowLeft className="h-4 w-4" /> Back
+        </DashGhostButton>
       </div>
 
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
         <div className="flex items-center gap-4">
-          <div className="bg-gradient-to-br from-blue-100 to-indigo-100 dark:from-blue-900/30 dark:to-indigo-900/30 p-4 rounded-full shrink-0 shadow-sm">
-            <User className="h-10 w-10 text-blue-600" />
-          </div>
+          <span className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-600 shadow-soft dark:bg-blue-500/15 dark:text-blue-400">
+            <User className="h-10 w-10" />
+          </span>
           <div className="min-w-0">
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-white truncate">
+            <h1 className="text-2xl font-black tracking-tight text-slate-900 dark:text-white truncate">
               {employee.first_name} {employee.last_name}
             </h1>
             {employee.employee_code && (
-              <span className="text-xs font-mono text-gray-400 dark:text-gray-500">{employee.employee_code}</span>
+              <span className="text-xs font-mono text-slate-400 dark:text-slate-500">{employee.employee_code}</span>
             )}
-            <p className="text-gray-500 dark:text-gray-400">{employee.job_title || 'No title'}</p>
+            <p className="text-slate-500 dark:text-slate-400">{employee.job_title || 'No title'}</p>
             {employee.location && (
-              <p className="text-sm text-gray-500 dark:text-gray-400">{employee.location}</p>
+              <p className="text-sm text-slate-500 dark:text-slate-400">{employee.location}</p>
             )}
-            <div className="flex flex-wrap gap-x-4 gap-y-1 mt-1 text-sm text-gray-500 dark:text-gray-400">
+            <div className="flex flex-wrap gap-x-4 gap-y-1 mt-1 text-sm text-slate-500 dark:text-slate-400">
               {employee.email && <span className="truncate">{employee.email}</span>}
               {employee.phone && <span>{employee.phone}</span>}
             </div>
@@ -193,28 +197,28 @@ export default function EmployeeDetailPage() {
           {['pro', 'business', 'enterprise'].includes(planTier) && (
             <Dialog open={linkOpen} onOpenChange={setLinkOpen}>
               <DialogTrigger
-                className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium border border-input bg-background shadow-xs hover:bg-accent hover:text-accent-foreground h-8 px-3"
+                className={ghostTriggerClass}
                 onClick={() => { if (!uploadLink) generateUploadLink() }}
               >
-                <Link2 className="h-4 w-4 mr-1" /> Upload Link
+                <Link2 className="h-4 w-4" /> Upload Link
               </DialogTrigger>
-              <DialogContent>
+              <DialogContent className={dialogPanelClass}>
                 <DialogHeader>
                   <DialogTitle>Employee Upload Link</DialogTitle>
                 </DialogHeader>
                 <div className="space-y-4">
-                  <p className="text-sm text-gray-500 dark:text-gray-400">
+                  <p className="text-sm text-slate-500 dark:text-slate-400">
                     Share this link with {employee.first_name} so they can upload their certifications directly. The link expires in 7 days.
                   </p>
-                  {linkLoading && <p className="text-sm text-gray-400 dark:text-gray-500">Generating link...</p>}
-                  {linkError && <p className="text-sm text-red-600">{linkError}</p>}
+                  {linkLoading && <p className="text-sm text-slate-400 dark:text-slate-500">Generating link...</p>}
+                  {linkError && <p className="text-sm font-medium text-rose-600 dark:text-rose-400">{linkError}</p>}
                   {uploadLink && (
                     <div className="flex gap-2">
-                      <Input value={uploadLink} readOnly className="text-xs bg-gray-50 dark:bg-slate-800/50" />
-                      <Button size="sm" variant="outline" onClick={copyLink}>
+                      <Input value={uploadLink} readOnly className={cn(inputClass, 'h-10 text-xs')} />
+                      <DashGhostButton onClick={copyLink} className="h-10 shrink-0 px-4 text-xs">
                         <Copy className="h-4 w-4" />
                         {copied ? 'Copied!' : 'Copy'}
-                      </Button>
+                      </DashGhostButton>
                     </div>
                   )}
                 </div>
@@ -223,12 +227,10 @@ export default function EmployeeDetailPage() {
           )}
 
           <Dialog open={editOpen} onOpenChange={setEditOpen}>
-            <DialogTrigger
-              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium border border-input bg-background shadow-xs hover:bg-accent hover:text-accent-foreground h-8 px-3"
-            >
-              <Edit className="h-4 w-4 mr-1" /> Edit
+            <DialogTrigger className={ghostTriggerClass}>
+              <Edit className="h-4 w-4" /> Edit
             </DialogTrigger>
-            <DialogContent>
+            <DialogContent className={dialogPanelClass}>
               <DialogHeader>
                 <DialogTitle>Edit Employee</DialogTitle>
               </DialogHeader>
@@ -242,111 +244,103 @@ export default function EmployeeDetailPage() {
         </div>
       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2"><History className="h-5 w-5" />Compliance timeline</CardTitle>
-        </CardHeader>
-        <CardContent>
-          {activity.length === 0 ? (
-            <p className="py-6 text-center text-sm text-muted-foreground">Certification and training activity will appear here.</p>
-          ) : (
-            <div className="relative ml-2 border-l border-slate-200 pl-6 dark:border-white/10">
-              {activity.slice(0, 12).map((item) => (
-                <div key={item.id} className="relative pb-5 last:pb-0">
-                  <span className={`absolute -left-[31px] top-1.5 h-3 w-3 rounded-full ring-4 ring-card ${item.type === 'certification' ? 'bg-blue-500' : 'bg-violet-500'}`} />
-                  <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-start">
-                    <div><p className="text-sm font-medium">{item.title}</p><p className="mt-0.5 text-xs text-muted-foreground">{item.detail}</p></div>
-                    <time className="shrink-0 text-xs text-muted-foreground">{format(new Date(item.date), 'MMM d, yyyy')}</time>
-                  </div>
+      <DashCard className="p-6">
+        <DashCardTitle>
+          <span className="flex items-center gap-2"><History className="h-5 w-5" />Compliance timeline</span>
+        </DashCardTitle>
+        {activity.length === 0 ? (
+          <p className="py-6 text-center text-sm text-slate-500 dark:text-slate-400">Certification and training activity will appear here.</p>
+        ) : (
+          <div className="relative ml-2 border-l border-slate-200 pl-6 dark:border-white/10">
+            {activity.slice(0, 12).map((item) => (
+              <div key={item.id} className="relative pb-5 last:pb-0">
+                <span className={`absolute -left-[31px] top-1.5 h-3 w-3 rounded-full ring-4 ring-white dark:ring-slate-900 ${item.type === 'certification' ? 'bg-blue-500' : 'bg-violet-500'}`} />
+                <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-start">
+                  <div><p className="text-sm font-semibold text-slate-900 dark:text-white">{item.title}</p><p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{item.detail}</p></div>
+                  <time className="shrink-0 text-xs text-slate-500 dark:text-slate-400">{format(new Date(item.date), 'MMM d, yyyy')}</time>
                 </div>
-              ))}
-            </div>
-          )}
-        </CardContent>
-      </Card>
+              </div>
+            ))}
+          </div>
+        )}
+      </DashCard>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
+      <DashCard className="p-6">
+        <DashCardTitle>
+          <span className="flex items-center gap-2">
             <Award className="h-5 w-5" />
             Certifications ({certs.length})
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          {certs.length === 0 ? (
-            <div className="text-center py-8 text-gray-500 dark:text-gray-400">
-              <p>No certifications tracked yet.</p>
-              <Link href="/certifications">
-                <Button variant="outline" size="sm" className="mt-2">
-                  Add Certification
-                </Button>
-              </Link>
-            </div>
-          ) : (
-            <div className="divide-y">
-              {certs.map((cert) => {
-                const status = getCertStatus(cert.expiry_date)
-                return (
-                  <div key={cert.id} className="py-3 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-white/5 rounded-lg transition-colors px-2 -mx-2">
-                    <div className="flex items-center gap-3">
-                      <div className={cn(
-                        'h-2 w-2 rounded-full shrink-0',
-                        status === 'expired' ? 'bg-red-500' :
-                        status === 'expiring_soon' ? 'bg-yellow-500' :
-                        'bg-green-500'
-                      )} />
-                      <div>
-                        <p className="font-medium text-gray-900 dark:text-white">
-                          {cert.cert_type?.name || cert.custom_name}
-                        </p>
-                        <p className="text-sm text-gray-500 dark:text-gray-400">
-                          Issued: {cert.issue_date ? format(new Date(cert.issue_date), 'MMM d, yyyy') : '—'} &middot;
-                          Expires: {cert.expiry_date ? format(new Date(cert.expiry_date), 'MMM d, yyyy') : '—'}
-                        </p>
-                      </div>
+          </span>
+        </DashCardTitle>
+        {certs.length === 0 ? (
+          <EmptyState
+            icon="award"
+            tint={statTints.blue}
+            title="No certifications tracked yet."
+            action={<DashLinkButton href="/certifications">Add Certification</DashLinkButton>}
+          />
+        ) : (
+          <div className="divide-y divide-slate-100 dark:divide-white/5">
+            {certs.map((cert) => {
+              const status = getCertStatus(cert.expiry_date)
+              return (
+                <div key={cert.id} className="py-3 flex items-center justify-between hover:bg-slate-50/70 dark:hover:bg-white/5 rounded-2xl transition-colors px-3 -mx-3">
+                  <div className="flex items-center gap-3">
+                    <div className={cn(
+                      'h-2 w-2 rounded-full shrink-0',
+                      status === 'expired' ? 'bg-red-500' :
+                      status === 'expiring_soon' ? 'bg-yellow-500' :
+                      'bg-green-500'
+                    )} />
+                    <div>
+                      <p className="font-semibold text-slate-900 dark:text-white">
+                        {cert.cert_type?.name || cert.custom_name}
+                      </p>
+                      <p className="text-sm text-slate-500 dark:text-slate-400">
+                        Issued: {cert.issue_date ? format(new Date(cert.issue_date), 'MMM d, yyyy') : '—'} &middot;
+                        Expires: {cert.expiry_date ? format(new Date(cert.expiry_date), 'MMM d, yyyy') : '—'}
+                      </p>
                     </div>
-                    <CertStatusBadge status={status} expiryDate={cert.expiry_date} />
                   </div>
-                )
-              })}
-            </div>
-          )}
-        </CardContent>
-      </Card>
+                  <CertStatusBadge status={status} expiryDate={cert.expiry_date} />
+                </div>
+              )
+            })}
+          </div>
+        )}
+      </DashCard>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
+      <DashCard className="p-6">
+        <DashCardTitle>
+          <span className="flex items-center gap-2">
             <GraduationCap className="h-5 w-5" />
             Training & Learning ({trainingRecords.length})
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          {trainingRecords.length === 0 ? (
-            <div className="py-8 text-center text-gray-500 dark:text-gray-400">
-              <p>No training assigned yet.</p>
-              <Link href="/training">
-                <Button variant="outline" size="sm" className="mt-2">Manage Training</Button>
-              </Link>
-            </div>
-          ) : (
-            <div className="divide-y">
-              {trainingRecords.map((record) => (
-                <div key={record.id} className="flex items-center justify-between gap-4 px-2 py-3 -mx-2 rounded-lg transition-colors hover:bg-gray-50 dark:hover:bg-white/5">
-                  <div>
-                    <p className="font-medium text-gray-900 dark:text-white">{record.session?.course?.title || 'Training course'}</p>
-                    <p className="text-sm text-gray-500 dark:text-gray-400">
-                      {record.session ? format(new Date(record.session.starts_at), 'MMM d, yyyy') : 'Class removed'}
-                      {record.completed_at ? ` · Completed ${format(new Date(`${record.completed_at}T00:00:00`), 'MMM d, yyyy')}` : ''}
-                    </p>
-                  </div>
-                  <Badge variant={record.status === 'completed' ? 'default' : 'outline'} className="capitalize">{record.status.replace('_', ' ')}</Badge>
+          </span>
+        </DashCardTitle>
+        {trainingRecords.length === 0 ? (
+          <EmptyState
+            icon="graduation-cap"
+            tint={statTints.violet}
+            title="No training assigned yet."
+            action={<DashLinkButton href="/training">Manage Training</DashLinkButton>}
+          />
+        ) : (
+          <div className="divide-y divide-slate-100 dark:divide-white/5">
+            {trainingRecords.map((record) => (
+              <div key={record.id} className="flex items-center justify-between gap-4 px-3 py-3 -mx-3 rounded-2xl transition-colors hover:bg-slate-50/70 dark:hover:bg-white/5">
+                <div>
+                  <p className="font-semibold text-slate-900 dark:text-white">{record.session?.course?.title || 'Training course'}</p>
+                  <p className="text-sm text-slate-500 dark:text-slate-400">
+                    {record.session ? format(new Date(record.session.starts_at), 'MMM d, yyyy') : 'Class removed'}
+                    {record.completed_at ? ` · Completed ${format(new Date(`${record.completed_at}T00:00:00`), 'MMM d, yyyy')}` : ''}
+                  </p>
                 </div>
-              ))}
-            </div>
-          )}
-        </CardContent>
-      </Card>
+                <Badge color={record.status === 'completed' ? 'emerald' : 'slate'} className="capitalize">{record.status.replace('_', ' ')}</Badge>
+              </div>
+            ))}
+          </div>
+        )}
+      </DashCard>
     </div>
   )
 }

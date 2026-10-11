@@ -1,14 +1,13 @@
 'use client'
 
 import { useState, useRef } from 'react'
-import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
-import { Button, buttonVariants } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { Badge } from '@/components/ui/badge'
-import { Upload, AlertCircle, CheckCircle2, Download, ArrowRight } from 'lucide-react'
+import { Upload, AlertCircle, CheckCircle2, Download, ArrowRight, FileUp } from 'lucide-react'
 import { PLAN_LIMITS, type PlanTier } from '@/types'
+import { Badge, DashButton, DashGhostButton, DashLinkButton, labelClass, statTints, tableWrap } from '@/components/dashboard/ui'
+import { cn } from '@/lib/utils'
 
 interface ParsedRow {
   first_name: string
@@ -66,14 +65,12 @@ export function CsvImport({ companyId, currentCount, onClose }: CsvImportProps) 
   const [parsedRows, setParsedRows] = useState<ParsedRow[]>([])
   const [headerError, setHeaderError] = useState('')
   const [importing, setImporting] = useState(false)
+  const [dragOver, setDragOver] = useState(false)
   const [result, setResult] = useState<ImportResult | null>(null)
   const [limitError, setLimitError] = useState('')
   const fileRef = useRef<HTMLInputElement>(null)
 
-  function handleFile(e: React.ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0]
-    if (!file) return
-
+  function processFile(file: File) {
     setHeaderError('')
     setLimitError('')
     setResult(null)
@@ -142,6 +139,12 @@ export function CsvImport({ companyId, currentCount, onClose }: CsvImportProps) 
       setParsedRows(rows)
     }
     reader.readAsText(file)
+  }
+
+  function handleFile(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0]
+    if (!file) return
+    processFile(file)
   }
 
   async function handleImport() {
@@ -235,17 +238,19 @@ export function CsvImport({ companyId, currentCount, onClose }: CsvImportProps) 
   if (result) {
     return (
       <div className="space-y-4">
-        <div className="flex items-center gap-2 text-green-700 dark:text-green-400">
-          <CheckCircle2 className="h-5 w-5" />
-          <span className="font-medium">Import Complete</span>
+        <div className="flex items-center gap-3">
+          <span className={cn('flex h-11 w-11 items-center justify-center rounded-2xl', statTints.emerald)}>
+            <CheckCircle2 className="h-6 w-6" />
+          </span>
+          <span className="text-lg font-extrabold text-slate-900 dark:text-white">Import Complete</span>
         </div>
         <div className="space-y-2 text-sm">
-          <p className="text-gray-700 dark:text-gray-200">{result.imported} employees imported successfully.</p>
+          <p className="font-medium text-slate-700 dark:text-slate-200">{result.imported} employees imported successfully.</p>
           {result.skipped > 0 && (
-            <p className="text-amber-600">{result.skipped} rows skipped.</p>
+            <p className="font-medium text-amber-600 dark:text-amber-400">{result.skipped} rows skipped.</p>
           )}
           {result.errors.length > 0 && (
-            <div className="mt-2 max-h-32 overflow-y-auto rounded border border-red-200 dark:border-red-500/20 bg-red-50 dark:bg-red-500/10 p-2 text-red-700 dark:text-red-400 text-xs">
+            <div className="max-h-32 overflow-y-auto rounded-2xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-700 dark:border-rose-500/20 dark:bg-rose-500/10 dark:text-rose-300">
               {result.errors.map((err, i) => (
                 <p key={i}>{err}</p>
               ))}
@@ -253,17 +258,17 @@ export function CsvImport({ companyId, currentCount, onClose }: CsvImportProps) 
           )}
         </div>
         {result.imported > 0 && (
-          <div className="rounded-lg border border-blue-200 bg-blue-50 p-3 dark:border-blue-500/20 dark:bg-blue-500/10">
-            <p className="text-sm font-semibold text-blue-900 dark:text-blue-100">Next: track a certification</p>
-            <p className="mt-1 text-xs leading-5 text-blue-800 dark:text-blue-200">Add one certification now to activate compliance alerts and see your dashboard working.</p>
-            <Link href="/certifications" onClick={onClose} className={buttonVariants({ className: 'mt-3 w-full' })}>
-              Add the first certification <ArrowRight className="ml-2 h-4 w-4" />
-            </Link>
+          <div className="rounded-3xl border border-indigo-200/70 bg-gradient-to-br from-indigo-50 to-violet-50 p-5 dark:border-indigo-500/20 dark:from-indigo-500/10 dark:to-violet-500/10">
+            <p className="text-sm font-extrabold text-indigo-900 dark:text-indigo-100">Next: track a certification</p>
+            <p className="mt-1 text-xs leading-5 text-indigo-700 dark:text-indigo-200">Add one certification now to activate compliance alerts and see your dashboard working.</p>
+            <DashLinkButton href="/certifications" className="mt-4 w-full">
+              Add the first certification <ArrowRight className="h-4 w-4" />
+            </DashLinkButton>
           </div>
         )}
-        <Button onClick={onClose} variant={result.imported > 0 ? 'outline' : 'default'} className="w-full">
+        <DashGhostButton onClick={onClose} className="w-full">
           {result.imported > 0 ? 'I’ll do this later' : 'Done'}
-        </Button>
+        </DashGhostButton>
       </div>
     )
   }
@@ -271,73 +276,97 @@ export function CsvImport({ companyId, currentCount, onClose }: CsvImportProps) 
   return (
     <div className="space-y-4">
       <div className="space-y-2">
-        <Label>Upload CSV File</Label>
-        <Input
-          ref={fileRef}
-          type="file"
-          accept=".csv"
-          onChange={handleFile}
-        />
+        <Label className={labelClass}>Upload CSV File</Label>
         <button
-          onClick={downloadSample}
-          className="flex items-center gap-1 text-xs text-blue-600 hover:underline"
+          type="button"
+          onClick={() => fileRef.current?.click()}
+          onDragOver={(e) => { e.preventDefault(); setDragOver(true) }}
+          onDragLeave={() => setDragOver(false)}
+          onDrop={(e) => {
+            e.preventDefault()
+            setDragOver(false)
+            const file = e.dataTransfer.files?.[0]
+            if (file) processFile(file)
+          }}
+          className={cn(
+            'flex w-full flex-col items-center justify-center gap-3 rounded-3xl border-2 border-dashed px-6 py-10 text-center transition-all',
+            dragOver
+              ? 'border-indigo-400 bg-indigo-50 dark:border-indigo-500/50 dark:bg-indigo-500/10'
+              : 'border-slate-200 bg-slate-50/60 hover:border-indigo-300 hover:bg-indigo-50/50 dark:border-white/10 dark:bg-white/5 dark:hover:border-indigo-500/40 dark:hover:bg-indigo-500/5'
+          )}
         >
-          <Download className="h-3 w-3" /> Download sample CSV
+          <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500 via-indigo-500 to-violet-500 shadow-glow-blue">
+            <FileUp className="h-7 w-7 text-white" />
+          </span>
+          <span>
+            <span className="block text-sm font-extrabold text-slate-900 dark:text-white">
+              Drop your CSV here or <span className="text-indigo-600 dark:text-indigo-400">browse files</span>
+            </span>
+            <span className="mt-1 block text-xs text-slate-500 dark:text-slate-400">first_name and last_name columns required</span>
+          </span>
+        </button>
+        <Input ref={fileRef} type="file" accept=".csv" onChange={handleFile} className="hidden" />
+        <button
+          type="button"
+          onClick={downloadSample}
+          className="flex items-center gap-1.5 text-xs font-bold text-indigo-600 hover:underline dark:text-indigo-400"
+        >
+          <Download className="h-3.5 w-3.5" /> Download sample CSV
         </button>
       </div>
 
-      <div className="rounded border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-slate-800/50 p-3 text-xs text-gray-600 dark:text-gray-300">
-        <p className="font-medium mb-1">Expected columns:</p>
+      <div className="rounded-2xl border border-slate-200/70 bg-slate-50/70 p-4 text-xs text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300">
+        <p className="mb-1.5 font-extrabold text-slate-900 dark:text-white">Expected columns</p>
         <p><strong>Required:</strong> first_name, last_name</p>
         <p><strong>Optional:</strong> email, phone, job_title, location</p>
       </div>
 
       {headerError && (
-        <div className="flex items-center gap-2 text-red-600 text-sm">
-          <AlertCircle className="h-4 w-4" />
+        <div className="flex items-center gap-2 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700 dark:border-rose-500/25 dark:bg-rose-500/10 dark:text-rose-300">
+          <AlertCircle className="h-4 w-4 shrink-0" />
           {headerError}
         </div>
       )}
 
       {limitError && (
-        <div className="flex items-start gap-2 rounded border border-red-200 dark:border-red-500/20 bg-red-50 dark:bg-red-500/10 p-3 text-red-700 dark:text-red-400 text-sm">
-          <AlertCircle className="h-4 w-4 mt-0.5 shrink-0" />
+        <div className="flex items-start gap-2 rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm font-medium text-rose-700 dark:border-rose-500/25 dark:bg-rose-500/10 dark:text-rose-300">
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
           {limitError}
         </div>
       )}
 
       {parsedRows.length > 0 && (
         <>
-          <div className="flex items-center gap-3 text-sm">
-            <Badge className="bg-green-100 dark:bg-green-500/10 text-green-800 dark:text-green-400 hover:bg-green-100">{validCount} valid</Badge>
+          <div className="flex items-center gap-2 text-sm">
+            <Badge color="emerald">{validCount} valid</Badge>
             {invalidCount > 0 && (
-              <Badge className="bg-red-100 dark:bg-red-900/50 text-red-800 dark:text-red-200 hover:bg-red-100">{invalidCount} invalid</Badge>
+              <Badge color="rose">{invalidCount} invalid</Badge>
             )}
           </div>
 
-          <div className="max-h-48 overflow-y-auto rounded border">
+          <div className={cn(tableWrap, 'max-h-48')}>
             <table className="w-full text-xs">
-              <thead className="bg-gray-50 dark:bg-slate-800/50 sticky top-0">
+              <thead className="sticky top-0 bg-white dark:bg-slate-900">
                 <tr>
-                  <th className="p-2 text-left">#</th>
-                  <th className="p-2 text-left">Name</th>
-                  <th className="p-2 text-left">Email</th>
-                  <th className="p-2 text-left">Job Title</th>
-                  <th className="p-2 text-left">Status</th>
+                  <th className="p-2.5 text-left font-bold text-slate-400 dark:text-slate-500">#</th>
+                  <th className="p-2.5 text-left font-bold text-slate-400 dark:text-slate-500">Name</th>
+                  <th className="p-2.5 text-left font-bold text-slate-400 dark:text-slate-500">Email</th>
+                  <th className="p-2.5 text-left font-bold text-slate-400 dark:text-slate-500">Job Title</th>
+                  <th className="p-2.5 text-left font-bold text-slate-400 dark:text-slate-500">Status</th>
                 </tr>
               </thead>
               <tbody>
                 {parsedRows.slice(0, 20).map((row, i) => (
-                  <tr key={i} className={row.valid ? '' : 'bg-red-50 dark:bg-red-500/10'}>
-                    <td className="p-2 text-gray-500 dark:text-gray-400">{i + 1}</td>
-                    <td className="p-2">{row.first_name} {row.last_name}</td>
-                    <td className="p-2 text-gray-500 dark:text-gray-400">{row.email || '-'}</td>
-                    <td className="p-2 text-gray-500 dark:text-gray-400">{row.job_title || '-'}</td>
-                    <td className="p-2">
+                  <tr key={i} className={cn('border-t border-slate-100 dark:border-white/5', !row.valid && 'bg-rose-50/60 dark:bg-rose-500/5')}>
+                    <td className="p-2.5 text-slate-400 dark:text-slate-500">{i + 1}</td>
+                    <td className="p-2.5 font-medium text-slate-800 dark:text-slate-100">{row.first_name} {row.last_name}</td>
+                    <td className="p-2.5 text-slate-500 dark:text-slate-400">{row.email || '-'}</td>
+                    <td className="p-2.5 text-slate-500 dark:text-slate-400">{row.job_title || '-'}</td>
+                    <td className="p-2.5">
                       {row.valid ? (
-                        <CheckCircle2 className="h-3.5 w-3.5 text-green-600" />
+                        <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
                       ) : (
-                        <span className="text-red-600">{row.error}</span>
+                        <span className="font-medium text-rose-600 dark:text-rose-400">{row.error}</span>
                       )}
                     </td>
                   </tr>
@@ -345,14 +374,14 @@ export function CsvImport({ companyId, currentCount, onClose }: CsvImportProps) 
               </tbody>
             </table>
             {parsedRows.length > 20 && (
-              <p className="p-2 text-xs text-gray-500 dark:text-gray-400 text-center">
+              <p className="p-2.5 text-center text-xs text-slate-500 dark:text-slate-400">
                 ...and {parsedRows.length - 20} more rows
               </p>
             )}
           </div>
 
-          <Button
-            onClick={handleImport}
+          <DashButton
+            onClick={() => void handleImport()}
             disabled={importing || validCount === 0}
             className="w-full"
           >
@@ -360,11 +389,11 @@ export function CsvImport({ companyId, currentCount, onClose }: CsvImportProps) 
               'Importing...'
             ) : (
               <>
-                <Upload className="h-4 w-4 mr-2" />
+                <Upload className="h-4 w-4" />
                 Import {validCount} Employee{validCount !== 1 ? 's' : ''}
               </>
             )}
-          </Button>
+          </DashButton>
         </>
       )}
     </div>

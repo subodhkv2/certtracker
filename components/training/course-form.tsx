@@ -2,10 +2,10 @@
 
 import { useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
-import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
+import { DashButton, inputClass, labelClass } from '@/components/dashboard/ui'
 import type { TrainingCourse, TrainingDeliveryMethod } from '@/types'
 
 interface CourseFormProps {
@@ -57,32 +57,32 @@ export function CourseForm({ companyId, course, onSaved }: CourseFormProps) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      {error && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700 dark:bg-red-500/10 dark:text-red-300">{error}</p>}
+      {error && <p className="rounded-2xl border border-rose-200 bg-rose-50 p-3.5 text-sm font-medium text-rose-700 dark:border-rose-500/25 dark:bg-rose-500/10 dark:text-rose-300">{error}</p>}
       <div className="space-y-2">
-        <Label htmlFor="course-title">Course or training name *</Label>
-        <Input id="course-title" value={title} onChange={(event) => setTitle(event.target.value)} placeholder="Guest safety and emergency response" required />
+        <Label htmlFor="course-title" className={labelClass}>Course or training name *</Label>
+        <Input className={inputClass} id="course-title" value={title} onChange={(event) => setTitle(event.target.value)} placeholder="Guest safety and emergency response" required />
       </div>
       <div className="space-y-2">
-        <Label htmlFor="course-description">Description</Label>
-        <Textarea id="course-description" value={description} onChange={(event) => setDescription(event.target.value)} placeholder="What employees learn and any completion requirements" rows={3} />
+        <Label htmlFor="course-description" className={labelClass}>Description</Label>
+        <Textarea id="course-description" value={description} onChange={(event) => setDescription(event.target.value)} placeholder="What employees learn and any completion requirements" rows={3} className="min-h-20 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 shadow-soft outline-none transition placeholder:text-slate-400 focus:border-indigo-300 focus:ring-4 focus:ring-indigo-100 dark:border-white/15 dark:bg-slate-800 dark:text-white dark:placeholder:text-slate-500 dark:focus:ring-indigo-500/20" />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-2">
-          <Label htmlFor="course-category">Category</Label>
-          <Input id="course-category" value={category} onChange={(event) => setCategory(event.target.value)} placeholder="Safety, HR, Operations" />
+          <Label htmlFor="course-category" className={labelClass}>Category</Label>
+          <Input className={inputClass} id="course-category" value={category} onChange={(event) => setCategory(event.target.value)} placeholder="Safety, HR, Operations" />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="course-provider">Provider</Label>
-          <Input id="course-provider" value={provider} onChange={(event) => setProvider(event.target.value)} placeholder="Internal or vendor name" />
+          <Label htmlFor="course-provider" className={labelClass}>Provider</Label>
+          <Input className={inputClass} id="course-provider" value={provider} onChange={(event) => setProvider(event.target.value)} placeholder="Internal or vendor name" />
         </div>
       </div>
       <div className="space-y-2">
-        <Label htmlFor="delivery-method">Delivery method</Label>
+        <Label htmlFor="delivery-method" className={labelClass}>Delivery method</Label>
         <select
           id="delivery-method"
           value={deliveryMethod}
           onChange={(event) => setDeliveryMethod(event.target.value as TrainingDeliveryMethod)}
-          className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm"
+          className="h-11 w-full rounded-2xl border border-slate-200 bg-white px-4 text-sm text-slate-900 shadow-soft outline-none transition focus:border-indigo-300 focus:ring-4 focus:ring-indigo-100 dark:border-white/15 dark:bg-slate-800 dark:text-white dark:focus:ring-indigo-500/20"
         >
           <option value="in_person">In person</option>
           <option value="online">Online</option>
@@ -92,17 +92,17 @@ export function CourseForm({ companyId, course, onSaved }: CourseFormProps) {
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-2">
-          <Label htmlFor="duration-minutes">Duration (minutes)</Label>
-          <Input id="duration-minutes" type="number" min="1" value={durationMinutes} onChange={(event) => setDurationMinutes(event.target.value)} placeholder="60" />
+          <Label htmlFor="duration-minutes" className={labelClass}>Duration (minutes)</Label>
+          <Input className={inputClass} id="duration-minutes" type="number" min="1" value={durationMinutes} onChange={(event) => setDurationMinutes(event.target.value)} placeholder="60" />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="validity-months">Renew after (months)</Label>
-          <Input id="validity-months" type="number" min="1" value={validityMonths} onChange={(event) => setValidityMonths(event.target.value)} placeholder="Leave blank if one-time" />
+          <Label htmlFor="validity-months" className={labelClass}>Renew after (months)</Label>
+          <Input className={inputClass} id="validity-months" type="number" min="1" value={validityMonths} onChange={(event) => setValidityMonths(event.target.value)} placeholder="Leave blank if one-time" />
         </div>
       </div>
-      <Button type="submit" className="w-full" disabled={loading || !title.trim()}>
+      <DashButton type="submit" className="w-full" disabled={loading || !title.trim()}>
         {loading ? 'Saving…' : course ? 'Save Course' : 'Create Course'}
-      </Button>
+      </DashButton>
     </form>
   )
 }

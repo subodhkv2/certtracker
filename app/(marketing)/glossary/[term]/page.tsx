@@ -3,8 +3,9 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Navbar } from '@/components/marketing/navbar'
 import { Footer } from '@/components/marketing/footer'
-import { Button } from '@/components/ui/button'
+import { PageCTA, SoftCard, Pill } from '@/components/marketing/soft'
 import { getTermBySlug, getAllTerms } from '@/lib/glossary-data'
+import { ChevronRight, ArrowRight } from 'lucide-react'
 
 interface Props {
   params: Promise<{ term: string }>
@@ -33,6 +34,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
+const industryPills: Record<string, 'blue' | 'violet' | 'emerald' | 'amber' | 'rose'> = {
+  Trucking: 'blue',
+  Construction: 'amber',
+  Healthcare: 'emerald',
+  'Food Service': 'violet',
+  General: 'blue',
+}
+
 export default async function GlossaryTermPage({ params }: Props) {
   const { term: slug } = await params
   const term = getTermBySlug(slug)
@@ -45,86 +54,84 @@ export default async function GlossaryTermPage({ params }: Props) {
   return (
     <>
       <Navbar />
-      <main>
-        <section className="py-16 bg-white dark:bg-slate-900">
-          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-            <nav className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mb-8" aria-label="Breadcrumb">
-              <Link href="/" className="hover:text-blue-600">Home</Link>
-              <span>/</span>
-              <Link href="/glossary" className="hover:text-blue-600">Glossary</Link>
-              <span>/</span>
-              <span className="text-gray-900 dark:text-white">{term.title}</span>
-            </nav>
+      <header className="mesh-hero relative overflow-hidden pt-32 pb-14 sm:pt-40 sm:pb-16">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-white dark:to-slate-950" />
+        <div className="relative mx-auto max-w-3xl px-4 sm:px-6">
+          <nav className="mb-8 flex items-center gap-1.5 text-sm font-medium text-slate-400 dark:text-slate-500" aria-label="Breadcrumb">
+            <Link href="/" className="transition-colors hover:text-indigo-600 dark:hover:text-indigo-400">Home</Link>
+            <ChevronRight className="h-3.5 w-3.5" />
+            <Link href="/glossary" className="transition-colors hover:text-indigo-600 dark:hover:text-indigo-400">Glossary</Link>
+            <ChevronRight className="h-3.5 w-3.5" />
+            <span className="truncate font-semibold text-slate-700 dark:text-slate-200 max-w-[220px]">{term.title}</span>
+          </nav>
 
-            <div className="mb-3">
-              <span className="text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50 px-3 py-1 rounded-full">
-                {term.industry}
-              </span>
-            </div>
+          <Pill color={industryPills[term.industry] || 'blue'}>{term.industry}</Pill>
 
-            <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-6">{term.title}</h1>
+          <h1 className="mt-5 text-4xl font-black leading-[1.08] tracking-tight text-slate-900 text-balance sm:text-5xl dark:text-white">
+            {term.title}
+          </h1>
+        </div>
+      </header>
 
-            <div className="bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800 rounded-lg p-6 mb-8">
-              <p className="text-lg text-gray-800 dark:text-gray-100 font-medium">{term.definition}</p>
-            </div>
-
-            <div className="prose prose-gray max-w-none mb-12">
-              {term.details.split('\n\n').map((paragraph, i) => (
-                <p key={i} className="text-gray-600 dark:text-gray-300 leading-relaxed mb-4">{paragraph}</p>
-              ))}
-            </div>
-
-            {term.relatedLinks.length > 0 && (
-              <div className="mb-8">
-                <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-3">Learn More</h2>
-                <div className="flex flex-wrap gap-3">
-                  {term.relatedLinks.map((link) => (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      className="text-sm text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50 px-4 py-2 rounded-lg hover:bg-blue-100 dark:hover:bg-blue-900/50 transition-colors"
-                    >
-                      {link.label} →
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {relatedTerms.length > 0 && (
-              <div className="border-t border-gray-200 dark:border-white/10 pt-8">
-                <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Related Terms</h2>
-                <div className="grid sm:grid-cols-3 gap-4">
-                  {relatedTerms.map((related) => related && (
-                    <Link
-                      key={related.term}
-                      href={`/glossary/${related.term}`}
-                      className="block p-4 bg-gray-50 dark:bg-slate-800/50 rounded-lg border border-gray-200 dark:border-white/10 hover:border-blue-300 transition-colors"
-                    >
-                      <div className="font-semibold text-gray-900 dark:text-white mb-1">{related.title}</div>
-                      <div className="text-xs text-gray-500 dark:text-gray-400">{related.industry}</div>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
+      <main className="bg-white pb-24 dark:bg-slate-950">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+          <div className="rounded-[1.75rem] border border-indigo-100 bg-gradient-to-br from-blue-50 to-indigo-50 p-6 shadow-soft sm:p-8 dark:border-indigo-400/20 dark:from-indigo-500/15 dark:to-blue-500/10">
+            <p className="text-lg font-medium leading-relaxed text-slate-800 dark:text-slate-100">{term.definition}</p>
           </div>
-        </section>
 
-        <section className="py-12 bg-blue-600">
-          <div className="max-w-4xl mx-auto px-4 text-center">
-            <h2 className="text-2xl font-bold text-white mb-4">
-              Automate Your Compliance Tracking
-            </h2>
-            <p className="text-blue-100 mb-6">
-              CertTracker helps you stay on top of every certification and compliance requirement.
-            </p>
-            <Link href="/signup">
-              <Button size="lg" variant="secondary">Start Free 14-Day Trial</Button>
-            </Link>
+          <div className="mt-10">
+            {term.details.split('\n\n').map((paragraph, i) => (
+              <p key={i} className="mb-5 text-[17px] leading-relaxed text-slate-600 dark:text-slate-300">{paragraph}</p>
+            ))}
           </div>
-        </section>
+
+          {term.relatedLinks.length > 0 && (
+            <div className="mt-12">
+              <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">Learn More</h2>
+              <div className="mt-4 flex flex-wrap gap-3">
+                {term.relatedLinks.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className="rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-indigo-700 shadow-soft transition-all hover:-translate-y-0.5 hover:border-indigo-200 dark:border-white/15 dark:bg-slate-800 dark:text-indigo-300 dark:hover:border-indigo-400/40"
+                  >
+                    {link.label} →
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {relatedTerms.length > 0 && (
+            <div className="mt-12">
+              <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">Related Terms</h2>
+              <div className="mt-5 grid gap-4 sm:grid-cols-3">
+                {relatedTerms.map((related) => related && (
+                  <Link
+                    key={related.term}
+                    href={`/glossary/${related.term}`}
+                    className="block h-full"
+                  >
+                    <SoftCard className="h-full p-5">
+                      <div className="font-bold text-slate-900 dark:text-white">{related.title}</div>
+                      <div className="mt-1.5">
+                        <Pill color={industryPills[related.industry] || 'blue'}>{related.industry}</Pill>
+                      </div>
+                    </SoftCard>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
       </main>
+
+      <PageCTA
+        title="Automate your compliance tracking"
+        copy="CertTracker helps you stay on top of every certification and compliance requirement."
+        primaryLabel="Start free 14-day trial"
+      />
+
       <Footer />
       <script
         type="application/ld+json"

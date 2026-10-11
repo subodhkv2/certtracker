@@ -2,8 +2,9 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import { Navbar } from '@/components/marketing/navbar'
 import { Footer } from '@/components/marketing/footer'
+import { PageHero, PageCTA, SoftCard, Pill } from '@/components/marketing/soft'
 import { LiveChatButton } from './live-chat-button'
-import { Mail, Clock, ArrowRight, Shield } from 'lucide-react'
+import { Mail, Clock, ArrowRight, Shield, MessageCircle } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'Contact Us | CertTracker',
@@ -35,65 +36,65 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
     <>
       <Navbar />
       <main>
-        <section className="py-20 bg-gradient-to-b from-blue-50/60 via-white to-white dark:from-blue-950/30 dark:via-slate-900 dark:to-slate-900">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-14">
-              <span className="inline-block bg-blue-50 dark:bg-blue-500/10 text-blue-700 dark:text-blue-300 text-xs font-semibold px-3 py-1 rounded-full border border-blue-100 dark:border-blue-500/20 mb-4">
-                {isDriverComplianceGapCheck ? 'Free Driver Compliance Gap Check' : 'Get in Touch'}
-              </span>
-              <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white">
-                {isDriverComplianceGapCheck ? 'Find Your Driver Compliance Gaps' : <>We&rsquo;d Love to Hear From You</>}
-              </h1>
-              <p className="mt-4 text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-                {isDriverComplianceGapCheck
-                  ? 'Email a few fleet details and we will help you identify the driver records, expiry dates, and renewal workflows to check first. No purchase required.'
-                  : 'Whether you have a question about features, pricing, or just want to say hello — our team is ready to help.'}
-              </p>
-            </div>
+        <PageHero
+          pill={<Pill><MessageCircle className="h-3.5 w-3.5" />{isDriverComplianceGapCheck ? 'Free Driver Compliance Gap Check' : 'Get in touch'}</Pill>}
+          title={isDriverComplianceGapCheck ? 'Find your driver compliance gaps' : <>We&rsquo;d love to hear from you</>}
+          lede={isDriverComplianceGapCheck
+            ? 'Email a few fleet details and we will help you identify the driver records, expiry dates, and renewal workflows to check first. No purchase required.'
+            : 'Whether you have a question about features, pricing, or just want to say hello — our team is ready to help.'}
+          primaryCta={{ label: <><Mail className="h-4 w-4" />Email support</>, href: emailHref }}
+          secondaryCta={{ label: 'Explore the demo', href: '/demo' }}
+        />
 
-            <div className="grid sm:grid-cols-3 gap-6 mb-16">
-              <a
-                href={emailHref}
-                className="bg-white dark:bg-slate-900 rounded-2xl p-7 border border-gray-100 dark:border-white/10 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 text-center group"
-              >
-                <div className="h-14 w-14 rounded-2xl bg-blue-50 dark:bg-blue-500/10 flex items-center justify-center mx-auto mb-4 group-hover:bg-blue-100 dark:group-hover:bg-blue-500/20 transition-colors">
-                  <Mail className="h-7 w-7 text-blue-600" />
-                </div>
-                <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">{isDriverComplianceGapCheck ? 'Request Your Check' : 'Email Us'}</h3>
-                <p className="text-sm text-blue-600 font-medium">support@getcerttracker.com</p>
-                <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">{isDriverComplianceGapCheck ? 'A pre-filled request opens in your email app' : 'Typical response within one business day'}</p>
+        <section className="bg-white pb-20 sm:pb-28 dark:bg-slate-950">
+          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+            <div className="grid gap-5 sm:grid-cols-3">
+              <a href={emailHref} className="block">
+                <SoftCard className="h-full p-8 text-center">
+                  <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-100 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400">
+                    <Mail className="h-7 w-7" />
+                  </span>
+                  <h3 className="mt-5 text-lg font-extrabold text-slate-900 dark:text-white">{isDriverComplianceGapCheck ? 'Request your check' : 'Email us'}</h3>
+                  <p className="mt-1 text-sm font-bold text-indigo-600 dark:text-indigo-400">support@getcerttracker.com</p>
+                  <p className="mt-2 text-xs text-slate-400 dark:text-slate-500">{isDriverComplianceGapCheck ? 'A pre-filled request opens in your email app' : 'Typical response within one business day'}</p>
+                </SoftCard>
               </a>
 
               <LiveChatButton />
 
-              <div className="bg-white dark:bg-slate-900 rounded-2xl p-7 border border-gray-100 dark:border-white/10 shadow-sm text-center">
-                <div className="h-14 w-14 rounded-2xl bg-purple-50 dark:bg-purple-500/10 flex items-center justify-center mx-auto mb-4">
-                  <Clock className="h-7 w-7 text-purple-600" />
-                </div>
-                <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">Business Hours</h3>
-                <p className="text-sm text-gray-600 dark:text-gray-300 font-medium">Monday – Friday</p>
-                <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">Email support for customers and trials</p>
-              </div>
+              <SoftCard hover={false} className="p-8 text-center">
+                <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-violet-100 text-violet-600 dark:bg-violet-500/15 dark:text-violet-400">
+                  <Clock className="h-7 w-7" />
+                </span>
+                <h3 className="mt-5 text-lg font-extrabold text-slate-900 dark:text-white">Business hours</h3>
+                <p className="mt-1 text-sm font-semibold text-slate-600 dark:text-slate-300">Monday – Friday</p>
+                <p className="mt-2 text-xs text-slate-400 dark:text-slate-500">Email support for customers and trials</p>
+              </SoftCard>
             </div>
 
-            <div className="bg-gradient-to-br from-slate-900 to-slate-950 rounded-2xl p-10 text-center text-white relative overflow-hidden">
-              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(59,130,246,0.15),transparent_60%)]" />
+            <div className="mesh-cta relative mt-10 overflow-hidden rounded-[2rem] p-10 text-center text-white shadow-soft-lg sm:p-12">
+              <div className="animate-floaty pointer-events-none absolute -left-10 top-6 h-36 w-36 rounded-full bg-white/15 blur-2xl" />
               <div className="relative">
-                <Shield className="h-8 w-8 mx-auto mb-4 text-blue-400" />
-                <h2 className="text-2xl font-bold mb-3">{isDriverComplianceGapCheck ? 'Want to See the Workflow First?' : 'Ready to Get Started?'}</h2>
-                <p className="text-slate-400 mb-6 max-w-md mx-auto">
+                <Shield className="mx-auto mb-4 h-9 w-9 text-indigo-200" />
+                <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{isDriverComplianceGapCheck ? 'Want to see the workflow first?' : 'Ready to get started?'}</h2>
+                <p className="mx-auto mb-7 mt-3 max-w-md text-indigo-100">
                   {isDriverComplianceGapCheck ? 'Explore the driver certification workflow, then start a 14-day trial when you are ready. No credit card required.' : 'Try the Starter plan free for 14 days. No credit card required.'}
                 </p>
                 <Link
                   href={isDriverComplianceGapCheck ? '/demo?view=certifications&industry=trucking&source=trucking-gap-check' : '/signup'}
-                  className="inline-flex items-center gap-2 bg-blue-600 text-white font-semibold px-7 py-3.5 rounded-xl hover:bg-blue-500 transition-colors shadow-lg shadow-blue-600/25"
+                  className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-extrabold text-indigo-700 shadow-soft-lg transition-transform hover:-translate-y-0.5"
                 >
-                  {isDriverComplianceGapCheck ? 'See the Driver Workflow' : 'Start Free Trial'} <ArrowRight className="h-4 w-4" />
+                  {isDriverComplianceGapCheck ? 'See the driver workflow' : 'Start free trial'} <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
             </div>
           </div>
         </section>
+
+        <PageCTA
+          title="Questions? We answer every email personally."
+          copy="No bots, no ticket queues — just the team that built CertTracker."
+        />
       </main>
 
       <Footer />

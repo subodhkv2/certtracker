@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Button } from '@/components/ui/button'
 import { Navbar } from '@/components/marketing/navbar'
 import { Hero } from '@/components/marketing/hero'
 import { TrustBadges } from '@/components/marketing/trust-badges'
@@ -13,7 +12,7 @@ import { StickyCTA } from '@/components/marketing/sticky-cta'
 import { Footer } from '@/components/marketing/footer'
 import { ProductPlatform } from '@/components/marketing/product-platform'
 import { faqs } from '@/lib/faq-data'
-import { ArrowRight, Shield, Clock, CreditCard, CheckCircle } from 'lucide-react'
+import { ArrowRight, Clock, CreditCard, CheckCircle } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'CertTracker - Employee Certification & Training Management',
@@ -37,47 +36,52 @@ export const metadata: Metadata = {
 
 function CTA() {
   return (
-    <section className="py-28 bg-blue-600">
-      <div className="max-w-4xl mx-auto px-4 text-center">
-        <div className="inline-flex items-center gap-2 bg-blue-500 text-blue-100 px-5 py-2 rounded-full text-sm font-medium mb-8 animate-in fade-in slide-in-from-bottom-4 duration-700 fill-mode-both">
-          <Shield className="h-4 w-4" />
-          Bring your records together
-        </div>
-        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6 leading-tight animate-in fade-in slide-in-from-bottom-4 duration-700 delay-100 fill-mode-both">
-          Stop Tracking Certifications<br className="hidden sm:block" /> in Spreadsheets
-        </h2>
-        <p className="text-blue-100 text-lg sm:text-xl mb-12 max-w-2xl mx-auto leading-relaxed animate-in fade-in slide-in-from-bottom-4 duration-700 delay-200 fill-mode-both">
-          See certification and training status clearly, schedule reminders before
-          renewal dates, and keep supporting records ready for review.
-        </p>
+    <section className="bg-white dark:bg-slate-950 px-4 py-24 sm:px-6 sm:py-32">
+      <div className="mesh-cta relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] px-6 py-20 text-center shadow-soft-lg sm:px-12 sm:py-28">
+        {/* floating decorative shapes */}
+        <div className="animate-floaty pointer-events-none absolute -left-10 top-10 h-40 w-40 rounded-full bg-white/15 blur-2xl" />
+        <div className="animate-floaty-slow pointer-events-none absolute -right-12 bottom-8 h-56 w-56 rounded-full bg-white/10 blur-2xl" />
+        <div className="animate-blob pointer-events-none absolute left-1/4 bottom-6 h-24 w-24 bg-white/15 blur-xl" />
 
-        <div className="flex flex-col sm:flex-row gap-4 justify-center mb-10 animate-in fade-in slide-in-from-bottom-4 duration-700 delay-300 fill-mode-both">
-          <Link href="/signup">
-            <Button size="lg" variant="secondary" className="text-lg px-8 py-6 shadow-md bg-white dark:bg-white text-blue-700 hover:bg-gray-50 dark:hover:bg-gray-100 transition-all duration-200">
-              Start Free — Import Your Team
-              <ArrowRight className="ml-2 h-5 w-5" />
-            </Button>
-          </Link>
-          <Link href="/pricing">
-            <Button size="lg" variant="ghost" className="text-lg px-8 py-6 text-white border border-white/30 hover:bg-white/10 transition-all duration-200">
-              View Pricing
-            </Button>
-          </Link>
-        </div>
-
-        <div className="flex flex-wrap justify-center gap-8 text-blue-200 text-sm animate-in fade-in duration-700 delay-500 fill-mode-both">
-          <span className="flex items-center gap-2">
-            <CreditCard className="h-4 w-4" />
-            No credit card required
-          </span>
-          <span className="flex items-center gap-2">
-            <Clock className="h-4 w-4" />
-            Import your existing employee spreadsheet
-          </span>
-          <span className="flex items-center gap-2">
-            <CheckCircle className="h-4 w-4" />
-            30-day money-back guarantee
-          </span>
+        <div className="relative">
+          <p className="text-xs font-black uppercase tracking-[0.24em] text-indigo-200">
+            Bring your records together
+          </p>
+          <h2 className="mx-auto mt-5 max-w-3xl text-4xl font-black leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
+            Stop tracking certifications in spreadsheets.
+          </h2>
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-indigo-100">
+            See certification and training status clearly, get reminded before renewal
+            dates, and keep supporting records ready for review.
+          </p>
+          <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <Link href="/signup">
+              <span className="inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 text-base font-extrabold text-indigo-700 shadow-soft-lg transition-transform hover:-translate-y-0.5 hover:scale-[1.02]">
+                Start free — import your team
+                <ArrowRight className="h-4 w-4" />
+              </span>
+            </Link>
+            <Link
+              href="/pricing"
+              className="inline-flex items-center rounded-full border border-white/30 px-8 py-4 text-base font-bold text-white transition-colors hover:bg-white/10"
+            >
+              View pricing
+            </Link>
+          </div>
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm font-semibold text-indigo-100">
+            <span className="flex items-center gap-2">
+              <CreditCard className="h-4 w-4" />
+              No credit card required
+            </span>
+            <span className="flex items-center gap-2">
+              <Clock className="h-4 w-4" />
+              Import your existing spreadsheet
+            </span>
+            <span className="flex items-center gap-2">
+              <CheckCircle className="h-4 w-4" />
+              30-day money-back guarantee
+            </span>
+          </div>
         </div>
       </div>
     </section>

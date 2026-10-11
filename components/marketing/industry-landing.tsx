@@ -3,9 +3,6 @@
 import Link from 'next/link'
 import { Navbar } from '@/components/marketing/navbar'
 import { Footer } from '@/components/marketing/footer'
-import { Button } from '@/components/ui/button'
-import { Badge } from '@/components/ui/badge'
-import { Card, CardContent } from '@/components/ui/card'
 import {
   CheckCircle, AlertTriangle, Shield, ArrowRight,
   Bell, FileText, Upload, Clock,
@@ -13,6 +10,7 @@ import {
 import { IndustryFAQ } from './industry-faq'
 import { ScrollReveal, StaggerContainer, StaggerItem } from '@/components/ui/motion'
 import { motion } from 'framer-motion'
+import { PageHero, PageCTA, SectionHead, SoftCard, Pill } from './soft'
 
 export interface IndustryFAQItem {
   q: string
@@ -42,10 +40,10 @@ interface IndustryLandingProps {
 }
 
 const highlights = [
-  { icon: Bell, title: '90-Day Advance Alerts', description: 'Get reminders at 90, 60, 30, 7, and 1 day before expiry via email and SMS' },
-  { icon: FileText, title: 'One-Click Reports', description: 'Generate audit-ready compliance reports instantly when inspectors arrive' },
-  { icon: Upload, title: 'Document Storage', description: 'Upload and access certification documents anytime — photos, PDFs, or scans' },
-  { icon: Clock, title: '15-Minute Setup', description: 'Add your team and start tracking in minutes — no training required' },
+  { icon: Bell, title: '90-Day Advance Alerts', description: 'Reminders at 90, 60, 30, 7, and 1 day before expiry via email and SMS', tint: 'bg-amber-100 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400' },
+  { icon: FileText, title: 'One-Click Reports', description: 'Generate audit-ready compliance reports instantly when inspectors arrive', tint: 'bg-emerald-100 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400' },
+  { icon: Upload, title: 'Document Storage', description: 'Upload and access certification documents anytime — photos, PDFs, or scans', tint: 'bg-blue-100 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400' },
+  { icon: Clock, title: '15-Minute Setup', description: 'Add your team and start tracking in minutes — no training required', tint: 'bg-violet-100 text-violet-600 dark:bg-violet-500/15 dark:text-violet-400' },
 ]
 
 export function IndustryLanding({
@@ -62,83 +60,35 @@ export function IndustryLanding({
     <>
       <Navbar />
 
-      {/* Hero */}
-      <section className="py-24 bg-gradient-to-b from-blue-50/60 via-white to-white dark:from-blue-500/10 dark:via-slate-900 dark:to-slate-900">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <Badge className="bg-blue-50 dark:bg-blue-500/10 text-blue-800 dark:text-blue-300 mb-6 text-sm px-4 py-1.5 border border-blue-100 dark:border-blue-500/20">{industry}</Badge>
-          </motion.div>
-          <motion.h1
-            initial={{ opacity: 0, y: 24, filter: 'blur(8px)' }}
-            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="text-4xl sm:text-5xl font-extrabold text-gray-900 dark:text-white mb-6 leading-tight"
-          >
-            {headline}
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-xl text-gray-600 dark:text-gray-300 mb-10 max-w-2xl mx-auto leading-relaxed"
-          >
-            {subheadline}
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center"
-          >
-            <Link href={primaryCta.href}>
-              <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.98 }}>
-                <Button size="lg" className="text-lg px-8 py-6 bg-blue-600 hover:bg-blue-700 shadow-md transition-all duration-300">
-                  {primaryCta.label}
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Button>
-              </motion.div>
-            </Link>
-            <Link href="/pricing">
-              <Button size="lg" variant="outline" className="text-lg px-8 py-6 hover:bg-gray-50 dark:hover:bg-white/5 transition-all duration-300">View Pricing</Button>
-            </Link>
-          </motion.div>
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.5 }}
-            className="mt-5 text-sm text-gray-500 dark:text-gray-400"
-          >
-            No credit card required. Cancel anytime.
-          </motion.p>
-        </div>
-      </section>
+      <PageHero
+        pill={industry}
+        title={headline}
+        lede={subheadline}
+        primaryCta={{ label: <>{primaryCta.label} <ArrowRight className="h-4 w-4" /></>, href: primaryCta.href }}
+        secondaryCta={{ label: 'View pricing', href: '/pricing' }}
+      />
 
       {/* Pain points */}
-      <section className="py-20 bg-white dark:bg-slate-900">
-        <div className="max-w-5xl mx-auto px-4">
+      <section className="bg-white py-20 sm:py-24 dark:bg-slate-950">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <ScrollReveal>
-            <h2 className="text-3xl font-bold text-gray-900 dark:text-white text-center mb-14">
-              The Cost of Non-Compliance
-            </h2>
+            <SectionHead
+              pill="The cost of non-compliance"
+              title="What an expired cert can cost you"
+              lede={`Real penalties ${industry.toLowerCase()} businesses face — and how easily they're avoided.`}
+            />
           </ScrollReveal>
-          <StaggerContainer className="grid md:grid-cols-3 gap-6" staggerDelay={0.12}>
+          <StaggerContainer className="mt-12 grid gap-5 md:grid-cols-3" staggerDelay={0.1}>
             {painPoints.map((point, i) => (
               <StaggerItem key={i}>
-                <motion.div whileHover={{ y: -6, transition: { duration: 0.3 } }}>
-                  <Card className="border-red-100 dark:border-red-500/20 bg-white dark:bg-slate-900 overflow-hidden shadow-sm hover:shadow-md transition-all duration-300">
-                    <div className="h-1 bg-red-500" />
-                    <CardContent className="p-6 text-center">
-                      <div className="h-12 w-12 rounded-2xl bg-red-50 dark:bg-red-500/10 flex items-center justify-center mx-auto mb-4">
-                        <AlertTriangle className="h-6 w-6 text-red-500" />
-                      </div>
-                      <p className="text-3xl font-extrabold text-red-600 mb-2">{point.stat}</p>
-                      <p className="text-sm text-gray-700 dark:text-gray-200 leading-relaxed">{point.description}</p>
-                    </CardContent>
-                  </Card>
+                <motion.div whileHover={{ y: -6, rotate: i % 2 === 0 ? -0.6 : 0.6 }} transition={{ duration: 0.25 }} className="h-full">
+                  <div className="h-full rounded-[1.75rem] border border-rose-100 bg-gradient-to-b from-rose-50/60 to-white p-7 text-center shadow-soft dark:border-rose-500/20 dark:from-rose-950/30 dark:to-slate-900">
+                    <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-100 dark:bg-rose-500/15">
+                      <AlertTriangle className="h-6 w-6 text-rose-500 dark:text-rose-400" />
+                    </span>
+                    <p className="mt-4 bg-gradient-to-r from-rose-500 to-orange-500 bg-clip-text text-3xl font-black tracking-tight text-transparent">{point.stat}</p>
+                    <p className="mt-3 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{point.description}</p>
+                  </div>
                 </motion.div>
               </StaggerItem>
             ))}
@@ -147,23 +97,22 @@ export function IndustryLanding({
       </section>
 
       {/* Cert types */}
-      <section className="py-20 bg-gray-50 dark:bg-slate-800/50">
-        <div className="max-w-5xl mx-auto px-4">
+      <section className="bg-gradient-to-b from-indigo-50/50 to-white py-20 sm:py-24 dark:from-indigo-950/40 dark:to-slate-950">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <ScrollReveal>
-            <h2 className="text-3xl font-bold text-gray-900 dark:text-white text-center mb-4">
-              Certifications We Track for {industry}
-            </h2>
-            <p className="text-gray-600 dark:text-gray-300 text-center mb-10">
-              Pre-built templates — or create custom cert types for your requirements.
-            </p>
+            <SectionHead
+              pill="Templates included"
+              title={`Certifications we track for ${industry}`}
+              lede="Pre-built templates — or create custom cert types for your requirements."
+            />
           </ScrollReveal>
-          <StaggerContainer className="flex flex-wrap justify-center gap-3" staggerDelay={0.04}>
+          <StaggerContainer className="mt-10 flex flex-wrap justify-center gap-3" staggerDelay={0.03}>
             {certTypes.map((cert) => (
               <StaggerItem key={cert}>
-                <Badge className="bg-white dark:bg-slate-900 border border-gray-200 dark:border-white/10 text-gray-800 dark:text-gray-200 px-4 py-2.5 text-sm hover:border-blue-200 dark:hover:border-blue-500/30 hover:bg-blue-50 dark:hover:bg-blue-500/10 transition-all duration-200 cursor-default shadow-sm">
-                  <Shield className="h-4 w-4 mr-1.5 text-blue-500" />
+                <span className="inline-flex cursor-default items-center gap-2 rounded-full border border-slate-100 bg-white px-5 py-2.5 text-sm font-bold text-slate-600 shadow-soft transition-all hover:-translate-y-0.5 hover:border-indigo-200 dark:border-white/10 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-indigo-400/40">
+                  <Shield className="h-4 w-4 text-indigo-500 dark:text-indigo-400" />
                   {cert}
-                </Badge>
+                </span>
               </StaggerItem>
             ))}
           </StaggerContainer>
@@ -171,28 +120,26 @@ export function IndustryLanding({
       </section>
 
       {/* Features */}
-      <section className="py-20 bg-white dark:bg-slate-900">
-        <div className="max-w-5xl mx-auto px-4">
+      <section className="bg-white py-20 sm:py-24 dark:bg-slate-950">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <ScrollReveal>
-            <h2 className="text-3xl font-bold text-gray-900 dark:text-white text-center mb-14">
-              How CertTracker Helps {industry} Companies
-            </h2>
+            <SectionHead
+              pill="How it helps"
+              title={`How CertTracker helps ${industry} companies`}
+            />
           </ScrollReveal>
-          <StaggerContainer className="grid md:grid-cols-2 gap-6" staggerDelay={0.08}>
+          <StaggerContainer className="mt-12 grid gap-5 md:grid-cols-2" staggerDelay={0.07}>
             {features.map((feature, i) => (
               <StaggerItem key={i}>
-                <motion.div
-                  whileHover={{ x: 4, transition: { duration: 0.2 } }}
-                  className="flex gap-4 p-5 rounded-xl hover:bg-gray-50 dark:hover:bg-white/5 transition-all duration-200 border border-transparent hover:border-gray-100 dark:hover:border-white/10"
-                >
-                  <div className="h-10 w-10 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 flex items-center justify-center shrink-0 mt-0.5">
-                    <CheckCircle className="h-5 w-5 text-emerald-600" />
-                  </div>
+                <SoftCard className="flex h-full gap-4 p-6">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-100 dark:bg-emerald-500/15">
+                    <CheckCircle className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
+                  </span>
                   <div>
-                    <h3 className="font-bold text-gray-900 dark:text-white mb-1.5">{feature.title}</h3>
-                    <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">{feature.description}</p>
+                    <h3 className="font-extrabold text-slate-900 dark:text-white">{feature.title}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{feature.description}</p>
                   </div>
-                </motion.div>
+                </SoftCard>
               </StaggerItem>
             ))}
           </StaggerContainer>
@@ -200,30 +147,29 @@ export function IndustryLanding({
       </section>
 
       {/* Value highlights */}
-      <section className="py-20 bg-gray-50 dark:bg-slate-800/50">
-        <div className="max-w-5xl mx-auto px-4">
+      <section className="bg-gradient-to-b from-white to-blue-50/50 py-20 sm:py-24 dark:from-slate-950 dark:to-indigo-950/25">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <ScrollReveal>
-            <div className="text-center mb-14">
-              <h2 className="text-3xl font-bold text-gray-900 dark:text-white">
-                Why {industry} Teams Choose CertTracker
-              </h2>
-            </div>
+            <SectionHead
+              pill="Why CertTracker"
+              title={`Why ${industry} teams choose CertTracker`}
+            />
           </ScrollReveal>
-          <StaggerContainer className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5" staggerDelay={0.1}>
+          <StaggerContainer className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4" staggerDelay={0.08}>
             {highlights.map((h) => {
               const Icon = h.icon
               return (
                 <StaggerItem key={h.title}>
-                  <motion.div
-                    whileHover={{ y: -6, transition: { duration: 0.3 } }}
-                    className="bg-white dark:bg-slate-900 rounded-2xl border border-gray-100 dark:border-white/10 p-6 shadow-sm hover:shadow-md transition-all duration-200 text-center"
-                  >
-                    <div className="h-14 w-14 rounded-2xl bg-blue-50 dark:bg-blue-500/10 flex items-center justify-center mx-auto mb-4">
-                      <Icon className="h-6 w-6 text-blue-600" />
-                    </div>
-                    <h3 className="font-bold text-gray-900 dark:text-white text-sm mb-2">{h.title}</h3>
-                    <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">{h.description}</p>
-                  </motion.div>
+                  <SoftCard className="h-full p-6 text-center">
+                    <motion.span
+                      whileHover={{ rotate: -8, scale: 1.1 }}
+                      className={`inline-flex h-14 w-14 items-center justify-center rounded-2xl ${h.tint}`}
+                    >
+                      <Icon className="h-6 w-6" />
+                    </motion.span>
+                    <h3 className="mt-4 text-sm font-extrabold text-slate-900 dark:text-white">{h.title}</h3>
+                    <p className="mt-2 text-xs leading-relaxed text-slate-500 dark:text-slate-400">{h.description}</p>
+                  </SoftCard>
                 </StaggerItem>
               )
             })}
@@ -233,17 +179,18 @@ export function IndustryLanding({
 
       {/* FAQ */}
       {faqs && faqs.length > 0 && (
-        <>
-          <section className="py-20 bg-white dark:bg-slate-900">
-            <div className="max-w-3xl mx-auto px-4">
-              <ScrollReveal>
-                <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-10 text-center">
-                  {industry} Compliance FAQ
-                </h2>
-              </ScrollReveal>
+        <section className="bg-white py-20 sm:py-24 dark:bg-slate-950">
+          <div className="mx-auto max-w-3xl px-4 sm:px-6">
+            <ScrollReveal>
+              <SectionHead
+                pill="FAQ"
+                title={`${industry} compliance FAQ`}
+              />
+            </ScrollReveal>
+            <div className="mt-10">
               <IndustryFAQ faqs={faqs} />
             </div>
-          </section>
+          </div>
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{
@@ -258,30 +205,14 @@ export function IndustryLanding({
               }),
             }}
           />
-        </>
+        </section>
       )}
 
-      {/* CTA */}
-      <section className="py-24 bg-blue-600">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <ScrollReveal>
-            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-5">
-              Ready to Simplify {industry} Compliance?
-            </h2>
-            <p className="text-blue-100 text-lg mb-10 max-w-2xl mx-auto leading-relaxed">
-              Stop tracking certifications in spreadsheets. CertTracker handles
-              reminders, reports, and compliance automatically.
-            </p>
-            <Link href="/signup">
-              <Button size="lg" variant="secondary" className="text-lg px-8 py-6 shadow-md bg-white dark:bg-slate-900 text-blue-700 dark:text-blue-300 hover:bg-gray-50 dark:hover:bg-white/5 transition-all duration-200">
-                Start Your Free Trial
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-            </Link>
-            <p className="mt-4 text-blue-200 text-sm">No credit card required. 30-day money-back guarantee.</p>
-          </ScrollReveal>
-        </div>
-      </section>
+      <PageCTA
+        title={<>Ready to simplify {industry} compliance?</>}
+        copy="Stop tracking certifications in spreadsheets. CertTracker handles reminders, reports, and compliance automatically."
+        primaryLabel="Start your free trial"
+      />
 
       <Footer />
     </>

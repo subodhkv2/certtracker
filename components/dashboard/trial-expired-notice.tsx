@@ -39,7 +39,7 @@ export function TrialExpiredNotice() {
   return (
     <>
       {!showPopup && !bannerDismissed && (
-        <div className="mb-4 flex items-center gap-3 rounded-lg bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-500/10 dark:to-orange-500/10 border border-amber-200 dark:border-amber-500/20 px-4 py-3 relative">
+        <div className="mb-4 flex items-center gap-3 rounded-2xl border border-amber-200/70 bg-gradient-to-r from-amber-50 to-orange-50 px-4 py-3 shadow-soft dark:border-amber-500/20 dark:from-amber-500/10 dark:to-orange-500/10 relative">
           <AlertTriangle className="h-5 w-5 text-amber-500 shrink-0" />
           <p className="text-sm text-amber-900 dark:text-amber-200 flex-1">
             Your Starter trial has expired.{' '}
@@ -53,7 +53,7 @@ export function TrialExpiredNotice() {
           </p>
           <button
             onClick={() => setBannerDismissed(true)}
-            className="p-1 hover:bg-amber-100 dark:hover:bg-amber-500/10 rounded text-amber-500 shrink-0"
+            className="p-1 hover:bg-amber-100 dark:hover:bg-amber-500/10 rounded-full text-amber-500 shrink-0"
           >
             <X className="h-4 w-4" />
           </button>
@@ -61,19 +61,19 @@ export function TrialExpiredNotice() {
       )}
 
       <Dialog open={showPopup} onOpenChange={(open) => { if (!open) dismissPopup() }}>
-        <DialogContent className="max-w-md p-0 overflow-hidden">
-          <div className="bg-gradient-to-br from-blue-600 to-indigo-700 px-6 py-8 text-white text-center">
-            <div className="h-14 w-14 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-4">
+        <DialogContent className="max-w-md p-0 overflow-hidden rounded-3xl border-slate-200/70 dark:border-white/10">
+          <div className="bg-gradient-to-br from-blue-600 via-indigo-600 to-violet-600 px-6 py-8 text-white text-center">
+            <div className="h-14 w-14 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-soft-lg">
               <Zap className="h-7 w-7 text-white" />
             </div>
-            <h2 className="text-xl font-bold">Your Starter Trial Has Ended</h2>
+            <h2 className="text-xl font-extrabold tracking-tight">Your Starter Trial Has Ended</h2>
             <p className="text-blue-100 text-sm mt-2">
               Choose a plan to keep certifications, training, and audit records active.
             </p>
           </div>
 
-          <div className="px-6 py-5 space-y-3">
-            <p className="text-sm font-medium text-gray-700 dark:text-gray-200">What you get with a paid plan:</p>
+          <div className="px-6 py-5 space-y-3 bg-white dark:bg-slate-900">
+            <p className="text-sm font-bold text-slate-700 dark:text-slate-200">What you get with a paid plan:</p>
             {[
               'Employee certification tracking',
               'Courses, classes & learning records',
@@ -81,27 +81,27 @@ export function TrialExpiredNotice() {
               'Compliance reports & audit exports',
               'Team collaboration & role management',
             ].map((item) => (
-              <div key={item} className="flex items-center gap-2.5 text-sm text-gray-600 dark:text-gray-300">
-                <CheckCircle className="h-4 w-4 text-green-500 shrink-0" />
+              <div key={item} className="flex items-center gap-2.5 text-sm text-slate-600 dark:text-slate-300">
+                <CheckCircle className="h-4 w-4 text-emerald-500 shrink-0" />
                 {item}
               </div>
             ))}
           </div>
 
-          <div className="px-6 pb-6 space-y-3">
+          <div className="px-6 pb-6 space-y-3 bg-white dark:bg-slate-900">
             <a
               href="/settings#billing"
-              className="flex items-center justify-center w-full rounded-lg bg-blue-600 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-700 transition-colors"
+              className="flex items-center justify-center w-full rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 px-4 py-3 text-sm font-bold text-white shadow-glow-blue transition-all hover:-translate-y-0.5"
             >
               View Plans & Upgrade
             </a>
             <button
               onClick={dismissPopup}
-              className="w-full text-center text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 py-1"
+              className="w-full text-center text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 py-1"
             >
               Maybe later
             </button>
-            <p className="text-xs text-center text-gray-400 dark:text-gray-500">
+            <p className="text-xs text-center text-slate-400 dark:text-slate-500">
               30-day money-back guarantee for new subscriptions
             </p>
           </div>

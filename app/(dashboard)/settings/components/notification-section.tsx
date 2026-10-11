@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
+import { DashCard } from '@/components/dashboard/ui'
 import { Label } from '@/components/ui/label'
 import { Switch } from '@/components/ui/switch'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -69,68 +69,69 @@ export function NotificationSection({ company, profileEmail }: Props) {
   const smsAvailable = ['pro', 'business', 'enterprise'].includes(company.plan_tier)
 
   return (
-    <div className="space-y-6">
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Bell className="h-5 w-5" /> Notification Preferences
-          </CardTitle>
-          <CardDescription>Configure how and when you receive certification reminders</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-6">
-          <div className="flex items-center justify-between">
-            <div>
-              <Label className="text-sm font-medium">Email Reminders</Label>
-              <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Receive email alerts before certifications expire</p>
-            </div>
-            <Switch checked={emailEnabled} onCheckedChange={(checked) => void toggleEmail(checked)} />
+    <DashCard className="p-6 sm:p-8">
+      <div className="mb-6 flex items-center gap-3">
+        <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-amber-100 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400">
+          <Bell className="h-5 w-5" />
+        </span>
+        <div>
+          <h2 className="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">Notification Preferences</h2>
+          <p className="text-sm text-slate-500 dark:text-slate-400">Configure how and when you receive certification reminders</p>
+        </div>
+      </div>
+
+      <div className="space-y-6">
+        <div className="flex items-center justify-between">
+          <div>
+            <Label className="text-sm font-bold text-slate-700 dark:text-slate-200">Email Reminders</Label>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Receive email alerts before certifications expire</p>
           </div>
+          <Switch checked={emailEnabled} onCheckedChange={(checked) => void toggleEmail(checked)} />
+        </div>
 
-          <div className="flex items-center justify-between">
-            <div>
-              <Label className="text-sm font-medium">SMS Reminders</Label>
-              <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-                {smsAvailable ? 'Text message alerts for urgent expirations' : 'Available on Pro plan and above'}
-              </p>
-            </div>
-            <Switch checked={smsAvailable && smsEnabled} disabled={!smsAvailable} onCheckedChange={(checked) => void toggleSms(checked)} />
+        <div className="flex items-center justify-between">
+          <div>
+            <Label className="text-sm font-bold text-slate-700 dark:text-slate-200">SMS Reminders</Label>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              {smsAvailable ? 'Text message alerts for urgent expirations' : 'Available on Pro plan and above'}
+            </p>
           </div>
+          <Switch checked={smsAvailable && smsEnabled} disabled={!smsAvailable} onCheckedChange={(checked) => void toggleSms(checked)} />
+        </div>
 
-          <div className="border-t border-gray-100 dark:border-white/10 pt-4">
-            <Label className="text-sm font-medium mb-3 block">Reminder Schedule</Label>
-            <p className="text-xs text-gray-500 dark:text-gray-400 mb-4">Choose when to receive reminders before a certification expires</p>
-            <div className="space-y-3">
-              {REMINDER_DAYS.map(({ days, label }) => (
-                <label key={days} className="flex items-center gap-3 cursor-pointer">
-                  <Checkbox
-                    checked={selectedDays.includes(days)}
-                    onCheckedChange={() => void toggleDay(days)}
-                  />
-                  <span className="text-sm text-gray-700 dark:text-gray-200">{label}</span>
-                </label>
-              ))}
-            </div>
+        <div className="border-t border-slate-100 dark:border-white/5 pt-5">
+          <Label className="text-sm font-bold text-slate-700 dark:text-slate-200 mb-1 block">Reminder Schedule</Label>
+          <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">Choose when to receive reminders before a certification expires</p>
+          <div className="space-y-3">
+            {REMINDER_DAYS.map(({ days, label }) => (
+              <label key={days} className="flex items-center gap-3 cursor-pointer rounded-2xl px-3 py-2 -mx-3 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
+                <Checkbox
+                  checked={selectedDays.includes(days)}
+                  onCheckedChange={() => void toggleDay(days)}
+                />
+                <span className="text-sm font-medium text-slate-700 dark:text-slate-200">{label}</span>
+              </label>
+            ))}
           </div>
+        </div>
 
-          <div className="border-t border-gray-100 dark:border-white/10 pt-4">
-            <Label className="text-sm font-medium">Notification Email</Label>
-            <p className="text-sm text-gray-600 dark:text-gray-300 mt-1">{profileEmail}</p>
-            <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">Reminders are sent to admin email and each employee&apos;s email address.</p>
+        <div className="border-t border-slate-100 dark:border-white/5 pt-5">
+          <Label className="text-sm font-bold text-slate-700 dark:text-slate-200">Notification Email</Label>
+          <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">{profileEmail}</p>
+          <p className="text-xs text-slate-400 dark:text-slate-500 mt-1">Reminders are sent to admin email and each employee&apos;s email address.</p>
+        </div>
+
+        {saved && (
+          <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-700 dark:border-emerald-500/20 dark:bg-emerald-500/10 dark:text-emerald-300">
+            Preferences saved.
           </div>
-
-          {saved && (
-            <div className="bg-green-50 dark:bg-green-500/10 border border-green-200 dark:border-green-500/20 text-green-700 dark:text-green-400 px-4 py-3 rounded text-sm">
-              Preferences saved.
-            </div>
-          )}
-          {error && (
-            <div role="alert" className="bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 text-red-700 dark:text-red-400 px-4 py-3 rounded text-sm">
-              {error}
-            </div>
-          )}
-        </CardContent>
-      </Card>
-
-    </div>
+        )}
+        {error && (
+          <div role="alert" className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700 dark:border-rose-500/20 dark:bg-rose-500/10 dark:text-rose-300">
+            {error}
+          </div>
+        )}
+      </div>
+    </DashCard>
   )
 }

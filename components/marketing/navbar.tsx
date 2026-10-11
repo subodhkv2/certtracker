@@ -1,18 +1,17 @@
 'use client'
 
-import { useState, useRef, useEffect, useCallback } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import Link from 'next/link'
-import { Button } from '@/components/ui/button'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Shield, Menu, X, ChevronDown } from 'lucide-react'
+import { ShieldCheck, Menu, X, ChevronDown, ArrowUpRight, ArrowRight } from 'lucide-react'
 import { ThemeToggle } from '@/components/theme-toggle'
 
 const industries = [
-  { name: 'Hospitality & Hotels', href: '/hospitality' },
-  { name: 'Trucking & DOT', href: '/trucking' },
-  { name: 'Construction & OSHA', href: '/construction' },
-  { name: 'Healthcare', href: '/healthcare' },
-  { name: 'Food Service', href: '/food-service' },
+  { name: 'Hospitality & Hotels', href: '/hospitality', emoji: '🏨' },
+  { name: 'Trucking & DOT', href: '/trucking', emoji: '🚚' },
+  { name: 'Construction & OSHA', href: '/construction', emoji: '🏗️' },
+  { name: 'Healthcare', href: '/healthcare', emoji: '🏥' },
+  { name: 'Food Service', href: '/food-service', emoji: '🍽️' },
 ]
 
 const resources = [
@@ -24,12 +23,6 @@ const resources = [
       { name: 'Security & Trust', href: '/security' },
       { name: 'Certification Tracker Template', href: '/resources/employee-certification-tracker-template' },
       { name: 'Hotel Training Matrix Template', href: '/resources/hotel-training-matrix-template' },
-    ],
-  },
-  {
-    group: 'Certifications',
-    items: [
-      { name: 'Certification Types', href: '/certification-types' },
     ],
   },
   {
@@ -51,210 +44,195 @@ const resources = [
   },
 ]
 
+const navLink =
+  'text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white transition-colors'
+
+function Dropdown({
+  label,
+  children,
+  width,
+}: {
+  label: string
+  children: (close: () => void) => React.ReactNode
+  width: string
+}) {
+  const [open, setOpen] = useState(false)
+  const ref = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    function onDown(e: MouseEvent) {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false)
+    }
+    document.addEventListener('mousedown', onDown)
+    return () => document.removeEventListener('mousedown', onDown)
+  }, [])
+  return (
+    <div className="relative" ref={ref}>
+      <button
+        onClick={() => setOpen(!open)}
+        aria-expanded={open}
+        aria-haspopup="true"
+        className={`flex items-center gap-1 ${navLink}`}
+      >
+        {label}
+        <motion.span animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.2 }}>
+          <ChevronDown className="h-4 w-4" />
+        </motion.span>
+      </button>
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, y: 8, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 8, scale: 0.97 }}
+            transition={{ duration: 0.18 }}
+            className={`absolute top-full left-1/2 -translate-x-1/2 mt-4 ${width} rounded-3xl border border-slate-100 bg-white/95 p-2 shadow-soft-lg backdrop-blur-xl dark:bg-slate-900/95 dark:border-white/10 z-50`}
+          >
+            {children(() => setOpen(false))}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  )
+}
+
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
-  const [industriesOpen, setIndustriesOpen] = useState(false)
-  const [resourcesOpen, setResourcesOpen] = useState(false)
-  const industriesRef = useRef<HTMLDivElement>(null)
-  const resourcesRef = useRef<HTMLDivElement>(null)
-
-  const handleScroll = useCallback(() => {
-    setScrolled(window.scrollY > 10)
-  }, [])
-
-  useEffect(() => {
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [handleScroll])
-
-  useEffect(() => {
-    function handleClickOutside(e: MouseEvent) {
-      const target = e.target as Node
-      if (industriesRef.current && !industriesRef.current.contains(target)) setIndustriesOpen(false)
-      if (resourcesRef.current && !resourcesRef.current.contains(target)) setResourcesOpen(false)
-    }
-
-    document.addEventListener('mousedown', handleClickOutside)
-    return () => document.removeEventListener('mousedown', handleClickOutside)
-  }, [])
 
   return (
-    <nav className={`sticky top-0 z-50 bg-white dark:bg-slate-900 transition-shadow duration-300 ${scrolled ? 'shadow-md dark:shadow-lg dark:shadow-black/20 border-b border-gray-100 dark:border-white/10' : 'border-b border-gray-100 dark:border-white/10'}`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
-        <Link href="/" className="flex items-center gap-2">
-          <Shield className="h-7 w-7 text-blue-600" />
-          <span className="text-xl font-bold text-gray-900 dark:text-white">CertTracker</span>
+    <div className="fixed top-4 inset-x-0 z-50 px-4">
+      <motion.nav
+        initial={{ y: -32, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ type: 'spring', stiffness: 200, damping: 24 }}
+        className="mx-auto flex h-16 max-w-6xl items-center justify-between rounded-full border border-white/60 bg-white/75 py-2 pl-5 pr-2 shadow-soft backdrop-blur-xl dark:bg-slate-900/75 dark:border-white/10"
+      >
+        <Link href="/" className="flex items-center gap-2.5">
+          <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500 via-indigo-500 to-violet-500 shadow-glow-blue">
+            <ShieldCheck className="h-5 w-5 text-white" strokeWidth={2.5} />
+          </span>
+          <span className="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">
+            CertTracker
+          </span>
         </Link>
 
-        <div className="hidden md:flex items-center gap-6">
-          <div className="relative" ref={industriesRef}>
-            <button
-              onClick={() => setIndustriesOpen(!industriesOpen)}
-              aria-expanded={industriesOpen}
-              aria-haspopup="true"
-              className="flex items-center gap-1 text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
-            >
-              Industries
-              <motion.div animate={{ rotate: industriesOpen ? 180 : 0 }} transition={{ duration: 0.2 }}>
-                <ChevronDown className="h-3.5 w-3.5" />
-              </motion.div>
-            </button>
-            <AnimatePresence>
-              {industriesOpen && (
-                <motion.div
-                  initial={{ opacity: 0, y: -8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.15 }}
-                  className="absolute top-full left-0 mt-2 w-52 bg-white dark:bg-slate-900 rounded-xl shadow-lg dark:shadow-lg dark:shadow-black/20 border border-gray-100 dark:border-white/10 py-1.5 z-50"
-                >
-                  {industries.map((ind) => (
-                    <Link
-                      key={ind.href}
-                      href={ind.href}
-                      onClick={() => setIndustriesOpen(false)}
-                      className="block px-4 py-2.5 text-sm text-gray-600 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-blue-500/10 hover:text-blue-700 dark:hover:text-blue-400 transition-colors"
-                    >
-                      {ind.name}
-                    </Link>
-                  ))}
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-
-          <div className="relative" ref={resourcesRef}>
-            <button
-              onClick={() => setResourcesOpen(!resourcesOpen)}
-              aria-expanded={resourcesOpen}
-              aria-haspopup="true"
-              className="flex items-center gap-1 text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
-            >
-              Resources
-              <motion.div animate={{ rotate: resourcesOpen ? 180 : 0 }} transition={{ duration: 0.2 }}>
-                <ChevronDown className="h-3.5 w-3.5" />
-              </motion.div>
-            </button>
-            <AnimatePresence>
-              {resourcesOpen && (
-                <motion.div
-                  initial={{ opacity: 0, y: -8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.15 }}
-                  className="absolute top-full left-0 mt-2 w-72 bg-white dark:bg-slate-900 rounded-xl shadow-lg dark:shadow-lg dark:shadow-black/20 border border-gray-100 dark:border-white/10 py-2 z-50"
-                >
-                  {resources.map((section, i) => (
-                    <div key={section.group}>
-                      {i > 0 && <div className="mx-3 my-1 border-t border-gray-100 dark:border-white/10" />}
-                      <div className="px-4 py-1.5 text-[10px] font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider">
-                        {section.group}
-                      </div>
-                      {section.items.map((item) => (
-                        <Link
-                          key={item.href}
-                          href={item.href}
-                          onClick={() => setResourcesOpen(false)}
-                          className="block px-4 py-2 text-sm text-gray-600 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-blue-500/10 hover:text-blue-700 dark:hover:text-blue-400 transition-colors"
-                        >
-                          {item.name}
-                        </Link>
-                      ))}
+        <div className="hidden items-center gap-7 lg:flex">
+          <Dropdown label="Industries" width="w-72">
+            {(close) => (
+              <>
+                {industries.map((ind) => (
+                  <Link
+                    key={ind.href}
+                    href={ind.href}
+                    onClick={close}
+                    className="flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-indigo-50 hover:text-slate-950 dark:text-slate-200 dark:hover:bg-white/5 dark:hover:text-white"
+                  >
+                    <span className="text-lg">{ind.emoji}</span>
+                    {ind.name}
+                    <ArrowUpRight className="ml-auto h-4 w-4 text-slate-300" />
+                  </Link>
+                ))}
+              </>
+            )}
+          </Dropdown>
+          <Dropdown label="Resources" width="w-80">
+            {(close) => (
+              <>
+                {resources.map((section, i) => (
+                  <div key={section.group}>
+                    {i > 0 && <div className="mx-3 my-1.5 border-t border-slate-100 dark:border-white/10" />}
+                    <div className="px-3.5 pb-1 pt-2 text-[11px] font-bold uppercase tracking-widest text-slate-400">
+                      {section.group}
                     </div>
-                  ))}
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
+                    {section.items.map((item) => (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={close}
+                        className="block rounded-2xl px-3.5 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-indigo-50 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-white/5 dark:hover:text-white"
+                      >
+                        {item.name}
+                      </Link>
+                    ))}
+                  </div>
+                ))}
+              </>
+            )}
+          </Dropdown>
+          <Link href="/why-certtracker" className={navLink}>Why CertTracker</Link>
+          <Link href="/pricing" className={navLink}>Pricing</Link>
+          <Link href="/demo" className={navLink}>Demo</Link>
+        </div>
 
-          <Link href="/why-certtracker" className="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors">
-            Why CertTracker
+        <div className="hidden items-center gap-2 lg:flex">
+          <ThemeToggle />
+          <Link href="/login" className={`${navLink} px-3`}>
+            Sign in
           </Link>
-          <Link href="/pricing" className="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors">
-            Pricing
-          </Link>
-          <Link href="/demo" className="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors">
-            Interactive Demo
-          </Link>
-          <Link href="/blog" className="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors">
-            Blog
-          </Link>
-
-          <div className="flex items-center gap-3 ml-2">
-            <ThemeToggle />
-            <Link href="/login">
-              <Button variant="ghost" size="sm">Sign In</Button>
+          <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}>
+            <Link
+              href="/signup"
+              className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 px-5 py-2.5 text-sm font-bold text-white shadow-glow-blue"
+            >
+              Start free
+              <ArrowRight className="h-4 w-4" />
             </Link>
-            <Link href="/signup">
-              <Button size="sm" className="bg-blue-600 hover:bg-blue-700 text-white shadow-sm">
-                Start Free Trial
-              </Button>
-            </Link>
-          </div>
+          </motion.div>
         </div>
 
         <button
-          className="md:hidden p-2"
+          className="flex h-11 w-11 items-center justify-center rounded-full bg-slate-100 lg:hidden dark:bg-white/10"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Toggle navigation menu"
           aria-expanded={mobileOpen}
         >
-          {mobileOpen ? <X className="h-6 w-6 text-gray-700 dark:text-gray-200" /> : <Menu className="h-6 w-6 text-gray-700 dark:text-gray-200" />}
+          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
-      </div>
+      </motion.nav>
 
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="md:hidden overflow-hidden border-t border-gray-100 dark:border-white/10 bg-white dark:bg-slate-900"
+            initial={{ opacity: 0, y: -12, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -12, scale: 0.98 }}
+            transition={{ duration: 0.22 }}
+            className="mx-auto mt-2 max-h-[75vh] max-w-6xl overflow-y-auto rounded-[1.75rem] border border-white/60 bg-white/95 p-4 shadow-soft-lg backdrop-blur-xl lg:hidden dark:bg-slate-900/95 dark:border-white/10"
           >
-            <div className="px-4 pb-4 pt-2 space-y-2 max-h-[80vh] overflow-y-auto">
-              <div className="py-2">
-                <div className="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-1">Industries</div>
-                {industries.map((ind) => (
-                  <Link key={ind.href} href={ind.href} onClick={() => setMobileOpen(false)}
-                    className="block py-1.5 pl-2 text-sm text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">
-                    {ind.name}
-                  </Link>
-                ))}
-              </div>
-              {resources.map((section) => (
-                <div key={section.group} className="py-2">
-                  <div className="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-1">{section.group}</div>
-                  {section.items.map((item) => (
-                    <Link key={item.href} href={item.href} onClick={() => setMobileOpen(false)}
-                      className="block py-1.5 pl-2 text-sm text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">
-                      {item.name}
-                    </Link>
-                  ))}
-                </div>
+            <div className="px-2 py-2">
+              <div className="text-[11px] font-bold uppercase tracking-widest text-slate-400 mb-1">Industries</div>
+              {industries.map((ind) => (
+                <Link key={ind.href} href={ind.href} onClick={() => setMobileOpen(false)}
+                  className="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-semibold text-slate-700 dark:text-slate-200">
+                  <span className="text-lg">{ind.emoji}</span>{ind.name}
+                </Link>
               ))}
-              <Link href="/why-certtracker" onClick={() => setMobileOpen(false)}
-                className="block py-2 text-sm text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">Why CertTracker</Link>
-              <Link href="/pricing" onClick={() => setMobileOpen(false)}
-                className="block py-2 text-sm text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">Pricing</Link>
-              <Link href="/demo" onClick={() => setMobileOpen(false)}
-                className="block py-2 text-sm text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">Interactive Demo</Link>
-              <div className="pt-2">
-                <ThemeToggle />
-              </div>
-              <div className="flex gap-3 pt-2">
-                <Link href="/login" className="flex-1">
-                  <Button variant="outline" size="sm" className="w-full">Sign In</Button>
+            </div>
+            <div className="grid grid-cols-2 gap-1 px-2 py-2">
+              {[
+                { n: 'Why CertTracker', h: '/why-certtracker' },
+                { n: 'Pricing', h: '/pricing' },
+                { n: 'Demo', h: '/demo' },
+                { n: 'Blog', h: '/blog' },
+              ].map((l) => (
+                <Link key={l.h} href={l.h} onClick={() => setMobileOpen(false)}
+                  className="rounded-2xl bg-slate-50 px-4 py-3 text-sm font-bold text-slate-800 dark:bg-white/5 dark:text-slate-100">
+                  {l.n}
                 </Link>
-                <Link href="/signup" className="flex-1">
-                  <Button size="sm" className="w-full bg-blue-600 hover:bg-blue-700 text-white">Start Free Trial</Button>
-                </Link>
-              </div>
+              ))}
+            </div>
+            <div className="flex gap-2 p-2">
+              <Link href="/login" onClick={() => setMobileOpen(false)}
+                className="flex-1 rounded-full border border-slate-200 px-4 py-3 text-center text-sm font-bold text-slate-700 dark:border-white/15 dark:text-slate-200">
+                Sign in
+              </Link>
+              <Link href="/signup" onClick={() => setMobileOpen(false)}
+                className="flex-1 rounded-full bg-gradient-to-r from-blue-600 to-violet-600 px-4 py-3 text-center text-sm font-bold text-white shadow-glow-blue">
+                Start free
+              </Link>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </nav>
+    </div>
   )
 }

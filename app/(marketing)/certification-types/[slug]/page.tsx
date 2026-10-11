@@ -3,8 +3,8 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Navbar } from '@/components/marketing/navbar'
 import { Footer } from '@/components/marketing/footer'
-import { Button } from '@/components/ui/button'
-import { CheckCircle, AlertTriangle, Clock, Users } from 'lucide-react'
+import { PageHero, PageCTA, SectionHead, SoftCard, Pill } from '@/components/marketing/soft'
+import { CheckCircle, AlertTriangle, Clock, Users, ArrowRight } from 'lucide-react'
 import { getCertificationBySlug, getAllCertifications } from '@/lib/certifications-data'
 
 interface Props {
@@ -46,115 +46,114 @@ export default async function CertificationPage({ params }: Props) {
   return (
     <>
       <Navbar />
-      <main>
-        <section className="py-16 bg-white dark:bg-slate-900">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <nav className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mb-8" aria-label="Breadcrumb">
-              <Link href="/" className="hover:text-blue-600">Home</Link>
-              <span>/</span>
-              <Link href="/certification-types" className="hover:text-blue-600">Certifications</Link>
-              <span>/</span>
-              <span className="text-gray-900 dark:text-white">{cert.shortName}</span>
-            </nav>
+      <main id="main-content">
+        <PageHero
+          pill={
+            <span className="inline-flex items-center gap-2">
+              <Pill color="blue">{cert.industry}</Pill>
+              <Pill color="violet"><Clock className="h-3.5 w-3.5" />Renewal: {cert.renewalFrequency}</Pill>
+            </span>
+          }
+          title={<>{cert.name} tracking</>}
+          lede={cert.description}
+          primaryCta={{ label: <>Start free trial<ArrowRight className="h-4 w-4" /></>, href: '/signup' }}
+          secondaryCta={{ label: 'Explore the demo', href: '/demo' }}
+        />
 
-            <div className="flex items-center gap-3 mb-4">
-              <Link
-                href={cert.industryPath}
-                className="text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50 px-3 py-1 rounded-full"
-              >
-                {cert.industry}
-              </Link>
-              <div className="flex items-center gap-1 text-sm text-gray-500 dark:text-gray-400">
-                <Clock className="h-4 w-4" />
-                <span>Renewal: {cert.renewalFrequency}</span>
-              </div>
+        <section className="bg-white py-16 dark:bg-slate-950 sm:py-20">
+          <div className="mx-auto max-w-4xl px-4 sm:px-6">
+            <div className="grid gap-5 md:grid-cols-2">
+              <SoftCard className="p-7 dark:bg-slate-900 dark:border-white/10">
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-100 text-blue-600 dark:bg-blue-500/10 dark:text-blue-400">
+                  <Users className="h-6 w-6" />
+                </span>
+                <h2 className="mt-4 text-lg font-extrabold text-slate-900 dark:text-white">Who needs this</h2>
+                <p className="mt-2.5 text-sm leading-6 text-slate-600 dark:text-slate-300">{cert.whoNeeds}</p>
+              </SoftCard>
+              <SoftCard className="border-rose-100 p-7 dark:border-rose-500/20 dark:bg-slate-900">
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-100 text-rose-600 dark:bg-rose-500/10 dark:text-rose-400">
+                  <AlertTriangle className="h-6 w-6" />
+                </span>
+                <h2 className="mt-4 text-lg font-extrabold text-slate-900 dark:text-white">Penalties for non-compliance</h2>
+                <p className="mt-2.5 text-sm leading-6 text-slate-600 dark:text-slate-300">{cert.penalties}</p>
+              </SoftCard>
             </div>
+          </div>
+        </section>
 
-            <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">{cert.name}</h1>
-            <p className="text-lg text-gray-600 dark:text-gray-300 mb-8">{cert.description}</p>
-
-            <div className="grid md:grid-cols-2 gap-6 mb-12">
-              <div className="bg-gray-50 dark:bg-slate-800/50 rounded-lg p-6 border border-gray-200 dark:border-white/10">
-                <div className="flex items-center gap-2 mb-4">
-                  <Users className="h-5 w-5 text-blue-600" />
-                  <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Who Needs This</h2>
-                </div>
-                <p className="text-gray-600 dark:text-gray-300">{cert.whoNeeds}</p>
-              </div>
-              <div className="bg-red-50 dark:bg-red-950/50 rounded-lg p-6 border border-red-200 dark:border-red-800">
-                <div className="flex items-center gap-2 mb-4">
-                  <AlertTriangle className="h-5 w-5 text-red-600" />
-                  <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Penalties for Non-Compliance</h2>
-                </div>
-                <p className="text-gray-700 dark:text-gray-200">{cert.penalties}</p>
-              </div>
+        <section className="bg-slate-50/60 py-16 dark:bg-slate-900/40 sm:py-20">
+          <div className="mx-auto max-w-4xl px-4 sm:px-6">
+            <SectionHead
+              pill="Requirements"
+              title="Key requirements"
+            />
+            <div className="mt-10 space-y-4">
+              {cert.requirements.map((req, i) => (
+                <SoftCard key={i} hover={false} className="flex items-start gap-4 p-5 dark:bg-slate-900 dark:border-white/10">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-violet-600 text-sm font-black text-white shadow-soft">
+                    {i + 1}
+                  </span>
+                  <p className="pt-1.5 text-slate-700 dark:text-slate-200">{req}</p>
+                </SoftCard>
+              ))}
             </div>
+          </div>
+        </section>
 
-            <div className="mb-12">
-              <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Key Requirements</h2>
-              <div className="space-y-3">
-                {cert.requirements.map((req, i) => (
-                  <div key={i} className="flex items-start gap-3 bg-gray-50 dark:bg-slate-800/50 p-4 rounded-lg">
-                    <div className="w-7 h-7 bg-blue-100 dark:bg-blue-900/50 text-blue-600 dark:text-blue-400 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0 mt-0.5">
-                      {i + 1}
+        <section className="bg-white py-16 dark:bg-slate-950 sm:py-20">
+          <div className="mx-auto max-w-4xl px-4 sm:px-6">
+            <div className="mesh-cta relative overflow-hidden rounded-[2rem] p-8 text-white shadow-soft-lg sm:p-10">
+              <div className="animate-floaty pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/15 blur-2xl" />
+              <div className="relative">
+                <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
+                  How CertTracker automates {cert.shortName} tracking
+                </h2>
+                <div className="mt-7 space-y-4">
+                  {cert.howCertTrackerHelps.map((help, i) => (
+                    <div key={i} className="flex items-start gap-3.5">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/15">
+                        <CheckCircle className="h-4.5 w-4.5" />
+                      </span>
+                      <p className="pt-1 leading-6 text-indigo-50">{help}</p>
                     </div>
-                    <p className="text-gray-700 dark:text-gray-200">{req}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="mb-12 bg-blue-50 dark:bg-blue-950/50 rounded-lg p-8 border border-blue-200 dark:border-blue-800">
-              <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">
-                How CertTracker Automates {cert.shortName} Tracking
-              </h2>
-              <div className="space-y-4">
-                {cert.howCertTrackerHelps.map((help, i) => (
-                  <div key={i} className="flex items-start gap-3">
-                    <CheckCircle className="h-5 w-5 text-green-600 flex-shrink-0 mt-0.5" />
-                    <p className="text-gray-700 dark:text-gray-200">{help}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {relatedCerts.length > 0 && (
-              <div className="mb-12">
-                <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Related Certifications</h2>
-                <div className="grid md:grid-cols-3 gap-4">
-                  {relatedCerts.map((related) => related && (
-                    <Link
-                      key={related.slug}
-                      href={`/certification-types/${related.slug}`}
-                      className="block p-4 bg-gray-50 dark:bg-slate-800/50 rounded-lg border border-gray-200 dark:border-white/10 hover:border-blue-300 transition-colors"
-                    >
-                      <div className="text-xs text-blue-600 font-semibold mb-1">{related.industry}</div>
-                      <div className="font-semibold text-gray-900 dark:text-white mb-1">{related.shortName}</div>
-                      <div className="text-sm text-gray-500 dark:text-gray-400">Renewal: {related.renewalFrequency}</div>
-                    </Link>
                   ))}
                 </div>
               </div>
-            )}
+            </div>
           </div>
         </section>
 
-        <section className="py-16 bg-blue-600">
-          <div className="max-w-4xl mx-auto px-4 text-center">
-            <h2 className="text-3xl font-bold text-white mb-4">
-              Stop Worrying About {cert.shortName} Expirations
-            </h2>
-            <p className="text-blue-100 text-lg mb-8">
-              CertTracker sends automatic alerts at 90, 60, 30, 7, and 1 day before any certification expires.
-            </p>
-            <Link href="/signup">
-              <Button size="lg" variant="secondary" className="text-lg px-8 py-6">
-                Start Your Free 14-Day Trial
-              </Button>
-            </Link>
-            <p className="mt-3 text-blue-200 text-sm">No credit card required for the Starter trial.</p>
-          </div>
-        </section>
+        {relatedCerts.length > 0 && (
+          <section className="bg-slate-50/60 py-16 dark:bg-slate-900/40 sm:py-20">
+            <div className="mx-auto max-w-4xl px-4 sm:px-6">
+              <SectionHead
+                pill="Keep exploring"
+                title="Related certifications"
+              />
+              <div className="mt-10 grid gap-4 md:grid-cols-3">
+                {relatedCerts.map((related) => related && (
+                  <Link
+                    key={related.slug}
+                    href={`/certification-types/${related.slug}`}
+                    className="group block"
+                  >
+                    <SoftCard className="h-full p-5 dark:bg-slate-900 dark:border-white/10">
+                      <div className="text-[11px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400">{related.industry}</div>
+                      <div className="mt-1.5 font-extrabold text-slate-900 transition-colors group-hover:text-blue-700 dark:text-white">{related.shortName}</div>
+                      <div className="mt-1 text-xs text-slate-500 dark:text-slate-400">Renewal: {related.renewalFrequency}</div>
+                    </SoftCard>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
+        <PageCTA
+          title={<>Stop worrying about {cert.shortName} expirations</>}
+          copy="CertTracker sends automatic alerts at 90, 60, 30, 7, and 1 day before any certification expires."
+          primaryLabel="Start free trial"
+        />
       </main>
       <Footer />
       <script

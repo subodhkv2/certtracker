@@ -1,8 +1,7 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { Navbar } from '@/components/marketing/navbar'
 import { Footer } from '@/components/marketing/footer'
-import { Button } from '@/components/ui/button'
+import { PageHero, PageCTA, SectionHead, SoftCard } from '@/components/marketing/soft'
 import { CheckCircle, XCircle } from 'lucide-react'
 
 export const metadata: Metadata = {
@@ -88,96 +87,106 @@ const painPoints = [
   },
 ]
 
+const numGrads = [
+  'from-blue-500 to-indigo-500',
+  'from-violet-500 to-purple-500',
+  'from-emerald-500 to-teal-500',
+  'from-amber-500 to-orange-500',
+]
+
 export default function HRSoftwarePage() {
   return (
     <>
       <Navbar />
 
-      <section className="bg-white dark:bg-slate-900 py-16 md:py-24">
-        <div className="max-w-4xl mx-auto px-4">
-          <p className="text-blue-600 font-medium mb-3">Comparison</p>
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6">
-            CertTracker vs HR Software for Certification Tracking
-          </h1>
-          <p className="text-lg text-gray-600 dark:text-gray-300 max-w-3xl">
-            BambooHR, Gusto, and ADP are great HR platforms — but tracking employee
-            certifications in custom fields isn&apos;t the same as purpose-built compliance
-            management. Here&apos;s why regulated businesses use CertTracker alongside their HR software.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        pill="Comparison"
+        title="CertTracker vs HR Software for Certification Tracking"
+        lede="BambooHR, Gusto, and ADP are great HR platforms — but tracking employee certifications in custom fields isn't the same as purpose-built compliance management. Here's why regulated businesses use CertTracker alongside their HR software."
+        secondaryCta={{ label: 'See pricing', href: '/pricing' }}
+      />
 
-      <section className="bg-gray-50 dark:bg-slate-800/50 py-16">
-        <div className="max-w-4xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-8 text-center">
-            Feature Comparison
-          </h2>
-          <div className="overflow-x-auto">
-            <table className="w-full border-collapse bg-white dark:bg-slate-900 rounded-lg shadow-sm overflow-hidden">
-              <thead>
-                <tr className="bg-gray-900 dark:bg-slate-800 text-white">
-                  <th className="text-left py-4 px-6 font-semibold">Feature</th>
-                  <th className="text-left py-4 px-6 font-semibold">HR Software</th>
-                  <th className="text-left py-4 px-6 font-semibold">CertTracker</th>
-                </tr>
-              </thead>
-              <tbody>
-                {comparisonRows.map((row, i) => (
-                  <tr key={row.feature} className={i % 2 === 0 ? 'bg-white dark:bg-slate-900' : 'bg-gray-50 dark:bg-slate-800/50'}>
-                    <td className="py-4 px-6 font-medium text-gray-900 dark:text-white">{row.feature}</td>
-                    <td className="py-4 px-6">
-                      <div className="flex items-start gap-2">
-                        <XCircle className="h-5 w-5 text-red-500 flex-shrink-0 mt-0.5" />
-                        <span className="text-gray-600 dark:text-gray-300">{row.competitor}</span>
-                      </div>
-                    </td>
-                    <td className="py-4 px-6">
-                      <div className="flex items-start gap-2">
-                        <CheckCircle className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
-                        <span className="text-gray-900 dark:text-white">{row.certtracker}</span>
-                      </div>
-                    </td>
+      {/* Comparison Table */}
+      <section className="bg-gradient-to-b from-white to-indigo-50/50 py-20 dark:from-slate-950 dark:to-indigo-950/30 sm:py-24">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6">
+          <SectionHead
+            pill="Side by side"
+            title="Feature Comparison"
+            lede="What a purpose-built compliance tool does that an HR custom field can't."
+          />
+          <div className="mt-12 overflow-hidden rounded-[1.75rem] border border-slate-100 bg-white shadow-soft-lg dark:border-white/10 dark:bg-slate-900">
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[640px]">
+                <thead>
+                  <tr className="bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 text-white">
+                    <th className="px-6 py-5 text-left text-sm font-bold">Feature</th>
+                    <th className="px-6 py-5 text-left text-sm font-bold">HR Software</th>
+                    <th className="px-6 py-5 text-left text-sm font-bold">
+                      <span className="inline-flex items-center gap-2.5">
+                        CertTracker
+                        <span className="rounded-full bg-white/20 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider">
+                          Recommended
+                        </span>
+                      </span>
+                    </th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {comparisonRows.map((row, i) => (
+                    <tr key={row.feature} className={i % 2 === 0 ? 'bg-white dark:bg-slate-900' : 'bg-slate-50/70 dark:bg-white/5'}>
+                      <td className="px-6 py-5 text-sm font-bold text-slate-900 dark:text-white">{row.feature}</td>
+                      <td className="px-6 py-5">
+                        <div className="flex items-start gap-2.5">
+                          <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-rose-100 dark:bg-rose-500/15">
+                            <XCircle className="h-4 w-4 text-rose-500 dark:text-rose-400" />
+                          </span>
+                          <span className="text-sm text-slate-500 dark:text-slate-400">{row.competitor}</span>
+                        </div>
+                      </td>
+                      <td className="px-6 py-5">
+                        <div className="flex items-start gap-2.5">
+                          <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-100 dark:bg-emerald-500/15">
+                            <CheckCircle className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                          </span>
+                          <span className="text-sm font-medium text-slate-800 dark:text-slate-100">{row.certtracker}</span>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="bg-white dark:bg-slate-900 py-16">
-        <div className="max-w-4xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-8 text-center">
-            Why HR Software Falls Short for Compliance
-          </h2>
-          <div className="grid md:grid-cols-2 gap-6">
-            {painPoints.map((point) => (
-              <div key={point.title} className="bg-gray-50 dark:bg-slate-800/50 rounded-lg p-6 border border-gray-100 dark:border-white/10">
-                <h3 className="font-semibold text-gray-900 dark:text-white mb-2">{point.title}</h3>
-                <p className="text-sm text-gray-600 dark:text-gray-300">{point.description}</p>
-              </div>
+      {/* Pain Points */}
+      <section className="bg-white py-20 dark:bg-slate-950 sm:py-24">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6">
+          <SectionHead
+            pill="The gap"
+            title="Why HR Software Falls Short for Compliance"
+            lede="Your HR platform does payroll brilliantly. Compliance needs its own specialist."
+          />
+          <div className="mt-12 grid gap-5 md:grid-cols-2">
+            {painPoints.map((point, i) => (
+              <SoftCard key={point.title} className="p-7">
+                <span className={`inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br ${numGrads[i % numGrads.length]} text-sm font-black text-white`}>
+                  {i + 1}
+                </span>
+                <h3 className="mt-4 text-lg font-extrabold text-slate-900 dark:text-white">{point.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{point.description}</p>
+              </SoftCard>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="py-16 bg-blue-600">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h2 className="text-3xl font-bold text-white mb-4">
-            Use CertTracker Alongside Your HR Software
-          </h2>
-          <p className="text-blue-100 text-lg mb-8">
-            Keep BambooHR for payroll and benefits. Use CertTracker for certification
-            compliance. Each tool does what it does best.
-          </p>
-          <Link href="/signup">
-            <Button size="lg" variant="secondary" className="text-lg px-8 py-6">
-              Start Your Free 14-Day Trial
-            </Button>
-          </Link>
-          <p className="mt-3 text-blue-200 text-sm">No credit card required. Cancel anytime.</p>
-        </div>
-      </section>
+      <PageCTA
+        title="Use CertTracker Alongside Your HR Software"
+        copy="Keep BambooHR for payroll and benefits. Use CertTracker for certification compliance. Each tool does what it does best."
+        primaryLabel="Start Your Free 14-Day Trial"
+      />
 
       <Footer />
 

@@ -2,11 +2,7 @@
 
 import { useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { Badge } from '@/components/ui/badge'
+import { DashCard, Badge, DashButton, inputClass, labelClass } from '@/components/dashboard/ui'
 import { User } from 'lucide-react'
 import { type Profile } from '@/types'
 import { format } from 'date-fns'
@@ -53,49 +49,51 @@ export function ProfileSection({ profile, onUpdate }: Props) {
   }
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <User className="h-5 w-5" /> Profile & Account
-        </CardTitle>
-        <CardDescription>Manage your personal information</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <div className="flex items-center gap-4 mb-6 pb-6 border-b border-gray-100 dark:border-white/10">
-          <div className="h-16 w-16 rounded-full bg-blue-100 dark:bg-blue-500/10 text-blue-700 dark:text-blue-400 flex items-center justify-center text-xl font-bold">
-            {getInitials(profile.full_name)}
-          </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <p className="text-lg font-semibold text-gray-900 dark:text-white">{profile.full_name}</p>
-              <Badge className={profile.role === 'admin' ? 'bg-blue-100 dark:bg-blue-500/10 text-blue-800 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-500/10' : 'bg-gray-100 dark:bg-slate-800 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-800'}>
-                {profile.role === 'admin' ? 'Admin' : 'Viewer'}
-              </Badge>
-            </div>
-            <p className="text-sm text-gray-500 dark:text-gray-400">{profile.email}</p>
-            {profile.created_at && (
-              <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">
-                Member since {format(new Date(profile.created_at), 'MMMM yyyy')}
-              </p>
-            )}
-          </div>
+    <DashCard className="p-6 sm:p-8">
+      <div className="mb-6 flex items-center gap-3">
+        <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-blue-100 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400">
+          <User className="h-5 w-5" />
+        </span>
+        <div>
+          <h2 className="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">Profile & Account</h2>
+          <p className="text-sm text-slate-500 dark:text-slate-400">Manage your personal information</p>
         </div>
+      </div>
 
-        <form onSubmit={handleSave} className="space-y-4">
-          <div className="space-y-2">
-            <Label htmlFor="profile-name">Full Name</Label>
-            <Input id="profile-name" value={fullName} onChange={(e) => setFullName(e.target.value)} />
+      <div className="flex items-center gap-4 mb-6 pb-6 border-b border-slate-100 dark:border-white/5">
+        <div className="h-16 w-16 rounded-full bg-gradient-to-br from-blue-500 to-violet-600 text-white flex items-center justify-center text-xl font-black shadow-glow-blue">
+          {getInitials(profile.full_name)}
+        </div>
+        <div>
+          <div className="flex items-center gap-2">
+            <p className="text-lg font-extrabold text-slate-900 dark:text-white">{profile.full_name}</p>
+            <Badge color={profile.role === 'admin' ? 'blue' : 'slate'}>
+              {profile.role === 'admin' ? 'Admin' : 'Viewer'}
+            </Badge>
           </div>
-          <div className="space-y-2">
-            <Label htmlFor="profile-email">Email Address</Label>
-            <Input id="profile-email" value={profile.email} disabled className="bg-gray-50 dark:bg-slate-800/50" />
-            <p className="text-xs text-gray-400 dark:text-gray-500">Email cannot be changed. Contact support if you need to update it.</p>
-          </div>
-          {error && <div className="bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 text-red-700 dark:text-red-400 px-4 py-3 rounded text-sm">{error}</div>}
-          {success && <div className="bg-green-50 dark:bg-green-500/10 border border-green-200 dark:border-green-500/20 text-green-700 dark:text-green-400 px-4 py-3 rounded text-sm">Profile saved successfully.</div>}
-          <Button type="submit" disabled={saving}>{saving ? 'Saving...' : 'Save Profile'}</Button>
-        </form>
-      </CardContent>
-    </Card>
+          <p className="text-sm text-slate-500 dark:text-slate-400">{profile.email}</p>
+          {profile.created_at && (
+            <p className="text-xs text-slate-400 dark:text-slate-500 mt-1">
+              Member since {format(new Date(profile.created_at), 'MMMM yyyy')}
+            </p>
+          )}
+        </div>
+      </div>
+
+      <form onSubmit={handleSave} className="space-y-4">
+        <div>
+          <label htmlFor="profile-name" className={labelClass}>Full Name</label>
+          <input id="profile-name" value={fullName} onChange={(e) => setFullName(e.target.value)} className={inputClass} />
+        </div>
+        <div>
+          <label htmlFor="profile-email" className={labelClass}>Email Address</label>
+          <input id="profile-email" value={profile.email} disabled className={`${inputClass} opacity-60`} />
+          <p className="mt-1.5 text-xs text-slate-400 dark:text-slate-500">Email cannot be changed. Contact support if you need to update it.</p>
+        </div>
+        {error && <div className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700 dark:border-rose-500/20 dark:bg-rose-500/10 dark:text-rose-300">{error}</div>}
+        {success && <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-700 dark:border-emerald-500/20 dark:bg-emerald-500/10 dark:text-emerald-300">Profile saved successfully.</div>}
+        <DashButton type="submit" disabled={saving}>{saving ? 'Saving...' : 'Save Profile'}</DashButton>
+      </form>
+    </DashCard>
   )
 }

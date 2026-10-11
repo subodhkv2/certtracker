@@ -3,10 +3,10 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
-import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
+import { DashButton, DashGhostButton, inputClass, labelClass } from '@/components/dashboard/ui'
 import { Select, SelectContent, SelectItem, SelectTrigger } from '@/components/ui/select'
 import { type Employee, type CertType, type Certification } from '@/types'
 import { addMonths, format } from 'date-fns'
@@ -159,22 +159,22 @@ export function CertForm({ companyId, certification, onClose }: CertFormProps) {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       {error && (
-        <div className="bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-400 px-4 py-3 rounded text-sm">
+        <div className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700 dark:border-rose-500/25 dark:bg-rose-500/10 dark:text-rose-300">
           {error}
         </div>
       )}
 
       <div className="space-y-2">
-        <Label>Employee *</Label>
+        <Label className={labelClass}>Employee *</Label>
         <Select value={employeeId} onValueChange={(v) => setEmployeeId(v ?? '')} required>
-          <SelectTrigger>
+          <SelectTrigger className="h-11 w-full rounded-2xl border border-slate-200 bg-white px-4 text-sm text-slate-900 shadow-soft outline-none transition focus:border-indigo-300 focus:ring-4 focus:ring-indigo-100 dark:border-white/15 dark:bg-slate-800 dark:text-white dark:focus:ring-indigo-500/20">
             <span className="truncate">
               {selectedEmployee
                 ? `${selectedEmployee.first_name} ${selectedEmployee.last_name}${selectedEmployee.job_title ? ` (${selectedEmployee.job_title})` : ''}`
                 : 'Select employee'}
             </span>
           </SelectTrigger>
-          <SelectContent>
+          <SelectContent className="rounded-2xl border border-slate-200/70 bg-white p-1.5 shadow-soft-lg dark:border-white/10 dark:bg-slate-900">
             {employees.map((emp) => (
               <SelectItem key={emp.id} value={emp.id}>
                 {emp.first_name} {emp.last_name} {emp.job_title ? `(${emp.job_title})` : ''}
@@ -185,9 +185,9 @@ export function CertForm({ companyId, certification, onClose }: CertFormProps) {
       </div>
 
       <div className="space-y-2">
-        <Label>Certification Type *</Label>
+        <Label className={labelClass}>Certification Type *</Label>
         <Select value={certTypeId} onValueChange={(v) => handleCertTypeChange(v ?? 'custom')}>
-          <SelectTrigger>
+          <SelectTrigger className="h-11 w-full rounded-2xl border border-slate-200 bg-white px-4 text-sm text-slate-900 shadow-soft outline-none transition focus:border-indigo-300 focus:ring-4 focus:ring-indigo-100 dark:border-white/15 dark:bg-slate-800 dark:text-white dark:focus:ring-indigo-500/20">
             <span className="truncate">
               {certTypeId === 'custom'
                 ? 'Custom (enter name below)'
@@ -196,7 +196,7 @@ export function CertForm({ companyId, certification, onClose }: CertFormProps) {
                   : 'Select cert type'}
             </span>
           </SelectTrigger>
-          <SelectContent>
+          <SelectContent className="rounded-2xl border border-slate-200/70 bg-white p-1.5 shadow-soft-lg dark:border-white/10 dark:bg-slate-900">
             <SelectItem value="custom">Custom (enter name below)</SelectItem>
             {certTypes.map((ct) => (
               <SelectItem key={ct.id} value={ct.id}>
@@ -209,8 +209,9 @@ export function CertForm({ companyId, certification, onClose }: CertFormProps) {
 
       {certTypeId === 'custom' && (
         <div className="space-y-2">
-          <Label>Certification Name *</Label>
+          <Label className={labelClass}>Certification Name *</Label>
           <Input
+          className={inputClass}
             value={customName}
             onChange={(e) => setCustomName(e.target.value)}
             placeholder="e.g. Welding Certification"
@@ -221,8 +222,9 @@ export function CertForm({ companyId, certification, onClose }: CertFormProps) {
 
       <div className="grid grid-cols-2 gap-4">
         <div className="space-y-2">
-          <Label>Issue Date *</Label>
+          <Label className={labelClass}>Issue Date *</Label>
           <Input
+          className={inputClass}
             type="date"
             value={issueDate}
             onChange={(e) => handleIssueDateChange(e.target.value)}
@@ -230,8 +232,9 @@ export function CertForm({ companyId, certification, onClose }: CertFormProps) {
           />
         </div>
         <div className="space-y-2">
-          <Label>Expiry Date *</Label>
+          <Label className={labelClass}>Expiry Date *</Label>
           <Input
+          className={inputClass}
             type="date"
             value={expiryDate}
             onChange={(e) => setExpiryDate(e.target.value)}
@@ -241,8 +244,9 @@ export function CertForm({ companyId, certification, onClose }: CertFormProps) {
       </div>
 
       <div className="space-y-2">
-        <Label>Upload Document (PDF/Image)</Label>
+        <Label className={labelClass}>Upload Document (PDF/Image)</Label>
         <Input
+          className={`${inputClass} file:mr-3 file:rounded-full file:border-0 file:bg-slate-100 file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-slate-600 dark:file:bg-white/10 dark:file:text-slate-300`}
           type="file"
           accept=".pdf,.jpg,.jpeg,.png"
           onChange={(e) => {
@@ -257,25 +261,26 @@ export function CertForm({ companyId, certification, onClose }: CertFormProps) {
             }
           }}
         />
-        <p className="text-xs text-gray-500 dark:text-gray-400">PDF, JPG, or PNG. Maximum 10 MB.</p>
+        <p className="text-xs text-slate-400 dark:text-slate-500">PDF, JPG, or PNG. Maximum 10 MB.</p>
       </div>
 
       <div className="space-y-2">
-        <Label>Notes</Label>
+        <Label className={labelClass}>Notes</Label>
         <Textarea
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
           placeholder="Optional notes..."
           rows={2}
+          className="min-h-20 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 shadow-soft outline-none transition placeholder:text-slate-400 focus:border-indigo-300 focus:ring-4 focus:ring-indigo-100 dark:border-white/15 dark:bg-slate-800 dark:text-white dark:placeholder:text-slate-500 dark:focus:ring-indigo-500/20"
         />
       </div>
 
       <div className="flex gap-3 pt-2">
-        <Button type="submit" disabled={loading}>
+        <DashButton type="submit" disabled={loading}>
           {loading ? 'Saving...' : certification ? 'Update Certification' : 'Add Certification'}
-        </Button>
+        </DashButton>
         {onClose && (
-          <Button type="button" variant="outline" onClick={onClose}>Cancel</Button>
+          <DashGhostButton onClick={onClose}>Cancel</DashGhostButton>
         )}
       </div>
     </form>

@@ -8,12 +8,22 @@ import { getEffectivePlanTier } from '@/lib/owner'
 import { CourseForm } from '@/components/training/course-form'
 import { SessionForm } from '@/components/training/session-form'
 import { EnrollmentManager } from '@/components/training/enrollment-manager'
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
+import {
+  Badge,
+  PageHeader,
+  StatCard,
+  statTints,
+  DashButton,
+  DashGhostButton,
+  EmptyState,
+  tableWrap,
+  tableHeadCell,
+  tableCell,
+  tableRow,
+  inputClass,
+} from '@/components/dashboard/ui'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
-import { Input } from '@/components/ui/input'
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import { cn } from '@/lib/utils'
 import type {
   Employee,
   TrainingCourse,
@@ -26,7 +36,6 @@ import {
   Archive,
   BookOpen,
   CalendarClock,
-  CheckCircle2,
   ClipboardCheck,
   Download,
   GraduationCap,
@@ -222,55 +231,61 @@ export default function TrainingPage() {
   }
 
   if (loading) {
-    return <div className="space-y-5"><div className="h-9 w-64 animate-pulse rounded-lg bg-muted" /><div className="grid gap-4 md:grid-cols-3">{[1, 2, 3].map((item) => <div key={item} className="h-28 animate-pulse rounded-xl bg-muted" />)}</div><div className="h-80 animate-pulse rounded-xl bg-muted" /></div>
+    return <div className="space-y-5"><div className="h-9 w-64 animate-pulse rounded-2xl bg-slate-200/70 dark:bg-white/5" /><div className="grid gap-4 md:grid-cols-3">{[1, 2, 3].map((item) => <div key={item} className="h-28 animate-pulse rounded-3xl bg-slate-200/70 dark:bg-white/5" />)}</div><div className="h-80 animate-pulse rounded-3xl bg-slate-200/70 dark:bg-white/5" /></div>
   }
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-        <div>
-          <h1 className="flex items-center gap-2 text-2xl font-bold"><span className="rounded-lg bg-gradient-to-br from-violet-500 to-indigo-600 p-1.5"><GraduationCap className="h-5 w-5 text-white" /></span>Training & Learning</h1>
-          <p className="mt-1 text-sm text-muted-foreground">Manage courses, schedule classes, assign employees, and track completion.</p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Button variant="outline" onClick={exportTrainingCsv} disabled={recordRows.length === 0}><Download className="mr-2 h-4 w-4" />Export CSV</Button>
-          <Button onClick={() => openCourseDialog()} disabled={!canManage}><Plus className="mr-2 h-4 w-4" />New Course</Button>
-        </div>
-      </div>
+      <PageHeader
+        title={<span className="flex items-center gap-2"><span className="rounded-2xl bg-gradient-to-br from-violet-500 to-indigo-600 p-1.5"><GraduationCap className="h-5 w-5 text-white" /></span>Training & Learning</span>}
+        description="Manage courses, schedule classes, assign employees, and track completion."
+        actions={
+          <>
+            <DashGhostButton onClick={exportTrainingCsv} className={cn(recordRows.length === 0 && 'pointer-events-none opacity-50')}><Download className="h-4 w-4" />Export CSV</DashGhostButton>
+            <DashButton onClick={() => openCourseDialog()} disabled={!canManage}><Plus className="h-4 w-4" />New Course</DashButton>
+          </>
+        }
+      />
 
-      {error && <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700 dark:border-red-500/20 dark:bg-red-500/10 dark:text-red-300">{error}</div>}
+      {error && <div className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700 dark:border-rose-500/20 dark:bg-rose-500/10 dark:text-rose-300">{error}</div>}
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Card><CardContent className="flex items-center gap-4 p-5"><span className="rounded-xl bg-violet-100 p-3 dark:bg-violet-500/10"><BookOpen className="h-5 w-5 text-violet-600" /></span><div><p className="text-2xl font-bold">{activeCourses.length}</p><p className="text-xs text-muted-foreground">Active courses</p></div></CardContent></Card>
-        <Card><CardContent className="flex items-center gap-4 p-5"><span className="rounded-xl bg-blue-100 p-3 dark:bg-blue-500/10"><CalendarClock className="h-5 w-5 text-blue-600" /></span><div><p className="text-2xl font-bold">{upcomingClasses.length}</p><p className="text-xs text-muted-foreground">Upcoming classes</p></div></CardContent></Card>
-        <Card><CardContent className="flex items-center gap-4 p-5"><span className="rounded-xl bg-amber-100 p-3 dark:bg-amber-500/10"><Users className="h-5 w-5 text-amber-600" /></span><div><p className="text-2xl font-bold">{enrollments.length}</p><p className="text-xs text-muted-foreground">Learning records</p></div></CardContent></Card>
-        <Card><CardContent className="flex items-center gap-4 p-5"><span className="rounded-xl bg-emerald-100 p-3 dark:bg-emerald-500/10"><CheckCircle2 className="h-5 w-5 text-emerald-600" /></span><div><p className="text-2xl font-bold">{completionRate}%</p><p className="text-xs text-muted-foreground">Completion rate</p></div></CardContent></Card>
+        <StatCard icon="book-open" tint={statTints.violet} label="Active courses" value={activeCourses.length} />
+        <StatCard icon="calendar-clock" tint={statTints.blue} label="Upcoming classes" value={upcomingClasses.length} />
+        <StatCard icon="users" tint={statTints.amber} label="Learning records" value={enrollments.length} />
+        <StatCard icon="check" tint={statTints.emerald} label="Completion rate" value={`${completionRate}%`} />
       </div>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex rounded-lg bg-muted p-1">
+        <div className="inline-flex self-start rounded-full border border-slate-200/70 bg-white p-1 shadow-soft dark:border-white/10 dark:bg-slate-900">
           {([['courses', 'Courses'], ['classes', 'Classes'], ['records', 'Learning records']] as const).map(([value, label]) => (
-            <button key={value} onClick={() => setActiveTab(value)} className={`rounded-md px-4 py-2 text-sm font-medium transition ${activeTab === value ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'}`}>{label}</button>
+            <button key={value} onClick={() => setActiveTab(value)} className={cn('rounded-full px-4 py-2 text-sm font-bold transition', activeTab === value ? 'bg-gradient-to-r from-blue-600 to-violet-600 text-white shadow-glow-blue' : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white')}>{label}</button>
           ))}
         </div>
-        <div className="relative w-full sm:w-72"><Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" /><Input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search training…" className="pl-9" /></div>
+        <div className="relative w-full sm:w-72"><Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search training…" className={`${inputClass} pl-10`} /></div>
       </div>
 
       {activeTab === 'courses' && (
         filteredCourses.length === 0 ? (
-          <Card className="border-dashed"><CardContent className="mx-auto max-w-xl py-16 text-center"><span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-violet-50 text-violet-600 dark:bg-violet-500/10"><BookOpen className="h-7 w-7" /></span><p className="mt-5 text-lg font-semibold">Build your first learning workflow</p><p className="mx-auto mt-2 max-w-md text-sm leading-6 text-muted-foreground">Start with a required course, schedule a class, then assign employees and record attendance or completion.</p><div className="mt-6 flex flex-col justify-center gap-2 sm:flex-row"><Button onClick={() => openCourseDialog()} disabled={!canManage}><Plus className="mr-2 h-4 w-4" />Create first course</Button><Button variant="outline" onClick={() => setActiveTab('classes')}>View class workflow</Button></div></CardContent></Card>
+          <EmptyState
+            icon="book-open"
+            tint={statTints.violet}
+            title="Build your first learning workflow"
+            copy="Start with a required course, schedule a class, then assign employees and record attendance or completion."
+            action={<div className="flex flex-col justify-center gap-2 sm:flex-row"><DashButton onClick={() => openCourseDialog()} disabled={!canManage}><Plus className="h-4 w-4" />Create first course</DashButton><DashGhostButton onClick={() => setActiveTab('classes')}>View class workflow</DashGhostButton></div>}
+          />
         ) : (
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {filteredCourses.map((course) => (
-              <Card key={course.id} className={course.status === 'archived' ? 'opacity-70' : ''}>
-                <CardContent className="space-y-4 p-5">
-                  <div className="flex items-start justify-between gap-3"><div><h2 className="font-semibold">{course.title}</h2><p className="mt-1 text-xs text-muted-foreground">{course.category || 'General training'}</p></div><Badge variant={course.status === 'active' ? 'default' : 'secondary'}>{course.status}</Badge></div>
-                  <p className="line-clamp-2 min-h-10 text-sm text-muted-foreground">{course.description || 'No description provided.'}</p>
-                  <div className="flex flex-wrap gap-2 text-xs"><Badge variant="outline">{deliveryLabel(course.delivery_method)}</Badge>{course.duration_minutes && <Badge variant="outline">{course.duration_minutes} min</Badge>}{course.validity_months && <Badge variant="outline">Renew every {course.validity_months} mo</Badge>}</div>
-                  {course.provider && <p className="text-xs text-muted-foreground">Provider: {course.provider}</p>}
-                  {canManage && <div className="flex gap-2 border-t pt-3"><Button variant="outline" size="sm" onClick={() => openCourseDialog(course)}><Pencil className="mr-1 h-3.5 w-3.5" />Edit</Button><Button variant="ghost" size="sm" onClick={() => void toggleCourseStatus(course)}><Archive className="mr-1 h-3.5 w-3.5" />{course.status === 'active' ? 'Archive' : 'Restore'}</Button></div>}
-                </CardContent>
-              </Card>
+              <div key={course.id} className={cn('rounded-3xl border border-slate-200/70 bg-white p-5 shadow-soft dark:border-white/10 dark:bg-slate-900', course.status === 'archived' && 'opacity-70')}>
+                <div className="space-y-4">
+                  <div className="flex items-start justify-between gap-3"><div><h2 className="font-extrabold text-slate-900 dark:text-white">{course.title}</h2><p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{course.category || 'General training'}</p></div><Badge color={course.status === 'active' ? 'emerald' : 'slate'}>{course.status}</Badge></div>
+                  <p className="line-clamp-2 min-h-10 text-sm text-slate-500 dark:text-slate-400">{course.description || 'No description provided.'}</p>
+                  <div className="flex flex-wrap gap-2"><Badge color="slate">{deliveryLabel(course.delivery_method)}</Badge>{course.duration_minutes && <Badge color="slate">{course.duration_minutes} min</Badge>}{course.validity_months && <Badge color="slate">Renew every {course.validity_months} mo</Badge>}</div>
+                  {course.provider && <p className="text-xs text-slate-500 dark:text-slate-400">Provider: {course.provider}</p>}
+                  {canManage && <div className="flex gap-2 border-t border-slate-100 pt-4 dark:border-white/5"><DashGhostButton className="px-4 py-2 text-xs" onClick={() => openCourseDialog(course)}><Pencil className="h-3.5 w-3.5" />Edit</DashGhostButton><DashGhostButton className="px-4 py-2 text-xs" onClick={() => void toggleCourseStatus(course)}><Archive className="h-3.5 w-3.5" />{course.status === 'active' ? 'Archive' : 'Restore'}</DashGhostButton></div>}
+                </div>
+              </div>
             ))}
           </div>
         )
@@ -278,28 +293,28 @@ export default function TrainingPage() {
 
       {activeTab === 'classes' && (
         <div className="space-y-4">
-          <div className="flex justify-end"><Button onClick={() => setSessionDialogOpen(true)} disabled={!canManage || activeCourses.length === 0}><Plus className="mr-2 h-4 w-4" />Schedule Class</Button></div>
+          <div className="flex justify-end"><DashButton onClick={() => setSessionDialogOpen(true)} disabled={!canManage || activeCourses.length === 0}><Plus className="h-4 w-4" />Schedule Class</DashButton></div>
           {filteredSessions.length === 0 ? (
-            <Card><CardContent className="py-16 text-center"><CalendarClock className="mx-auto mb-3 h-10 w-10 text-muted-foreground/40" /><p className="font-medium">No classes scheduled</p><p className="mt-1 text-sm text-muted-foreground">Schedule a class after creating an active course.</p></CardContent></Card>
+            <EmptyState icon="calendar-clock" tint={statTints.blue} title="No classes scheduled" copy="Schedule a class after creating an active course." />
           ) : (
-            <div className="overflow-x-auto rounded-xl border bg-card"><Table><TableHeader><TableRow><TableHead>Course</TableHead><TableHead>Date and time</TableHead><TableHead>Location</TableHead><TableHead>Learners</TableHead><TableHead>Status</TableHead><TableHead className="text-right">Actions</TableHead></TableRow></TableHeader><TableBody>
+            <div className={tableWrap}><table className="w-full text-sm"><thead><tr><th className={tableHeadCell}>Course</th><th className={tableHeadCell}>Date and time</th><th className={tableHeadCell}>Location</th><th className={tableHeadCell}>Learners</th><th className={tableHeadCell}>Status</th><th className={cn(tableHeadCell, 'text-right')}>Actions</th></tr></thead><tbody>
               {filteredSessions.map((session) => {
                 const course = coursesById.get(session.course_id)
                 const sessionEnrollments = enrollments.filter((item) => item.session_id === session.id && item.status !== 'cancelled')
-                return <TableRow key={session.id}><TableCell><p className="font-medium">{course?.title || 'Course'}</p>{session.instructor && <p className="text-xs text-muted-foreground">Instructor: {session.instructor}</p>}</TableCell><TableCell><p>{format(new Date(session.starts_at), 'MMM d, yyyy')}</p><p className="text-xs text-muted-foreground">{format(new Date(session.starts_at), 'h:mm a')}{session.ends_at ? ` – ${format(new Date(session.ends_at), 'h:mm a')}` : ''}</p></TableCell><TableCell>{session.location || '—'}</TableCell><TableCell>{sessionEnrollments.length}{session.capacity ? ` / ${session.capacity}` : ''}</TableCell><TableCell><select value={session.status} disabled={!canManage} onChange={(event) => void updateSessionStatus(session, event.target.value as TrainingSessionStatus)} className="h-8 rounded-md border border-input bg-background px-2 text-xs" aria-label={`Status for ${course?.title || 'class'}`}>{Object.entries(sessionLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></TableCell><TableCell className="text-right"><Button variant="outline" size="sm" onClick={() => openLearners(session)}><Users className="mr-1 h-3.5 w-3.5" />Learners</Button></TableCell></TableRow>
+                return <tr key={session.id} className={tableRow}><td className={tableCell}><p className="font-bold text-slate-900 dark:text-white">{course?.title || 'Course'}</p>{session.instructor && <p className="text-xs text-slate-500 dark:text-slate-400">Instructor: {session.instructor}</p>}</td><td className={tableCell}><p>{format(new Date(session.starts_at), 'MMM d, yyyy')}</p><p className="text-xs text-slate-500 dark:text-slate-400">{format(new Date(session.starts_at), 'h:mm a')}{session.ends_at ? ` – ${format(new Date(session.ends_at), 'h:mm a')}` : ''}</p></td><td className={tableCell}>{session.location || '—'}</td><td className={tableCell}>{sessionEnrollments.length}{session.capacity ? ` / ${session.capacity}` : ''}</td><td className={tableCell}><select value={session.status} disabled={!canManage} onChange={(event) => void updateSessionStatus(session, event.target.value as TrainingSessionStatus)} className="h-9 rounded-xl border border-slate-200 bg-white px-2 text-xs font-bold text-slate-700 dark:border-white/15 dark:bg-slate-800 dark:text-slate-200" aria-label={`Status for ${course?.title || 'class'}`}>{Object.entries(sessionLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></td><td className={cn(tableCell, 'text-right')}><DashGhostButton className="px-4 py-2 text-xs" onClick={() => openLearners(session)}><Users className="h-3.5 w-3.5" />Learners</DashGhostButton></td></tr>
               })}
-            </TableBody></Table></div>
+            </tbody></table></div>
           )}
         </div>
       )}
 
       {activeTab === 'records' && (
         recordRows.length === 0 ? (
-          <Card><CardContent className="py-16 text-center"><ClipboardCheck className="mx-auto mb-3 h-10 w-10 text-muted-foreground/40" /><p className="font-medium">No learning records</p><p className="mt-1 text-sm text-muted-foreground">Assign employees to a class to begin tracking attendance and completion.</p></CardContent></Card>
+          <EmptyState icon="clipboard-check" tint={statTints.emerald} title="No learning records" copy="Assign employees to a class to begin tracking attendance and completion." />
         ) : (
-          <div className="overflow-x-auto rounded-xl border bg-card"><Table><TableHeader><TableRow><TableHead>Employee</TableHead><TableHead>Course</TableHead><TableHead>Class date</TableHead><TableHead>Status</TableHead><TableHead>Completed</TableHead></TableRow></TableHeader><TableBody>
-            {recordRows.map((record) => { const course = record.session ? coursesById.get(record.session.course_id) : null; return <TableRow key={record.id}><TableCell><p className="font-medium">{record.employee ? `${record.employee.first_name} ${record.employee.last_name}` : 'Former employee'}</p><p className="text-xs text-muted-foreground">{record.employee?.employee_code || record.employee?.job_title || ''}</p></TableCell><TableCell>{course?.title || 'Course'}</TableCell><TableCell>{record.session ? format(new Date(record.session.starts_at), 'MMM d, yyyy') : '—'}</TableCell><TableCell><Badge variant={record.status === 'completed' ? 'default' : 'outline'}>{enrollmentLabels[record.status]}</Badge></TableCell><TableCell>{record.completed_at ? format(new Date(`${record.completed_at}T00:00:00`), 'MMM d, yyyy') : '—'}</TableCell></TableRow> })}
-          </TableBody></Table></div>
+          <div className={tableWrap}><table className="w-full text-sm"><thead><tr><th className={tableHeadCell}>Employee</th><th className={tableHeadCell}>Course</th><th className={tableHeadCell}>Class date</th><th className={tableHeadCell}>Status</th><th className={tableHeadCell}>Completed</th></tr></thead><tbody>
+            {recordRows.map((record) => { const course = record.session ? coursesById.get(record.session.course_id) : null; return <tr key={record.id} className={tableRow}><td className={tableCell}><p className="font-bold text-slate-900 dark:text-white">{record.employee ? `${record.employee.first_name} ${record.employee.last_name}` : 'Former employee'}</p><p className="text-xs text-slate-500 dark:text-slate-400">{record.employee?.employee_code || record.employee?.job_title || ''}</p></td><td className={tableCell}>{course?.title || 'Course'}</td><td className={tableCell}>{record.session ? format(new Date(record.session.starts_at), 'MMM d, yyyy') : '—'}</td><td className={tableCell}><Badge color={record.status === 'completed' ? 'emerald' : 'slate'}>{enrollmentLabels[record.status]}</Badge></td><td className={tableCell}>{record.completed_at ? format(new Date(`${record.completed_at}T00:00:00`), 'MMM d, yyyy') : '—'}</td></tr> })}
+          </tbody></table></div>
         )
       )}
 

@@ -2,8 +2,9 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Navbar } from '@/components/marketing/navbar'
 import { Footer } from '@/components/marketing/footer'
-import { Button } from '@/components/ui/button'
+import { PageHero, PageCTA, SoftCard, Pill } from '@/components/marketing/soft'
 import { getAllCertifications } from '@/lib/certifications-data'
+import { ArrowRight, BadgeCheck, Layers } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'Certification Types We Track | CertTracker',
@@ -19,11 +20,11 @@ export const metadata: Metadata = {
   keywords: ['certification types', 'CDL tracking', 'OSHA certification', 'DOT medical card', 'ServSafe certification', 'BLS CPR tracking'],
 }
 
-const industryColors: Record<string, { bg: string; text: string; border: string }> = {
-  Trucking: { bg: 'bg-blue-50 dark:bg-blue-950/50', text: 'text-blue-700 dark:text-blue-300', border: 'border-blue-200 dark:border-blue-800' },
-  Construction: { bg: 'bg-orange-50 dark:bg-orange-950/50', text: 'text-orange-700 dark:text-orange-300', border: 'border-orange-200 dark:border-orange-800' },
-  Healthcare: { bg: 'bg-green-50 dark:bg-green-950/50', text: 'text-green-700 dark:text-green-300', border: 'border-green-200 dark:border-green-800' },
-  'Food Service': { bg: 'bg-purple-50 dark:bg-purple-950/50', text: 'text-purple-700 dark:text-purple-300', border: 'border-purple-200 dark:border-purple-800' },
+const industryTints: Record<string, string> = {
+  Trucking: 'bg-blue-100 text-blue-700 dark:bg-blue-500/10 dark:text-blue-300',
+  Construction: 'bg-orange-100 text-orange-700 dark:bg-orange-500/10 dark:text-orange-300',
+  Healthcare: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300',
+  'Food Service': 'bg-violet-100 text-violet-700 dark:bg-violet-500/10 dark:text-violet-300',
 }
 
 export default function CertificationsPage() {
@@ -37,75 +38,79 @@ export default function CertificationsPage() {
   return (
     <>
       <Navbar />
-      <main>
-        <section className="py-16 bg-white dark:bg-slate-900">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-12">
-              <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">
-                Certification Types We Track
-              </h1>
-              <p className="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-                CertTracker comes with pre-built templates for 50+ certification types across regulated industries.
-                Set up tracking in minutes — no manual configuration needed.
-              </p>
-            </div>
+      <main id="main-content">
+        <PageHero
+          pill={<Pill color="violet"><Layers className="h-3.5 w-3.5" />50+ pre-built templates</Pill>}
+          title="Certification types we track"
+          lede="CertTracker comes with pre-built templates for 50+ certification types across regulated industries. Set up tracking in minutes — no manual configuration needed."
+          primaryCta={{ label: <>Start free trial<ArrowRight className="h-4 w-4" /></>, href: '/signup' }}
+          secondaryCta={{ label: 'Explore the demo', href: '/demo' }}
+        />
 
+        <section className="bg-white py-20 dark:bg-slate-950 sm:py-24">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             {Object.entries(grouped).map(([industry, industryCerts]) => {
-              const colors = industryColors[industry] || industryColors.Trucking
+              const tint = industryTints[industry] || industryTints.Trucking
               return (
-                <div key={industry} className="mb-12">
-                  <div className="flex items-center gap-3 mb-6">
-                    <h2 className="text-2xl font-bold text-gray-900 dark:text-white">{industry}</h2>
+                <div key={industry} className="mb-14 last:mb-0">
+                  <div className="mb-7 flex flex-wrap items-center gap-4">
+                    <span className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-bold ${tint}`}>
+                      <BadgeCheck className="h-4 w-4" />{industry}
+                    </span>
+                    <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">{industry} certifications</h2>
                     <Link
                       href={industryCerts[0].industryPath}
-                      className="text-sm text-blue-600 hover:underline"
+                      className="ml-auto inline-flex items-center gap-1 text-sm font-bold text-blue-700 hover:underline dark:text-blue-400"
                     >
-                      View industry page →
+                      View industry page <ArrowRight className="h-4 w-4" />
                     </Link>
                   </div>
-                  <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
                     {industryCerts.map((cert) => (
                       <Link
                         key={cert.slug}
                         href={`/certification-types/${cert.slug}`}
-                        className={`block p-6 rounded-lg border ${colors.border} ${colors.bg} hover:shadow-md transition-shadow`}
+                        className="group block"
                       >
-                        <div className={`text-xs font-semibold uppercase tracking-wider ${colors.text} mb-2`}>
-                          {cert.industry}
-                        </div>
-                        <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
-                          {cert.name}
-                        </h3>
-                        <p className="text-sm text-gray-600 dark:text-gray-300 mb-3">{cert.description}</p>
-                        <div className="flex items-center justify-between text-xs text-gray-500 dark:text-gray-400">
-                          <span>Renewal: {cert.renewalFrequency}</span>
-                          <span className={`font-medium ${colors.text}`}>Learn more →</span>
-                        </div>
+                        <SoftCard className="flex h-full flex-col p-6 dark:bg-slate-900 dark:border-white/10">
+                          <div className={`w-fit rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider ${tint}`}>
+                            {cert.industry}
+                          </div>
+                          <h3 className="mt-4 text-lg font-extrabold text-slate-900 transition-colors group-hover:text-blue-700 dark:text-white dark:group-hover:text-blue-400">
+                            {cert.name}
+                          </h3>
+                          <p className="mt-2 flex-1 text-sm leading-6 text-slate-500 dark:text-slate-400">{cert.description}</p>
+                          <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 text-xs dark:border-white/10">
+                            <span className="font-medium text-slate-500 dark:text-slate-400">Renewal: {cert.renewalFrequency}</span>
+                            <span className="inline-flex items-center gap-1 font-bold text-blue-700 dark:text-blue-400">
+                              Learn more <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                            </span>
+                          </div>
+                        </SoftCard>
                       </Link>
                     ))}
                   </div>
                 </div>
               )
             })}
+
+            <SoftCard hover={false} className="mt-4 p-8 text-center dark:bg-slate-900 dark:border-white/10 sm:p-10">
+              <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white">Don&apos;t see your certification?</h2>
+              <p className="mx-auto mt-3 max-w-xl text-slate-500 dark:text-slate-400">
+                Create custom certification types for any country, issuer, or internal requirement — with your own renewal rules and reminders.
+              </p>
+              <Link href="/signup" className="mt-6 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 px-7 py-3.5 text-sm font-bold text-white shadow-glow-blue transition-transform hover:-translate-y-0.5">
+                Start free trial <ArrowRight className="h-4 w-4" />
+              </Link>
+            </SoftCard>
           </div>
         </section>
 
-        <section className="py-16 bg-blue-600">
-          <div className="max-w-4xl mx-auto px-4 text-center">
-            <h2 className="text-3xl font-bold text-white mb-4">
-              Start Tracking Certifications in 15 Minutes
-            </h2>
-            <p className="text-blue-100 text-lg mb-8">
-              Pre-built templates for every certification type. No configuration needed.
-            </p>
-            <Link href="/signup">
-              <Button size="lg" variant="secondary" className="text-lg px-8 py-6">
-                Start Your Free 14-Day Trial
-              </Button>
-            </Link>
-            <p className="mt-3 text-blue-200 text-sm">No credit card required. Cancel anytime.</p>
-          </div>
-        </section>
+        <PageCTA
+          title="Start tracking certifications in 15 minutes"
+          copy="Pre-built templates for every certification type. Automatic reminders. Audit-ready reports. No configuration needed."
+          primaryLabel="Start your free 14-day trial"
+        />
       </main>
       <Footer />
       <script

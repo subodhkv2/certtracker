@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Navbar } from '@/components/marketing/navbar'
 import { Footer } from '@/components/marketing/footer'
+import { PageHero, PageCTA, SoftCard, Pill } from '@/components/marketing/soft'
 import { getAllTerms } from '@/lib/glossary-data'
 
 export const metadata: Metadata = {
@@ -18,12 +19,12 @@ export const metadata: Metadata = {
   keywords: ['compliance glossary', 'certification terms', 'OSHA definitions', 'FMCSA glossary', 'HIPAA terminology'],
 }
 
-const industryColors: Record<string, string> = {
-  Trucking: 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50',
-  Construction: 'text-orange-600 dark:text-orange-400 bg-orange-50 dark:bg-orange-950/50',
-  Healthcare: 'text-green-600 dark:text-green-400 bg-green-50 dark:bg-green-950/50',
-  'Food Service': 'text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/50',
-  General: 'text-gray-600 bg-gray-100 dark:text-gray-300 dark:bg-slate-800',
+const industryPills: Record<string, 'blue' | 'violet' | 'emerald' | 'amber' | 'rose'> = {
+  Trucking: 'blue',
+  Construction: 'amber',
+  Healthcare: 'emerald',
+  'Food Service': 'violet',
+  General: 'blue',
 }
 
 export default function GlossaryPage() {
@@ -34,65 +35,69 @@ export default function GlossaryPage() {
   return (
     <>
       <Navbar />
-      <main>
-        <section className="py-16 bg-white dark:bg-slate-900">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-12">
-              <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">
-                Compliance & Certification Glossary
-              </h1>
-              <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-                Definitions for key terms in regulatory compliance, certification tracking,
-                and workplace safety across regulated US industries.
-              </p>
-            </div>
+      <PageHero
+        pill="Glossary"
+        title="Compliance & Certification Glossary"
+        lede="Definitions for key terms in regulatory compliance, certification tracking, and workplace safety across regulated US industries."
+      />
+      <main className="bg-white pb-24 dark:bg-slate-950">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6">
+          <div className="flex flex-wrap justify-center gap-2.5 mb-14">
+            {letters.map((letter) => (
+              <a
+                key={letter}
+                href={`#letter-${letter}`}
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-sm font-extrabold text-slate-600 shadow-soft transition-all hover:-translate-y-0.5 hover:border-indigo-300 hover:text-indigo-700 dark:border-white/15 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-indigo-400/40 dark:hover:text-indigo-300"
+              >
+                {letter}
+              </a>
+            ))}
+          </div>
 
-            <div className="flex flex-wrap justify-center gap-2 mb-12">
-              {letters.map((letter) => (
-                <a
-                  key={letter}
-                  href={`#letter-${letter}`}
-                  className="w-9 h-9 flex items-center justify-center rounded-lg bg-gray-100 dark:bg-slate-800 text-sm font-semibold text-gray-700 dark:text-gray-200 hover:bg-blue-100 hover:text-blue-700 transition-colors"
-                >
-                  {letter}
-                </a>
-              ))}
-            </div>
-
-            {letters.map((letter) => {
-              const letterTerms = terms.filter(
-                (t) => t.title[0].toUpperCase() === letter
-              )
-              return (
-                <div key={letter} id={`letter-${letter}`} className="mb-10">
-                  <h2 className="text-2xl font-bold text-gray-900 dark:text-white border-b border-gray-200 dark:border-white/10 pb-2 mb-4">
+          {letters.map((letter) => {
+            const letterTerms = terms.filter(
+              (t) => t.title[0].toUpperCase() === letter
+            )
+            return (
+              <div key={letter} id={`letter-${letter}`} className="mb-12 scroll-mt-28">
+                <div className="mb-6 flex items-center gap-4">
+                  <span className="flex h-13 w-13 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-600 to-violet-600 p-3 text-2xl font-black text-white shadow-glow-blue">
+                    {letter}
+                  </span>
+                  <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
                     {letter}
                   </h2>
-                  <div className="space-y-4">
-                    {letterTerms.map((term) => (
-                      <Link
-                        key={term.term}
-                        href={`/glossary/${term.term}`}
-                        className="block p-4 rounded-lg border border-gray-200 dark:border-white/10 hover:border-blue-300 hover:shadow-sm transition-all"
-                      >
-                        <div className="flex items-center justify-between mb-2">
-                          <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+                </div>
+                <div className="space-y-4">
+                  {letterTerms.map((term) => (
+                    <Link
+                      key={term.term}
+                      href={`/glossary/${term.term}`}
+                      className="block"
+                    >
+                      <SoftCard className="p-5 sm:p-6">
+                        <div className="mb-2 flex items-center justify-between gap-3">
+                          <h3 className="text-lg font-bold text-slate-900 dark:text-white">
                             {term.title}
                           </h3>
-                          <span className={`text-xs font-semibold px-2.5 py-1 rounded-full ${industryColors[term.industry] || industryColors.General}`}>
+                          <Pill color={industryPills[term.industry] || 'blue'}>
                             {term.industry}
-                          </span>
+                          </Pill>
                         </div>
-                        <p className="text-sm text-gray-600 dark:text-gray-300">{term.definition}</p>
-                      </Link>
-                    ))}
-                  </div>
+                        <p className="text-sm leading-relaxed text-slate-500 dark:text-slate-400">{term.definition}</p>
+                      </SoftCard>
+                    </Link>
+                  ))}
                 </div>
-              )
-            })}
-          </div>
-        </section>
+              </div>
+            )
+          })}
+        </div>
       </main>
+      <PageCTA
+        title="Stop tracking certifications in spreadsheets."
+        copy="CertTracker automates expiration reminders, stores documents, and generates audit-ready reports. Start your free 14-day trial today."
+      />
       <Footer />
       <script
         type="application/ld+json"

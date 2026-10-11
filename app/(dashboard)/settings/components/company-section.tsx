@@ -2,10 +2,7 @@
 
 import { useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
+import { DashCard, DashButton, inputClass, labelClass } from '@/components/dashboard/ui'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Building, Globe, Calendar } from 'lucide-react'
 import { type Company } from '@/types'
@@ -61,67 +58,69 @@ export function CompanySection({ company, onUpdate }: Props) {
   }
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <Building className="h-5 w-5" /> Company Settings
-        </CardTitle>
-        <CardDescription>Configure your company details and preferences</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <form onSubmit={handleSave} className="space-y-4">
-          <div className="space-y-2">
-            <Label htmlFor="company-name">Company Name</Label>
-            <Input id="company-name" value={companyName} onChange={(e) => setCompanyName(e.target.value)} />
-          </div>
-          <div className="space-y-2">
-            <Label>Industry</Label>
-            <Select value={industry} onValueChange={(v) => setIndustry(v as Company['industry'])}>
-              <SelectTrigger><SelectValue /></SelectTrigger>
-              <SelectContent>
-                <SelectItem value="trucking">Trucking & Transportation</SelectItem>
-                <SelectItem value="construction">Construction</SelectItem>
-                <SelectItem value="healthcare">Healthcare</SelectItem>
-                <SelectItem value="food_service">Food Service</SelectItem>
-                <SelectItem value="manufacturing">Manufacturing</SelectItem>
-                <SelectItem value="other">Other</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-          <div className="border-t border-gray-100 dark:border-white/10 pt-4 mt-4">
-            <p className="text-sm font-medium text-gray-700 dark:text-gray-200 mb-3 flex items-center gap-2">
-              <Globe className="h-4 w-4" /> Display Preferences
-            </p>
-            <div className="grid sm:grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <Label className="flex items-center gap-1.5"><Calendar className="h-3.5 w-3.5" /> Timezone</Label>
-                <Select value={timezone} onValueChange={(v) => v && setTimezone(v)}>
-                  <SelectTrigger><SelectValue /></SelectTrigger>
-                  <SelectContent>
-                    {TIMEZONES.map(tz => (
-                      <SelectItem key={tz} value={tz}>{tz.replace(/_/g, ' ')}</SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-              <div className="space-y-2">
-                <Label>Date Format</Label>
-                <Select value={dateFormat} onValueChange={(v) => v && setDateFormat(v)}>
-                  <SelectTrigger><SelectValue /></SelectTrigger>
-                  <SelectContent>
-                    {DATE_FORMATS.map(f => (
-                      <SelectItem key={f.value} value={f.value}>{f.label}</SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
+    <DashCard className="p-6 sm:p-8">
+      <div className="mb-6 flex items-center gap-3">
+        <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-violet-100 text-violet-600 dark:bg-violet-500/15 dark:text-violet-400">
+          <Building className="h-5 w-5" />
+        </span>
+        <div>
+          <h2 className="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">Company Settings</h2>
+          <p className="text-sm text-slate-500 dark:text-slate-400">Configure your company details and preferences</p>
+        </div>
+      </div>
+
+      <form onSubmit={handleSave} className="space-y-4">
+        <div>
+          <label htmlFor="company-name" className={labelClass}>Company Name</label>
+          <input id="company-name" value={companyName} onChange={(e) => setCompanyName(e.target.value)} className={inputClass} />
+        </div>
+        <div>
+          <label className={labelClass}>Industry</label>
+          <Select value={industry} onValueChange={(v) => setIndustry(v as Company['industry'])}>
+            <SelectTrigger className="rounded-2xl"><SelectValue /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="trucking">Trucking & Transportation</SelectItem>
+              <SelectItem value="construction">Construction</SelectItem>
+              <SelectItem value="healthcare">Healthcare</SelectItem>
+              <SelectItem value="food_service">Food Service</SelectItem>
+              <SelectItem value="manufacturing">Manufacturing</SelectItem>
+              <SelectItem value="other">Other</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+        <div className="border-t border-slate-100 dark:border-white/5 pt-5 mt-5">
+          <p className="text-sm font-extrabold text-slate-700 dark:text-slate-200 mb-4 flex items-center gap-2">
+            <Globe className="h-4 w-4" /> Display Preferences
+          </p>
+          <div className="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label className={labelClass}><span className="flex items-center gap-1.5"><Calendar className="h-3.5 w-3.5" /> Timezone</span></label>
+              <Select value={timezone} onValueChange={(v) => v && setTimezone(v)}>
+                <SelectTrigger className="rounded-2xl"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  {TIMEZONES.map(tz => (
+                    <SelectItem key={tz} value={tz}>{tz.replace(/_/g, ' ')}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div>
+              <label className={labelClass}>Date Format</label>
+              <Select value={dateFormat} onValueChange={(v) => v && setDateFormat(v)}>
+                <SelectTrigger className="rounded-2xl"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  {DATE_FORMATS.map(f => (
+                    <SelectItem key={f.value} value={f.value}>{f.label}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
           </div>
-          {error && <div className="bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 text-red-700 dark:text-red-400 px-4 py-3 rounded text-sm">{error}</div>}
-          {success && <div className="bg-green-50 dark:bg-green-500/10 border border-green-200 dark:border-green-500/20 text-green-700 dark:text-green-400 px-4 py-3 rounded text-sm">Company settings saved.</div>}
-          <Button type="submit" disabled={saving}>{saving ? 'Saving...' : 'Save Company Settings'}</Button>
-        </form>
-      </CardContent>
-    </Card>
+        </div>
+        {error && <div className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700 dark:border-rose-500/20 dark:bg-rose-500/10 dark:text-rose-300">{error}</div>}
+        {success && <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-700 dark:border-emerald-500/20 dark:bg-emerald-500/10 dark:text-emerald-300">Company settings saved.</div>}
+        <DashButton type="submit" disabled={saving}>{saving ? 'Saving...' : 'Save Company Settings'}</DashButton>
+      </form>
+    </DashCard>
   )
 }

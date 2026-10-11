@@ -1,369 +1,260 @@
 'use client'
 
-import Link from 'next/link'
-import { Button } from '@/components/ui/button'
-import {
-  Shield, ArrowRight, CheckCircle, AlertTriangle, XCircle,
-  CreditCard, Clock, LayoutDashboard, Users, Award, FileText,
-  Calendar, Settings, ChevronRight, Plus, GraduationCap, Play,
-  Mail, Download,
-} from 'lucide-react'
-import {
-  ScrollReveal,
-  motion,
-} from '@/components/ui/motion'
+import dynamic from 'next/dynamic'
+import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion'
+import { ArrowRight, Play, BellRing, BadgeCheck, Users, Sparkles, Check } from 'lucide-react'
+import { GradientButton } from './soft'
 
-const fadeUpBlur = {
-  hidden: { opacity: 0, y: 24, filter: 'blur(8px)' },
-  visible: { opacity: 1, y: 0, filter: 'blur(0px)' },
+const Shapes3D = dynamic(() => import('./shapes3d').then((m) => m.Shapes3D), { ssr: false })
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 28 },
+  visible: (i: number = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: { delay: 0.08 * i, duration: 0.7, ease: [0.22, 1, 0.36, 1] as const },
+  }),
 }
 
-const staggerContainer = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.15,
-      delayChildren: 0.1,
-    },
-  },
-}
+function TiltDashboard() {
+  const mx = useMotionValue(0.5)
+  const my = useMotionValue(0.5)
+  const rotateX = useSpring(useTransform(my, [0, 1], [7, -7]), { stiffness: 120, damping: 18 })
+  const rotateY = useSpring(useTransform(mx, [0, 1], [-9, 9]), { stiffness: 120, damping: 18 })
 
-const sidebarItems = [
-  { icon: LayoutDashboard, label: 'Dashboard', active: true },
-  { icon: Users, label: 'Employees' },
-  { icon: Award, label: 'Certifications' },
-  { icon: GraduationCap, label: 'Training & Learning' },
-  { icon: FileText, label: 'Reports' },
-  { icon: Calendar, label: 'Calendar' },
-  { icon: Settings, label: 'Settings' },
-]
-
-const rows = [
-  { name: 'Mike Rodriguez', initials: 'MR', cert: 'CDL Class A', dept: 'Fleet Ops', status: 'valid' as const, expiry: 'Mar 2027' },
-  { name: 'Sarah Chen', initials: 'SC', cert: 'OSHA 30-Hour', dept: 'Safety', status: 'expiring' as const, expiry: 'Jul 2026' },
-  { name: 'James Wilson', initials: 'JW', cert: 'DOT Medical', dept: 'Fleet Ops', status: 'expired' as const, expiry: 'May 2026' },
-  { name: 'Lisa Park', initials: 'LP', cert: 'HAZMAT', dept: 'Logistics', status: 'valid' as const, expiry: 'Nov 2027' },
-  { name: 'David Kim', initials: 'DK', cert: 'First Aid/CPR', dept: 'Warehouse', status: 'valid' as const, expiry: 'Sep 2027' },
-]
-
-const statusConfig = {
-  valid: { label: 'Valid', icon: CheckCircle, className: 'text-emerald-700 bg-emerald-50 border-emerald-200 dark:text-emerald-400 dark:bg-emerald-500/10 dark:border-emerald-500/30' },
-  expiring: { label: 'Expiring', icon: AlertTriangle, className: 'text-amber-700 bg-amber-50 border-amber-200 dark:text-amber-400 dark:bg-amber-500/10 dark:border-amber-500/30' },
-  expired: { label: 'Expired', icon: XCircle, className: 'text-red-700 bg-red-50 border-red-200 dark:text-red-400 dark:bg-red-500/10 dark:border-red-500/30' },
-}
-
-function DashboardPreview() {
   return (
-    <ScrollReveal variant="scale-up" delay={0.3} duration={0.8}>
-      <div className="mt-14 max-w-5xl mx-auto perspective-[2000px]">
-        {/* 3D tilt wrapper */}
-        <div className="relative [transform:rotateX(2deg)] hover:[transform:rotateX(0deg)] transition-transform duration-700">
-          <div className="relative bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-gray-200 dark:border-white/10 overflow-hidden">
-            {/* Browser chrome */}
-            <div className="bg-gradient-to-b from-gray-100 dark:from-slate-800 to-gray-50 dark:to-slate-900 border-b border-gray-200 dark:border-white/10 px-4 py-2 flex items-center gap-3">
-              <div className="flex gap-1.5">
-                <div className="w-3 h-3 rounded-full bg-[#FF5F57] shadow-inner" />
-                <div className="w-3 h-3 rounded-full bg-[#FEBC2E] shadow-inner" />
-                <div className="w-3 h-3 rounded-full bg-[#28C840] shadow-inner" />
-              </div>
-              <div className="flex-1 flex justify-center">
-                <div className="flex items-center gap-1.5 bg-white/80 dark:bg-slate-900/80 rounded-lg px-4 py-1 text-[11px] text-gray-400 dark:text-gray-500 border border-gray-200/80 dark:border-white/10 max-w-[260px] w-full justify-center shadow-sm">
-                  <svg className="h-3 w-3 text-green-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0110 0v4" /></svg>
-                  getcerttracker.com/dashboard
-                </div>
-              </div>
-              <div className="flex gap-1.5">
-                <div className="w-5 h-5 rounded bg-gray-200/60 dark:bg-white/10 flex items-center justify-center">
-                  <Download className="h-2.5 w-2.5 text-gray-400 dark:text-gray-500" />
-                </div>
-              </div>
-            </div>
-
-            <div className="flex min-h-[380px] sm:min-h-[420px]">
-              {/* Sidebar */}
-              <div className="hidden sm:flex flex-col w-[168px] bg-gradient-to-b from-slate-50 dark:from-slate-800 to-white dark:to-slate-900 border-r border-gray-100 dark:border-white/10 py-3 px-2.5 shrink-0">
-                <div className="flex items-center gap-2 px-2 mb-5">
-                  <div className="h-7 w-7 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center shadow-sm shadow-blue-200">
-                    <Shield className="h-3.5 w-3.5 text-white" />
-                  </div>
-                  <span className="text-[11px] font-bold text-gray-800 dark:text-gray-200 tracking-tight">CertTracker</span>
-                </div>
-                <nav className="space-y-0.5 flex-1">
-                  {sidebarItems.map((item) => {
-                    const Icon = item.icon
-                    return (
-                      <div
-                        key={item.label}
-                        className={`flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[11px] font-medium transition-colors ${
-                          item.active
-                            ? 'bg-blue-50 dark:bg-blue-500/10 text-blue-700 dark:text-blue-400 shadow-sm shadow-blue-100 dark:shadow-none'
-                            : 'text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300'
-                        }`}
-                      >
-                        <Icon className="h-3.5 w-3.5" />
-                        {item.label}
-                      </div>
-                    )
-                  })}
-                </nav>
-                <div className="px-2 pt-3 border-t border-gray-100 dark:border-white/10">
-                  <div className="flex items-center gap-2">
-                    <div className="w-7 h-7 rounded-full bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center text-white text-[9px] font-bold shadow-sm">JD</div>
-                    <div>
-                      <div className="text-[10px] font-semibold text-gray-700 dark:text-gray-200">John Doe</div>
-                      <div className="text-[9px] text-gray-400 dark:text-gray-500">Admin</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Main content */}
-              <div className="flex-1 p-3 sm:p-5 overflow-hidden bg-[#FAFBFC] dark:bg-slate-900/50">
-                {/* Top bar */}
-                <div className="flex items-center justify-between mb-4">
-                  <div>
-                    <h3 className="text-[13px] font-bold text-gray-800 dark:text-gray-200">Welcome back, John</h3>
-                    <p className="text-[10px] text-gray-400 dark:text-gray-500">Saturday, May 30, 2026</p>
-                  </div>
-                  <div className="hidden sm:flex items-center gap-1.5">
-                    <div className="flex items-center gap-1 bg-white dark:bg-slate-800 border border-gray-200 dark:border-white/10 rounded-lg px-2.5 py-1.5 shadow-sm text-[10px] text-gray-600 dark:text-gray-300 font-medium">
-                      <Plus className="h-2.5 w-2.5" /> Add Employee
-                    </div>
-                    <div className="flex items-center gap-1 bg-blue-600 rounded-lg px-2.5 py-1.5 shadow-sm text-[10px] text-white font-medium">
-                      <Plus className="h-2.5 w-2.5" /> Add Certification
-                    </div>
-                  </div>
-                </div>
-
-                {/* Stat cards */}
-                <div className="grid grid-cols-4 gap-2 sm:gap-3 mb-4">
-                  <div className="bg-white dark:bg-slate-800 rounded-xl p-2.5 sm:p-3 border border-gray-100 dark:border-white/10 shadow-sm hover:shadow-md hover:border-blue-200/50 dark:hover:border-blue-500/30 transition-all duration-300">
-                    <div className="flex items-center justify-between mb-1.5">
-                      <div className="h-6 w-6 rounded-lg bg-blue-50 dark:bg-blue-500/10 flex items-center justify-center">
-                        <Users className="h-3 w-3 text-blue-600" />
-                      </div>
-                    </div>
-                    <div className="text-lg sm:text-xl font-extrabold text-gray-800 dark:text-white leading-none">47</div>
-                    <div className="text-[9px] text-gray-400 dark:text-gray-500 mt-0.5">Employees</div>
-                  </div>
-                  <div className="bg-white dark:bg-slate-800 rounded-xl p-2.5 sm:p-3 border border-gray-100 dark:border-white/10 shadow-sm hover:shadow-md hover:border-blue-200/50 dark:hover:border-blue-500/30 transition-all duration-300">
-                    <div className="flex items-center justify-between mb-1.5">
-                      <div className="h-6 w-6 rounded-lg bg-emerald-50 dark:bg-emerald-500/10 flex items-center justify-center">
-                        <Award className="h-3 w-3 text-emerald-600" />
-                      </div>
-                    </div>
-                    <div className="text-lg sm:text-xl font-extrabold text-gray-800 dark:text-white leading-none">124</div>
-                    <div className="text-[9px] text-gray-400 dark:text-gray-500 mt-0.5">Active Certs</div>
-                  </div>
-                  <div className="bg-white dark:bg-slate-800 rounded-xl p-2.5 sm:p-3 border border-gray-100 dark:border-white/10 shadow-sm hover:shadow-md hover:border-blue-200/50 dark:hover:border-blue-500/30 transition-all duration-300">
-                    <div className="flex items-center justify-between mb-1.5">
-                      <div className="h-6 w-6 rounded-lg bg-amber-50 dark:bg-amber-500/10 flex items-center justify-center">
-                        <Clock className="h-3 w-3 text-amber-600" />
-                      </div>
-                    </div>
-                    <div className="text-lg sm:text-xl font-extrabold text-gray-800 dark:text-white leading-none">8</div>
-                    <div className="text-[9px] text-gray-400 dark:text-gray-500 mt-0.5">Expiring Soon</div>
-                  </div>
-                  <div className="bg-white dark:bg-slate-800 rounded-xl p-2.5 sm:p-3 border border-gray-100 dark:border-white/10 shadow-sm hover:shadow-md hover:border-blue-200/50 dark:hover:border-blue-500/30 transition-all duration-300">
-                    <div className="flex items-center justify-between mb-1.5">
-                      <div className="h-6 w-6 rounded-lg bg-red-50 dark:bg-red-500/10 flex items-center justify-center">
-                        <AlertTriangle className="h-3 w-3 text-red-600" />
-                      </div>
-                    </div>
-                    <div className="text-lg sm:text-xl font-extrabold text-gray-800 dark:text-white leading-none">2</div>
-                    <div className="text-[9px] text-gray-400 dark:text-gray-500 mt-0.5">Expired</div>
-                  </div>
-                </div>
-
-                {/* Table */}
-                <div className="bg-white dark:bg-slate-800 rounded-xl border border-gray-100 dark:border-white/10 shadow-sm overflow-hidden">
-                  <div className="flex items-center justify-between px-3 sm:px-4 py-2.5 border-b border-gray-100 dark:border-white/10">
-                    <span className="text-[11px] font-bold text-gray-700 dark:text-gray-200 flex items-center gap-1.5">
-                      <AlertTriangle className="h-3.5 w-3.5 text-yellow-500" />
-                      Attention Required
-                    </span>
-                    <span className="text-[10px] text-blue-600 font-semibold flex items-center gap-0.5 cursor-default hover:text-blue-700">
-                      View all <ChevronRight className="h-3 w-3" />
-                    </span>
-                  </div>
-                  <div className="overflow-x-auto">
-                    <table className="w-full text-[11px]">
-                      <thead>
-                        <tr className="text-left text-gray-400 dark:text-gray-500 bg-gray-50/50 dark:bg-slate-800/50">
-                          <th className="px-3 sm:px-4 py-2 font-medium">Employee</th>
-                          <th className="px-3 py-2 font-medium hidden sm:table-cell">Certification</th>
-                          <th className="px-3 py-2 font-medium">Status</th>
-                          <th className="px-3 py-2 font-medium text-right hidden sm:table-cell">Expiry</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {rows.map((row, i) => {
-                          const config = statusConfig[row.status]
-                          const Icon = config.icon
-                          return (
-                            <tr key={row.name} className={`border-b border-gray-50 dark:border-white/5 last:border-0 ${i % 2 === 0 ? '' : 'bg-gray-50/30 dark:bg-slate-800/30'}`}>
-                              <td className="px-3 sm:px-4 py-2">
-                                <div className="flex items-center gap-2.5">
-                                  <div className="w-6 h-6 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white text-[8px] font-bold shrink-0 shadow-sm">
-                                    {row.initials}
-                                  </div>
-                                  <div>
-                                    <div className="font-semibold text-gray-700 dark:text-gray-200">{row.name}</div>
-                                    <div className="text-[9px] text-gray-400 dark:text-gray-500 hidden sm:block">{row.dept}</div>
-                                  </div>
-                                </div>
-                              </td>
-                              <td className="px-3 py-2 text-gray-500 dark:text-gray-400 hidden sm:table-cell">{row.cert}</td>
-                              <td className="px-3 py-2">
-                                <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold border ${config.className}`}>
-                                  <Icon className="h-3 w-3" /> {config.label}
-                                </span>
-                              </td>
-                              <td className="px-3 py-2 text-right hidden sm:table-cell">
-                                <span className="text-gray-500 dark:text-gray-400">{row.expiry}</span>
-                              </td>
-                            </tr>
-                          )
-                        })}
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Notification toast */}
-            <motion.div
-              className="absolute bottom-5 right-5 hidden sm:block"
-              initial={{ opacity: 0, x: 40, filter: 'blur(4px)' }}
-              animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
-              transition={{ duration: 0.7, delay: 1.2, ease: [0.25, 0.46, 0.45, 0.94] }}
-            >
-              <div className="bg-white dark:bg-slate-800 rounded-xl shadow-xl shadow-gray-200/50 dark:shadow-black/30 border border-gray-100 dark:border-white/10 p-3.5 w-60">
-                <div className="flex items-start gap-2.5">
-                  <div className="h-8 w-8 rounded-full bg-gradient-to-br from-amber-100 to-amber-50 flex items-center justify-center shrink-0 shadow-sm">
-                    <Mail className="h-3.5 w-3.5 text-amber-600" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center justify-between">
-                      <p className="text-[10px] font-bold text-gray-800 dark:text-gray-200">Reminder Sent</p>
-                      <span className="text-[8px] text-blue-500 font-medium">Just now</span>
-                    </div>
-                    <p className="text-[9px] text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">
-                      Sarah Chen&apos;s OSHA 30-Hour cert expires in 60 days. Email reminder sent automatically.
-                    </p>
-                    <div className="flex items-center gap-1.5 mt-2">
-                      <div className="h-1 flex-1 bg-gray-100 dark:bg-slate-700 rounded-full overflow-hidden">
-                        <div className="h-full w-[34%] bg-amber-400 rounded-full" />
-                      </div>
-                      <span className="text-[8px] text-amber-600 font-semibold">60d left</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
+    <div
+      className="perspective-1200 relative mx-auto mt-16 max-w-5xl sm:mt-20"
+      onMouseMove={(e) => {
+        const r = e.currentTarget.getBoundingClientRect()
+        mx.set((e.clientX - r.left) / r.width)
+        my.set((e.clientY - r.top) / r.height)
+      }}
+      onMouseLeave={() => {
+        mx.set(0.5)
+        my.set(0.5)
+      }}
+    >
+      {/* Floating card: reminder */}
+      <motion.div
+        className="animate-floaty absolute -left-4 top-16 z-20 hidden w-60 rounded-3xl border border-white/70 dark:border-white/10 bg-white/90 dark:bg-slate-900/90 p-4 shadow-soft-lg backdrop-blur md:block lg:-left-16"
+        initial={{ opacity: 0, x: -30 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ delay: 0.9, duration: 0.7 }}
+      >
+        <div className="flex items-start gap-3">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-amber-100 dark:bg-amber-500/15">
+            <BellRing className="h-5 w-5 text-amber-600 dark:text-amber-400" />
+          </span>
+          <div>
+            <p className="text-xs font-bold text-slate-900 dark:text-white">Renewal reminder</p>
+            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Mike's CDL expires in <span className="font-bold text-amber-600 dark:text-amber-400">30 days</span></p>
           </div>
         </div>
-      </div>
-    </ScrollReveal>
+      </motion.div>
+
+      {/* Floating card: valid badge */}
+      <motion.div
+        className="animate-floaty-slow absolute -right-4 top-40 z-20 hidden w-52 rounded-3xl border border-white/70 dark:border-white/10 bg-white/90 dark:bg-slate-900/90 p-4 shadow-soft-lg backdrop-blur md:block lg:-right-14"
+        style={{ animationDelay: '1.2s' }}
+        initial={{ opacity: 0, x: 30 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ delay: 1.05, duration: 0.7 }}
+      >
+        <div className="flex items-center gap-3">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-emerald-100 dark:bg-emerald-500/15">
+            <BadgeCheck className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
+          </span>
+          <div>
+            <p className="text-xs font-bold text-slate-900 dark:text-white">Audit ready</p>
+            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">124 certs verified ✓</p>
+          </div>
+        </div>
+      </motion.div>
+
+      {/* Floating card: team */}
+      <motion.div
+        className="animate-floaty absolute -bottom-8 left-10 z-20 hidden w-56 rounded-3xl border border-white/70 dark:border-white/10 bg-white/90 dark:bg-slate-900/90 p-4 shadow-soft-lg backdrop-blur lg:block"
+        style={{ animationDelay: '2s' }}
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ delay: 1.2, duration: 0.7 }}
+      >
+        <div className="flex items-center gap-3">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-violet-100 dark:bg-violet-500/15">
+            <Users className="h-5 w-5 text-violet-600 dark:text-violet-400" />
+          </span>
+          <div>
+            <p className="text-xs font-bold text-slate-900 dark:text-white">Team imported</p>
+            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">48 employees in 30 seconds</p>
+          </div>
+        </div>
+      </motion.div>
+
+      {/* Dashboard mockup */}
+      <motion.div
+        initial={{ opacity: 0, y: 60, scale: 0.96 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ delay: 0.5, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+        className="preserve-3d"
+      >
+        <motion.div
+          style={{ rotateX, rotateY }}
+          className="overflow-hidden rounded-[2rem] border border-white/70 dark:border-white/10 bg-white dark:bg-slate-900 shadow-soft-lg"
+        >
+          {/* window bar */}
+          <div className="flex items-center gap-2 border-b border-slate-100 dark:border-white/10 px-5 py-3.5">
+            <span className="h-3 w-3 rounded-full bg-rose-300" />
+            <span className="h-3 w-3 rounded-full bg-amber-300" />
+            <span className="h-3 w-3 rounded-full bg-emerald-300" />
+            <span className="ml-3 rounded-full bg-slate-100 dark:bg-white/5 px-4 py-1 text-[11px] font-medium text-slate-400 dark:text-slate-500">
+              app.getcerttracker.com/dashboard
+            </span>
+          </div>
+          <div className="grid grid-cols-12">
+            {/* sidebar */}
+            <div className="col-span-3 hidden border-r border-slate-100 dark:border-white/10 bg-slate-50/60 dark:bg-white/5 p-4 sm:block">
+              <div className="mb-4 flex items-center gap-2 px-2">
+                <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-violet-500 text-[10px] font-black text-white">C</span>
+                <span className="text-xs font-extrabold text-slate-800 dark:text-slate-100">Acme Co.</span>
+              </div>
+              {['Dashboard', 'Employees', 'Certifications', 'Training', 'Reports'].map((item, i) => (
+                <div key={item} className={`mb-1 rounded-xl px-3 py-2 text-xs font-semibold ${i === 0 ? 'bg-white dark:bg-slate-800 text-indigo-700 dark:text-indigo-300 shadow-soft' : 'text-slate-400 dark:text-slate-500'}`}>
+                  {item}
+                </div>
+              ))}
+            </div>
+            {/* main */}
+            <div className="col-span-12 p-5 sm:col-span-9 sm:p-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-widest text-indigo-500 dark:text-indigo-400">Overview</p>
+                  <p className="mt-1 text-xl font-extrabold text-slate-900 dark:text-white">Good morning, Sarah 👋</p>
+                </div>
+                <span className="rounded-full bg-emerald-50 dark:bg-emerald-500/15 px-3 py-1.5 text-[11px] font-bold text-emerald-700 dark:text-emerald-400">All systems go</span>
+              </div>
+              <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                {[
+                  { n: '48', l: 'Employees', c: 'from-blue-500 to-sky-400' },
+                  { n: '132', l: 'Active certs', c: 'from-violet-500 to-purple-400' },
+                  { n: '6', l: 'Expiring soon', c: 'from-amber-500 to-orange-400' },
+                  { n: '0', l: 'Expired', c: 'from-emerald-500 to-teal-400' },
+                ].map((s) => (
+                  <div key={s.l} className="rounded-2xl border border-slate-100 dark:border-white/10 bg-white dark:bg-slate-800 p-3.5 shadow-soft">
+                    <div className={`inline-flex rounded-xl bg-gradient-to-br ${s.c} px-2.5 py-1 text-lg font-black text-white`}>{s.n}</div>
+                    <p className="mt-2 text-[11px] font-semibold text-slate-500 dark:text-slate-400">{s.l}</p>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-4 overflow-hidden rounded-2xl border border-slate-100 dark:border-white/10">
+                {[
+                  { name: 'Mike Rodriguez', cert: 'CDL Class A', status: 'Valid', tone: 'emerald' },
+                  { name: 'Sarah Chen', cert: 'OSHA 30-Hour', status: 'Expiring', tone: 'amber' },
+                  { name: 'James Wilson', cert: 'DOT Medical', status: 'Valid', tone: 'emerald' },
+                ].map((r) => (
+                  <div key={r.name} className="flex items-center justify-between border-b border-slate-50 dark:border-white/5 px-4 py-3 last:border-0">
+                    <div className="flex items-center gap-3">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-indigo-100 to-blue-100 dark:from-indigo-500/20 dark:to-blue-500/20 text-[11px] font-black text-indigo-700 dark:text-indigo-300">
+                        {r.name.split(' ').map((w) => w[0]).join('')}
+                      </span>
+                      <div>
+                        <p className="text-xs font-bold text-slate-800 dark:text-slate-100">{r.name}</p>
+                        <p className="text-[11px] text-slate-400 dark:text-slate-500">{r.cert}</p>
+                      </div>
+                    </div>
+                    <span className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${r.tone === 'emerald' ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400' : 'bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-400'}`}>
+                      {r.status}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </motion.div>
+      </motion.div>
+    </div>
   )
 }
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-blue-50/60 dark:from-blue-950/40 via-white dark:via-slate-900 to-white dark:to-slate-900">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-16 text-center">
-        <motion.div
-          initial="hidden"
-          animate="visible"
-          variants={staggerContainer}
-        >
-          {/* Badge */}
-          <motion.div
-            variants={fadeUpBlur}
-            transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
-            className="flex justify-center mb-6"
-          >
-            <span className="inline-flex items-center gap-2 bg-blue-50 dark:bg-blue-500/10 text-blue-700 dark:text-blue-400 px-4 py-1.5 rounded-full text-sm font-medium border border-blue-100 dark:border-blue-500/30">
-              <Shield className="h-4 w-4" />
-              Certifications + training + audit readiness
+    <header className="mesh-hero relative overflow-hidden pt-36 pb-20 sm:pt-44">
+      {/* 3D shapes layer */}
+      <Shapes3D className="pointer-events-none absolute inset-0 opacity-90" />
+      {/* soft bottom fade into page */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-white dark:to-slate-950" />
+
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="mx-auto max-w-3xl text-center">
+          <motion.div variants={fadeUp} initial="hidden" animate="visible" custom={0} className="flex justify-center">
+            <span className="inline-flex items-center gap-2 rounded-full border border-indigo-100 dark:border-white/10 bg-white/80 dark:bg-slate-900/80 py-1.5 pl-2 pr-4 text-xs font-bold text-slate-700 dark:text-slate-200 shadow-soft backdrop-blur">
+              <span className="rounded-full bg-gradient-to-r from-blue-600 to-violet-600 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wide text-white">New</span>
+              Training & classes tracking is here
+              <Sparkles className="h-3.5 w-3.5 text-violet-500" />
             </span>
           </motion.div>
 
-          {/* Headline */}
           <motion.h1
-            variants={fadeUpBlur}
-            transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
-            className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-900 dark:text-white tracking-tight max-w-4xl mx-auto"
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            custom={1}
+            className="mt-7 text-5xl font-black leading-[1.04] tracking-tight text-slate-900 dark:text-white sm:text-6xl lg:text-7xl"
           >
-            Keep Every Employee{' '}
-            <span className="gradient-text">Qualified, Trained, and Ready</span>
+            Every cert, training & renewal —{' '}
+            <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 dark:from-blue-400 dark:via-indigo-400 dark:to-violet-400 bg-clip-text text-transparent">
+              on autopilot.
+            </span>
           </motion.h1>
 
-          {/* Description */}
           <motion.p
-            variants={fadeUpBlur}
-            transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
-            className="mt-6 text-lg sm:text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto"
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            custom={2}
+            className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-slate-500 dark:text-slate-400 sm:text-xl"
           >
-            Track certifications, required training, classes, renewals, and audit-ready
-            records in one clear workspace. Built for regulated and operational teams.
+            CertTracker reminds your team before anything expires, organizes training
+            and classes, and keeps you audit-ready — all in one calm, happy workspace.
           </motion.p>
 
-          {/* CTA Buttons */}
           <motion.div
-            variants={fadeUpBlur}
-            transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
-            className="mt-10 flex flex-col sm:flex-row gap-4 justify-center"
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            custom={3}
+            className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row"
           >
-            <Link href="/signup">
-              <motion.div
-                whileHover={{ scale: 1.04 }}
-                whileTap={{ scale: 0.98 }}
-                className="hover:shadow-glow rounded-lg transition-shadow duration-300"
-              >
-                <Button size="lg" className="text-lg px-8 py-6 shadow-md bg-blue-600 hover:bg-blue-700">
-                  Start free — import your team
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Button>
-              </motion.div>
-            </Link>
-            <Link href="/demo">
-              <motion.div
-                whileHover={{ scale: 1.04 }}
-                whileTap={{ scale: 0.98 }}
-              >
-                <Button size="lg" variant="outline" className="text-lg px-8 py-6 border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-white/5 dark:text-gray-300">
-                  <Play className="mr-2 h-5 w-5" />
-                  Explore Interactive Demo
-                </Button>
-              </motion.div>
-            </Link>
+            <GradientButton href="/signup" className="w-full sm:w-auto px-8 py-4 text-base">
+              Start free trial
+              <ArrowRight className="h-4 w-4" />
+            </GradientButton>
+            <GradientButton href="/demo" variant="ghost" className="w-full sm:w-auto px-8 py-4 text-base">
+              <Play className="h-4 w-4 text-indigo-600" />
+              Watch demo
+            </GradientButton>
           </motion.div>
 
-          {/* Trust badges */}
           <motion.div
-            variants={fadeUpBlur}
-            transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
-            className="mt-5 flex flex-wrap justify-center gap-5 text-sm text-gray-500 dark:text-gray-400"
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            custom={4}
+            className="mt-9 flex flex-wrap items-center justify-center gap-x-7 gap-y-2.5"
           >
-            <span className="flex items-center gap-1.5">
-              <CreditCard className="h-4 w-4 text-gray-400 dark:text-gray-500" />
-              No credit card required
-            </span>
-            <span className="flex items-center gap-1.5">
-              <Clock className="h-4 w-4 text-gray-400 dark:text-gray-500" />
-              Import employees from a spreadsheet
-            </span>
-            <span className="flex items-center gap-1.5">
-              <Shield className="h-4 w-4 text-gray-400 dark:text-gray-500" />
-              Cancel anytime
-            </span>
+            {['14-day free trial', 'No credit card required', 'Cancel anytime'].map((t) => (
+              <span key={t} className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 dark:text-slate-400">
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-100 dark:bg-emerald-500/15">
+                  <Check className="h-3 w-3 text-emerald-600 dark:text-emerald-400" strokeWidth={3} />
+                </span>
+                {t}
+              </span>
+            ))}
           </motion.div>
-        </motion.div>
+        </div>
 
-        <DashboardPreview />
+        <TiltDashboard />
       </div>
-    </section>
+    </header>
   )
 }

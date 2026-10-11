@@ -1,202 +1,53 @@
 'use client'
 
 import Link from 'next/link'
+import { motion } from 'framer-motion'
 import {
-  Bell, FileText, Upload, GraduationCap, ClipboardCheck,
-  Users, AlertTriangle,
-  ArrowRight, Truck, HardHat, Stethoscope, UtensilsCrossed, Hotel,
+  ArrowRight, ArrowUpRight, BellRing, FileCheck, Users, UploadCloud,
+  LayoutDashboard, GraduationCap, TrendingDown, PartyPopper,
 } from 'lucide-react'
-import {
-  ScrollReveal,
-  StaggerContainer,
-  StaggerItem,
-  motion,
-} from '@/components/ui/motion'
+import { SectionHead, SoftCard, Pill } from './soft'
 
+/* ---------- The cost of waiting ---------- */
 const problems = [
-  {
-    industry: 'Trucking',
-    fine: '$16,000+',
-    description: 'An expired CDL medical card can cost up to $16,864 per FMCSA violation',
-    source: 'FMCSA penalty schedule',
-    color: 'from-red-500 to-rose-600',
-  },
-  {
-    industry: 'Construction',
-    fine: '$165,514',
-    description: 'OSHA willful violation fines can reach $165,514 per incident',
-    source: 'OSHA penalty schedule',
-    color: 'from-orange-500 to-red-500',
-  },
-  {
-    industry: 'Healthcare',
-    fine: '$1.5M/yr',
-    description: 'HIPAA violations can cost up to $1.5 million per year per category',
-    source: 'HHS enforcement tiers',
-    color: 'from-rose-500 to-pink-600',
-  },
-  {
-    industry: 'Food Service',
-    fine: 'Shut Down',
-    description: 'An expired food handler permit can close your establishment immediately',
-    source: 'State health dept regulations',
-    color: 'from-red-600 to-red-700',
-  },
-]
-
-const features = [
-  {
-    icon: Users,
-    title: 'Employee Management',
-    description: 'Add employees in seconds. Track all their certifications in one organized place.',
-    color: 'bg-blue-50 dark:bg-blue-500/10 text-blue-600',
-  },
-  {
-    icon: Bell,
-    title: 'Automatic Reminders',
-    description: 'Email alerts at 90, 60, 30, 7, and 1 day before any certification expires.',
-    color: 'bg-amber-50 dark:bg-amber-500/10 text-amber-600',
-  },
-  {
-    icon: Upload,
-    title: 'Document Upload',
-    description: 'Upload photos or PDFs of certificates. Access them anytime, anywhere.',
-    color: 'bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600',
-  },
-  {
-    icon: GraduationCap,
-    title: 'Training & Classes',
-    description: 'Create courses, schedule classes, assign employees, and record attendance or completion.',
-    color: 'bg-purple-50 dark:bg-purple-500/10 text-purple-600',
-  },
-  {
-    icon: FileText,
-    title: 'Audit-Ready Reports',
-    description: 'Generate professional PDF reports in one click when auditors arrive.',
-    color: 'bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600',
-  },
-  {
-    icon: ClipboardCheck,
-    title: 'Compliance Matrix',
-    description: 'See certification and training status for every employee in one operational view.',
-    color: 'bg-rose-50 dark:bg-rose-500/10 text-rose-600',
-  },
-]
-
-const steps = [
-  {
-    number: '01',
-    icon: Users,
-    title: 'Add Your Employees',
-    description: 'Enter employee names, roles, and departments. Takes 30 seconds per person.',
-    color: 'from-blue-500 to-blue-600',
-  },
-  {
-    number: '02',
-    icon: Upload,
-    title: 'Add Requirements',
-    description: 'Track certifications, create required courses, schedule classes, and assign employees.',
-    color: 'from-indigo-500 to-indigo-600',
-  },
-  {
-    number: '03',
-    icon: Bell,
-    title: 'Get Alerts Automatically',
-    description: 'See missing records, expiring credentials, and incomplete training before deadlines.',
-    color: 'from-violet-500 to-violet-600',
-  },
-]
-
-const industries = [
-  { name: 'Hospitality & Hotels', icon: Hotel, href: '/hospitality', certs: 'Food Safety, CPR, Guest Privacy' },
-  { name: 'Trucking & DOT', icon: Truck, href: '/trucking', certs: 'CDL, DOT Medical, HAZMAT' },
-  { name: 'Construction & OSHA', icon: HardHat, href: '/construction', certs: 'OSHA 10/30, Fall Protection' },
-  { name: 'Healthcare', icon: Stethoscope, href: '/healthcare', certs: 'BLS, ACLS, RN License' },
-  { name: 'Food Service', icon: UtensilsCrossed, href: '/food-service', certs: 'ServSafe, Food Handler' },
+  { industry: 'Trucking', fine: '$16,000+', copy: 'An expired CDL medical card can cost up to $16,864 per FMCSA violation.', tint: 'bg-blue-100 text-blue-700 dark:bg-blue-500/15 dark:text-blue-400', emoji: '🚚' },
+  { industry: 'Construction', fine: '$165,514', copy: 'OSHA willful violation fines can reach $165,514 per incident.', tint: 'bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-400', emoji: '🏗️' },
+  { industry: 'Healthcare', fine: '$1.5M/yr', copy: 'HIPAA violations can cost up to $1.5 million per year per category.', tint: 'bg-rose-100 text-rose-700 dark:bg-rose-500/15 dark:text-rose-400', emoji: '🏥' },
+  { industry: 'Food Service', fine: 'Shutdown', copy: 'An expired food handler permit can close your establishment immediately.', tint: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400', emoji: '🍽️' },
 ]
 
 export function ProblemSection() {
   return (
-    <section className="py-20 bg-gradient-to-b from-red-50 to-white dark:from-red-500/5 dark:to-slate-900">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <ScrollReveal className="text-center mb-14">
-          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-red-100 dark:bg-red-500/10 mb-5">
-            <AlertTriangle className="h-7 w-7 text-red-500" />
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white">
-            Expired Certifications Cost Real Money
-          </h2>
-          <p className="mt-4 text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-            One missed expiration date can mean massive fines, shutdowns, or worse.
-            Most businesses track this in spreadsheets — until it&apos;s too late.
-          </p>
-        </ScrollReveal>
-
-        <StaggerContainer className="grid md:grid-cols-2 lg:grid-cols-4 gap-5" staggerDelay={0.12}>
-          {problems.map((problem) => (
-            <StaggerItem key={problem.industry}>
-              <motion.div
-                whileHover={{ y: -4, transition: { duration: 0.3 } }}
-                className="relative overflow-hidden bg-white dark:bg-slate-900 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-white/10 group h-full"
-              >
-                <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${problem.color}`} />
-                <div
-                  className={`text-3xl font-extrabold bg-gradient-to-r ${problem.color} bg-clip-text text-transparent mb-2`}
-                >
-                  {problem.fine}
-                </div>
-                <div className="font-semibold text-gray-900 dark:text-white mb-1">
-                  {problem.industry}
-                </div>
-                <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">{problem.description}</p>
-                <p className="text-[10px] text-gray-400 dark:text-gray-500 mt-3">{problem.source}</p>
-              </motion.div>
-            </StaggerItem>
-          ))}
-        </StaggerContainer>
-      </div>
-    </section>
-  )
-}
-
-export function HowItWorks() {
-  return (
-    <section id="how-it-works" className="py-20 bg-white dark:bg-slate-900">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <ScrollReveal className="text-center mb-14">
-          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white">
-            How It Works
-          </h2>
-          <p className="mt-4 text-lg text-gray-600 dark:text-gray-300">
-            Add your team, define requirements, and begin tracking from one workspace.
-          </p>
-        </ScrollReveal>
-
-        <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto relative">
-          {/* Animated connector line */}
-          <motion.div
-            className="hidden md:block absolute top-8 left-[20%] right-[20%] h-0.5 bg-gradient-to-r from-blue-300 via-indigo-300 to-violet-300 dark:from-blue-500/30 dark:via-indigo-500/30 dark:to-violet-500/30 origin-left"
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{ duration: 1.2, ease: [0.25, 0.46, 0.45, 0.94], delay: 0.3 }}
+    <section className="bg-white dark:bg-slate-950 py-24 sm:py-32">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <motion.div initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.7 }}>
+          <SectionHead
+            pill="The cost of inaction"
+            title={<>Expired certifications <span className="bg-gradient-to-r from-rose-500 to-orange-500 bg-clip-text text-transparent">cost real money.</span></>}
+            lede="One missed expiration date can mean massive fines, shutdowns, or worse. Most businesses track this in spreadsheets — until it's too late."
           />
-
-          {steps.map((step, i) => (
-            <ScrollReveal key={step.number} delay={i * 0.2} className="text-center relative">
-              <div
-                className={`inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br ${step.color} text-white mb-5 shadow-sm`}
-              >
-                <step.icon className="h-7 w-7" />
-              </div>
-              <div className="text-xs font-bold text-blue-600 dark:text-blue-400 tracking-widest uppercase mb-2">
-                Step {step.number}
-              </div>
-              <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">
-                {step.title}
-              </h3>
-              <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">{step.description}</p>
-            </ScrollReveal>
+        </motion.div>
+        <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {problems.map((p, i) => (
+            <motion.div
+              key={p.industry}
+              initial={{ opacity: 0, y: 32, rotate: i % 2 === 0 ? -1.5 : 1.5 }}
+              whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.6, delay: i * 0.08 }}
+            >
+              <SoftCard className="h-full p-7">
+                <div className="flex items-center justify-between">
+                  <span className={`rounded-full px-3 py-1 text-xs font-bold ${p.tint}`}>{p.industry}</span>
+                  <span className="text-2xl">{p.emoji}</span>
+                </div>
+                <p className="mt-4 flex items-center gap-2 text-3xl font-black tracking-tight text-slate-900 dark:text-white">
+                  <TrendingDown className="h-6 w-6 text-rose-400" />
+                  {p.fine}
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{p.copy}</p>
+              </SoftCard>
+            </motion.div>
           ))}
         </div>
       </div>
@@ -204,93 +55,161 @@ export function HowItWorks() {
   )
 }
 
-export function FeaturesGrid() {
-  return (
-    <section className="py-20 bg-gradient-to-b from-gray-50 to-white dark:from-slate-800/50 dark:to-slate-900">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <ScrollReveal className="text-center mb-14">
-          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white">
-            Everything You Need to Stay Compliant
-          </h2>
-          <p className="mt-4 text-lg text-gray-600 dark:text-gray-300">
-            Simple tools that save you time and protect your business.
-          </p>
-        </ScrollReveal>
+/* ---------- How it works ---------- */
+const steps = [
+  { icon: Users, tint: 'bg-blue-100 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400', title: 'Add your team', copy: 'Enter names, roles, departments. Or import a spreadsheet in 30 seconds.' },
+  { icon: BellRing, tint: 'bg-violet-100 text-violet-600 dark:bg-violet-500/15 dark:text-violet-400', title: 'Set requirements', copy: 'Pick certifications & training from templates, assign to roles, set reminder schedules.' },
+  { icon: PartyPopper, tint: 'bg-emerald-100 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400', title: 'Relax — we watch dates', copy: 'Automatic reminders at 90, 60, 30, 7 and 1 day. Audit reports in one click.' },
+]
 
-        <StaggerContainer className="grid md:grid-cols-2 lg:grid-cols-3 gap-6" staggerDelay={0.1}>
-          {features.map((feature) => (
-            <StaggerItem key={feature.title}>
-              <motion.div
-                whileHover={{ y: -4, transition: { duration: 0.3 } }}
-                className="bg-white dark:bg-slate-900 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-white/10 hover:shadow-md transition-shadow group h-full"
-              >
-                <div
-                  className={`inline-flex items-center justify-center w-12 h-12 rounded-xl ${feature.color} mb-4`}
-                >
-                  <feature.icon className="h-6 w-6" />
+export function HowItWorks() {
+  return (
+    <section className="relative overflow-hidden bg-gradient-to-b from-indigo-50/60 via-white to-white dark:from-indigo-950/20 dark:via-slate-950 dark:to-slate-950 py-24 sm:py-32">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <motion.div initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.7 }}>
+          <SectionHead
+            pill="How it works"
+            title="Up and running in minutes"
+            lede="No implementation project. No consultants. Just add your team and breathe easy."
+          />
+        </motion.div>
+        <div className="relative mt-14 grid grid-cols-1 gap-5 md:grid-cols-3">
+          {/* connector line */}
+          <div className="pointer-events-none absolute left-[16%] right-[16%] top-16 hidden border-t-2 border-dashed border-indigo-200 dark:border-indigo-500/20 md:block" />
+          {steps.map((s, i) => (
+            <motion.div
+              key={s.title}
+              initial={{ opacity: 0, y: 32 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.6, delay: i * 0.12 }}
+              className="relative"
+            >
+              <SoftCard className="h-full p-8 text-center">
+                <div className="relative mx-auto w-fit">
+                  <motion.span
+                    whileHover={{ rotate: 10, scale: 1.1 }}
+                    className={`inline-flex h-16 w-16 items-center justify-center rounded-[1.4rem] ${s.tint} shadow-soft`}
+                  >
+                    <s.icon className="h-7 w-7" />
+                  </motion.span>
+                  <span className="absolute -right-3 -top-3 flex h-8 w-8 items-center justify-center rounded-full bg-slate-900 dark:bg-white text-sm font-black text-white dark:text-slate-900 shadow-soft">
+                    {i + 1}
+                  </span>
                 </div>
-                <h3 className="text-base font-bold text-gray-900 dark:text-white mb-2">
-                  {feature.title}
-                </h3>
-                <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">{feature.description}</p>
-              </motion.div>
-            </StaggerItem>
+                <h3 className="mt-6 text-xl font-extrabold text-slate-900 dark:text-white">{s.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{s.copy}</p>
+              </SoftCard>
+            </motion.div>
           ))}
-        </StaggerContainer>
+        </div>
       </div>
     </section>
   )
 }
 
+/* ---------- Feature bento ---------- */
+const features = [
+  { icon: BellRing, tint: 'bg-amber-100 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400', title: 'Automatic reminders', copy: 'Email + SMS alerts at 90, 60, 30, 7 and 1 day before anything expires. Nobody slips through.' },
+  { icon: FileCheck, tint: 'bg-emerald-100 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400', title: 'Audit-ready reports', copy: 'Generate professional PDF reports in one click when auditors arrive. Filterable by anything.' },
+  { icon: UploadCloud, tint: 'bg-blue-100 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400', title: 'Document upload', copy: 'Snap photos or upload PDFs of certificates. Access them anywhere, anytime.' },
+  { icon: Users, tint: 'bg-violet-100 text-violet-600 dark:bg-violet-500/15 dark:text-violet-400', title: 'Employee self-portal', copy: 'Employees upload their own certs and complete training. Less admin work for you.' },
+  { icon: LayoutDashboard, tint: 'bg-rose-100 text-rose-600 dark:bg-rose-500/15 dark:text-rose-400', title: 'Compliance matrix', copy: 'One live view of every employee × every requirement. Gaps glow before they hurt.' },
+  { icon: GraduationCap, tint: 'bg-sky-100 text-sky-600 dark:bg-sky-500/15 dark:text-sky-400', title: 'Training & classes', copy: 'Create courses, schedule classes, track attendance and completion history.' },
+]
+
+export function FeaturesGrid() {
+  return (
+    <section className="bg-white dark:bg-slate-950 py-24 sm:py-32">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <motion.div initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.7 }}>
+          <SectionHead
+            pill="Capabilities"
+            title={<>Everything you need to <span className="bg-gradient-to-r from-blue-600 to-violet-600 dark:from-blue-400 dark:to-violet-400 bg-clip-text text-transparent">stay compliant.</span></>}
+            lede="Simple tools that save you time and protect your business."
+          />
+        </motion.div>
+        <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {features.map((f, i) => (
+            <motion.div
+              key={f.title}
+              initial={{ opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.55, delay: (i % 3) * 0.08 }}
+            >
+              <SoftCard className="group h-full p-7">
+                <motion.span whileHover={{ y: -4, rotate: -6 }} className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl ${f.tint}`}>
+                  <f.icon className="h-6 w-6" />
+                </motion.span>
+                <h3 className="mt-5 text-lg font-extrabold text-slate-900 dark:text-white">{f.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{f.copy}</p>
+              </SoftCard>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ---------- Industries ---------- */
+const industries = [
+  { name: 'Hospitality & Hotels', href: '/hospitality', emoji: '🏨', tags: 'Food Safety, CPR, Guest Privacy', grad: 'from-amber-100 to-orange-50', darkGrad: 'dark:from-amber-500/15 dark:to-orange-500/10' },
+  { name: 'Trucking & DOT', href: '/trucking', emoji: '🚚', tags: 'CDL, DOT Medical, HAZMAT', grad: 'from-blue-100 to-sky-50', darkGrad: 'dark:from-blue-500/15 dark:to-sky-500/10' },
+  { name: 'Construction & OSHA', href: '/construction', emoji: '🏗️', tags: 'OSHA 10/30, Fall Protection', grad: 'from-orange-100 to-amber-50', darkGrad: 'dark:from-orange-500/15 dark:to-amber-500/10' },
+  { name: 'Healthcare', href: '/healthcare', emoji: '🏥', tags: 'BLS, ACLS, RN License', grad: 'from-rose-100 to-pink-50', darkGrad: 'dark:from-rose-500/15 dark:to-pink-500/10' },
+  { name: 'Food Service', href: '/food-service', emoji: '🍽️', tags: 'ServSafe, Food Handler', grad: 'from-emerald-100 to-teal-50', darkGrad: 'dark:from-emerald-500/15 dark:to-teal-500/10' },
+]
+
 export function Industries() {
   return (
-    <section className="py-20 bg-white dark:bg-slate-900">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <ScrollReveal className="text-center mb-14">
-          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white">
-            Built for Regulated Industries
-          </h2>
-          <p className="mt-4 text-lg text-gray-600 dark:text-gray-300">
-            Pre-loaded templates for your industry — or create custom cert types for any requirement
-          </p>
-        </ScrollReveal>
-
-        <StaggerContainer className="grid sm:grid-cols-2 lg:grid-cols-5 gap-5 max-w-6xl mx-auto" staggerDelay={0.1}>
-          {industries.map((ind) => {
-            const Icon = ind.icon
-            return (
-              <StaggerItem key={ind.name}>
-                <Link href={ind.href} className="block h-full">
-                  <motion.div
-                    whileHover={{
-                      borderColor: 'rgba(59,130,246,0.5)',
-                      boxShadow: '0 0 20px rgba(59,130,246,0.15), 0 8px 32px rgba(0,0,0,0.08)',
-                    }}
-                    transition={{ duration: 0.3 }}
-                    className="group bg-white dark:bg-slate-900 rounded-xl border border-gray-200 dark:border-white/10 p-5 h-full flex flex-col"
-                  >
-                    <div className="h-11 w-11 rounded-xl bg-blue-50 dark:bg-blue-500/10 flex items-center justify-center mb-4 group-hover:bg-blue-100 dark:group-hover:bg-blue-500/20 transition-colors">
-                      <Icon className="h-5 w-5 text-blue-600 dark:text-blue-400" />
-                    </div>
-                    <h3 className="font-bold text-gray-900 dark:text-white mb-1">{ind.name}</h3>
-                    <p className="text-xs text-gray-500 dark:text-gray-400 mb-3">{ind.certs}</p>
-                    <span className="text-xs font-semibold text-blue-600 dark:text-blue-400 flex items-center gap-1 mt-auto">
-                      Learn more
-                      <motion.span
-                        className="inline-block"
-                        initial={{ x: 0 }}
-                        whileHover={{ x: 4 }}
-                        transition={{ duration: 0.2 }}
-                      >
-                        <ArrowRight className="h-3 w-3 group-hover:translate-x-1 transition-transform duration-200" />
-                      </motion.span>
-                    </span>
-                  </motion.div>
-                </Link>
-              </StaggerItem>
-            )
-          })}
-        </StaggerContainer>
+    <section className="bg-gradient-to-b from-white to-indigo-50/50 dark:from-slate-950 dark:to-indigo-950/20 py-24 sm:py-32">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <motion.div initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.7 }}>
+          <SectionHead
+            pill="Industries"
+            title="Made for your world"
+            lede="Pre-loaded templates for your industry — or create custom cert types for any requirement."
+          />
+        </motion.div>
+        <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {industries.map((ind, i) => (
+            <motion.div
+              key={ind.name}
+              initial={{ opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.55, delay: (i % 3) * 0.08 }}
+            >
+              <Link href={ind.href} className="group block">
+                <div className={`h-full rounded-[1.75rem] border border-white dark:border-white/10 bg-gradient-to-br ${ind.grad} ${ind.darkGrad} p-7 shadow-soft transition-all duration-300 group-hover:-translate-y-1.5 group-hover:shadow-card-hover`}>
+                  <span className="text-4xl transition-transform duration-300 group-hover:scale-110 inline-block">{ind.emoji}</span>
+                  <h3 className="mt-4 flex items-center justify-between text-lg font-extrabold text-slate-900 dark:text-white">
+                    {ind.name}
+                    <ArrowUpRight className="h-5 w-5 text-slate-400 dark:text-slate-500 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-indigo-600 dark:group-hover:text-indigo-400" />
+                  </h3>
+                  <p className="mt-1.5 text-sm text-slate-500 dark:text-slate-400">{ind.tags}</p>
+                </div>
+              </Link>
+            </motion.div>
+          ))}
+          <motion.div
+            initial={{ opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.55, delay: 0.16 }}
+          >
+            <Link href="/demo" className="group flex h-full min-h-[190px] flex-col justify-center rounded-[1.75rem] bg-slate-900 dark:bg-white p-7 shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:shadow-card-hover">
+              <Pill color="violet" className="w-fit border-white/15 bg-white/10 text-indigo-200">Custom</Pill>
+              <h3 className="mt-4 flex items-center justify-between text-lg font-extrabold text-white dark:text-slate-900">
+                Another industry?
+                <ArrowRight className="h-5 w-5 text-indigo-300 dark:text-indigo-600 transition-transform group-hover:translate-x-1" />
+              </h3>
+              <p className="mt-1.5 text-sm text-slate-400 dark:text-slate-500">Create custom certification types for any requirement.</p>
+            </Link>
+          </motion.div>
+        </div>
       </div>
     </section>
   )
