@@ -76,7 +76,7 @@ export function EmployeeTable({ employees, onChanged, canManage }: EmployeeTable
 
       {paginated.length === 0 ? (
         <EmptyState
-          icon={Users}
+          icon="users"
           tint={statTints.blue}
           title="No employees found"
           copy="Add your first employee to get started."

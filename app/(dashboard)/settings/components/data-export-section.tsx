@@ -68,8 +68,8 @@ export function DataExportSection({ company }: Props) {
 
         <div className="space-y-6">
           <div className="grid sm:grid-cols-2 gap-4">
-            <StatCard icon={Users} tint={statTints.blue} label="Active Employees" value={stats.employees} />
-            <StatCard icon={Award} tint={statTints.emerald} label="Total Certifications" value={stats.certifications} />
+            <StatCard icon="users" tint={statTints.blue} label="Active Employees" value={stats.employees} />
+            <StatCard icon="award" tint={statTints.emerald} label="Total Certifications" value={stats.certifications} />
           </div>
 
           {exportError && (

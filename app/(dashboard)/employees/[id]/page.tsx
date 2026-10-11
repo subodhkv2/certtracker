@@ -274,7 +274,7 @@ export default function EmployeeDetailPage() {
         </DashCardTitle>
         {certs.length === 0 ? (
           <EmptyState
-            icon={Award}
+            icon="award"
             tint={statTints.blue}
             title="No certifications tracked yet."
             action={<DashLinkButton href="/certifications">Add Certification</DashLinkButton>}
@@ -319,7 +319,7 @@ export default function EmployeeDetailPage() {
         </DashCardTitle>
         {trainingRecords.length === 0 ? (
           <EmptyState
-            icon={GraduationCap}
+            icon="graduation-cap"
             tint={statTints.violet}
             title="No training assigned yet."
             action={<DashLinkButton href="/training">Manage Training</DashLinkButton>}

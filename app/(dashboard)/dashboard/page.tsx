@@ -163,7 +163,7 @@ export default async function DashboardPage() {
           </CardTitle>
           {urgentCerts.length === 0 ? (
             <EmptyState
-              icon={CheckCircle}
+              icon="check"
               tint={statTints.emerald}
               title="All certifications are up to date!"
               copy="No certifications are expiring within 90 days. Great job keeping everything current."

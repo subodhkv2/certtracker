@@ -225,7 +225,7 @@ export default function CertificationsPage() {
 
       {filtered.length === 0 ? (
         <EmptyState
-          icon={Award}
+          icon="award"
           tint={statTints.blue}
           title="No certifications found"
           copy={certs.length === 0

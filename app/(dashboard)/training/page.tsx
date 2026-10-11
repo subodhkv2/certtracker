@@ -36,7 +36,6 @@ import {
   Archive,
   BookOpen,
   CalendarClock,
-  CheckCircle2,
   ClipboardCheck,
   Download,
   GraduationCap,
@@ -251,10 +250,10 @@ export default function TrainingPage() {
       {error && <div className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700 dark:border-rose-500/20 dark:bg-rose-500/10 dark:text-rose-300">{error}</div>}
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard icon={BookOpen} tint={statTints.violet} label="Active courses" value={activeCourses.length} />
-        <StatCard icon={CalendarClock} tint={statTints.blue} label="Upcoming classes" value={upcomingClasses.length} />
-        <StatCard icon={Users} tint={statTints.amber} label="Learning records" value={enrollments.length} />
-        <StatCard icon={CheckCircle2} tint={statTints.emerald} label="Completion rate" value={`${completionRate}%`} />
+        <StatCard icon="book-open" tint={statTints.violet} label="Active courses" value={activeCourses.length} />
+        <StatCard icon="calendar-clock" tint={statTints.blue} label="Upcoming classes" value={upcomingClasses.length} />
+        <StatCard icon="users" tint={statTints.amber} label="Learning records" value={enrollments.length} />
+        <StatCard icon="check" tint={statTints.emerald} label="Completion rate" value={`${completionRate}%`} />
       </div>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -269,7 +268,7 @@ export default function TrainingPage() {
       {activeTab === 'courses' && (
         filteredCourses.length === 0 ? (
           <EmptyState
-            icon={BookOpen}
+            icon="book-open"
             tint={statTints.violet}
             title="Build your first learning workflow"
             copy="Start with a required course, schedule a class, then assign employees and record attendance or completion."
@@ -296,7 +295,7 @@ export default function TrainingPage() {
         <div className="space-y-4">
           <div className="flex justify-end"><DashButton onClick={() => setSessionDialogOpen(true)} disabled={!canManage || activeCourses.length === 0}><Plus className="h-4 w-4" />Schedule Class</DashButton></div>
           {filteredSessions.length === 0 ? (
-            <EmptyState icon={CalendarClock} tint={statTints.blue} title="No classes scheduled" copy="Schedule a class after creating an active course." />
+            <EmptyState icon="calendar-clock" tint={statTints.blue} title="No classes scheduled" copy="Schedule a class after creating an active course." />
           ) : (
             <div className={tableWrap}><table className="w-full text-sm"><thead><tr><th className={tableHeadCell}>Course</th><th className={tableHeadCell}>Date and time</th><th className={tableHeadCell}>Location</th><th className={tableHeadCell}>Learners</th><th className={tableHeadCell}>Status</th><th className={cn(tableHeadCell, 'text-right')}>Actions</th></tr></thead><tbody>
               {filteredSessions.map((session) => {
@@ -311,7 +310,7 @@ export default function TrainingPage() {
 
       {activeTab === 'records' && (
         recordRows.length === 0 ? (
-          <EmptyState icon={ClipboardCheck} tint={statTints.emerald} title="No learning records" copy="Assign employees to a class to begin tracking attendance and completion." />
+          <EmptyState icon="clipboard-check" tint={statTints.emerald} title="No learning records" copy="Assign employees to a class to begin tracking attendance and completion." />
         ) : (
           <div className={tableWrap}><table className="w-full text-sm"><thead><tr><th className={tableHeadCell}>Employee</th><th className={tableHeadCell}>Course</th><th className={tableHeadCell}>Class date</th><th className={tableHeadCell}>Status</th><th className={tableHeadCell}>Completed</th></tr></thead><tbody>
             {recordRows.map((record) => { const course = record.session ? coursesById.get(record.session.course_id) : null; return <tr key={record.id} className={tableRow}><td className={tableCell}><p className="font-bold text-slate-900 dark:text-white">{record.employee ? `${record.employee.first_name} ${record.employee.last_name}` : 'Former employee'}</p><p className="text-xs text-slate-500 dark:text-slate-400">{record.employee?.employee_code || record.employee?.job_title || ''}</p></td><td className={tableCell}>{course?.title || 'Course'}</td><td className={tableCell}>{record.session ? format(new Date(record.session.starts_at), 'MMM d, yyyy') : '—'}</td><td className={tableCell}><Badge color={record.status === 'completed' ? 'emerald' : 'slate'}>{enrollmentLabels[record.status]}</Badge></td><td className={tableCell}>{record.completed_at ? format(new Date(`${record.completed_at}T00:00:00`), 'MMM d, yyyy') : '—'}</td></tr> })}

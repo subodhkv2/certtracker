@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { AlertTriangle, CheckCircle2, ClipboardCheck, GraduationCap, ShieldAlert } from 'lucide-react'
+import { AlertTriangle, ClipboardCheck, GraduationCap, ShieldAlert } from 'lucide-react'
 import { createClient } from '@/lib/supabase/server'
 import { fetchAllRows } from '@/lib/supabase/fetch-all'
 import { getCertStatus, type Certification, type CertType, type Employee, type TrainingCourse, type TrainingEnrollment, type TrainingSession } from '@/types'
@@ -82,14 +82,14 @@ export default async function ComplianceMatrixPage() {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-3">
-        <StatCard icon={CheckCircle2} tint={statTints.blue} label="Active employees" value={employees.length} />
-        <StatCard icon={GraduationCap} tint={statTints.emerald} label="Current records" value={completeCells} />
-        <StatCard icon={AlertTriangle} tint={statTints.amber} label="Missing or need attention" value={attentionCells} />
+        <StatCard icon="check" tint={statTints.blue} label="Active employees" value={employees.length} />
+        <StatCard icon="graduation-cap" tint={statTints.emerald} label="Current records" value={completeCells} />
+        <StatCard icon="alert" tint={statTints.amber} label="Missing or need attention" value={attentionCells} />
       </div>
 
       {employees.length === 0 ? (
         <EmptyState
-          icon={ShieldAlert}
+          icon="shield-alert"
           tint={statTints.blue}
           title="Add employees to build your matrix"
           copy="The matrix fills automatically from employee certifications and learning records."
@@ -97,7 +97,7 @@ export default async function ComplianceMatrixPage() {
         />
       ) : certificationNames.length === 0 && courseColumns.length === 0 ? (
         <EmptyState
-          icon={ClipboardCheck}
+          icon="clipboard-check"
           tint={statTints.violet}
           title="Your compliance matrix is ready to populate"
           copy="Add certifications or create training courses to see requirements across your team."

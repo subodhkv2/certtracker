@@ -2,10 +2,46 @@
 
 import Link from 'next/link'
 import type { ReactNode } from 'react'
+import {
+  Users, Award, GraduationCap, ClipboardCheck, CalendarClock, Calendar, BookOpen,
+  AlertTriangle, ShieldAlert, Shield, CheckCircle, XCircle, Bell, Building,
+  CreditCard, Download, FileText, LayoutDashboard, Settings, User,
+} from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 /** Page background for the dashboard app */
 export const dashBg = 'bg-[#f4f5fa] dark:bg-slate-950'
+
+/** String-keyed icons (safe to pass from Server Components to Client Components) */
+const iconMap = {
+  users: Users,
+  user: User,
+  award: Award,
+  'graduation-cap': GraduationCap,
+  'clipboard-check': ClipboardCheck,
+  'calendar-clock': CalendarClock,
+  calendar: Calendar,
+  'book-open': BookOpen,
+  alert: AlertTriangle,
+  'shield-alert': ShieldAlert,
+  shield: Shield,
+  check: CheckCircle,
+  'x-circle': XCircle,
+  bell: Bell,
+  building: Building,
+  'credit-card': CreditCard,
+  download: Download,
+  'file-text': FileText,
+  dashboard: LayoutDashboard,
+  settings: Settings,
+} as const
+
+export type DashIconName = keyof typeof iconMap
+
+function DashIcon({ name, className }: { name: DashIconName; className?: string }) {
+  const Icon = iconMap[name]
+  return <Icon className={className} />
+}
 
 /** Soft 3D card for dashboard panels */
 export function DashCard({ children, className }: { children: ReactNode; className?: string }) {
@@ -39,13 +75,13 @@ export function PageHeader({
 
 /** Stat card with pastel icon tile */
 export function StatCard({
-  icon: Icon,
+  icon,
   tint,
   label,
   value,
   sub,
 }: {
-  icon: React.ComponentType<{ className?: string }>
+  icon: DashIconName
   tint: string
   label: string
   value: ReactNode
@@ -55,7 +91,7 @@ export function StatCard({
     <DashCard className="p-5">
       <div className="flex items-center gap-4">
         <span className={cn('flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl', tint)}>
-          <Icon className="h-6 w-6" />
+          <DashIcon name={icon} className="h-6 w-6" />
         </span>
         <div className="min-w-0">
           <p className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">{label}</p>
@@ -176,13 +212,13 @@ export function DashGhostButton({
 
 /** Empty state panel */
 export function EmptyState({
-  icon: Icon,
+  icon,
   tint = statTints.slate as string,
   title,
   copy,
   action,
 }: {
-  icon: React.ComponentType<{ className?: string }>
+  icon: DashIconName
   tint?: string
   title: string
   copy?: string
@@ -191,7 +227,7 @@ export function EmptyState({
   return (
     <DashCard className="flex flex-col items-center px-6 py-14 text-center">
       <span className={cn('flex h-14 w-14 items-center justify-center rounded-2xl', tint)}>
-        <Icon className="h-7 w-7" />
+        <DashIcon name={icon} className="h-7 w-7" />
       </span>
       <h3 className="mt-4 text-lg font-extrabold text-slate-900 dark:text-white">{title}</h3>
       {copy && <p className="mt-2 max-w-sm text-sm text-slate-500 dark:text-slate-400">{copy}</p>}

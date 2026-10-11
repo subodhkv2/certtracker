@@ -1,10 +1,9 @@
 'use client'
 
-import { Users, Award, AlertTriangle, XCircle } from 'lucide-react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { AnimatedCounter } from '@/components/ui/motion'
-import { StatCard, statTints } from '@/components/dashboard/ui'
+import { StatCard, statTints, type DashIconName } from '@/components/dashboard/ui'
 
 interface StatsCardsProps {
   totalEmployees: number
@@ -14,32 +13,32 @@ interface StatsCardsProps {
 }
 
 export function StatsCards({ totalEmployees, totalCerts, expiringSoon, expired }: StatsCardsProps) {
-  const stats = [
+  const stats: { label: string; value: number; icon: DashIconName; tint: string; href: string }[] = [
     {
       label: 'Total Employees',
       value: totalEmployees,
-      icon: Users,
+      icon: "users",
       tint: statTints.blue,
       href: '/employees',
     },
     {
       label: 'Active Certifications',
       value: totalCerts,
-      icon: Award,
+      icon: "award",
       tint: statTints.emerald,
       href: '/certifications',
     },
     {
       label: 'Expiring Soon',
       value: expiringSoon,
-      icon: AlertTriangle,
+      icon: "alert",
       tint: statTints.amber,
       href: '/certifications',
     },
     {
       label: 'Expired',
       value: expired,
-      icon: XCircle,
+      icon: "x-circle",
       tint: statTints.rose,
       href: '/certifications',
     },

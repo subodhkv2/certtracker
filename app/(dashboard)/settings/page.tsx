@@ -97,7 +97,7 @@ export default function SettingsPage() {
     return (
       <div className="py-10">
         <EmptyState
-          icon={AlertTriangle}
+          icon="alert"
           tint={statTints.rose}
           title="Settings could not be loaded"
           copy={loadError || 'Please try again.'}
