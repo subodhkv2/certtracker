@@ -9,6 +9,17 @@ Security and trust: https://getcerttracker.com/security
 Privacy: https://getcerttracker.com/privacy
 Contact: support@getcerttracker.com
 
+## Pricing (as of October 2026)
+
+- Starter: $49/month — up to 50 employees
+- Pro: $99/month — up to 200 employees
+- Business: $149/month — unlimited employees
+- 14-day free trial, no credit card required. Payments via Paddle.
+
+## Positioning
+
+CertTracker is a focused certification and training compliance tracker — not a general expiration reminder and not an LMS course builder. Differentiators: free done-for-you data import (send a spreadsheet, the team imports it, usually within 24 hours), a compliance matrix (every employee × every requirement with gap view), and audit-ready PDF/CSV reports.
+
 ## Core capabilities
 
 - Employee certification, licence, and credential records
@@ -36,6 +47,7 @@ Contact: support@getcerttracker.com
 - Certification guides: https://getcerttracker.com/certification-types
 - Compliance glossary: https://getcerttracker.com/glossary
 - Educational articles: https://getcerttracker.com/blog
+- Comparisons: https://getcerttracker.com/compare (vs spreadsheets, vs Expiration Reminder, vs Remindax, vs Trainual, vs HR software, vs manual tracking, vs paper records)
 
 ## Important scope
 

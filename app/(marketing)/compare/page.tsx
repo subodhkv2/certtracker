@@ -3,21 +3,21 @@ import Link from 'next/link'
 import { Navbar } from '@/components/marketing/navbar'
 import { Footer } from '@/components/marketing/footer'
 import { PageHero, PageCTA, SoftCard, SectionHead } from '@/components/marketing/soft'
-import { ArrowRight, Table2, ClipboardList, Archive, Building2, Users } from 'lucide-react'
+import { ArrowRight, Table2, ClipboardList, Archive, Building2, Users, BellRing, Wallet, GraduationCap } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'CertTracker vs Alternatives | Certification Tracking Comparison',
   description:
-    'Compare CertTracker with spreadsheets, manual tracking, paper records, HR systems, and broader compliance platforms using practical workflow criteria.',
+    'Compare CertTracker with spreadsheets, manual tracking, paper records, HR systems, enterprise compliance platforms, Expiration Reminder, Remindax, and Trainual.',
   alternates: {
     canonical: 'https://getcerttracker.com/compare',
   },
   openGraph: {
     title: 'CertTracker vs Alternatives | Certification Tracking Comparison',
-    description: 'Compare CertTracker to spreadsheets, manual tracking, and paper records. See why companies switch to automated certification tracking.',
+    description: 'Compare CertTracker to spreadsheets, Expiration Reminder, Remindax, Trainual, and HR software. See why companies switch to focused certification tracking.',
     url: 'https://getcerttracker.com/compare',
   },
-  keywords: ['certification tracking comparison', 'CertTracker alternatives', 'compliance software comparison'],
+  keywords: ['certification tracking comparison', 'CertTracker alternatives', 'compliance software comparison', 'CertTracker vs Expiration Reminder', 'CertTracker vs Trainual'],
 }
 
 const comparisons = [
@@ -59,6 +59,30 @@ const comparisons = [
     icon: Users,
     tint: 'bg-blue-100 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400',
   },
+  {
+    slug: 'expiration-reminder',
+    title: 'CertTracker vs Expiration Reminder',
+    description:
+      'Same $49 starting price — different jobs. Compare a general expiration tracker with a purpose-built certification and training compliance workspace.',
+    icon: BellRing,
+    tint: 'bg-cyan-100 text-cyan-600 dark:bg-cyan-500/15 dark:text-cyan-400',
+  },
+  {
+    slug: 'remindax',
+    title: 'CertTracker vs Remindax',
+    description:
+      'Remindax is an affordable reminder tool. See what changes when you need a compliance matrix, audit-ready reports, and a modern dashboard your team will actually use.',
+    icon: Wallet,
+    tint: 'bg-teal-100 text-teal-600 dark:bg-teal-500/15 dark:text-teal-400',
+  },
+  {
+    slug: 'trainual',
+    title: 'CertTracker vs Trainual',
+    description:
+      'Trainual builds training courses from $99/month. CertTracker tracks certifications and audit readiness from $49/month. Pick the right tool for the job.',
+    icon: GraduationCap,
+    tint: 'bg-orange-100 text-orange-600 dark:bg-orange-500/15 dark:text-orange-400',
+  },
 ]
 
 export default function ComparePage() {
@@ -76,7 +100,7 @@ export default function ComparePage() {
       <section className="bg-white py-20 dark:bg-slate-950 sm:py-24">
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
           <SectionHead
-            pill="Five head-to-head comparisons"
+            pill="Eight head-to-head comparisons"
             title="Pick the method you're using today"
             lede="Honest, practical breakdowns — what works, what breaks, and what CertTracker does differently."
           />
