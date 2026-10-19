@@ -27,6 +27,15 @@ export const PLANS = {
     description: 'For larger operations',
     features: ['Unlimited employees', 'Training courses, classes & completion tracking', 'Email + SMS reminders (90, 60, 30, 7, 1 days)', 'Compliance reports (PDF & CSV)', 'Document upload & storage', 'Employee self-upload portal', 'Multi-location support', 'Industry cert templates', 'Product guide & priority email support'],
   },
+  fleet: {
+    name: 'Fleet',
+    price: 29900,
+    annualPrice: 299000,
+    annualSavings: 59800,
+    employeeLimit: -1,
+    description: 'For fleets & large operations',
+    features: ['Unlimited employees', 'Everything in Business', 'AI Cert Scanner (photo to auto-fill)', 'Audit Defense Package (one-click)', 'Industry Compliance Packs', 'Multi-location support', 'Dedicated onboarding specialist', 'Priority phone + email support'],
+  },
 } as const
 
 export type PlanKey = keyof typeof PLANS
