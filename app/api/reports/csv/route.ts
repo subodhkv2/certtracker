@@ -29,7 +29,7 @@ export async function GET(request: NextRequest) {
     .single()
 
   const effectiveTier = getEffectivePlanTier(company?.plan_tier || 'trial', user.email)
-  if (!['pro', 'business', 'enterprise'].includes(effectiveTier)) {
+  if (!['pro', 'business', 'enterprise', 'fleet'].includes(effectiveTier)) {
     return NextResponse.json({ error: 'CSV export requires Pro plan or above' }, { status: 403 })
   }
 
