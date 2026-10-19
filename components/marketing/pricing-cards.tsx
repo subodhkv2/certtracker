@@ -8,14 +8,14 @@ import { PLANS, type PlanKey } from '@/lib/plans'
 import { SectionHead } from './soft'
 import { cn } from '@/lib/utils'
 
-const order: PlanKey[] = ['starter', 'pro', 'business']
+const order: PlanKey[] = ['starter', 'pro', 'business', 'fleet']
 
 export function PricingCards() {
   const [interval, setInterval] = useState<'monthly' | 'annual'>('monthly')
 
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-white via-blue-50/50 to-white dark:from-slate-950 dark:via-blue-950/20 dark:to-slate-950 py-24 sm:py-32">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <motion.div initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.7 }}>
           <SectionHead
             pill="Pricing"
@@ -54,7 +54,7 @@ export function PricingCards() {
           </div>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 xl:grid-cols-4">
           {order.map((key, i) => {
             const plan = PLANS[key]
             const popular = 'popular' in plan && plan.popular
