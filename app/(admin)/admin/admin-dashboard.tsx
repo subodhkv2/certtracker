@@ -177,7 +177,7 @@ export function AdminDashboard({
 
   const activeTrials = companies.filter(c => c.plan_tier === 'trial' && new Date(c.trial_ends_at) > now)
   const expiredTrials = companies.filter(c => c.plan_tier === 'trial' && new Date(c.trial_ends_at) <= now)
-  const paidCustomers = companies.filter(c => ['starter', 'pro', 'business', 'enterprise'].includes(c.plan_tier))
+  const paidCustomers = companies.filter(c => ['starter', 'pro', 'business', 'enterprise', 'fleet'].includes(c.plan_tier))
   const confirmedPaidCustomers = paidCustomers.filter(c => c.billing_status === 'active' || c.billing_status === 'trialing')
   const unverifiedPaidCustomers = paidCustomers.filter(c => !c.billing_status || c.billing_status === 'unknown')
   const activeEmployees = employees.filter(e => e.status === 'active')
@@ -212,7 +212,7 @@ export function AdminDashboard({
     .filter(c => {
       const employeeCount = employeeCountByCompany.get(c.id) || 0
       const certCount = certCountByCompany.get(c.id) || 0
-      return (['starter', 'pro', 'business', 'enterprise'].includes(c.plan_tier) || new Date(c.trial_ends_at) > now) &&
+      return (['starter', 'pro', 'business', 'enterprise', 'fleet'].includes(c.plan_tier) || new Date(c.trial_ends_at) > now) &&
         (employeeCount === 0 || certCount === 0)
     })
     .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
@@ -292,7 +292,7 @@ export function AdminDashboard({
       const label = d.toLocaleDateString('en-US', { month: 'short' })
       const paidAtTime = companies.filter(c => {
         const created = new Date(c.created_at)
-        return ['starter', 'pro', 'business', 'enterprise'].includes(c.plan_tier) && created <= monthEnd
+        return ['starter', 'pro', 'business', 'enterprise', 'fleet'].includes(c.plan_tier) && created <= monthEnd
       })
       const revenue = paidAtTime.reduce((sum, c) => sum + (PLAN_PRICES[c.plan_tier] || 0), 0)
       months.push({ label, revenue, customers: paidAtTime.length })
