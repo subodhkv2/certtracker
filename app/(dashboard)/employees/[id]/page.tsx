@@ -194,7 +194,7 @@ export default function EmployeeDetailPage() {
           </div>
         </div>
         <div className="flex gap-2 shrink-0">
-          {['pro', 'business', 'enterprise'].includes(planTier) && (
+          {['pro', 'business', 'enterprise', 'fleet'].includes(planTier) && (
             <Dialog open={linkOpen} onOpenChange={setLinkOpen}>
               <DialogTrigger
                 className={ghostTriggerClass}
