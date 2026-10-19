@@ -28,7 +28,7 @@ export function DataExportSection({ company }: Props) {
     fetchStats()
   }, [company.id])
 
-  const canExportCSV = ['pro', 'business', 'enterprise'].includes(company.plan_tier)
+  const canExportCSV = ['pro', 'business', 'enterprise', 'fleet'].includes(company.plan_tier)
 
   async function handleExport(type: 'pdf' | 'csv') {
     setDownloading(type)
