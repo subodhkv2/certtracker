@@ -18,16 +18,27 @@ interface CertFormProps {
   companyId: string
   certification?: Certification
   onClose?: () => void
+  /** Pre-fill from an AI scan result */
+  initialScan?: {
+    certTypeId: string | null
+    certTypeName: string | null
+    issueDate: string | null
+    expiryDate: string | null
+  } | null
 }
 
-export function CertForm({ companyId, certification, onClose }: CertFormProps) {
+export function CertForm({ companyId, certification, onClose, initialScan }: CertFormProps) {
   const [employees, setEmployees] = useState<Employee[]>([])
   const [certTypes, setCertTypes] = useState<CertType[]>([])
   const [employeeId, setEmployeeId] = useState(certification?.employee_id || '')
-  const [certTypeId, setCertTypeId] = useState(certification?.cert_type_id || 'custom')
-  const [customName, setCustomName] = useState(certification?.custom_name || '')
-  const [issueDate, setIssueDate] = useState(certification?.issue_date || '')
-  const [expiryDate, setExpiryDate] = useState(certification?.expiry_date || '')
+  const [certTypeId, setCertTypeId] = useState(
+    certification?.cert_type_id || initialScan?.certTypeId || 'custom'
+  )
+  const [customName, setCustomName] = useState(
+    certification?.custom_name || (!initialScan?.certTypeId && initialScan?.certTypeName ? initialScan.certTypeName : '')
+  )
+  const [issueDate, setIssueDate] = useState(certification?.issue_date || initialScan?.issueDate || '')
+  const [expiryDate, setExpiryDate] = useState(certification?.expiry_date || initialScan?.expiryDate || '')
   const [notes, setNotes] = useState(certification?.notes || '')
   const [file, setFile] = useState<File | null>(null)
   const [loading, setLoading] = useState(false)
