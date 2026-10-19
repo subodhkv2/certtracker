@@ -66,7 +66,7 @@ export function NotificationSection({ company, profileEmail }: Props) {
     setTimeout(() => setSaved(false), 2000)
   }
 
-  const smsAvailable = ['pro', 'business', 'enterprise'].includes(company.plan_tier)
+  const smsAvailable = ['pro', 'business', 'enterprise', 'fleet'].includes(company.plan_tier)
 
   return (
     <DashCard className="p-6 sm:p-8">
