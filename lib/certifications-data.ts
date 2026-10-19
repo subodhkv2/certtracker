@@ -11,6 +11,10 @@ export interface Certification {
   requirements: string[]
   howCertTrackerHelps: string[]
   relatedCertifications: string[]
+  /** Optional CTR-optimized SEO title override (falls back to `${name} Tracking | CertTracker`) */
+  seoTitle?: string
+  /** Optional CTR-optimized meta description override */
+  seoDescription?: string
 }
 
 export const certifications: Certification[] = [
@@ -50,6 +54,9 @@ export const certifications: Certification[] = [
     shortName: 'DOT Medical Card',
     industry: 'Trucking',
     industryPath: '/trucking',
+    seoTitle: 'DOT Medical Card Expiration Tracking for Fleets (2026)',
+    seoDescription:
+      'Never let a driver go out-of-service over an expired DOT medical card. Auto-track every 2-year (and 1-year) medical certificate with 90/60/30-day renewal alerts, CDL linkage, and audit-ready records.',
     description:
       'The DOT Medical Examiner\'s Certificate, commonly called the DOT medical card, certifies that a commercial motor vehicle (CMV) driver meets the physical qualifications required by the Federal Motor Carrier Safety Administration (FMCSA) under 49 CFR Part 391. The exam must be performed by a certified medical examiner listed on the FMCSA National Registry. Without a valid medical card, a CDL holder cannot legally operate a CMV in interstate commerce.',
     whoNeeds:
