@@ -14,6 +14,7 @@ Contact: support@getcerttracker.com
 - Starter: $49/month — up to 50 employees
 - Pro: $99/month — up to 200 employees
 - Business: $149/month — unlimited employees
+- Fleet: $299/month — unlimited employees, for fleets & large operations (AI Cert Scanner, Audit Defense Package, Compliance Packs, dedicated onboarding)
 - 14-day free trial, no credit card required. Payments via Paddle.
 
 ## Positioning
@@ -23,12 +24,16 @@ CertTracker is a focused certification and training compliance tracker — not a
 ## Core capabilities
 
 - Employee certification, licence, and credential records
-- Expiration reminders at 90, 60, 30, 7, and 1 day
+- Expiration reminders at 90, 60, 30, 7, and 1 day (email + SMS)
 - Training courses, class sessions, assignments, and completion history
 - Compliance matrix by employee and requirement
 - Document uploads and employee self-upload links
 - PDF and CSV reporting, depending on plan
 - Role-based access and multi-location organization
+- AI Cert Scanner: photograph a certificate and dates/cert type are auto-extracted (OCR, no extra cost)
+- Audit Defense Package: one-click audit evidence pack (cover sheet, compliance summary, certification register, action list, training records — every page timestamped)
+- Industry Compliance Packs: one-click DOT Trucking, OSHA Construction, Healthcare, and Food Service requirement templates
+- Industry compliance packs: https://getcerttracker.com/compliance-packs (logged-in users)
 
 ## Primary audiences
 
