@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { Navbar } from '@/components/marketing/navbar'
 import { Footer } from '@/components/marketing/footer'
 import { PageHero, PageCTA, SoftCard, SectionHead } from '@/components/marketing/soft'
-import { ArrowRight, Table2, ClipboardList, Archive, Building2, Users, BellRing, Wallet, GraduationCap } from 'lucide-react'
+import { ArrowRight, Table2, ClipboardList, Archive, Building2, Users, BellRing, Wallet, GraduationCap, Scale } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'CertTracker vs Alternatives | Certification Tracking Comparison',
@@ -82,6 +82,22 @@ const comparisons = [
       'Trainual builds training courses from $99/month. CertTracker tracks certifications and audit readiness from $49/month. Pick the right tool for the job.',
     icon: GraduationCap,
     tint: 'bg-orange-100 text-orange-600 dark:bg-orange-500/15 dark:text-orange-400',
+  },
+  {
+    slug: 'certledge',
+    title: 'CertTracker vs CertLedge',
+    description:
+      'CertLedge charges $39.99/month for 15 employees. See how the two closest competitors compare on training tracking, AI scanning, and white-glove import.',
+    icon: Scale,
+    tint: 'bg-violet-100 text-violet-600 dark:bg-violet-500/15 dark:text-violet-400',
+  },
+  {
+    slug: 'certemy',
+    title: 'CertTracker vs Certemy',
+    description:
+      'Certemy is enterprise credentialing with demos and annual contracts. See the self-serve alternative for small businesses that just need certifications tracked.',
+    icon: Building2,
+    tint: 'bg-slate-200 text-slate-600 dark:bg-white/10 dark:text-slate-300',
   },
 ]
 
