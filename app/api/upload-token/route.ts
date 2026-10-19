@@ -29,7 +29,7 @@ export async function POST(request: NextRequest) {
     .single()
 
   const effectiveTier = getEffectivePlanTier(company?.plan_tier || 'trial', user.email)
-  if (!['pro', 'business', 'enterprise'].includes(effectiveTier)) {
+  if (!['pro', 'business', 'enterprise', 'fleet'].includes(effectiveTier)) {
     return NextResponse.json({ error: 'This feature requires a Pro or Business plan' }, { status: 403 })
   }
 
