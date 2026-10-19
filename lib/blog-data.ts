@@ -1473,9 +1473,9 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: 'how-to-check-cdl-status',
-    title: 'How to Check Your CDL Status: State-by-State License Lookup Guide',
+    title: 'How to Check Your CDL Status: State-by-State License Lookup Guide (2026)',
     description: 'Learn how to check your CDL status online, verify your DOT medical card, look up endorsements, and ensure your commercial driver\'s license is current and compliant.',
-    date: '2026-06-21',
+    date: '2026-10-20',
     readTime: '8 min read',
     category: 'Trucking',
     content: [
@@ -1534,6 +1534,8 @@ export const blogPosts: BlogPost[] = [
     relatedLinks: [
       { label: 'CDL Compliance Guide', href: '/blog/cdl-compliance-guide' },
       { label: 'CDL Tracking', href: '/certification-types/cdl-class-a' },
+      { label: 'DOT Medical Card Tracking', href: '/certification-types/dot-medical-card' },
+      { label: 'DOT Compliance Checklist', href: '/guides/dot-compliance-checklist' },
       { label: 'How to Survive a DOT Audit', href: '/blog/how-to-survive-dot-audit' },
       { label: 'CertTracker for Trucking', href: '/trucking' },
     ],
