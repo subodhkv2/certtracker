@@ -101,8 +101,46 @@ export default function HospitalityPage() {
           title="Replace scattered records with one compliance workspace"
           copy="Start with a sample workspace, then import your employees when you are ready."
         />
+
+        <section className="mx-auto max-w-4xl px-4 sm:px-6 py-16">
+          <SectionHead
+            pill="FAQ"
+            title="Hotel training & certification questions"
+            lede="Answers to the questions hospitality teams ask most."
+          />
+          <div className="mt-8 space-y-4">
+            {[
+              { q: 'How do hotels track employee training requirements?', a: 'Hotels track training by department — food safety for F&B, chemical safety for housekeeping, CPR for security — with expiry dates per employee. CertTracker replaces the spreadsheet with one record per employee, automatic renewal reminders, and department-filtered reports for managers.' },
+              { q: 'What training records do hotels need for a health inspection?', a: 'Health inspectors typically ask for food handler certificates, allergen awareness training, and temperature-log training records with dates and employee names. CertTracker stores completion dates, uploaded certificates, and generates a dated report you can hand to the inspector.' },
+              { q: 'Can department managers see only their own team?', a: 'Yes. CertTracker supports role-based access and multi-location filtering, so an F&B manager sees F&B staff and a GM sees the whole property — or every property in the group.' },
+              { q: 'How long does it take to set up CertTracker for a hotel?', a: 'Most hotels import their employee list via CSV in under an hour. The free hotel training matrix template maps your departments to required training, and the team offers free done-for-you import: send a spreadsheet, it is usually imported within 24 hours.' },
+              { q: 'Does CertTracker work for hotel groups with multiple properties?', a: 'Yes. Multi-location support lets you track certifications per property, filter reports by location, and roll up group-wide compliance — on Business and Fleet plans.' },
+            ].map((item) => (
+              <details key={item.q} className="group rounded-2xl border border-slate-100 bg-white p-5 shadow-soft dark:border-white/10 dark:bg-slate-900">
+                <summary className="cursor-pointer text-base font-bold text-slate-900 dark:text-white">{item.q}</summary>
+                <p className="mt-3 text-sm leading-6 text-slate-500 dark:text-slate-400">{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
       </main>
       <Footer />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: [
+              { '@type': 'Question', name: 'How do hotels track employee training requirements?', acceptedAnswer: { '@type': 'Answer', text: 'Hotels track training by department — food safety for F&B, chemical safety for housekeeping, CPR for security — with expiry dates per employee. CertTracker replaces the spreadsheet with one record per employee, automatic renewal reminders, and department-filtered reports for managers.' } },
+              { '@type': 'Question', name: 'What training records do hotels need for a health inspection?', acceptedAnswer: { '@type': 'Answer', text: 'Health inspectors typically ask for food handler certificates, allergen awareness training, and temperature-log training records with dates and employee names. CertTracker stores completion dates, uploaded certificates, and generates a dated report you can hand to the inspector.' } },
+              { '@type': 'Question', name: 'Can department managers see only their own team?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. CertTracker supports role-based access and multi-location filtering, so an F&B manager sees F&B staff and a GM sees the whole property — or every property in the group.' } },
+              { '@type': 'Question', name: 'How long does it take to set up CertTracker for a hotel?', acceptedAnswer: { '@type': 'Answer', text: 'Most hotels import their employee list via CSV in under an hour. The free hotel training matrix template maps your departments to required training, and the team offers free done-for-you import: send a spreadsheet, it is usually imported within 24 hours.' } },
+              { '@type': 'Question', name: 'Does CertTracker work for hotel groups with multiple properties?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Multi-location support lets you track certifications per property, filter reports by location, and roll up group-wide compliance — on Business and Fleet plans.' } },
+            ],
+          }),
+        }}
+      />
     </>
   )
 }
