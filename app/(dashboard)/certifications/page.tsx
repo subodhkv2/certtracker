@@ -9,7 +9,8 @@ import { Input } from '@/components/ui/input'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from '@/components/ui/dialog'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { Plus, Search, Trash2, FileText, Pencil, AlertTriangle, Award } from 'lucide-react'
+import { Plus, Search, Trash2, FileText, Pencil, AlertTriangle, Award, ScanLine } from 'lucide-react'
+import { CertScanner, type ScanResult } from '@/components/certifications/cert-scanner'
 import { getCertStatus, type Certification, type CertType, type Employee } from '@/types'
 import { format } from 'date-fns'
 import { motion } from 'framer-motion'
@@ -36,6 +37,8 @@ export default function CertificationsPage() {
   const [loading, setLoading] = useState(true)
   const [page, setPage] = useState(1)
   const [canManage, setCanManage] = useState(false)
+  const [scanOpen, setScanOpen] = useState(false)
+  const [scanResult, setScanResult] = useState<ScanResult | null>(null)
   const PAGE_SIZE = 25
 
   async function fetchData() {
@@ -156,6 +159,26 @@ export default function CertificationsPage() {
         }
         description="Track and manage all certifications"
         actions={
+          <div className="flex items-center gap-2">
+            <Dialog open={scanOpen} onOpenChange={(v) => { if (canManage) setScanOpen(v) }}>
+              <DialogTrigger
+                disabled={!canManage}
+                className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-blue-600/30 bg-blue-50 px-5 py-2.5 text-sm font-bold text-blue-700 shadow-soft transition-all hover:-translate-y-0.5 hover:border-blue-600/60 hover:bg-blue-100 disabled:opacity-60 disabled:hover:translate-y-0 dark:border-blue-400/30 dark:bg-blue-950/40 dark:text-blue-300 dark:hover:bg-blue-900/40"
+              >
+                <ScanLine className="h-4 w-4" /> Scan Certificate
+              </DialogTrigger>
+              <DialogContent className={`max-w-lg ${dialogPanelClass}`}>
+                <CertScanner
+                  onUseResult={(result) => {
+                    setScanResult(result)
+                    setScanOpen(false)
+                    setEditingCert(null)
+                    setOpen(true)
+                  }}
+                  onClose={() => setScanOpen(false)}
+                />
+              </DialogContent>
+            </Dialog>
           <Dialog open={open} onOpenChange={(nextOpen) => { if (canManage) setOpen(nextOpen) }}>
             <DialogTrigger
               disabled={!canManage}
@@ -168,9 +191,14 @@ export default function CertificationsPage() {
                 <DialogTitle>Add New Certification</DialogTitle>
                 <DialogDescription className="sr-only">Form to add a new certification</DialogDescription>
               </DialogHeader>
-              <CertForm companyId={companyId} onClose={() => { setOpen(false); fetchData() }} />
+              <CertForm
+                companyId={companyId}
+                onClose={() => { setOpen(false); setScanResult(null); fetchData() }}
+                initialScan={scanResult}
+              />
             </DialogContent>
           </Dialog>
+          </div>
         }
       />
 
