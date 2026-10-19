@@ -12,7 +12,7 @@ function getTwilioClient() {
   return twilio(process.env.TWILIO_ACCOUNT_SID, process.env.TWILIO_AUTH_TOKEN)
 }
 
-const SMS_ELIGIBLE_PLANS = ['pro', 'business', 'enterprise']
+const SMS_ELIGIBLE_PLANS = ['pro', 'business', 'enterprise', 'fleet']
 
 const REMINDER_DAYS = [90, 60, 30, 7, 1]
 
