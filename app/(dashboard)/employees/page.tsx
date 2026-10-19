@@ -163,7 +163,7 @@ export default function EmployeesPage() {
         }
       />
 
-      {['business', 'enterprise'].includes(planTier) && (
+      {['business', 'enterprise', 'fleet'].includes(planTier) && (
         <div className="flex items-center gap-2">
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-100 text-slate-500 dark:bg-white/10 dark:text-slate-400">
             <MapPin className="h-4 w-4" />
