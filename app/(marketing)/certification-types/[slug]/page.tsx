@@ -20,14 +20,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const cert = getCertificationBySlug(slug)
   if (!cert) return { title: 'Certification Not Found' }
 
+  const title = cert.seoTitle ?? `${cert.name} Tracking | CertTracker`
+  const description =
+    cert.seoDescription ??
+    `Track ${cert.name} certifications with automated expiry reminders. ${cert.description} Built for ${cert.industry.toLowerCase()} companies.`
+
   return {
-    title: `${cert.name} Tracking | CertTracker`,
-    description: `Track ${cert.name} certifications with automated expiry reminders. ${cert.description} Built for ${cert.industry.toLowerCase()} companies.`,
+    title,
+    description,
     alternates: {
       canonical: `https://getcerttracker.com/certification-types/${cert.slug}`,
     },
     openGraph: {
-      title: `${cert.name} Tracking | CertTracker`,
+      title,
       description: `Automated ${cert.shortName} certification tracking with 90-day advance alerts. ${cert.penalties}`,
       url: `https://getcerttracker.com/certification-types/${cert.slug}`,
     },
