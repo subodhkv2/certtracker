@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Navbar } from '@/components/marketing/navbar'
 import { PricingCards } from '@/components/marketing/pricing-cards'
+import { PricingComparison } from '@/components/marketing/pricing-comparison'
 import { Footer } from '@/components/marketing/footer'
 import { FAQ } from '@/components/marketing/faq'
 import { faqs } from '@/lib/faq-data'
@@ -25,6 +26,7 @@ export default function PricingPage() {
       <Navbar />
       <main>
         <PricingCards />
+        <PricingComparison />
         <FAQ />
       </main>
       <Footer />
