@@ -5,7 +5,7 @@ import { createClient } from '@/lib/supabase/client'
 import { getEffectivePlanTier } from '@/lib/owner'
 import { DashCard, PageHeader, CardTitle, DashButton, DashGhostButton, labelClass, inputClass } from '@/components/dashboard/ui'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { FileText, Download, Loader2, Table2, Lock } from 'lucide-react'
+import { FileText, Download, Loader2, Table2, Lock, ShieldCheck } from 'lucide-react'
 import { toast } from 'sonner'
 import { motion } from 'framer-motion'
 import { fetchAllRows } from '@/lib/supabase/fetch-all'
@@ -15,6 +15,7 @@ export default function ReportsPage() {
   const [pdfLoading, setPdfLoading] = useState(false)
   const [csvLoading, setCsvLoading] = useState(false)
   const [expiringLoading, setExpiringLoading] = useState(false)
+  const [auditLoading, setAuditLoading] = useState(false)
   const [planTier, setPlanTier] = useState('')
   const [statusFilter, setStatusFilter] = useState('all')
   const [fromDate, setFromDate] = useState('')
@@ -101,6 +102,26 @@ export default function ReportsPage() {
     }
   }
 
+  async function handleDownloadAuditPackage() {
+    setAuditLoading(true)
+    try {
+      const response = await fetch('/api/audit-package')
+      if (!response.ok) throw new Error('Failed to generate audit package')
+      const blob = await response.blob()
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = `audit-defense-package-${new Date().toISOString().split('T')[0]}.pdf`
+      a.click()
+      URL.revokeObjectURL(url)
+      toast.success('Audit Defense Package downloaded')
+    } catch {
+      toast.error('Failed to generate audit package. Please try again.')
+    } finally {
+      setAuditLoading(false)
+    }
+  }
+
   async function handleDownloadCsv() {
     setCsvLoading(true)
     try {
@@ -175,6 +196,52 @@ export default function ReportsPage() {
       )}
 
       <div className="grid md:grid-cols-2 gap-6">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.05 }}
+          className="md:col-span-2"
+        >
+          <DashCard className={cn('relative overflow-hidden', !isAdvanced && 'opacity-60')}>
+            <div className={cn('absolute top-0 left-0 right-0 h-1.5', isAdvanced ? 'bg-gradient-to-r from-emerald-400 to-teal-500' : 'bg-gradient-to-r from-slate-300 to-slate-400 dark:from-slate-600 dark:to-slate-500')} />
+            {!isAdvanced && (
+              <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-white/60 dark:to-slate-900/60 z-10 pointer-events-none" />
+            )}
+            <div className="p-6">
+              <div className="mb-4 flex items-center gap-3">
+                <div className={cn('p-2.5 rounded-2xl', isAdvanced ? 'bg-gradient-to-br from-emerald-100 to-teal-100 dark:from-emerald-500/15 dark:to-teal-500/15' : 'bg-slate-100 dark:bg-white/5')}>
+                  <ShieldCheck className={cn('h-6 w-6', isAdvanced ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400 dark:text-slate-500')} />
+                </div>
+                <div>
+                  <h2 className="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">Audit Defense Package</h2>
+                  <p className="text-sm text-slate-500 dark:text-slate-400">One-click evidence pack for auditors</p>
+                </div>
+              </div>
+              <p className="text-sm text-slate-600 dark:text-slate-300 mb-5">
+                Generates a complete audit-ready package in one click: cover sheet, executive compliance
+                summary with your compliance rate, full certification register, action-required list,
+                and training records — every page timestamped for audit-trail integrity.
+                Hand it to FMCSA, OSHA, or client auditors with confidence.
+              </p>
+              {isAdvanced ? (
+                <DashButton onClick={handleDownloadAuditPackage} disabled={auditLoading}>
+                  {auditLoading ? (
+                    <><Loader2 className="h-4 w-4 animate-spin" /> Building package...</>
+                  ) : (
+                    <><ShieldCheck className="h-4 w-4" /> Download Audit Package</>
+                  )}
+                </DashButton>
+              ) : (
+                <DashGhostButton className="pointer-events-none opacity-70">
+                  <span className="bg-slate-200 dark:bg-white/10 p-1 rounded-lg">
+                    <Lock className="h-3 w-3 text-slate-500 dark:text-slate-400" />
+                  </span>
+                  Pro Plan Required
+                </DashGhostButton>
+              )}
+            </div>
+          </DashCard>
+        </motion.div>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
