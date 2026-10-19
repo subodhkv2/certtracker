@@ -40,6 +40,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/demo`, lastModified: releaseDate, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${siteUrl}/resources/hotel-training-matrix-template`, lastModified: releaseDate, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${siteUrl}/resources/employee-certification-tracker-template`, lastModified: releaseDate, changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${siteUrl}/resources/free-certification-tracker-template`, lastModified: releaseDate, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${siteUrl}/resources/certification-tracking-software-buyers-guide`, lastModified: releaseDate, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${siteUrl}/certification-types`, lastModified: releaseDate, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${siteUrl}/guides`, lastModified: releaseDate, changeFrequency: 'monthly', priority: 0.8 },
