@@ -31,8 +31,8 @@ export async function GET(request: NextRequest) {
     .single()
 
   const planTier = getEffectivePlanTier(planData?.plan_tier || 'trial', user.email)
-  const isAdvanced = ['pro', 'business', 'enterprise'].includes(planTier)
-  const isBusiness = ['business', 'enterprise'].includes(planTier)
+  const isAdvanced = ['pro', 'business', 'enterprise', 'fleet'].includes(planTier)
+  const isBusiness = ['business', 'enterprise', 'fleet'].includes(planTier)
 
   const { searchParams } = new URL(request.url)
   const statusFilter = isAdvanced ? (searchParams.get('status') || 'all') : 'all'
