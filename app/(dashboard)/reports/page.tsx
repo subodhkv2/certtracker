@@ -37,7 +37,7 @@ export default function ReportsPage() {
       const tier = getEffectivePlanTier(company?.plan_tier || 'trial', user?.email)
       setPlanTier(tier)
 
-      if (['business', 'enterprise'].includes(tier)) {
+      if (['business', 'enterprise', 'fleet'].includes(tier)) {
         const { data: emps } = await fetchAllRows((from, to) => supabase
           .from('employees')
           .select('location')
@@ -51,8 +51,8 @@ export default function ReportsPage() {
     fetchPlan()
   }, [])
 
-  const isAdvanced = ['pro', 'business', 'enterprise'].includes(planTier)
-  const isBusiness = ['business', 'enterprise'].includes(planTier)
+  const isAdvanced = ['pro', 'business', 'enterprise', 'fleet'].includes(planTier)
+  const isBusiness = ['business', 'enterprise', 'fleet'].includes(planTier)
 
   function buildQueryParams() {
     const params = new URLSearchParams()
