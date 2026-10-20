@@ -39,7 +39,7 @@ const checklistSections = [
       'Previous employer safety history — 3 years, requested within 30 days of hire',
       'Road test certificate or equivalent',
       'Annual driver record review with documented reviewer signature',
-      'Driver\u2019s annual list of violations (signed each year)',
+      'Annual MVR pulled and reviewed every year (the old "driver\u2019s certification of violations" was removed by FMCSA in 2022)',
     ],
   },
   {
@@ -224,7 +224,7 @@ export default function DotComplianceChecklistPage() {
             </Link>
           </div>
           <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">
-            Send us your driver spreadsheet — we&apos;ll import everything free within 24 hours.
+            Send us your driver spreadsheet — we&apos;ll import everything free within 48 hours.
           </p>
         </div>
       </section>
