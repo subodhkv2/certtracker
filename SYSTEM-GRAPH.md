@@ -36,8 +36,8 @@
 
 ### Content cluster
 - `/blog` + /blog/[slug] ✅ — ⚠️ only cluster with strong volume; internal edges blog→industry/compare are thin
-- `/guides` — ⚠️ only 2 substantive: best-certification-tracking-software, dot-compliance-checklist
-  - ❌ Missing guides: DQF checklist (subpage covers part), OSHA checklist, healthcare credentialing, food-handler, new-entrant audit prep
+- `/guides` — ✅ 5 substantive (2026-10-20): best-certification-tracking-software, dot-compliance-checklist, driver-qualification-file-checklist, new-entrant-safety-audit-guide, osha-certification-checklist-construction
+  - ❌ Still missing: healthcare credentialing guide, food-handler guide
 - `/certification-types` + /[slug] ✅ programmatic SEO nodes
 - `/glossary` + /[term] ✅ programmatic SEO nodes
 - `/resources/*` ✅ 4 lead-magnet/template pages (Excel template = lead capture ✅)
@@ -113,7 +113,7 @@ No node exists: zero testimonials (site honestly ships without them), no referra
 - **G2. Funnel Leak #1 (activation):** trials die empty. Fix in flight: concierge SOP + 48h import promise + day-7 report (assets ready, sending awaits approval).
 - **G3. Funnel Leak #2 (proof):** no testimonial/case-study node anywhere → offer's "perceived likelihood" stays near zero. Fix: first paying customer → immediate case-study node + logo strip edge into homepage/pricing.
 - **G4. Directory nodes dark:** G2, Capterra, SoftwareAdvice, SourceForge, Product Hunt, AlternativeTo — copy ready, 0 submitted (manual, Subodh).
-- **G5. Guides cluster thin:** 2 substantive guides vs 5 needed. Next nodes: DQF checklist guide, new-entrant DOT audit guide, OSHA cert checklist.
+- **G5. Guides cluster thin:** ✅ FIXED 2026-10-20 — 3 guides added (DQF checklist, new-entrant safety audit, OSHA certification checklist); cluster now 5 substantive. Also fixed in the old DOT checklist guide: the removed-in-2022 'annual list of violations' item and a 24h→48h import-promise inconsistency.
 - **G6. Missing compare nodes:** ✅ FIXED 2026-10-20 — /compare/talentlms + /compare/bamboohr live; hub now lists 15 comparisons.
 - **G7. Footer underused:** ✅ FIXED 2026-10-20 — footer already had columns (an earlier grep missed them); Compare column was stale (methods only) — now carries the hub + J.J. Keller/Tenstreet/Fleetworthy/TalentLMS/BambooHR; Product column gained Guides + Free Tools.
 - **G8. Blog → money-page edges thin:** ⚠️ PARTIAL 2026-10-20 — relatedLinks on 5 posts (avoid-dot-fines, survive-dot-audit, cdl-compliance-guide, check-cdl-status, osha-requirements) now edge into the trucking subpages, OSHA-10 subpage, and the J.J. Keller compare. Remaining: healthcare/food-service posts → their subpages/compare pages.
