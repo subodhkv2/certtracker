@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { Navbar } from '@/components/marketing/navbar'
 import { Footer } from '@/components/marketing/footer'
 import { PageHero, PageCTA, SectionHead, SoftCard } from '@/components/marketing/soft'
-import { ArrowRight, BookOpen, Truck } from 'lucide-react'
+import { ArrowRight, BookOpen, Truck, FileCheck2, Rocket, HardHat } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'Guides — CertTracker',
@@ -33,6 +33,27 @@ const guides = [
     pill: 'Trucking',
     title: 'DOT Compliance Checklist for Trucking Companies',
     lede: 'Every document, deadline, and record a DOT auditor checks — plus the four violations that sink most small carriers.',
+  },
+  {
+    href: '/guides/driver-qualification-file-checklist',
+    icon: FileCheck2,
+    pill: 'Trucking',
+    title: 'Driver Qualification File Checklist (49 CFR 391.51)',
+    lede: 'The current DQ file checklist, item by item — including the document FMCSA removed in 2022 that outdated templates still demand.',
+  },
+  {
+    href: '/guides/new-entrant-safety-audit-guide',
+    icon: Rocket,
+    pill: 'Trucking',
+    title: 'New Entrant Safety Audit: the Complete Guide',
+    lede: 'The audit every new carrier faces within 12 months — the 18-month clock, the five review areas, automatic fails, and the 60/45-day corrective-action window.',
+  },
+  {
+    href: '/guides/osha-certification-checklist-construction',
+    icon: HardHat,
+    pill: 'Construction',
+    title: 'OSHA Certification Checklist for Construction',
+    lede: 'OSHA 10/30, fall protection records, forklift evaluations, crane certification — every card and clock, by regulation.',
   },
 ]
 
