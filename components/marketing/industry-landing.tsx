@@ -8,6 +8,7 @@ import {
   Bell, FileText, Upload, Clock,
 } from 'lucide-react'
 import { IndustryFAQ } from './industry-faq'
+import { OfferGuarantee } from './offer-guarantee'
 import { ScrollReveal, StaggerContainer, StaggerItem } from '@/components/ui/motion'
 import { motion } from 'framer-motion'
 import { PageHero, PageCTA, SectionHead, SoftCard, Pill } from './soft'
@@ -176,6 +177,8 @@ export function IndustryLanding({
           </StaggerContainer>
         </div>
       </section>
+
+      <OfferGuarantee />
 
       {/* FAQ */}
       {faqs && faqs.length > 0 && (
