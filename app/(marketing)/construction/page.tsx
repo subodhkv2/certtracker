@@ -20,6 +20,10 @@ export default function ConstructionPage() {
     <>
       <IndustryLanding
         industry="Construction"
+        subpages={[
+          { href: '/construction/osha-10-card-tracking', label: 'OSHA 10 Card Tracking', description: 'Federal OSHA 10 cards never expire — but state laws and GC policies impose renewals anyway. Track every worker’s currency across crews and jobsites.' },
+          { href: '/construction/forklift-certification-tracking', label: 'Forklift Certification Tracking', description: 'OSHA 1910.178 operator evaluations and the 3-year refresher clock — tracked per operator, per site, with automatic reminders.' },
+        ]}
         headline="Keep Every Worker OSHA-Compliant Across Every Job Site"
         subheadline="CertTracker tracks OSHA cards, fall protection training, crane certifications, and more — so your crews stay qualified and your company stays fine-free."
         painPoints={[
