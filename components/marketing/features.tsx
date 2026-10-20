@@ -10,7 +10,7 @@ import { SectionHead, SoftCard, Pill } from './soft'
 
 /* ---------- The cost of waiting ---------- */
 const problems = [
-  { industry: 'Trucking', fine: '$16,000+', copy: 'An expired CDL medical card can cost up to $16,864 per FMCSA violation.', tint: 'bg-blue-100 text-blue-700 dark:bg-blue-500/15 dark:text-blue-400', emoji: '🚚' },
+  { industry: 'Trucking', fine: '$16,000+', copy: 'An expired CDL medical card can cost up to $19,246 per FMCSA violation.', tint: 'bg-blue-100 text-blue-700 dark:bg-blue-500/15 dark:text-blue-400', emoji: '🚚' },
   { industry: 'Construction', fine: '$165,514', copy: 'OSHA willful violation fines can reach $165,514 per incident.', tint: 'bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-400', emoji: '🏗️' },
   { industry: 'Healthcare', fine: '$1.5M/yr', copy: 'HIPAA violations can cost up to $1.5 million per year per category.', tint: 'bg-rose-100 text-rose-700 dark:bg-rose-500/15 dark:text-rose-400', emoji: '🏥' },
   { industry: 'Food Service', fine: 'Shutdown', copy: 'An expired food handler permit can close your establishment immediately.', tint: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400', emoji: '🍽️' },
