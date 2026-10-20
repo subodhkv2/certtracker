@@ -20,6 +20,9 @@ export default function HealthcarePage() {
     <>
       <IndustryLanding
         industry="Healthcare"
+        subpages={[
+          { href: '/healthcare/bls-acls-tracking', label: 'BLS & ACLS Tracking', description: 'AHA BLS and ACLS certifications renew on a strict 2-year cycle. Track every clinician’s card with reminders before a surveyor finds a lapse.' },
+        ]}
         headline="Keep Every Caregiver Credentialed and Compliant"
         subheadline="CertTracker manages nursing licenses, BLS certifications, HIPAA training, and more — so your facility stays accredited and your patients stay safe."
         painPoints={[
