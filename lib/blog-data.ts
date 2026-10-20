@@ -87,7 +87,8 @@ export const blogPosts: BlogPost[] = [
       { label: 'HAZMAT Endorsement Tracking', href: '/certification-types/hazmat' },
       { label: 'What is FMCSA?', href: '/glossary/fmcsa' },
       { label: 'DOT Audit Explained', href: '/glossary/dot-audit' },
-    ],
+          { label: 'DOT Medical Card Tracking Guide', href: '/trucking/dot-medical-card-tracking' },
+],
   },
   {
     slug: 'osha-certification-requirements-construction',
@@ -151,7 +152,8 @@ export const blogPosts: BlogPost[] = [
       { label: 'Fall Protection Training', href: '/certification-types/fall-protection' },
       { label: 'Crane Operator Certification', href: '/certification-types/crane-operator' },
       { label: 'What is a Competent Person?', href: '/glossary/competent-person' },
-    ],
+          { label: 'OSHA 10 Card Tracking', href: '/construction/osha-10-card-tracking' },
+],
   },
   {
     slug: 'avoid-dot-fines-fleet-managers',
@@ -211,7 +213,9 @@ export const blogPosts: BlogPost[] = [
       { label: 'DOT Medical Card Tracking', href: '/certification-types/dot-medical-card' },
       { label: 'What is a CSA Score?', href: '/glossary/csa-score' },
       { label: 'FMCSA Explained', href: '/glossary/fmcsa' },
-    ],
+          { label: 'Driver Qualification File Tracking', href: '/trucking/driver-qualification-file-tracking' },
+      { label: 'DOT Medical Card Tracking Guide', href: '/trucking/dot-medical-card-tracking' },
+],
   },
   {
     slug: 'certification-tracking-spreadsheets-vs-software',
@@ -1016,7 +1020,9 @@ export const blogPosts: BlogPost[] = [
       { label: 'DOT Audit Explained', href: '/glossary/dot-audit' },
       { label: 'Driver Qualification File', href: '/glossary/driver-qualification-file' },
       { label: 'FMCSA Explained', href: '/glossary/fmcsa' },
-    ],
+          { label: 'Driver Qualification File Tracking', href: '/trucking/driver-qualification-file-tracking' },
+      { label: 'CertTracker vs J. J. Keller', href: '/compare/jj-keller' },
+],
   },
   {
     slug: 'osha-inspection-survival-guide-construction',
@@ -1538,7 +1544,8 @@ export const blogPosts: BlogPost[] = [
       { label: 'DOT Compliance Checklist', href: '/guides/dot-compliance-checklist' },
       { label: 'How to Survive a DOT Audit', href: '/blog/how-to-survive-dot-audit' },
       { label: 'CertTracker for Trucking', href: '/trucking' },
-    ],
+          { label: 'Driver Qualification File Tracking', href: '/trucking/driver-qualification-file-tracking' },
+],
   },
   {
     slug: 'automated-certification-tracking-guide',
