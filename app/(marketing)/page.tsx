@@ -6,6 +6,7 @@ import { TrustBadges } from '@/components/marketing/trust-badges'
 import { RegulatoryBadges } from '@/components/marketing/regulatory-badges'
 import { ProblemSection, HowItWorks, FeaturesGrid, Industries } from '@/components/marketing/features'
 import { Testimonials } from '@/components/marketing/testimonials'
+import { OfferGuarantee } from '@/components/marketing/offer-guarantee'
 import { PricingCards } from '@/components/marketing/pricing-cards'
 import { FAQ } from '@/components/marketing/faq'
 import { StickyCTA } from '@/components/marketing/sticky-cta'
@@ -16,7 +17,7 @@ import { ArrowRight, Clock, CreditCard, CheckCircle } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'CertTracker - Employee Certification & Training Management',
-  description: 'Track employee certifications, required training, classes, renewals, and audit-ready compliance records in one place. Try free for 14 days.',
+  description: 'Track employee certifications, required training, classes, renewals, and audit-ready compliance records in one place. Free 48-hour done-for-you import. Audit-ready in 30 days — or we work free. Try free for 14 days.',
   alternates: {
     canonical: 'https://getcerttracker.com',
   },
@@ -103,6 +104,7 @@ export default function LandingPage() {
       <FeaturesGrid />
       <Testimonials />
       <Industries />
+      <OfferGuarantee />
       <PricingCards />
       <FAQ />
       <CTA />
