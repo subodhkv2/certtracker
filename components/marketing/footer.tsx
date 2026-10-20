@@ -11,6 +11,8 @@ const cols: { title: string; links: { name: string; href: string }[] }[] = [
       { name: 'Pricing', href: '/pricing' },
       { name: 'Interactive Demo', href: '/demo' },
       { name: 'Free Trial', href: '/signup' },
+      { name: 'Guides', href: '/guides' },
+      { name: 'Free Tools', href: '/tools' },
       { name: 'Blog', href: '/blog' },
     ],
   },
@@ -27,10 +29,13 @@ const cols: { title: string; links: { name: string; href: string }[] }[] = [
   {
     title: 'Compare',
     links: [
+      { name: 'All Comparisons', href: '/compare' },
+      { name: 'vs J. J. Keller', href: '/compare/jj-keller' },
+      { name: 'vs Tenstreet', href: '/compare/tenstreet' },
+      { name: 'vs Fleetworthy', href: '/compare/fleetworthy' },
+      { name: 'vs TalentLMS', href: '/compare/talentlms' },
+      { name: 'vs BambooHR', href: '/compare/bamboohr' },
       { name: 'vs Spreadsheets', href: '/compare/spreadsheets' },
-      { name: 'vs Manual Tracking', href: '/compare/manual-tracking' },
-      { name: 'vs Paper Records', href: '/compare/paper-records' },
-      { name: 'vs Compliance Software', href: '/compare/compliance-software' },
     ],
   },
   {
