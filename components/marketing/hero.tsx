@@ -48,7 +48,7 @@ function TiltDashboard() {
           </span>
           <div>
             <p className="text-xs font-bold text-slate-900 dark:text-white">Renewal reminder</p>
-            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Mike's CDL expires in <span className="font-bold text-amber-600 dark:text-amber-400">30 days</span></p>
+            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Mike&rsquo;s CDL expires in <span className="font-bold text-amber-600 dark:text-amber-400">30 days</span></p>
           </div>
         </div>
       </motion.div>
@@ -201,10 +201,11 @@ export function Hero() {
             custom={1}
             className="mt-7 text-5xl font-black leading-[1.04] tracking-tight text-slate-900 dark:text-white sm:text-6xl lg:text-7xl"
           >
-            Every cert, training & renewal —{' '}
+            Never be caught with an{' '}
             <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 dark:from-blue-400 dark:via-indigo-400 dark:to-violet-400 bg-clip-text text-transparent">
-              on autopilot.
-            </span>
+              expired cert
+            </span>{' '}
+            again.
           </motion.h1>
 
           <motion.p
@@ -214,8 +215,10 @@ export function Hero() {
             custom={2}
             className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-slate-500 dark:text-slate-400 sm:text-xl"
           >
-            CertTracker reminds your team before anything expires, organizes training
-            and classes, and keeps you audit-ready — all in one calm, happy workspace.
+            CertTracker tracks every certification, training and renewal across your team,
+            reminds everyone before deadlines, and keeps you audit-ready. We import your
+            records free in 48 hours — and get you audit-ready in 30 days, or we work free
+            until you are.
           </motion.p>
 
           <motion.div
@@ -242,7 +245,7 @@ export function Hero() {
             custom={4}
             className="mt-9 flex flex-wrap items-center justify-center gap-x-7 gap-y-2.5"
           >
-            {['14-day free trial', 'No credit card required', 'Cancel anytime'].map((t) => (
+            {['14-day free trial', 'No credit card required', 'Free spreadsheet import', 'Audit-ready in 30 days — or we work free', '30-day money-back guarantee'].map((t) => (
               <span key={t} className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 dark:text-slate-400">
                 <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-100 dark:bg-emerald-500/15">
                   <Check className="h-3 w-3 text-emerald-600 dark:text-emerald-400" strokeWidth={3} />
