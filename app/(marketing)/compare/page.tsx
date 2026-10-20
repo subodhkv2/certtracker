@@ -3,12 +3,12 @@ import Link from 'next/link'
 import { Navbar } from '@/components/marketing/navbar'
 import { Footer } from '@/components/marketing/footer'
 import { PageHero, PageCTA, SoftCard, SectionHead } from '@/components/marketing/soft'
-import { ArrowRight, Table2, ClipboardList, Archive, Building2, Users, BellRing, Wallet, GraduationCap, Scale } from 'lucide-react'
+import { ArrowRight, Table2, ClipboardList, Archive, Building2, Users, BellRing, Wallet, GraduationCap, Scale, Truck, UserSearch, Route } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'CertTracker vs Alternatives | Certification Tracking Comparison',
   description:
-    'Compare CertTracker with spreadsheets, manual tracking, paper records, HR systems, enterprise compliance platforms, Expiration Reminder, Remindax, and Trainual.',
+    'Compare CertTracker with spreadsheets, manual tracking, paper records, HR systems, enterprise compliance platforms, Expiration Reminder, Remindax, Trainual, CertLedge, Certemy, J. J. Keller, Tenstreet, and Fleetworthy.',
   alternates: {
     canonical: 'https://getcerttracker.com/compare',
   },
@@ -99,6 +99,30 @@ const comparisons = [
     icon: Building2,
     tint: 'bg-slate-200 text-slate-600 dark:bg-white/10 dark:text-slate-300',
   },
+  {
+    slug: 'jj-keller',
+    title: 'CertTracker vs J. J. Keller',
+    description:
+      'J. J. Keller Encompass is the compliance heavyweight — but it publishes no pricing and starts with a demo. Compare the full platform and its managed DQ service with a focused, self-serve tracker.',
+    icon: Truck,
+    tint: 'bg-blue-100 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400',
+  },
+  {
+    slug: 'tenstreet',
+    title: 'CertTracker vs Tenstreet',
+    description:
+      'Tenstreet is a recruiting platform with deep DQF tools, custom quotes, and no free trial. See when the hiring engine earns its keep — and when a focused tracker is the better buy.',
+    icon: UserSearch,
+    tint: 'bg-indigo-100 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-400',
+  },
+  {
+    slug: 'fleetworthy',
+    title: 'CertTracker vs Fleetworthy',
+    description:
+      'Fleetworthy bundles compliance with tolls and weigh-station bypass, and quotes fleets over 15 vehicles privately. Compare breadth and human document review with published pricing at every size.',
+    icon: Route,
+    tint: 'bg-emerald-100 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400',
+  },
 ]
 
 export default function ComparePage() {
@@ -116,7 +140,7 @@ export default function ComparePage() {
       <section className="bg-white py-20 dark:bg-slate-950 sm:py-24">
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
           <SectionHead
-            pill="Eight head-to-head comparisons"
+            pill="Thirteen head-to-head comparisons"
             title="Pick the method you're using today"
             lede="Honest, practical breakdowns — what works, what breaks, and what CertTracker does differently."
           />
