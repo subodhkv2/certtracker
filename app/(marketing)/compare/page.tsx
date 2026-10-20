@@ -3,12 +3,12 @@ import Link from 'next/link'
 import { Navbar } from '@/components/marketing/navbar'
 import { Footer } from '@/components/marketing/footer'
 import { PageHero, PageCTA, SoftCard, SectionHead } from '@/components/marketing/soft'
-import { ArrowRight, Table2, ClipboardList, Archive, Building2, Users, BellRing, Wallet, GraduationCap, Scale, Truck, UserSearch, Route } from 'lucide-react'
+import { ArrowRight, Table2, ClipboardList, Archive, Building2, Users, BellRing, Wallet, GraduationCap, Scale, Truck, UserSearch, Route, BookOpen, Sprout } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'CertTracker vs Alternatives | Certification Tracking Comparison',
   description:
-    'Compare CertTracker with spreadsheets, manual tracking, paper records, HR systems, enterprise compliance platforms, Expiration Reminder, Remindax, Trainual, CertLedge, Certemy, J. J. Keller, Tenstreet, and Fleetworthy.',
+    'Compare CertTracker with spreadsheets, manual tracking, paper records, HR systems, enterprise compliance platforms, Expiration Reminder, Remindax, Trainual, CertLedge, Certemy, J. J. Keller, Tenstreet, Fleetworthy, TalentLMS, and BambooHR.',
   alternates: {
     canonical: 'https://getcerttracker.com/compare',
   },
@@ -123,6 +123,22 @@ const comparisons = [
     icon: Route,
     tint: 'bg-emerald-100 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400',
   },
+  {
+    slug: 'talentlms',
+    title: 'CertTracker vs TalentLMS',
+    description:
+      'TalentLMS delivers courses; it does not track the state licenses, OSHA cards, and medical certs your people carry. Compare a learning platform with dedicated credential tracking.',
+    icon: BookOpen,
+    tint: 'bg-amber-100 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400',
+  },
+  {
+    slug: 'bamboohr',
+    title: 'CertTracker vs BambooHR',
+    description:
+      'BambooHR is a full HR platform at $10–$25 per employee per month. See the honest math at 50 employees — and why teams keep their HRIS and add a flat-price compliance layer.',
+    icon: Sprout,
+    tint: 'bg-teal-100 text-teal-600 dark:bg-teal-500/15 dark:text-teal-400',
+  },
 ]
 
 export default function ComparePage() {
@@ -140,7 +156,7 @@ export default function ComparePage() {
       <section className="bg-white py-20 dark:bg-slate-950 sm:py-24">
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
           <SectionHead
-            pill="Thirteen head-to-head comparisons"
+            pill="Fifteen head-to-head comparisons"
             title="Pick the method you're using today"
             lede="Honest, practical breakdowns — what works, what breaks, and what CertTracker does differently."
           />
