@@ -32,7 +32,7 @@
 - vs categories: compliance-software, hr-software ✅
 - vs products: expiration-reminder, remindax, trainual, certledge, certemy ✅
 - vs trucking incumbents: **jj-keller, tenstreet, fleetworthy** ✅ (2026-10-20)
-- ❌ Missing compare nodes: TalentLMS, BambooHR (named in own "7 Best" guide, no pages)
+- ✅ TalentLMS + BambooHR compare pages added 2026-10-20 (15 comparisons total)
 
 ### Content cluster
 - `/blog` + /blog/[slug] ✅ — ⚠️ only cluster with strong volume; internal edges blog→industry/compare are thin
@@ -45,7 +45,7 @@
 
 ### Trust/legal nodes
 - /about, /why-certtracker, /security, /contact, /privacy, /terms, /cookies, /refund-policy ✅
-- ⚠️ Footer edges: only home + legal — footer is NOT used as a navigation hub (⚠️ weak edge source)
+- Footer edges ✅ — 4 link columns (Product/Industries/Compare/Legal); Compare column refreshed 2026-10-20 with hub + incumbent + LMS/HRIS compares
 
 ---
 
@@ -114,9 +114,9 @@ No node exists: zero testimonials (site honestly ships without them), no referra
 - **G3. Funnel Leak #2 (proof):** no testimonial/case-study node anywhere → offer's "perceived likelihood" stays near zero. Fix: first paying customer → immediate case-study node + logo strip edge into homepage/pricing.
 - **G4. Directory nodes dark:** G2, Capterra, SoftwareAdvice, SourceForge, Product Hunt, AlternativeTo — copy ready, 0 submitted (manual, Subodh).
 - **G5. Guides cluster thin:** 2 substantive guides vs 5 needed. Next nodes: DQF checklist guide, new-entrant DOT audit guide, OSHA cert checklist.
-- **G6. Missing compare nodes:** TalentLMS, BambooHR (already promised by our own guide content).
-- **G7. Footer underused:** add Product/Industries/Compare edge groups to footer.
-- **G8. Blog → money-page edges thin:** top blog posts should edge into /trucking subpages + compare pages (internal linking pass).
+- **G6. Missing compare nodes:** ✅ FIXED 2026-10-20 — /compare/talentlms + /compare/bamboohr live; hub now lists 15 comparisons.
+- **G7. Footer underused:** ✅ FIXED 2026-10-20 — footer already had columns (an earlier grep missed them); Compare column was stale (methods only) — now carries the hub + J.J. Keller/Tenstreet/Fleetworthy/TalentLMS/BambooHR; Product column gained Guides + Free Tools.
+- **G8. Blog → money-page edges thin:** ⚠️ PARTIAL 2026-10-20 — relatedLinks on 5 posts (avoid-dot-fines, survive-dot-audit, cdl-compliance-guide, check-cdl-status, osha-requirements) now edge into the trucking subpages, OSHA-10 subpage, and the J.J. Keller compare. Remaining: healthcare/food-service posts → their subpages/compare pages.
 - **G9. Referral edge absent:** no in-product "invite/refer" node; post-activation is the natural place (after first value moment).
 - **G10. Data staleness risk:** penalty figures rotted site-wide once ($16,864 → fixed 2026-10-20: $19,246 / $1,584-per-day). Add a yearly "facts audit" pass over money/stat claims.
 
