@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Navbar } from '@/components/marketing/navbar'
 import { PricingCards } from '@/components/marketing/pricing-cards'
 import { PricingComparison } from '@/components/marketing/pricing-comparison'
+import { OfferGuarantee } from '@/components/marketing/offer-guarantee'
 import { Footer } from '@/components/marketing/footer'
 import { FAQ } from '@/components/marketing/faq'
 import { faqs } from '@/lib/faq-data'
@@ -27,6 +28,7 @@ export default function PricingPage() {
       <main>
         <PricingCards />
         <PricingComparison />
+        <OfferGuarantee />
         <FAQ />
       </main>
       <Footer />
