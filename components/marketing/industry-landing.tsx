@@ -38,6 +38,7 @@ interface IndustryLandingProps {
   features: Feature[]
   faqs?: IndustryFAQItem[]
   primaryCta?: { label: string; href: string }
+  subpages?: { href: string; label: string; description: string }[]
 }
 
 const highlights = [
@@ -56,6 +57,7 @@ export function IndustryLanding({
   features,
   faqs,
   primaryCta = { label: 'Start Free Trial', href: '/signup' },
+  subpages,
 }: IndustryLandingProps) {
   return (
     <>
@@ -177,6 +179,38 @@ export function IndustryLanding({
           </StaggerContainer>
         </div>
       </section>
+
+      {/* Deep dives — internal links to this industry's tracking guides */}
+      {subpages && subpages.length > 0 && (
+        <section className="bg-white py-20 sm:py-24 dark:bg-slate-950">
+          <div className="mx-auto max-w-5xl px-4 sm:px-6">
+            <ScrollReveal>
+              <SectionHead
+                pill="Deep dives"
+                title={`${industry} tracking guides`}
+                lede="The specific credentials that get fleets and crews in trouble — and exactly how to track each one."
+              />
+            </ScrollReveal>
+            <div className="mt-12 grid gap-5 md:grid-cols-2">
+              {subpages.map((page) => (
+                <Link key={page.href} href={page.href} className="group block">
+                  <SoftCard className="flex h-full items-start justify-between gap-4 p-7">
+                    <div>
+                      <h3 className="text-lg font-extrabold text-slate-900 transition-colors group-hover:text-indigo-700 dark:text-white dark:group-hover:text-indigo-400">
+                        {page.label}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{page.description}</p>
+                    </div>
+                    <span className="mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-indigo-600 transition-transform group-hover:translate-x-1 dark:bg-indigo-500/15 dark:text-indigo-400">
+                      <ArrowRight className="h-4 w-4" />
+                    </span>
+                  </SoftCard>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <OfferGuarantee />
 
