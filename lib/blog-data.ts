@@ -36,7 +36,7 @@ export const blogPosts: BlogPost[] = [
     content: [
       {
         paragraphs: [
-          'Commercial Driver\'s License (CDL) compliance is one of the most critical responsibilities for any trucking company operating in the United States. The Federal Motor Carrier Safety Administration (FMCSA) enforces strict regulations around driver qualifications, and violations can result in fines up to $16,864 per offense.',
+          'Commercial Driver\'s License (CDL) compliance is one of the most critical responsibilities for any trucking company operating in the United States. The Federal Motor Carrier Safety Administration (FMCSA) enforces strict regulations around driver qualifications, and violations can result in fines up to $19,246 per offense.',
           'Whether you manage a fleet of 5 trucks or 500, understanding CDL compliance requirements is essential to keeping your drivers on the road and your business profitable.',
         ],
       },
@@ -59,7 +59,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: 'Common Compliance Mistakes',
         paragraphs: [
-          'The most expensive mistake trucking companies make is letting certifications expire without notice. A single driver operating with an expired medical card can trigger a $16,864 fine — and that driver cannot legally operate until the issue is resolved.',
+          'The most expensive mistake trucking companies make is letting certifications expire without notice. A single driver operating with an expired medical card can trigger FMCSA penalties of up to $19,246 — and that driver cannot legally operate until the issue is resolved.',
           'Other common mistakes include failing to maintain proper driver qualification files, not tracking endorsement expiry dates separately from CDL expiry, and relying on drivers to self-report their certification status.',
           'Many companies still track certifications using spreadsheets or paper files. This approach works until it doesn\'t — and when a DOT auditor shows up, the cost of disorganization becomes very real.',
         ],
@@ -200,7 +200,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: 'ROI of Compliance Software',
         paragraphs: [
-          'Consider the math: a certification tracking tool costs $49-149 per month. A single DOT fine for an expired medical certificate is $16,864. That means the software pays for itself if it prevents just one violation per year — and most fleets face multiple potential violations.',
+          'Consider the math: a certification tracking tool costs $49-149 per month. A single DOT fine for an expired medical certificate can reach $19,246 per violation. That means the software pays for itself if it prevents just one violation per year — and most fleets face multiple potential violations.',
           'Beyond direct fines, proper compliance tracking reduces insurance costs (carriers with clean CSA scores pay lower premiums), prevents service disruptions from out-of-compliance drivers, and protects your operating authority.',
           'The fleet managers who sleep best at night are the ones who know, with certainty, that every driver in their fleet is current on every certification. That certainty is worth far more than the cost of achieving it.',
         ],
@@ -490,7 +490,7 @@ export const blogPosts: BlogPost[] = [
     content: [
       {
         paragraphs: [
-          'When business owners think about the cost of non-compliance, they usually think about fines. And the fines are bad enough — OSHA can assess up to $165,514 per willful violation, FMCSA can fine trucking companies $16,864 per offense, and HIPAA violations can reach $2,067,813 per violation category per year. But direct fines are just the tip of the iceberg.',
+          'When business owners think about the cost of non-compliance, they usually think about fines. And the fines are bad enough — OSHA can assess up to $165,514 per willful violation, FMCSA can fine trucking companies $19,246 per offense, and HIPAA violations can reach $2,067,813 per violation category per year. But direct fines are just the tip of the iceberg.',
           'The true cost of non-compliance includes legal fees, operational disruption, increased insurance premiums, lost contracts, reputational damage, and in the worst cases, criminal liability. For every dollar paid in fines, companies typically spend three to five dollars on indirect consequences.',
           'This article breaks down the real cost of non-compliance across four heavily regulated industries, with specific fine amounts, real enforcement examples, and a clear picture of what\'s at stake when certifications lapse.',
         ],
@@ -498,7 +498,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: 'Trucking and Transportation: FMCSA Fines',
         paragraphs: [
-          'The Federal Motor Carrier Safety Administration enforces some of the most aggressive penalties in any industry. A single driver operating with an expired DOT medical card triggers a fine of up to $16,864. Failing to maintain a complete Driver Qualification file: up to $16,864 per file. Operating without proper insurance: up to $16,864 per day. These figures are adjusted annually for inflation and have been steadily climbing.',
+          'The Federal Motor Carrier Safety Administration enforces some of the most aggressive penalties in any industry. A single driver operating with an expired DOT medical card exposes the carrier to civil penalties of up to $19,246 per violation. Failing to maintain a complete Driver Qualification file is a recordkeeping violation: up to $1,584 per day, capped at $15,846. Operating without proper insurance carries its own severe penalty schedule. These figures are adjusted annually for inflation and have been steadily climbing.',
           'But the real financial pain comes from FMCSA\'s enforcement escalation. When a compliance review reveals systematic failures, FMCSA can issue an unsatisfactory safety rating. This triggers mandatory corrective action within 45 days. If the carrier fails to improve, FMCSA can revoke operating authority — effectively shutting down the business entirely.',
           'In 2025, FMCSA conducted over 5,000 compliance reviews and placed more than 1,200 carriers in unsatisfactory status. The average fine assessed during a compliance review exceeded $8,500, but many carriers faced fines in the six-figure range when auditors found expired medical cards, missing drug test records, and incomplete qualification files across their entire driver roster.',
           'The indirect costs are equally significant. A driver grounded due to an expired certification means loads don\'t get delivered. Customers find other carriers. Insurance premiums increase after violations appear on the carrier\'s CSA (Compliance, Safety, Accountability) score. One mid-size trucking company reported that a single failed audit cost them over $200,000 when accounting for fines, legal fees, lost revenue during remediation, and increased insurance costs over the following two years.',
@@ -542,7 +542,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: 'Prevention Is Orders of Magnitude Cheaper',
         paragraphs: [
-          'The math is unambiguous. Certification tracking software costs $49-199 per month, depending on your team size and features needed. That\'s $600-2,400 per year. A single OSHA serious violation is $16,551. A single FMCSA fine is $16,864. A single HIPAA Tier 4 violation starts at $68,928.',
+          'The math is unambiguous. Certification tracking software costs $49-199 per month, depending on your team size and features needed. That\'s $600-2,400 per year. A single OSHA serious violation is $16,551. A single FMCSA fine can reach $19,246. A single HIPAA Tier 4 violation starts at $68,928.',
           'Even factoring in the time investment for implementation and ongoing management, compliance tracking software delivers an ROI measured in thousands of percent. The question isn\'t whether you can afford to invest in proper certification tracking — it\'s whether you can afford not to.',
           'Every fine described in this article was preventable. Not theoretically preventable — actually, practically preventable with basic systems that track expiration dates and send reminders. The technology exists, it\'s affordable, and it works. The only remaining variable is whether your organization will implement it before or after the first violation.',
         ],
@@ -668,8 +668,8 @@ export const blogPosts: BlogPost[] = [
       {
         heading: 'Step 3: Build Compliant Driver Qualification Files',
         paragraphs: [
-          'For every driver you employ, you must maintain a Driver Qualification (DQ) file containing specific documents required by 49 CFR Part 391. Missing or incomplete DQ files are among the most common violations found during FMCSA compliance reviews, and each incomplete file can result in a fine of up to $16,864.',
-          'Every DQ file must include: a completed driver\'s application for employment (49 CFR 391.21), a motor vehicle record (MVR) from every state where the driver held a license in the past three years, a road test certificate or equivalent (49 CFR 391.33), an annual review of driving record performed by the carrier, a current medical examiner\'s certificate (DOT medical card), and the driver\'s acknowledgment of your safety policies.',
+          'For every driver you employ, you must maintain a Driver Qualification (DQ) file containing specific documents required by 49 CFR Part 391. Missing or incomplete DQ files are among the most common violations found during FMCSA compliance reviews, and each incomplete file is a recordkeeping violation — up to $1,584 per day it continues, capped at $15,846.',
+          'Every DQ file must include: a completed driver\'s application for employment (49 CFR 391.21), a motor vehicle record (MVR) from every state where the driver held a license in the past three years, a road test certificate or equivalent (49 CFR 391.33), an annual review of driving record performed by the carrier, a current medical examiner\'s certificate (DOT medical card) — or, for CDL drivers, the CDLIS record showing medical status — plus any medical variance or Skill Performance Evaluation certificate and a note verifying the examiner was listed on the National Registry.',
           'Medical certificates are particularly important to track. Standard DOT medical cards are valid for two years, but drivers with certain conditions (diabetes, hypertension, sleep apnea) may receive certificates valid for only one year or even shorter intervals. You must have a system to track each driver\'s specific expiration date.',
           'Set up your DQ files before hiring your first driver. Having templates, checklists, and a tracking system in place from day one prevents the scramble that many new carriers experience when they hire their first few drivers and realize they don\'t have proper documentation.',
         ],
@@ -1481,7 +1481,7 @@ export const blogPosts: BlogPost[] = [
     content: [
       {
         paragraphs: [
-          'As a commercial driver or fleet manager, knowing the exact status of a CDL is critical. An expired medical card, a lapsed endorsement, or a suspended license can ground a driver instantly — and put your company at risk for FMCSA fines up to $16,864 per violation. Here\'s how to check CDL status in every state.',
+          'As a commercial driver or fleet manager, knowing the exact status of a CDL is critical. An expired medical card, a lapsed endorsement, or a suspended license can ground a driver instantly — and put your company at risk for FMCSA fines up to $19,246 per violation. Here\'s how to check CDL status in every state.',
         ],
       },
       {
@@ -1565,7 +1565,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: 'The Real Cost of Expired Certifications',
         paragraphs: [
-          'Compliance fines are the obvious cost: FMCSA fines up to $16,864 per unqualified driver, OSHA fines up to $165,514 per willful violation, and health department fines that can shut down a restaurant for days. But the indirect costs are often worse.',
+          'Compliance fines are the obvious cost: FMCSA fines up to $19,246 per unqualified driver, OSHA fines up to $165,514 per willful violation, and health department fines that can shut down a restaurant for days. But the indirect costs are often worse.',
           'An expired certification discovered during a client audit can cost you a contract. A lapsed training record can void your insurance coverage during an incident. A compliance gap found during accreditation review can put your facility\'s license at risk. These aren\'t hypothetical — they happen every day to businesses that thought their tracking system was "good enough."',
           'The average cost of a single compliance violation is $35,000 when you factor in fines, legal fees, lost productivity, and remediation. Automated tracking software costs a fraction of that — typically $49 to $149 per month for an entire organization.',
         ],
