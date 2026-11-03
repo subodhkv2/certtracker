@@ -29,7 +29,7 @@ export const faqs = [
   },
   {
     q: 'How much does CertTracker cost?',
-    a: 'Starter is $49 per month for up to 50 employees, Pro is $99 per month for up to 200 employees, Business is $149 per month for unlimited employees, and Fleet is $299 per month for unlimited employees. Annual billing saves two months: $490, $990, $1,490, and $2,990 per year respectively.',
+    a: 'Starter is $49 per month for up to 50 employees, Pro is $99 per month for up to 200 employees, Business is $149 per month for unlimited employees, and Fleet is $299 per month for unlimited employees. Annual billing saves two months: $490, $990, $1,490, and $2,990 per year respectively. Prices exclude applicable taxes.',
   },
   {
     q: 'Is there a free trial?',
@@ -41,10 +41,10 @@ export const faqs = [
   },
   {
     q: 'What is the Audit Defense Package?',
-    a: 'The Audit Defense Package is a Fleet-plan feature: a one-click audit evidence pack with a cover sheet, compliance summary, certification register, action list, and training records, with every page timestamped.',
+    a: 'The Audit Defense Package is available on Pro, Business, and Fleet plans: a one-click audit evidence pack with a cover sheet, compliance summary, certification register, action list, and training records, with every page timestamped.',
   },
   {
     q: 'What is the AI Cert Scanner?',
-    a: 'The AI Cert Scanner is a Fleet-plan feature: photograph a certificate and the certificate type and dates are auto-extracted with OCR, so the record is pre-filled instead of typed by hand.',
+    a: 'The AI Cert Scanner is available on all plans: photograph a certificate and the certificate type and dates are auto-extracted with OCR, so the record is pre-filled instead of typed by hand.',
   },
 ]
