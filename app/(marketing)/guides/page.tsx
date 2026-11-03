@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { Navbar } from '@/components/marketing/navbar'
 import { Footer } from '@/components/marketing/footer'
 import { PageHero, PageCTA, SectionHead, SoftCard } from '@/components/marketing/soft'
-import { ArrowRight, BookOpen, Truck, FileCheck2, Rocket, HardHat } from 'lucide-react'
+import { ArrowRight, BookOpen, Truck, FileCheck2, Rocket, HardHat, HeartPulse, Biohazard, ClipboardList } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'Guides — CertTracker',
@@ -54,6 +54,27 @@ const guides = [
     pill: 'Construction',
     title: 'OSHA Certification Checklist for Construction',
     lede: 'OSHA 10/30, fall protection records, forklift evaluations, crane certification — every card and clock, by regulation.',
+  },
+  {
+    href: '/guides/dot-medical-card-tracking',
+    icon: HeartPulse,
+    pill: 'Trucking',
+    title: 'DOT Medical Card Tracking Guide',
+    lede: 'Medical Examiner\u2019s Certificate cycles (2 years, shorter for some conditions), the National Registry rule, the DQ file record, and the renewal workflow that keeps drivers legal.',
+  },
+  {
+    href: '/guides/hazmat-endorsement-tracking',
+    icon: Biohazard,
+    pill: 'Trucking',
+    title: 'HAZMAT Endorsement Tracking Guide',
+    lede: 'The H endorsement\u2019s two renewals — the state test and the TSA assessment every 5 years — and the 30–60 day TSA timeline that grounds drivers who start late.',
+  },
+  {
+    href: '/guides/osha-recordkeeping',
+    icon: ClipboardList,
+    pill: 'Construction',
+    title: 'OSHA Recordkeeping Guide',
+    lede: 'The 300 log, 300A summary, and 301 incident report under 29 CFR 1904 — what counts as recordable, the 8-hour and 24-hour clocks, and the posting window.',
   },
 ]
 
