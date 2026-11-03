@@ -29,10 +29,51 @@ export function CertScanner({ onUseResult, onClose }: {
     setError('')
     setResult(null)
     try {
+      // Parse a response safely: a timed-out serverless function returns
+      // HTML, not JSON, and res.json() on HTML throws a cryptic
+      // "Unexpected token" error. Surface a human message instead.
+      const parseJson = async (res: Response) => {
+        const text = await res.text()
+        try {
+          return JSON.parse(text)
+        } catch {
+          throw new Error(res.ok ? 'Scan failed' : 'Scan timed out on the server. Please try again or enter the details manually.')
+        }
+      }
+
+      // Primary path: OCR in the browser. Server-side tesseract workers
+      // time out on Vercel (live test 2026-11-03: >90s, then HTML error),
+      // while browser OCR has no server timeout.
+      try {
+        const { createWorker } = await import('tesseract.js')
+        const worker = await createWorker('eng')
+        try {
+          const { data } = await worker.recognize(file)
+          const ocrText: string = data?.text || ''
+          if (!ocrText.trim()) throw new Error('No text found in the image. Try a clearer photo.')
+          const res = await fetch('/api/scan-cert', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ text: ocrText }),
+          })
+          const dataJson = await parseJson(res)
+          if (!res.ok) throw new Error(dataJson.error || 'Scan failed')
+          setResult({ ...dataJson.extracted, text: ocrText })
+          return
+        } finally {
+          await worker.terminate().catch(() => {})
+        }
+      } catch (clientErr) {
+        // Fall through to the server OCR path below, unless the client
+        // already produced a user-facing error from a successful OCR.
+        if (clientErr instanceof Error && /No text found/.test(clientErr.message)) throw clientErr
+        // Otherwise try server OCR as a fallback.
+      }
+
       const form = new FormData()
       form.append('file', file)
       const res = await fetch('/api/scan-cert', { method: 'POST', body: form })
-      const data = await res.json()
+      const data = await parseJson(res)
       if (!res.ok) throw new Error(data.error || 'Scan failed')
       setResult(data.extracted)
     } catch (e) {
