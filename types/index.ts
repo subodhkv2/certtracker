@@ -148,7 +148,7 @@ export function getDaysUntilExpiry(expiryDate: string): number {
 }
 
 export const PLAN_LIMITS: Record<PlanTier, number> = {
-  trial: 10,
+  trial: 50,
   starter: 50,
   pro: 200,
   business: Infinity,
