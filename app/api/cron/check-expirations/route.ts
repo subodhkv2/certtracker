@@ -109,42 +109,52 @@ export async function GET(request: NextRequest) {
           to: pendingEmailRecipients,
           subject: `[CertTracker] ${certName} expires in ${dayLabel(days)} - ${empName}`,
           html: `
-            <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-              <div style="background: #1e3a7a; padding: 20px; text-align: center;">
-                <h1 style="color: white; margin: 0;">CertTracker Alert</h1>
+            <div style="font-family: Arial, Helvetica, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; color: #1e293b;">
+              <div style="background: #ffffff; padding: 8px 0 20px; text-align: center; border-bottom: 1px solid #e2e8f0;">
+                <img src="https://getcerttracker.com/logo.png" width="180" alt="CertTracker" style="display: block; margin: 0 auto; max-width: 180px; height: auto;" />
               </div>
-              <div style="padding: 30px; background: #ffffff;">
-                <h2 style="color: #333; margin-top: 0;">Certification Expiring in ${dayLabel(days)}</h2>
+              <div style="padding: 28px 4px 8px; background: #ffffff;">
+                <h2 style="color: #111827; margin: 0 0 12px; font-size: 22px; line-height: 1.3;">Certification Expiring in ${dayLabel(days)}</h2>
+                ${days <= 7 ? `<p style="margin: 0 0 20px;"><span style="display: inline-block; background: #dc2626; color: #ffffff; font-size: 12px; font-weight: bold; padding: 5px 12px; border-radius: 999px;">Urgent &mdash; action needed soon</span></p>` : ''}
                 <table style="width: 100%; border-collapse: collapse;">
                   <tr>
-                    <td style="padding: 8px 0; color: #666; width: 140px;">Employee:</td>
-                    <td style="padding: 8px 0; font-weight: bold;">${empName}</td>
+                    <td style="padding: 10px 0; color: #64748b; width: 140px; border-bottom: 1px solid #f1f5f9;">Employee</td>
+                    <td style="padding: 10px 0; font-weight: bold; color: #111827; border-bottom: 1px solid #f1f5f9;">${empName}</td>
                   </tr>
                   <tr>
-                    <td style="padding: 8px 0; color: #666;">Certification:</td>
-                    <td style="padding: 8px 0; font-weight: bold;">${certName}</td>
+                    <td style="padding: 10px 0; color: #64748b; border-bottom: 1px solid #f1f5f9;">Certification</td>
+                    <td style="padding: 10px 0; font-weight: bold; color: #111827; border-bottom: 1px solid #f1f5f9;">${certName}</td>
                   </tr>
                   <tr>
-                    <td style="padding: 8px 0; color: #666;">Expiry Date:</td>
-                    <td style="padding: 8px 0; font-weight: bold; color: ${days <= 30 ? '#dc2626' : '#f59e0b'};">${cert.expiry_date}</td>
+                    <td style="padding: 10px 0; color: #64748b; border-bottom: 1px solid #f1f5f9;">Expiry Date</td>
+                    <td style="padding: 10px 0; font-weight: bold; color: ${days <= 30 ? '#dc2626' : '#f59e0b'}; border-bottom: 1px solid #f1f5f9;">${cert.expiry_date}</td>
                   </tr>
                   <tr>
-                    <td style="padding: 8px 0; color: #666;">Company:</td>
-                    <td style="padding: 8px 0;">${companyName}</td>
+                    <td style="padding: 10px 0; color: #64748b;">Company</td>
+                    <td style="padding: 10px 0; color: #111827;">${companyName}</td>
                   </tr>
                 </table>
                 <div style="margin-top: 20px; padding: 15px; background: ${days <= 30 ? '#fef2f2' : '#fffbeb'}; border-radius: 8px;">
                   <p style="margin: 0; color: ${days <= 30 ? '#dc2626' : '#d97706'}; font-weight: bold;">
-                    ${days <= 7 ? 'URGENT: ' : ''}Action required within ${dayLabel(days)} to maintain compliance.
+                    Action required within ${dayLabel(days)} to maintain compliance.
                   </p>
                 </div>
+                <div style="margin-top: 24px; padding: 16px; background: #eff6ff; border-left: 4px solid #2563eb; border-radius: 8px;">
+                  <p style="margin: 0 0 10px; font-weight: bold; color: #111827;">What to do next</p>
+                  <ol style="margin: 0; padding-left: 20px; color: #334155; line-height: 1.7;">
+                    <li>Renew the certification before the expiry date.</li>
+                    <li>Upload the renewed certificate in the dashboard.</li>
+                    <li>The reminder stops once the new expiry date is saved.</li>
+                  </ol>
+                </div>
                 <a href="${process.env.NEXT_PUBLIC_APP_URL}/dashboard"
-                   style="display: inline-block; margin-top: 20px; padding: 12px 24px; background: #2563eb; color: white; text-decoration: none; border-radius: 6px; font-weight: bold;">
+                   style="display: inline-block; margin-top: 24px; padding: 12px 24px; background: #2563eb; color: white; text-decoration: none; border-radius: 8px; font-weight: bold;">
                   View Dashboard
                 </a>
               </div>
-              <div style="padding: 15px; text-align: center; color: #999; font-size: 12px;">
-                CertTracker - Employee Certification Tracking
+              <div style="padding: 20px 4px 8px; text-align: center; color: #64748b; font-size: 12px; line-height: 1.6; border-top: 1px solid #e2e8f0; margin-top: 24px;">
+                <p style="margin: 0 0 6px;">You&rsquo;re receiving this because expiry reminders are turned on for ${companyName}. You can manage reminders in Settings &gt; Notifications.</p>
+                <p style="margin: 0;">CertTracker Support Team &middot; <a href="mailto:support@getcerttracker.com" style="color: #2563eb;">support@getcerttracker.com</a> &middot; <a href="https://getcerttracker.com" style="color: #2563eb;">https://getcerttracker.com</a></p>
               </div>
             </div>
           `,
