@@ -47,6 +47,8 @@ export function SignupForm({ initialIndustry = '', initialSource = 'direct', ini
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
   const [success, setSuccess] = useState(false)
+  const [resendSending, setResendSending] = useState(false)
+  const [resendMsg, setResendMsg] = useState('')
 
   async function handleSignup(e: React.FormEvent) {
     e.preventDefault()
@@ -85,6 +87,23 @@ export function SignupForm({ initialIndustry = '', initialSource = 'direct', ini
     setLoading(false)
   }
 
+  async function handleResend() {
+    setResendSending(true)
+    setResendMsg('')
+    try {
+      const supabase = createClient()
+      const { error } = await supabase.auth.resend({
+        type: 'signup',
+        email,
+        options: { emailRedirectTo: `${window.location.origin}/auth/callback` },
+      })
+      setResendMsg(error ? error.message : 'Confirmation email resent. Check your inbox (and spam folder).')
+    } catch {
+      setResendMsg('Could not resend right now. Please try again in a minute.')
+    }
+    setResendSending(false)
+  }
+
   if (success) {
     return (
       <div className="mesh-hero flex min-h-screen items-center justify-center px-4">
@@ -106,8 +125,18 @@ export function SignupForm({ initialIndustry = '', initialSource = 'direct', ini
           <h2 className="text-2xl font-black tracking-tight text-slate-900 dark:text-white">Check your email</h2>
           <p className="mt-2 leading-relaxed text-slate-500 dark:text-slate-400">
             We&apos;ve sent a confirmation link to <strong className="text-slate-900 dark:text-white">{email}</strong>.
-            Click the link to activate your account.
+            Click the link to activate your account. Didn&apos;t get it? Check your spam folder, then resend below.
           </p>
+          <button
+            onClick={() => void handleResend()}
+            disabled={resendSending}
+            className="mt-4 inline-flex items-center justify-center rounded-full border border-slate-200 dark:border-white/15 px-6 py-2.5 text-sm font-bold text-slate-700 dark:text-slate-200 transition-colors hover:border-slate-300 disabled:opacity-70"
+          >
+            {resendSending ? 'Sending…' : 'Resend confirmation email'}
+          </button>
+          {resendMsg && (
+            <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">{resendMsg}</p>
+          )}
           <Link
             href="/login"
             className="mt-6 inline-flex w-full items-center justify-center rounded-full border border-slate-200 dark:border-white/15 px-6 py-3 text-sm font-bold text-slate-700 dark:text-slate-200 transition-colors hover:border-slate-300"
