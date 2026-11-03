@@ -9,6 +9,22 @@ function getResend() {
 
 const FROM = 'Subodh Kumar <hello@getcerttracker.com>'
 
+// Standing boundary: never send drip/outreach email to Subodh's own
+// test or personal addresses — they are not real customers.
+// Plus-aliases of the same Gmail are normalized away before matching.
+const SELF_EMAILS = new Set([
+  'subodhkumarvermakv@gmail.com', // his own SimpliLife test account
+  'subodhkv2@gmail.com',          // his personal Gmail
+])
+
+function isSelfEmail(email: string): boolean {
+  const normalized = email
+    .trim()
+    .toLowerCase()
+    .replace(/(\+[^@]*)@gmail\.com$/, '@gmail.com')
+  return SELF_EMAILS.has(normalized)
+}
+
 // Drip schedule: which trial-day each email goes out on
 const DRIP_DAYS = [1, 3, 7, 12] as const
 
@@ -23,6 +39,7 @@ function escapeHtml(str: string): string {
 
 function emailShell(inner: string): string {
   return `<!DOCTYPE html><html><body style="font-family: Arial, Helvetica, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; color: #1e293b;">
+<div style="text-align: center; padding: 8px 0 20px; border-bottom: 1px solid #e2e8f0; margin-bottom: 24px;"><img src="https://getcerttracker.com/logo.png" width="180" alt="CertTracker" style="display: block; margin: 0 auto; max-width: 180px; height: auto;" /></div>
 ${inner}
 <p style="margin-top: 32px; font-size: 13px; color: #64748b;">Best,<br/>Subodh Kumar<br/>Founder, CertTracker<br/><a href="https://getcerttracker.com" style="color: #2563eb;">getcerttracker.com</a></p>
 </body></html>`
@@ -170,7 +187,12 @@ export async function GET(request: NextRequest) {
         .maybeSingle()
 
       if (!admin?.email) {
-        errors.push(`day ${day}: no admin email for ${company.name}`)
+        errors.push(`day ${day} send to ${company.name}: no admin email`)
+        continue
+      }
+
+      // Standing boundary: skip Subodh's own test/personal accounts
+      if (isSelfEmail(admin.email)) {
         continue
       }
 
