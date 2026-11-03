@@ -124,7 +124,7 @@ export default function DotMedicalCardGuidePage() {
       <Navbar />
 
       <PageHero
-        pill="Guide · Trucking · Updated October 2026"
+        pill="Guide · Trucking · Updated November 2026"
         title="DOT Medical Card Tracking Guide"
         lede="A driver with an expired medical card is not legally qualified to drive — even if the CDL itself is current. Every cycle, every record, and the renewal workflow that keeps your fleet moving."
         secondaryCta={{ label: 'CertTracker for trucking', href: '/trucking' }}
