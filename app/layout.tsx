@@ -94,7 +94,7 @@ export default function RootLayout({
               "@id": "https://getcerttracker.com/#organization",
               "name": "CertTracker",
               "url": "https://getcerttracker.com/",
-              "logo": "https://getcerttracker.com/email-logo.png",
+              "logo": "https://getcerttracker.com/logo.png",
               "description": "Employee certification and training management software with renewal reminders, classes, learning records, and audit-ready reports.",
               "email": "support@getcerttracker.com",
               "founder": [
