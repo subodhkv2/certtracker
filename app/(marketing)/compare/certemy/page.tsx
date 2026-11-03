@@ -108,7 +108,7 @@ const switchReasons = [
   {
     title: 'We import your spreadsheet for free',
     description:
-      'Enterprise implementations take weeks. Send CertTracker your employee and certification spreadsheet and our team sets up your account for you — most teams see their compliance picture within 24 hours.',
+      'Enterprise implementations take weeks. Send CertTracker your employee and certification spreadsheet and our team sets up your account for you — most teams see their compliance picture within 48 hours.',
   },
 ]
 
@@ -131,7 +131,7 @@ const faqs = [
   },
   {
     q: 'How do I switch from Certemy to CertTracker?',
-    a: 'Export your credential records and send them to us — our team will import your employees and certifications for free as part of onboarding. Most migrations are completed within 24 hours, and you can run the 14-day free trial in parallel before canceling anything.',
+    a: 'Export your credential records and send them to us — our team will import your employees and certifications for free as part of onboarding. Most migrations are completed within 48 hours, and you can run the 14-day free trial in parallel before canceling anything.',
   },
 ]
 
