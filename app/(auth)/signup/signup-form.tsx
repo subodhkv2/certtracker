@@ -6,7 +6,8 @@ import { createClient } from '@/lib/supabase/client'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { ShieldCheck, CheckCircle, Check, Loader2, User, Building2, Mail, Lock, ArrowRight, PartyPopper } from 'lucide-react'
+import { CheckCircle, Check, Loader2, User, Building2, Mail, Lock, ArrowRight, PartyPopper } from 'lucide-react'
+import { Logo } from '@/components/logo'
 import { motion } from 'framer-motion'
 
 const industries = [
@@ -123,12 +124,7 @@ export function SignupForm({ initialIndustry = '', initialSource = 'direct' }: {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
         >
-          <Link href="/" className="flex items-center gap-3">
-            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500 via-indigo-500 to-violet-500 shadow-glow-blue">
-              <ShieldCheck className="h-7 w-7 text-white" strokeWidth={2.5} />
-            </span>
-            <span className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">CertTracker</span>
-          </Link>
+          <Logo iconSize={48} wordmarkClassName="text-3xl font-serif font-bold tracking-tight text-slate-900 dark:text-white" />
 
           <h1 className="mt-10 text-4xl font-black leading-tight tracking-tight text-slate-900 dark:text-white">
             Start tracking in{' '}
@@ -175,12 +171,7 @@ export function SignupForm({ initialIndustry = '', initialSource = 'direct' }: {
       <div className="flex flex-1 items-center justify-center bg-white dark:bg-slate-950 p-6 py-10 sm:p-8">
         <div className="w-full max-w-md">
           <motion.div variants={itemVariants} initial="hidden" animate="visible" custom={0} className="mb-6 flex justify-center lg:hidden">
-            <Link href="/" className="flex items-center gap-2.5">
-              <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500 via-indigo-500 to-violet-500 shadow-glow-blue">
-                <ShieldCheck className="h-6 w-6 text-white" strokeWidth={2.5} />
-              </span>
-              <span className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">CertTracker</span>
-            </Link>
+            <Logo iconSize={40} wordmarkClassName="text-2xl font-serif font-bold tracking-tight text-slate-900 dark:text-white" />
           </motion.div>
 
           <motion.div
