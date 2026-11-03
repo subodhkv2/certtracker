@@ -331,7 +331,7 @@ export function CsvImport({ companyId, currentCount, onClose }: CsvImportProps) 
       {limitError && (
         <div className="flex items-start gap-2 rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm font-medium text-rose-700 dark:border-rose-500/25 dark:bg-rose-500/10 dark:text-rose-300">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-          {limitError}
+          {limitError}<span> <a href="/settings#billing" className="font-bold underline underline-offset-2">Upgrade your plan →</a></span>
         </div>
       )}
 
