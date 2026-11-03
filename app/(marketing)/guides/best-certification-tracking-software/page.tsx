@@ -167,7 +167,7 @@ const faqs = [
   },
   {
     q: 'Is it easy to switch from spreadsheets to certification tracking software?',
-    a: 'With the right vendor, yes. CertTracker offers free white-glove import: send your spreadsheet (or photos of certificates) and the team sets everything up within 24 hours. Avoid tools that leave migration entirely to you.',
+    a: 'With the right vendor, yes. CertTracker offers free white-glove import: send your spreadsheet (or photos of certificates) and the team sets everything up within 48 hours. Avoid tools that leave migration entirely to you.',
   },
   {
     q: 'Do I need certification tracking software for DOT/OSHA compliance?',
