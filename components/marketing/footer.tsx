@@ -1,7 +1,8 @@
 'use client'
 
 import Link from 'next/link'
-import { ShieldCheck, Mail } from 'lucide-react'
+import { Mail } from 'lucide-react'
+import { Logo } from '@/components/logo'
 
 const cols: { title: string; links: { name: string; href: string }[] }[] = [
   {
@@ -56,12 +57,7 @@ export function Footer() {
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <div className="grid grid-cols-2 gap-10 md:grid-cols-6">
           <div className="col-span-2">
-            <Link href="/" className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500 via-indigo-500 to-violet-500 shadow-glow-blue">
-                <ShieldCheck className="h-5 w-5 text-white" strokeWidth={2.5} />
-              </span>
-              <span className="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">CertTracker</span>
-            </Link>
+            <Logo iconSize={36} />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-500 dark:text-slate-400">
               Employee certification and training management for teams that need clear, audit-ready records.
             </p>
