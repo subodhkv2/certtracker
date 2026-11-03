@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { Navbar } from '@/components/marketing/navbar'
 import { Footer } from '@/components/marketing/footer'
 import { Pill } from '@/components/marketing/soft'
+import { RefundRequestForm } from '@/components/marketing/refund-request-form'
 
 export const metadata: Metadata = {
   title: 'Refund Policy | CertTracker',
@@ -53,6 +54,7 @@ export default function RefundPage() {
                   We will process your refund within <strong className="font-bold text-slate-800 dark:text-slate-200">5–10 business days</strong>. The refund will be
                   returned to your original payment method.
                 </p>
+                <RefundRequestForm />
               </section>
 
               <section>
