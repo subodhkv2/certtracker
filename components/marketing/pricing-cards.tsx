@@ -104,7 +104,7 @@ export function PricingCards() {
                     ))}
                   </ul>
                   <Link
-                    href="/signup"
+                    href={`/signup?plan=${key}&interval=${interval}`}
                     className={cn(
                       'mt-8 inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold transition-transform hover:-translate-y-0.5',
                       popular
