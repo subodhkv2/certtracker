@@ -117,6 +117,13 @@ export default function EmployeesPage() {
       transition={{ duration: 0.5 }}
       className="space-y-6"
     >
+      {planTier && planTier in PLAN_LIMITS && PLAN_LIMITS[planTier as PlanTier] !== Infinity && employees.length >= 0.8 * (PLAN_LIMITS[planTier as PlanTier] as number) && (
+        <div className="flex items-center gap-3 rounded-2xl border border-amber-200/70 bg-amber-50/60 px-4 py-3 text-sm font-medium text-amber-800 dark:border-amber-500/20 dark:bg-amber-500/5 dark:text-amber-300">
+          <span>You&apos;re using {employees.length} of {PLAN_LIMITS[planTier as PlanTier]} employee seats.</span>
+          <a href="/settings#billing" className="font-bold underline underline-offset-2">Upgrade your plan →</a>
+          <span>before you hit the limit.</span>
+        </div>
+      )}
       <PageHeader
         title={
           <span className="flex items-center gap-3">
