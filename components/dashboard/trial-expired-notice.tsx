@@ -4,32 +4,17 @@ import { useState, useEffect } from 'react'
 import { Dialog, DialogContent } from '@/components/ui/dialog'
 import { CheckCircle, X, AlertTriangle, Zap } from 'lucide-react'
 
-const POPUP_INTERVAL = 10 * 60 * 1000
-
 export function TrialExpiredNotice() {
   const [showPopup, setShowPopup] = useState(false)
   const [bannerDismissed, setBannerDismissed] = useState(false)
 
+  // Popup shows at most once per browser session: dismissing it sets a
+  // sessionStorage flag, and the persistent banner remains the reminder.
+  // Previously it re-appeared every 10 minutes.
   useEffect(() => {
-    const timer = window.setTimeout(() => {
-      const lastDismissed = sessionStorage.getItem('certtracker_trial_popup')
-      const ts = Number(lastDismissed) || 0
-      if (!lastDismissed || Date.now() - ts > POPUP_INTERVAL) setShowPopup(true)
-    }, 0)
-    return () => window.clearTimeout(timer)
+    if (!sessionStorage.getItem('certtracker_trial_popup')) setShowPopup(true)
   }, [])
 
-  useEffect(() => {
-    if (showPopup) return
-    const timer = setInterval(() => {
-      const lastDismissed = sessionStorage.getItem('certtracker_trial_popup')
-      const ts = Number(lastDismissed) || 0
-      if (!lastDismissed || Date.now() - ts > POPUP_INTERVAL) {
-        setShowPopup(true)
-      }
-    }, 60_000)
-    return () => clearInterval(timer)
-  }, [showPopup])
 
   function dismissPopup() {
     setShowPopup(false)
