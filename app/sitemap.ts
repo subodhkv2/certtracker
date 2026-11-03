@@ -74,6 +74,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/construction/forklift-certification-tracking`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
     { url: `${siteUrl}/healthcare/bls-acls-tracking`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
     { url: `${siteUrl}/why-certtracker`, lastModified: releaseDate, changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${siteUrl}/faq`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${siteUrl}/tools`, lastModified: releaseDate, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${siteUrl}/tools/compliance-calculator`, lastModified: releaseDate, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${siteUrl}/tools/expiry-checker`, lastModified: releaseDate, changeFrequency: 'monthly', priority: 0.8 },
