@@ -1,8 +1,9 @@
 'use client'
 
 import { useState } from 'react'
-import { AlertTriangle, ArrowRight, Award, Building2, CalendarDays, CheckCircle2, ClipboardCheck, GraduationCap, LayoutDashboard, Play, ShieldCheck, Sparkles, Users, XCircle } from 'lucide-react'
+import { AlertTriangle, ArrowRight, Award, Building2, CalendarDays, CheckCircle2, ClipboardCheck, GraduationCap, LayoutDashboard, Play, Sparkles, Users, XCircle } from 'lucide-react'
 import { PageHero, PageCTA, Pill, SoftCard } from '@/components/marketing/soft'
+import { LogoIcon } from '@/components/logo'
 
 type View = 'overview' | 'certifications' | 'training' | 'matrix'
 
@@ -77,7 +78,7 @@ export function InteractiveDemo({ initialView = 'overview', industry, signupSour
           </div>
           <div className="grid min-h-[650px] lg:grid-cols-[230px_1fr]">
             <aside className="border-b border-slate-100 bg-gradient-to-b from-indigo-50/80 to-white p-4 dark:border-white/10 dark:from-slate-900 dark:to-slate-900 lg:border-b-0 lg:border-r">
-              <div className="mb-6 flex items-center gap-2.5 px-2 py-2"><div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-violet-600 text-white shadow-glow-blue"><ShieldCheck className="h-5 w-5" /></div><div><p className="font-bold text-slate-900 dark:text-white">CertTracker</p><p className="text-[11px] text-slate-400">Demo workspace</p></div></div>
+              <div className="mb-6 flex items-center gap-2.5 px-2 py-2"><LogoIcon size={36} /><div><p className="font-bold text-slate-900 dark:text-white">CertTracker</p><p className="text-[11px] text-slate-400">Demo workspace</p></div></div>
               <nav className="grid grid-cols-2 gap-1 lg:block lg:space-y-1">
                 {nav.map((item) => <button key={item.key} onClick={() => setView(item.key)} className={`flex w-full items-center gap-2.5 rounded-2xl px-3 py-2.5 text-left text-sm font-semibold transition ${view === item.key ? 'bg-gradient-to-r from-blue-600 to-violet-600 text-white shadow-glow-blue' : 'text-slate-500 hover:bg-indigo-50 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-white/5 dark:hover:text-white'}`}><item.icon className="h-4 w-4" />{item.label}</button>)}
               </nav>
