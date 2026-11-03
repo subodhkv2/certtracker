@@ -119,7 +119,7 @@ export function EmployeeForm({ companyId, employee, onClose }: EmployeeFormProps
     <form onSubmit={handleSubmit} className="space-y-4">
       {error && (
         <div className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700 dark:border-rose-500/25 dark:bg-rose-500/10 dark:text-rose-300">
-          {error}
+          {error}{error.includes('upgrade') && (<span> <a href="/settings#billing" className="font-bold underline underline-offset-2">Upgrade your plan →</a></span>)}
         </div>
       )}
       <div className="space-y-2">
