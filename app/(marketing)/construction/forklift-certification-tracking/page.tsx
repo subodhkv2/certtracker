@@ -169,7 +169,7 @@ export default function ForkliftCertificationTrackingPage() {
             </Link>
           </div>
           <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">
-            Send us your operator list — we&apos;ll import every certification free within 24 hours.
+            Send us your operator list — we&apos;ll import every certification free within 48 hours.
           </p>
         </div>
       </section>
