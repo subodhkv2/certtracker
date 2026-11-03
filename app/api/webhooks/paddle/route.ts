@@ -92,14 +92,21 @@ export async function POST(request: NextRequest) {
   )
 
   if (event.event_id) {
+    // Dedupe is best-effort only. A failed dedupe lookup must NEVER block
+    // plan activation: on 2026-11-02/03 every Paddle webhook for Katie
+    // Carney / Yaboo Fence Co. failed here with HTTP 500
+    // "Database lookup failed", so 5 paid Pro subscriptions never
+    // activated the customer's plan. If the lookup fails, log it and
+    // continue; the plan update below is idempotent, so a later retry
+    // re-applying the same event is harmless.
     const { data: processedEvent, error: lookupError } = await supabase
       .from('paddle_webhook_events')
       .select('event_id')
       .eq('event_id', event.event_id)
       .maybeSingle()
     if (processedEvent) return NextResponse.json({ received: true, duplicate: true })
-    if (lookupError && !['42P01', 'PGRST205'].includes(lookupError.code || '')) {
-      return NextResponse.json({ error: 'Database lookup failed' }, { status: 500 })
+    if (lookupError) {
+      console.error(`Paddle dedupe lookup failed for event ${event.event_id}:`, lookupError.code, lookupError.message)
     }
   }
 
@@ -188,14 +195,16 @@ export async function POST(request: NextRequest) {
   }
 
   if (event.event_id) {
+    // Recording the event is also best-effort: the plan update above
+    // already succeeded at this point, so failing to record the event
+    // must not turn a successful activation into a Paddle retry.
     const { error: eventError } = await supabase.from('paddle_webhook_events').insert({
       event_id: event.event_id,
       event_type: event.event_type,
       occurred_at: event.occurred_at || new Date().toISOString(),
     })
-    if (eventError && !['23505', '42P01', 'PGRST205'].includes(eventError.code || '')) {
-      console.error('Failed to register Paddle event:', eventError)
-      return NextResponse.json({ error: 'Database update failed' }, { status: 500 })
+    if (eventError) {
+      console.error('Failed to register Paddle event:', eventError.code, eventError.message)
     }
   }
 
