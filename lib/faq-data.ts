@@ -27,4 +27,24 @@ export const faqs = [
     q: 'Does CertTracker work outside the US?',
     a: 'Yes. The product can be used by teams in any country. We include US-focused templates, and you can create custom certification types for NEBOSH, ISO, EU-OSHA, or local requirements. Your organization remains responsible for confirming which rules apply in its jurisdiction.',
   },
+  {
+    q: 'How much does CertTracker cost?',
+    a: 'Starter is $49 per month for up to 50 employees, Pro is $99 per month for up to 200 employees, Business is $149 per month for unlimited employees, and Fleet is $299 per month for unlimited employees. Annual billing saves two months: $490, $990, $1,490, and $2,990 per year respectively.',
+  },
+  {
+    q: 'Is there a free trial?',
+    a: 'Yes. Every plan starts with a 14-day free trial and no credit card is required to start.',
+  },
+  {
+    q: 'Can you import our existing spreadsheet for us?',
+    a: 'Yes. CertTracker offers a free done-for-you import: send your spreadsheet or photos of certificates and the team imports everything for you, so you do not have to retype your records.',
+  },
+  {
+    q: 'What is the Audit Defense Package?',
+    a: 'The Audit Defense Package is a Fleet-plan feature: a one-click audit evidence pack with a cover sheet, compliance summary, certification register, action list, and training records, with every page timestamped.',
+  },
+  {
+    q: 'What is the AI Cert Scanner?',
+    a: 'The AI Cert Scanner is a Fleet-plan feature: photograph a certificate and the certificate type and dates are auto-extracted with OCR, so the record is pre-filled instead of typed by hand.',
+  },
 ]
