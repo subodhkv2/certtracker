@@ -3,7 +3,8 @@
 import { useState, useRef, useEffect } from 'react'
 import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ShieldCheck, Menu, X, ChevronDown, ArrowUpRight, ArrowRight } from 'lucide-react'
+import { Menu, X, ChevronDown, ArrowUpRight, ArrowRight } from 'lucide-react'
+import { Logo } from '@/components/logo'
 import { ThemeToggle } from '@/components/theme-toggle'
 
 const industries = [
@@ -106,14 +107,7 @@ export function Navbar() {
         transition={{ type: 'spring', stiffness: 200, damping: 24 }}
         className="mx-auto flex h-16 max-w-6xl items-center justify-between rounded-full border border-white/60 bg-white/75 py-2 pl-5 pr-2 shadow-soft backdrop-blur-xl dark:bg-slate-900/75 dark:border-white/10"
       >
-        <Link href="/" className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500 via-indigo-500 to-violet-500 shadow-glow-blue">
-            <ShieldCheck className="h-5 w-5 text-white" strokeWidth={2.5} />
-          </span>
-          <span className="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">
-            CertTracker
-          </span>
-        </Link>
+        <Logo iconSize={36} />
 
         <div className="hidden items-center gap-7 lg:flex">
           <Dropdown label="Industries" width="w-72">
