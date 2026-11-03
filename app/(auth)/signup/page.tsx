@@ -10,8 +10,11 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 }
 
-export default async function SignupPage({ searchParams }: { searchParams: Promise<{ industry?: string; source?: string }> }) {
-  const { industry, source } = await searchParams
+export default async function SignupPage({ searchParams }: { searchParams: Promise<{ industry?: string; source?: string; plan?: string; interval?: string }> }) {
+  const { industry, source, plan, interval } = await searchParams
+  const validPlans = ['starter', 'pro', 'business', 'fleet']
+  const initialPlan = validPlans.includes(plan ?? '') ? plan : undefined
+  const initialInterval = interval === 'monthly' || interval === 'annual' ? interval : undefined
   const initialSource = source === 'trucking-gap-check' || source === 'trucking-demo' ? source : undefined
-  return <SignupForm initialIndustry={industry === 'trucking' ? 'trucking' : undefined} initialSource={initialSource} />
+  return <SignupForm initialIndustry={industry === 'trucking' ? 'trucking' : undefined} initialSource={initialSource} initialPlan={initialPlan} initialInterval={initialInterval} />
 }
