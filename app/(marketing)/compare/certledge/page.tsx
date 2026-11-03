@@ -127,7 +127,7 @@ const faqs = [
   },
   {
     q: 'Can I migrate from CertLedge to CertTracker?',
-    a: 'Yes. Export your certification records and send them to us — our team will import your employees and certifications for free as part of onboarding. Most migrations are completed within 24 hours.',
+    a: 'Yes. Export your certification records and send them to us — our team will import your employees and certifications for free as part of onboarding. Most migrations are completed within 48 hours.',
   },
   {
     q: 'Does CertTracker offer a free trial?',
