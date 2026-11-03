@@ -97,7 +97,7 @@ const switchReasons = [
   {
     title: 'We do the setup for you — free',
     description:
-      'Switching tools shouldn\u2019t mean weeks of data entry. Send us your spreadsheet or export and our team imports everything within 24 hours, free. You start with a clean, complete system on day one.',
+      'Switching tools shouldn\u2019t mean weeks of data entry. Send us your spreadsheet or export and our team imports everything within 48 hours, free. You start with a clean, complete system on day one.',
   },
   {
     title: 'Training and certifications in one place',
@@ -117,7 +117,7 @@ const faqs = [
   },
   {
     q: 'Can I migrate from Remindax to CertTracker?',
-    a: 'Yes. Export your records from Remindax and send them to us — our team imports your employees and certifications for free, usually within 24 hours.',
+    a: 'Yes. Export your records from Remindax and send them to us — our team imports your employees and certifications for free, usually within 48 hours.',
   },
   {
     q: 'Does CertTracker offer a free trial?',
