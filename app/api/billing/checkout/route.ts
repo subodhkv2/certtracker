@@ -23,7 +23,7 @@ export async function POST(request: NextRequest) {
   }
 
   if (profile.role !== 'admin') {
-    return NextResponse.json({ error: 'Only admins can manage billing' }, { status: 403 })
+    return NextResponse.json({ error: 'admin_required', message: 'Only admins can manage billing. Ask your company admin to upgrade the plan.' }, { status: 403 })
   }
 
   const { planKey, interval = 'monthly' } = await request.json() as { planKey: PlanKey; interval?: 'monthly' | 'annual' }
