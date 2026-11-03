@@ -147,28 +147,54 @@ export async function POST(request: NextRequest) {
 
   const billingStatus = billingStatusFromEvent(event.event_type, data.status)
 
+  // Guard against duplicate subscriptions: Paddle matches a company by
+  // customer_id as well as subscription_id, so a canceled / past_due /
+  // paused event for a DUPLICATE subscription would otherwise downgrade
+  // or overwrite the company's real (kept) subscription. Only apply a
+  // downgrade/status change when the event is for the stored subscription
+  // (or when no subscription is stored yet).
+  let storedSubscriptionId: string | null = null
+  if (companyId) {
+    const { data: storedCompany } = await supabase
+      .from('companies')
+      .select('paddle_subscription_id')
+      .eq('id', companyId)
+      .maybeSingle()
+    storedSubscriptionId = (storedCompany?.paddle_subscription_id as string | null) || null
+  }
+  const isDuplicateSubscriptionEvent =
+    !!subscriptionId && !!storedSubscriptionId && subscriptionId !== storedSubscriptionId
+
   if (billingStatus === 'canceled') {
-    const { error } = await supabase
-      .from('companies')
-      .update({
-        plan_tier: 'trial',
-        paddle_subscription_id: null,
-        billing_status: 'canceled',
-        billing_status_updated_at: event.occurred_at || new Date().toISOString(),
-      })
-      .eq('id', companyId!)
-    if (error) return NextResponse.json({ error: 'Database update failed' }, { status: 500 })
+    if (isDuplicateSubscriptionEvent) {
+      console.error(`Ignoring canceled event for duplicate subscription ${subscriptionId} (stored: ${storedSubscriptionId})`)
+    } else {
+      const { error } = await supabase
+        .from('companies')
+        .update({
+          plan_tier: 'trial',
+          paddle_subscription_id: null,
+          billing_status: 'canceled',
+          billing_status_updated_at: event.occurred_at || new Date().toISOString(),
+        })
+        .eq('id', companyId!)
+      if (error) return NextResponse.json({ error: 'Database update failed' }, { status: 500 })
+    }
   } else if (billingStatus === 'past_due' || billingStatus === 'paused') {
-    const { error } = await supabase
-      .from('companies')
-      .update({
-        paddle_customer_id: customerId || null,
-        paddle_subscription_id: subscriptionId || null,
-        billing_status: billingStatus,
-        billing_status_updated_at: event.occurred_at || new Date().toISOString(),
-      })
-      .eq('id', companyId!)
-    if (error) return NextResponse.json({ error: 'Database update failed' }, { status: 500 })
+    if (isDuplicateSubscriptionEvent) {
+      console.error(`Ignoring ${billingStatus} event for duplicate subscription ${subscriptionId} (stored: ${storedSubscriptionId})`)
+    } else {
+      const { error } = await supabase
+        .from('companies')
+        .update({
+          paddle_customer_id: customerId || null,
+          paddle_subscription_id: subscriptionId || null,
+          billing_status: billingStatus,
+          billing_status_updated_at: event.occurred_at || new Date().toISOString(),
+        })
+        .eq('id', companyId!)
+      if (error) return NextResponse.json({ error: 'Database update failed' }, { status: 500 })
+    }
   } else if (event.event_type === 'subscription.created' || event.event_type === 'subscription.updated' || event.event_type === 'subscription.activated' || event.event_type === 'subscription.trialing' || event.event_type === 'transaction.completed') {
     const status = data.status as string | undefined
     if (event.event_type === 'transaction.completed' || status === 'active' || status === 'trialing') {
