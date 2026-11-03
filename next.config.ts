@@ -36,6 +36,13 @@ const nextConfig: NextConfig = {
         destination: '/refund-policy',
         permanent: true,
       },
+      {
+        // 404 in Search Console (crawled 20 Sep 2026, now gone from repo) —
+        // send it to the nearest live OSHA page instead of a dead end.
+        source: '/blog/osha-cert-requirements-construction',
+        destination: '/construction/osha-10-card-tracking',
+        permanent: true,
+      },
     ];
   },
 };
