@@ -37,6 +37,8 @@ interface Props {
 export function BillingSection({ company }: Props) {
   const [selectedPlan, setSelectedPlan] = useState<PlanKey>('pro')
   const [activationPending, setActivationPending] = useState(false)
+  const [adminRequest, setAdminRequest] = useState<string | null>(null)
+  const [adminCopied, setAdminCopied] = useState(false)
   const [billingInterval, setBillingInterval] = useState<'monthly' | 'annual'>('monthly')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -68,20 +70,39 @@ export function BillingSection({ company }: Props) {
 
     if (window.Paddle) {
       window.Paddle.Initialize({ token: clientToken, eventCallback: handlePaddleEvent })
-      const timer = window.setTimeout(() => setPaddleReady(true), 0)
-      return () => window.clearTimeout(timer)
+      setPaddleReady(true)
+      return
     }
 
-    const script = document.createElement('script')
-    script.src = 'https://cdn.paddle.com/paddle/v2/paddle.js'
-    script.async = true
-    script.onload = () => {
-      if (window.Paddle) {
-        window.Paddle.Initialize({ token: clientToken, eventCallback: handlePaddleEvent })
-        setPaddleReady(true)
+    // F8: retry the Paddle script once before giving up, so a transient
+    // load failure is not a dead end at checkout.
+    let cancelled = false
+    let attempts = 0
+    const loadScript = () => {
+      if (cancelled) return
+      const script = document.createElement('script')
+      script.src = 'https://cdn.paddle.com/paddle/v2/paddle.js'
+      script.async = true
+      script.onload = () => {
+        if (cancelled) return
+        if (window.Paddle) {
+          window.Paddle.Initialize({ token: clientToken, eventCallback: handlePaddleEvent })
+          setPaddleReady(true)
+        }
       }
+      script.onerror = () => {
+        if (cancelled) return
+        if (attempts < 1) {
+          attempts += 1
+          window.setTimeout(loadScript, 3000)
+        } else {
+          setError('Payment form could not be loaded. Please refresh the page and try again, or contact support@getcerttracker.com.')
+        }
+      }
+      document.head.appendChild(script)
     }
-    document.head.appendChild(script)
+    loadScript()
+    return () => { cancelled = true }
   }, [handlePaddleEvent])
 
   // F2: honour the plan/interval the buyer picked on the pricing page.
@@ -122,6 +143,13 @@ export function BillingSection({ company }: Props) {
       })
       const data = await res.json()
 
+      if (data.error === 'admin_required') {
+        setAdminRequest(planKey)
+        setAdminCopied(false)
+        setLoading(false)
+        return
+      }
+
       if (data.priceId && paddleReady && window.Paddle) {
         window.Paddle.Checkout.open({
           items: [{ priceId: data.priceId, quantity: 1 }],
@@ -138,6 +166,18 @@ export function BillingSection({ company }: Props) {
       setError('Unable to connect to payment service. Please try again later.')
     }
     setLoading(false)
+  }
+
+  async function copyAdminRequest() {
+    if (!adminRequest) return
+    const planName = (PLANS as Record<string, { name: string }>)[adminRequest]?.name ?? adminRequest
+    const msg = `Hi! Could you please upgrade our CertTracker plan to ${planName} (${billingInterval})? You can do it from Settings > Billing: ${window.location.origin}/settings#billing`
+    try {
+      await navigator.clipboard.writeText(msg)
+      setAdminCopied(true)
+    } catch {
+      setAdminCopied(false)
+    }
   }
 
   async function handleCancel() {
@@ -257,6 +297,16 @@ export function BillingSection({ company }: Props) {
                   </a>
                 </div>
               </div>
+            </div>
+          )}
+
+          {adminRequest && (
+            <div className="rounded-2xl border border-blue-200 bg-blue-50 p-4 dark:border-blue-500/20 dark:bg-blue-500/10">
+              <p className="text-sm font-medium text-blue-800 dark:text-blue-300">Only admins can manage billing. Send this request to your company admin:</p>
+              <p className="mt-2 text-sm text-blue-700 dark:text-blue-400/80">Hi! Could you please upgrade our CertTracker plan to {(PLANS as Record<string, { name: string }>)[adminRequest]?.name ?? adminRequest} ({billingInterval})?</p>
+              <button onClick={() => void copyAdminRequest()} className="mt-3 rounded-full bg-blue-600 px-4 py-2 text-xs font-bold text-white hover:bg-blue-700">
+                {adminCopied ? 'Copied!' : 'Copy request for admin'}
+              </button>
             </div>
           )}
 
@@ -400,7 +450,7 @@ export function BillingSection({ company }: Props) {
               </div>
 
               <p className="text-xs text-center text-slate-400 dark:text-slate-500 mt-2">
-                30-day money-back guarantee on all plans. Cancel anytime.
+                30-day money-back guarantee on new subscriptions. Cancel anytime.
               </p>
             </div>
           )}
