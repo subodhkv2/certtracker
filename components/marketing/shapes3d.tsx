@@ -62,8 +62,12 @@ function Scene() {
       {/* Rounded capsule — mint */}
       <FloatingShape position={[-2.7, -1.5, -0.8]} color="#6ee7b7" floatSpeed={1.1} rotSpeed={0.3}
         geometry={<capsuleGeometry args={[0.42, 0.9, 8, 24]} />} />
-      {/* Small torus knot — rose */}
-      <FloatingShape position={[0.2, 2.2, -2.2]} color="#f9a8d4" floatSpeed={0.7} rotSpeed={0.4} scale={0.8}
+      {/* Small torus knot — rose. Kept OUT of the heading's centre column:
+          at x=0.2 it sat directly behind "expired cert" and killed contrast
+          (blue/violet letters on bright pink), worst on narrow screens where
+          the canvas is tall and narrow. Top-right corner instead — visible on
+          wide screens, clear of the centred heading everywhere. */}
+      <FloatingShape position={[3.1, 2.6, -2.4]} color="#f9a8d4" floatSpeed={0.7} rotSpeed={0.4} scale={0.7}
         geometry={<torusKnotGeometry args={[0.5, 0.18, 96, 16]} />} />
       {/* Tiny sphere accents */}
       <FloatingShape position={[-1.2, 0.4, -2.4]} color="#93c5fd" floatSpeed={1.4} floatAmp={0.25} rotSpeed={0.1} scale={0.55}
