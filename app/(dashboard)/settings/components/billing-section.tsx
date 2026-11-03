@@ -36,6 +36,7 @@ interface Props {
 
 export function BillingSection({ company }: Props) {
   const [selectedPlan, setSelectedPlan] = useState<PlanKey>('pro')
+  const [activationPending, setActivationPending] = useState(false)
   const [billingInterval, setBillingInterval] = useState<'monthly' | 'annual'>('monthly')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -55,6 +56,8 @@ export function BillingSection({ company }: Props) {
 
   const handlePaddleEvent = useCallback((event: PaddleEvent) => {
     if (event.name === 'checkout.completed') {
+      try { window.localStorage.setItem('certtracker-activation-pending', '1') } catch { /* ignore */ }
+      setActivationPending(true)
       setTimeout(() => window.location.reload(), 2000)
     }
   }, [])
@@ -80,6 +83,33 @@ export function BillingSection({ company }: Props) {
     }
     document.head.appendChild(script)
   }, [handlePaddleEvent])
+
+  // F2: honour the plan/interval the buyer picked on the pricing page.
+  // F1a: if a checkout completed but the plan has not flipped yet, show an
+  // activation banner instead of inviting a second purchase.
+  useEffect(() => {
+    try {
+      const intendedPlan = window.localStorage.getItem('certtracker-intended-plan')
+      const intendedInterval = window.localStorage.getItem('certtracker-intended-interval')
+      if (intendedPlan && ['starter', 'pro', 'business', 'fleet'].includes(intendedPlan)) {
+        setSelectedPlan(intendedPlan as PlanKey)
+      }
+      if (intendedInterval === 'monthly' || intendedInterval === 'annual') {
+        setBillingInterval(intendedInterval)
+      }
+      window.localStorage.removeItem('certtracker-intended-plan')
+      window.localStorage.removeItem('certtracker-intended-interval')
+      if (window.localStorage.getItem('certtracker-activation-pending') === '1') {
+        if (company.plan_tier === 'trial') {
+          setActivationPending(true)
+        } else {
+          window.localStorage.removeItem('certtracker-activation-pending')
+        }
+      }
+    } catch {
+      // storage unavailable — defaults apply
+    }
+  }, [])
 
   async function handleUpgrade(planKey: string) {
     setLoading(true)
@@ -151,6 +181,17 @@ export function BillingSection({ company }: Props) {
 
   return (
     <div className="space-y-6">
+      {activationPending && company.plan_tier === 'trial' && (
+        <DashCard className="p-5 border-emerald-200/70 bg-emerald-50/60 dark:border-emerald-500/20 dark:bg-emerald-500/5">
+          <div className="flex items-start gap-3">
+            <CheckCircle className="h-5 w-5 shrink-0 mt-0.5 text-emerald-500" />
+            <div className="flex-1">
+              <p className="text-sm font-extrabold text-emerald-900 dark:text-emerald-300">Payment received — activating your plan…</p>
+              <p className="text-xs mt-1 text-emerald-700 dark:text-emerald-400/80">Please do not pay again. Your plan will switch over automatically once activation completes, and we will email you a confirmation.</p>
+            </div>
+          </div>
+        </DashCard>
+      )}
       {company.plan_tier === 'trial' && (
         <DashCard className={cn('p-5', trialExpired ? 'border-rose-200/70 bg-rose-50/60 dark:border-rose-500/20 dark:bg-rose-500/5' : 'border-amber-200/70 bg-amber-50/60 dark:border-amber-500/20 dark:bg-amber-500/5')}>
           <div className="flex items-start gap-3">
@@ -320,6 +361,7 @@ export function BillingSection({ company }: Props) {
                         <p className="text-2xl font-black text-slate-900 dark:text-white">
                           {price}<span className="text-sm font-medium text-slate-500 dark:text-slate-400">{period}</span>
                         </p>
+                        <p className="text-[11px] text-center text-slate-400 dark:text-slate-500">plus applicable taxes</p>
                         {billingInterval === 'annual' && (
                           <p className="text-xs text-emerald-600 font-bold mt-0.5">Save ${plan.annualSavings / 100}/year</p>
                         )}
