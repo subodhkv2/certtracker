@@ -137,8 +137,8 @@ export default function LandingPage() {
             url: 'https://getcerttracker.com',
             applicationCategory: 'BusinessApplication',
             operatingSystem: 'Web',
-            image: 'https://getcerttracker.com/email-logo.png',
-            screenshot: 'https://getcerttracker.com/email-logo.png',
+            image: 'https://getcerttracker.com/logo.png',
+            screenshot: 'https://getcerttracker.com/logo.png',
             description: 'Employee certification and training management software with automatic renewal reminders, training assignments, classes, and audit-ready compliance reports.',
             brand: {
               '@type': 'Brand',
