@@ -38,7 +38,7 @@ const itemVariants = {
 const inputCls = 'h-12 rounded-2xl border-slate-200 dark:border-white/15 dark:bg-slate-800 pl-11 transition-all focus:border-indigo-300 focus:ring-4 focus:ring-indigo-100 dark:focus:ring-indigo-500/20'
 const iconCls = 'absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400'
 
-export function SignupForm({ initialIndustry = '', initialSource = 'direct' }: { initialIndustry?: string; initialSource?: string }) {
+export function SignupForm({ initialIndustry = '', initialSource = 'direct', initialPlan, initialInterval }: { initialIndustry?: string; initialSource?: string; initialPlan?: string; initialInterval?: 'monthly' | 'annual' }) {
   const [fullName, setFullName] = useState('')
   const [companyName, setCompanyName] = useState('')
   const [industry, setIndustry] = useState(initialIndustry)
@@ -72,6 +72,13 @@ export function SignupForm({ initialIndustry = '', initialSource = 'direct' }: {
       setError(error.message)
       setLoading(false)
       return
+    }
+
+    try {
+      if (initialPlan) window.localStorage.setItem('certtracker-intended-plan', initialPlan)
+      if (initialInterval) window.localStorage.setItem('certtracker-intended-interval', initialInterval)
+    } catch {
+      // storage unavailable — billing page falls back to defaults
     }
 
     setSuccess(true)
