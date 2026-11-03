@@ -92,6 +92,7 @@ export function PricingCards() {
                   </div>
                   <p className={cn('mt-1 text-xs font-semibold', popular ? 'text-indigo-300 dark:text-indigo-600' : 'text-indigo-600 dark:text-indigo-400')}>
                     {interval === 'annual' ? 'Billed annually' : 'Billed monthly'}, plus applicable taxes · 14-day free trial
+                  <p className="mt-1 text-xs text-slate-400 dark:text-slate-500">Cards, PayPal, Apple Pay, Google Pay accepted.</p>
                   </p>
                   <ul className="mt-7 flex-1 space-y-3">
                     {plan.features.map((f) => (
