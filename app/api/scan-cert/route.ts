@@ -46,6 +46,34 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Profile not found' }, { status: 404 })
   }
 
+  // Client-side OCR path: the browser runs tesseract.js (serverless
+  // workers time out on Vercel — the 2026-11-03 live test hung >90s then
+  // returned HTML, not JSON). If the client already OCR'd the image, it
+  // posts { text } and the server only does extraction + cert matching,
+  // which is instant and never needs a worker.
+  const contentType = request.headers.get('content-type') || ''
+  if (contentType.includes('application/json')) {
+    let body: { text?: unknown } = {}
+    try {
+      body = await request.json()
+    } catch {
+      return NextResponse.json({ error: 'Invalid JSON body' }, { status: 400 })
+    }
+    if (typeof body.text !== 'string' || !body.text.trim()) {
+      return NextResponse.json({ error: 'No text provided' }, { status: 400 })
+    }
+    const { data: certTypesRaw } = await supabase
+      .from('cert_types')
+      .select('id, name, typical_validity_months')
+    const certTypes: CertTypeRef[] = (certTypesRaw || []).map((c: { id: string; name: string; typical_validity_months: number | null }) => ({
+      id: c.id,
+      name: c.name,
+      typical_validity_months: c.typical_validity_months,
+    }))
+    const extracted = extractCertData(body.text, certTypes)
+    return NextResponse.json({ extracted })
+  }
+
   let file: File | null = null
   try {
     const form = await request.formData()
