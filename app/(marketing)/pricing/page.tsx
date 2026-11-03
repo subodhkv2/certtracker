@@ -43,8 +43,8 @@ export default function PricingPage() {
             url: 'https://getcerttracker.com/pricing',
             applicationCategory: 'BusinessApplication',
             operatingSystem: 'Web',
-            image: 'https://getcerttracker.com/email-logo.png',
-            screenshot: 'https://getcerttracker.com/email-logo.png',
+            image: 'https://getcerttracker.com/logo.png',
+            screenshot: 'https://getcerttracker.com/logo.png',
             brand: {
               '@type': 'Brand',
               name: 'CertTracker',
