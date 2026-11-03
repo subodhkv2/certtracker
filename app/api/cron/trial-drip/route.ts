@@ -104,6 +104,20 @@ function dripContent(day: number, firstName: string, companyName: string, indust
     }
   }
 
+  if (day === 14) {
+    return {
+      subject: `Your CertTracker trial has ended — your data is safe`,
+      html: emailShell(`
+<p>Hi ${name},</p>
+<p>Your 14-day CertTracker trial for <strong>${company}</strong> has now ended.</p>
+<p><strong>What happens:</strong> your data stays safe. Nothing gets deleted. But expiry reminders and compliance tracking stay paused until you pick a plan.</p>
+<p>Plans start at <strong>$49/month</strong> — less than the cost of a single lapsed-certification fine. Annual billing saves you 2 months, and new subscriptions come with our 30-day money-back guarantee.</p>
+<p><a href="https://getcerttracker.com/pricing" style="display: inline-block; background: #2563eb; color: #fff; padding: 12px 24px; border-radius: 10px; text-decoration: none; font-weight: bold;">Pick a plan to resume</a></p>
+<p>Questions, or not the right fit? Just reply — I read every email, and a one-line answer genuinely helps me build something better.</p>
+<p>Thanks for trying CertTracker.</p>`),
+    }
+  }
+
   // day 12
   return {
     subject: `Your trial ends in 2 days — here's what happens next`,
@@ -205,6 +219,61 @@ export async function GET(request: NextRequest) {
         totalSent++
       } catch (e) {
         errors.push(`day ${day} send to ${admin.email}: ${e instanceof Error ? e.message : 'unknown'}`)
+      }
+    }
+  }
+
+  // Day 14 (post-expiry): trials that ended in the last 24 hours, still
+  // on the trial tier. Keyed on trial_ends_at — not created_at — because
+  // a trial ending today usually expires before this cron's 14:00 UTC run,
+  // so the day-loop's "skip expired" check would never catch it. The
+  // 24-hour window also means long-expired trials are never mailed here.
+  {
+    const now = new Date()
+    const windowStart = new Date(now.getTime() - 24 * 60 * 60 * 1000).toISOString()
+    const { data: ended, error: eErr } = await supabase
+      .from('companies')
+      .select('id, name, industry, trial_ends_at')
+      .eq('plan_tier', 'trial')
+      .lt('trial_ends_at', now.toISOString())
+      .gte('trial_ends_at', windowStart)
+    if (eErr) {
+      errors.push(`day 14 query: ${eErr.message}`)
+    } else if (ended) {
+      for (const company of ended) {
+        const { data: already } = await supabase
+          .from('trial_drip_sends')
+          .select('id')
+          .eq('company_id', company.id)
+          .eq('drip_day', 14)
+          .maybeSingle()
+        if (already) continue
+
+        const { data: admin } = await supabase
+          .from('profiles')
+          .select('email, full_name')
+          .eq('company_id', company.id)
+          .eq('role', 'admin')
+          .order('created_at', { ascending: true })
+          .limit(1)
+          .maybeSingle()
+        if (!admin?.email) {
+          errors.push(`day 14 send to ${company.name}: no admin email`)
+          continue
+        }
+        if (isSelfEmail(admin.email)) {
+          continue
+        }
+
+        const firstName = (admin.full_name || '').split(' ')[0] || 'there'
+        const { subject, html } = dripContent(14, firstName, company.name, company.industry)
+        try {
+          await resend.emails.send({ from: FROM, to: admin.email, subject, html })
+          await supabase.from('trial_drip_sends').insert({ company_id: company.id, drip_day: 14 })
+          totalSent++
+        } catch (e) {
+          errors.push(`day 14 send to ${admin.email}: ${e instanceof Error ? e.message : 'unknown'}`)
+        }
       }
     }
   }
