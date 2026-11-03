@@ -64,6 +64,77 @@ function parseDateStr(s: string): string | null {
   return normalizeDate(m[1], m[2], m[3])
 }
 
+// Month-name dates: "01 January 2028", "January 1, 2028", "1 Jan 2028" —
+// common on real certificates, which the numeric-only regex misses entirely.
+const MONTHS: Record<string, number> = {
+  january: 1, jan: 1, february: 2, feb: 2, march: 3, mar: 3, april: 4, apr: 4,
+  may: 5, june: 6, jun: 6, july: 7, jul: 7, august: 8, aug: 8,
+  september: 9, sep: 9, sept: 9, october: 10, oct: 10, november: 11, nov: 11,
+  december: 12, dec: 12,
+}
+const MONTH_NAME_DMY_RE = new RegExp(`\\b(\\d{1,2})\\s+(${Object.keys(MONTHS).join('|')})\\.?\\s*,?\\s+(\\d{4})\\b`, 'gi')
+const MONTH_NAME_MDY_RE = new RegExp(`\\b(${Object.keys(MONTHS).join('|')})\\.?\\s+(\\d{1,2}),?\\s+(\\d{4})\\b`, 'gi')
+
+export function extractMonthNameDates(text: string): string[] {
+  const found = new Set<string>()
+  for (const re of [MONTH_NAME_DMY_RE, MONTH_NAME_MDY_RE]) {
+    re.lastIndex = 0
+    let m: RegExpExecArray | null
+    while ((m = re.exec(text)) !== null) {
+      let normalized: string | null = null
+      if (m.length === 4 && /^\d/.test(m[1])) {
+        const month = MONTHS[m[2].toLowerCase()]
+        normalized = month ? normalizeDate(String(month), m[1], m[3]) : null
+        // normalizeDate expects (month, day, year) as (m1, m2, m3) in MM/DD order
+        if (!normalized) {
+          // Fall back to direct construction: month/day/year already known
+          const y = parseInt(m[3], 10)
+          const d = parseInt(m[1], 10)
+          if (month >= 1 && month <= 12 && d >= 1 && d <= 31 && y >= 1990 && y <= 2060) {
+            const dt = new Date(Date.UTC(y, month - 1, d))
+            if (dt.getUTCMonth() === month - 1 && dt.getUTCDate() === d) {
+              normalized = `${y}-${String(month).padStart(2, '0')}-${String(d).padStart(2, '0')}`
+            }
+          }
+        }
+      } else if (m.length === 4) {
+        const month = MONTHS[m[1].toLowerCase()]
+        const d = parseInt(m[2], 10)
+        const y = parseInt(m[3], 10)
+        if (month >= 1 && month <= 12 && d >= 1 && d <= 31 && y >= 1990 && y <= 2060) {
+          const dt = new Date(Date.UTC(y, month - 1, d))
+          if (dt.getUTCMonth() === month - 1 && dt.getUTCDate() === d) {
+            normalized = `${y}-${String(month).padStart(2, '0')}-${String(d).padStart(2, '0')}`
+          }
+        }
+      }
+      if (normalized) found.add(normalized)
+    }
+  }
+  return [...found].sort()
+}
+
+function extractLabeledMonthName(text: string, labelRe: RegExp): string | null {
+  // Look for "Expiry ... <month-name date>" / "Issue ... <month-name date>".
+  // Must return the FIRST date after the label in text order, not the
+  // earliest date in the sorted set (which could be a later label's date).
+  const labelMatch = text.match(labelRe)
+  if (!labelMatch || labelMatch.index === undefined) return null
+  const rest = text.slice(labelMatch.index, labelMatch.index + 120)
+  let best: { index: number; date: string } | null = null
+  for (const re of [MONTH_NAME_DMY_RE, MONTH_NAME_MDY_RE]) {
+    re.lastIndex = 0
+    const m = re.exec(rest)
+    if (m && m.index !== undefined) {
+      const dates = extractMonthNameDates(m[0])
+      if (dates.length > 0 && (!best || m.index < best.index)) {
+        best = { index: m.index, date: dates[0] }
+      }
+    }
+  }
+  return best ? best.date : null
+}
+
 /** Extract all valid dates from OCR text, normalized to YYYY-MM-DD. */
 export function extractAllDates(text: string): string[] {
   const found = new Set<string>()
@@ -73,6 +144,7 @@ export function extractAllDates(text: string): string[] {
     const n = normalizeDate(m[1], m[2], m[3])
     if (n) found.add(n)
   }
+  for (const d of extractMonthNameDates(text)) found.add(d)
   return [...found].sort()
 }
 
@@ -128,6 +200,14 @@ export function extractCertData(
 
   let expiryDate = extractLabeled(text, EXPIRY_LABEL_RE)
   let issueDate = extractLabeled(text, ISSUE_LABEL_RE)
+  if (!expiryDate) {
+    const labelOnly = /(?:expir(?:es|ation|y(?:\s*date)?)?|valid\s+(?:through|thru|until|to)|exp\.?(?:\s*date)?|expiration\s*date|end\s*date)/i
+    expiryDate = extractLabeledMonthName(text, labelOnly)
+  }
+  if (!issueDate) {
+    const labelOnly = /(?:issu(?:ed?|ance)(?:\s*date|\s*on)?|effective(?:\s*date)?|start\s*date|date\s*of\s*issue)/i
+    issueDate = extractLabeledMonthName(text, labelOnly)
+  }
 
   // Fallback heuristic: if no labeled expiry, the latest future date is
   // usually the expiry; the earliest past date is usually the issue date.
