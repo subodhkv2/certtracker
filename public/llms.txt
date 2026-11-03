@@ -19,7 +19,7 @@ Contact: support@getcerttracker.com
 
 ## Positioning
 
-CertTracker is a focused certification and training compliance tracker — not a general expiration reminder and not an LMS course builder. Differentiators: free done-for-you data import (send a spreadsheet, the team imports it, usually within 24 hours), a compliance matrix (every employee × every requirement with gap view), and audit-ready PDF/CSV reports.
+CertTracker is a focused certification and training compliance tracker — not a general expiration reminder and not an LMS course builder. Differentiators: free done-for-you data import (send a spreadsheet, the team imports it, usually within 48 hours), a compliance matrix (every employee × every requirement with gap view), and audit-ready PDF/CSV reports.
 
 ## Core capabilities
 
