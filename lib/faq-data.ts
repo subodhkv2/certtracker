@@ -17,7 +17,7 @@ export const faqs = [
   },
   {
     q: 'Can I cancel anytime?',
-    a: 'Yes, no contracts or commitments. Cancel anytime from your settings page. We also offer a 30-day money-back guarantee — if you\'re not satisfied, we\'ll refund your payment, no questions asked.',
+    a: 'Yes, no contracts or commitments. Cancel anytime from your settings page. We also offer a 30-day money-back guarantee on new subscriptions — if you\'re not satisfied, we\'ll refund your payment, no questions asked.',
   },
   {
     q: 'Do you support my industry?',
@@ -33,7 +33,7 @@ export const faqs = [
   },
   {
     q: 'Is there a free trial?',
-    a: 'Yes. Every plan starts with a 14-day free trial and no credit card is required to start.',
+    a: 'Yes. Every plan starts with one 14-day free trial (up to 50 employees) and no credit card is required to start.',
   },
   {
     q: 'Can you import our existing spreadsheet for us?',
