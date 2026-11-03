@@ -39,6 +39,10 @@ export function BillingSection({ company }: Props) {
   const [activationPending, setActivationPending] = useState(false)
   const [adminRequest, setAdminRequest] = useState<string | null>(null)
   const [adminCopied, setAdminCopied] = useState(false)
+  const [changePlan, setChangePlan] = useState<PlanKey>('pro')
+  const [changeInterval, setChangeInterval] = useState<'monthly' | 'annual'>('monthly')
+  const [changeLoading, setChangeLoading] = useState(false)
+  const [changeMsg, setChangeMsg] = useState<string | null>(null)
   const [billingInterval, setBillingInterval] = useState<'monthly' | 'annual'>('monthly')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -178,6 +182,27 @@ export function BillingSection({ company }: Props) {
     } catch {
       setAdminCopied(false)
     }
+  }
+
+  async function handleChangePlan() {
+    setChangeLoading(true)
+    setChangeMsg(null)
+    try {
+      const res = await window.fetch('/api/billing/change-plan', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ planKey: changePlan, interval: changeInterval }),
+      })
+      const data = await res.json()
+      if (!res.ok) {
+        setChangeMsg(data.error || 'Plan change failed. Please use Manage Billing instead.')
+      } else {
+        setChangeMsg(data.note || 'Plan change accepted.')
+      }
+    } catch {
+      setChangeMsg('Could not reach the billing service. Please use Manage Billing instead.')
+    }
+    setChangeLoading(false)
   }
 
   async function handleCancel() {
@@ -330,6 +355,29 @@ export function BillingSection({ company }: Props) {
                 >
                   Cancel Subscription
                 </DashGhostButton>
+              </div>
+              <div className="rounded-2xl border border-slate-200/70 bg-white p-4 dark:border-white/10 dark:bg-slate-900">
+                <p className="text-sm font-bold text-slate-700 dark:text-slate-200">Change plan</p>
+                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Upgrades apply immediately (prorated). Downgrades apply at your next billing period.</p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {(Object.keys(PLANS) as PlanKey[]).map((k) => (
+                    <button
+                      key={k}
+                      onClick={() => setChangePlan(k)}
+                      className={cn('rounded-full px-4 py-1.5 text-xs font-bold', changePlan === k ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600 dark:bg-white/5 dark:text-slate-300')}
+                    >
+                      {PLANS[k].name}
+                    </button>
+                  ))}
+                </div>
+                <div className="mt-3 flex flex-wrap items-center gap-2">
+                  <button onClick={() => setChangeInterval('monthly')} className={cn('rounded-full px-4 py-1.5 text-xs font-bold', changeInterval === 'monthly' ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600 dark:bg-white/5 dark:text-slate-300')}>Monthly</button>
+                  <button onClick={() => setChangeInterval('annual')} className={cn('rounded-full px-4 py-1.5 text-xs font-bold', changeInterval === 'annual' ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600 dark:bg-white/5 dark:text-slate-300')}>Annual</button>
+                  <DashButton onClick={() => void handleChangePlan()} disabled={changeLoading}>
+                    {changeLoading ? 'Changing…' : 'Change plan'}
+                  </DashButton>
+                </div>
+                {changeMsg && <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">{changeMsg}</p>}
               </div>
               <Dialog open={cancelOpen} onOpenChange={setCancelOpen}>
                 <DialogContent>
