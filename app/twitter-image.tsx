@@ -32,17 +32,17 @@ export default async function Image() {
             style={{
               width: '56px',
               height: '56px',
-              background: 'white',
-              borderRadius: '12px',
+              background: 'linear-gradient(135deg, #2563eb 0%, #4f46e5 55%, #7c3aed 100%)',
+              borderRadius: '50%',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              fontSize: '28px',
+              fontSize: '30px',
               fontWeight: 'bold',
-              color: '#2563eb',
+              color: 'white',
             }}
           >
-            CT
+            ✓
           </div>
           <span
             style={{
