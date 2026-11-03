@@ -124,7 +124,7 @@ export default function HazmatEndorsementGuidePage() {
       <Navbar />
 
       <PageHero
-        pill="Guide · Trucking · Updated October 2026"
+        pill="Guide · Trucking · Updated November 2026"
         title="HAZMAT Endorsement Tracking Guide"
         lede="HAZMAT is the endorsement most often missed — because it has two renewals, not one, and the TSA half takes weeks. Track both clocks or park the truck."
         secondaryCta={{ label: 'CertTracker for trucking', href: '/trucking' }}
