@@ -91,7 +91,7 @@ export function PricingCards() {
                     <span className={cn('pb-1.5 text-sm font-semibold', popular ? 'text-slate-400 dark:text-slate-500' : 'text-slate-400 dark:text-slate-500')}>/mo</span>
                   </div>
                   <p className={cn('mt-1 text-xs font-semibold', popular ? 'text-indigo-300 dark:text-indigo-600' : 'text-indigo-600 dark:text-indigo-400')}>
-                    {interval === 'annual' ? 'Billed annually' : 'Billed monthly'} · 14-day free trial
+                    {interval === 'annual' ? 'Billed annually' : 'Billed monthly'}, plus applicable taxes · 14-day free trial
                   </p>
                   <ul className="mt-7 flex-1 space-y-3">
                     {plan.features.map((f) => (
