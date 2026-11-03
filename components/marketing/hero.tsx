@@ -179,15 +179,16 @@ function TiltDashboard() {
 export function Hero() {
   return (
     <header className="mesh-hero relative overflow-hidden pt-36 pb-20 sm:pt-44">
-      {/* 3D shapes layer */}
-      <Shapes3D className="pointer-events-none absolute inset-0 opacity-90" />
+      {/* 3D shapes layer — always behind the text (z-0 vs content z-10),
+          so a floating shape can never paint over a heading or pill letter. */}
+      <Shapes3D className="pointer-events-none absolute inset-0 z-0 opacity-90" />
       {/* soft bottom fade into page */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-white dark:to-slate-950" />
 
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
         <div className="mx-auto max-w-3xl text-center">
           <motion.div variants={fadeUp} initial="hidden" animate="visible" custom={0} className="flex justify-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-indigo-100 dark:border-white/10 bg-white/80 dark:bg-slate-900/80 py-1.5 pl-2 pr-4 text-xs font-bold text-slate-700 dark:text-slate-200 shadow-soft backdrop-blur">
+            <span className="inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-full border border-indigo-100 dark:border-white/10 bg-white/80 dark:bg-slate-900/80 py-1.5 pl-2 pr-4 text-center text-xs font-bold text-slate-700 dark:text-slate-200 shadow-soft backdrop-blur">
               <span className="rounded-full bg-gradient-to-r from-blue-600 to-violet-600 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wide text-white">New</span>
               Training & classes tracking is here
               <Sparkles className="h-3.5 w-3.5 text-violet-500" />
@@ -199,7 +200,7 @@ export function Hero() {
             initial="hidden"
             animate="visible"
             custom={1}
-            className="mt-7 text-5xl font-black leading-[1.04] tracking-tight text-slate-900 dark:text-white sm:text-6xl lg:text-7xl"
+            className="mt-7 text-balance text-5xl font-black leading-[1.04] tracking-tight text-slate-900 dark:text-white sm:text-6xl lg:text-7xl"
           >
             Never be caught with an{' '}
             <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 dark:from-blue-400 dark:via-indigo-400 dark:to-violet-400 bg-clip-text text-transparent">
