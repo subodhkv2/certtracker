@@ -8,7 +8,8 @@ import Link from 'next/link'
  * SVG approximation. Since 2026-11-03 the canonical icon is the user's
  * uploaded shield icon (Nov 2026 upload): gradient circle + white
  * shield-check, shadow below the circle removed by ellipse mask, circle
- * pixels untouched (no redraw). The lockup PNGs (/logo.png, /logo-dark.png) pair that icon
+ * pixels untouched (no redraw); icon served at native
+ * resolution (no upscaling). The lockup PNGs (/logo.png, /logo-dark.png) pair that icon
  * with the previous lockup's wordmark, unchanged. Do not re-create
  * ad-hoc logo blocks elsewhere — use this component.
  */
