@@ -56,7 +56,7 @@ function dripContent(day: number, firstName: string, companyName: string, indust
 <p>Hi ${name},</p>
 <p>Welcome aboard! Your 14-day free trial of CertTracker for <strong>${company}</strong> just started — no credit card, no strings.</p>
 <p>Most teams get stuck in the same place: <strong>moving their existing employee and certification data in.</strong> So here's my offer:</p>
-<p style="background: #eff6ff; border-left: 4px solid #2563eb; padding: 12px 16px; border-radius: 8px;"><strong>Send me your spreadsheet (or even photos of the certificates)</strong> — reply to this email — and I'll have everything imported for you within 24 hours. Free.</p>
+<p style="background: #eff6ff; border-left: 4px solid #2563eb; padding: 12px 16px; border-radius: 8px;"><strong>Send me your spreadsheet (or even photos of the certificates)</strong> — reply to this email — and I'll have everything imported for you within 48 hours. Free.</p>
 <p>Or do it yourself in 3 steps:</p>
 <ol>
 <li>Add your employees (Employees → Add)</li>
@@ -75,7 +75,7 @@ function dripContent(day: number, firstName: string, companyName: string, indust
 <p>Hi ${name},</p>
 <p>Day 3 of your trial — wanted to check in.</p>
 <p>If you haven't finished setup yet, you're not alone. The #1 reason teams stall is data entry. Remember: <strong>you don't have to do it yourself.</strong></p>
-<p style="background: #eff6ff; border-left: 4px solid #2563eb; padding: 12px 16px; border-radius: 8px;">Reply with your spreadsheet or cert photos and I'll import everything within 24 hours — free, no catch.</p>
+<p style="background: #eff6ff; border-left: 4px solid #2563eb; padding: 12px 16px; border-radius: 8px;">Reply with your spreadsheet or cert photos and I'll import everything within 48 hours — free, no catch.</p>
 <p>Once your data is in, here's what runs on autopilot:</p>
 <ul>
 <li><strong>Expiry alerts</strong> before any certification lapses</li>
