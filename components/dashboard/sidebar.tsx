@@ -6,11 +6,12 @@ import { usePathname, useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import {
   LayoutDashboard, Users, Award, FileText, Calendar,
-  Settings, LogOut, ShieldCheck, Menu, X, Mail, GraduationCap, ClipboardCheck, Package
+  Settings, LogOut, Menu, X, Mail, GraduationCap, ClipboardCheck, Package
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ThemeToggle } from '@/components/theme-toggle'
+import { Logo } from '@/components/logo'
 import { NotificationBell } from '@/components/dashboard/notification-bell'
 
 const navItems = [
@@ -24,22 +25,6 @@ const navItems = [
   { href: '/calendar', label: 'Calendar', icon: Calendar },
   { href: '/settings', label: 'Settings', icon: Settings },
 ]
-
-function Logo({ onNavigate, size = 'md' }: { onNavigate?: () => void; size?: 'md' | 'sm' }) {
-  return (
-    <Link href="/" className="flex items-center gap-2.5" onClick={onNavigate}>
-      <span className={cn(
-        'flex items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500 via-indigo-500 to-violet-500 shadow-glow-blue',
-        size === 'md' ? 'h-10 w-10' : 'h-8 w-8'
-      )}>
-        <ShieldCheck className={cn('text-white', size === 'md' ? 'h-6 w-6' : 'h-4 w-4')} strokeWidth={2.5} />
-      </span>
-      <span className={cn('font-extrabold tracking-tight text-slate-900 dark:text-white', size === 'md' ? 'text-xl' : 'text-lg')}>
-        CertTracker
-      </span>
-    </Link>
-  )
-}
 
 function SidebarContent({ onNavigate, userName, userRole }: { onNavigate?: () => void; userName?: string; userRole?: string }) {
   const pathname = usePathname()
@@ -61,7 +46,7 @@ function SidebarContent({ onNavigate, userName, userRole }: { onNavigate?: () =>
     <>
       {/* Logo */}
       <div className="border-b border-slate-100 p-5 pb-5 dark:border-white/10">
-        <Logo onNavigate={onNavigate} />
+        <Logo iconSize={40} wordmarkClassName="text-xl font-serif font-bold tracking-tight text-slate-900 dark:text-white" onNavigate={onNavigate} />
       </div>
 
       {/* Navigation */}
@@ -166,7 +151,7 @@ export function Sidebar() {
     <>
       {/* Mobile header bar */}
       <div className="fixed left-0 right-0 top-0 z-40 flex h-16 items-center justify-between border-b border-slate-100 bg-white/90 px-4 shadow-soft backdrop-blur lg:hidden dark:border-white/10 dark:bg-slate-900/90">
-        <Logo size="sm" />
+        <Logo iconSize={32} />
         <div className="flex items-center gap-2">
           <NotificationBell onNavigate={() => setMobileOpen(false)} />
           <button
