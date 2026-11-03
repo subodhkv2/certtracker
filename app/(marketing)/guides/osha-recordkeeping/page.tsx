@@ -126,7 +126,7 @@ export default function OshaRecordkeepingGuidePage() {
       <Navbar />
 
       <PageHero
-        pill="Guide · Construction · Updated October 2026"
+        pill="Guide · Construction · Updated November 2026"
         title="OSHA Recordkeeping Guide"
         lede="Recordkeeping failures are citable on their own — even when the injury itself was handled well. The forms, the clocks, and the traps, in one guide."
         secondaryCta={{ label: 'CertTracker for construction', href: '/construction' }}
