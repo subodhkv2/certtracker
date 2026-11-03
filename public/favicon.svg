@@ -1,5 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="96" fill="#2563EB"/>
-  <path d="M256 100c-60 0-120 24-120 24v152c0 80 60 128 120 148 60-20 120-68 120-148V124s-60-24-120-24z" fill="white" opacity="0.95"/>
-  <path d="M230 300l-50-50 24-24 26 26 66-66 24 24z" fill="#2563EB"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="CertTracker logo">
+  <defs>
+    <linearGradient id="certtracker-logo-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="55%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+  </defs>
+  <circle cx="50" cy="50" r="48" fill="url(#certtracker-logo-gradient)"/>
+  <path d="M34 27 L50 24 L66 27 V52 C66 62 59 70 50 76 C41 70 34 62 34 52 Z" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M42 51 L48 57 L60 44" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
