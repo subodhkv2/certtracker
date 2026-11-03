@@ -6,7 +6,7 @@ export const PLANS = {
     annualSavings: 9800,
     employeeLimit: 50,
     description: 'For small teams getting started',
-    features: ['Up to 50 employees', 'Email reminders (90, 60, 30, 7, 1 days)', 'Compliance reports (PDF)', 'Document upload & storage', 'Industry cert templates', 'Email support'],
+    features: ['Up to 50 employees', 'Email reminders (90, 60, 30, 7, 1 days)', 'Compliance reports (PDF)', 'Document upload & storage', 'Industry cert templates', 'Email support', 'AI Cert Scanner (photo to auto-fill)'],
   },
   pro: {
     name: 'Pro',
@@ -16,7 +16,7 @@ export const PLANS = {
     employeeLimit: 200,
     popular: true,
     description: 'For growing companies',
-    features: ['Up to 200 employees', 'Training courses, classes & completion tracking', 'Email + SMS reminders (90, 60, 30, 7, 1 days)', 'Compliance reports (PDF & CSV)', 'Document upload & storage', 'Employee self-upload portal', 'Industry cert templates', 'Product guide & priority email support'],
+    features: ['Up to 200 employees', 'Training courses, classes & completion tracking', 'Email + SMS reminders (90, 60, 30, 7, 1 days)', 'Compliance reports (PDF & CSV)', 'Document upload & storage', 'Employee self-upload portal', 'Industry cert templates', 'Product guide & priority email support', 'AI Cert Scanner (photo to auto-fill)', 'Audit Defense Package (one-click)'],
   },
   business: {
     name: 'Business',
@@ -25,7 +25,7 @@ export const PLANS = {
     annualSavings: 29800,
     employeeLimit: -1,
     description: 'For larger operations',
-    features: ['Unlimited employees', 'Training courses, classes & completion tracking', 'Email + SMS reminders (90, 60, 30, 7, 1 days)', 'Compliance reports (PDF & CSV)', 'Document upload & storage', 'Employee self-upload portal', 'Multi-location support', 'Industry cert templates', 'Product guide & priority email support'],
+    features: ['Unlimited employees', 'Training courses, classes & completion tracking', 'Email + SMS reminders (90, 60, 30, 7, 1 days)', 'Compliance reports (PDF & CSV)', 'Document upload & storage', 'Employee self-upload portal', 'Multi-location support', 'Industry cert templates', 'Product guide & priority email support', 'AI Cert Scanner (photo to auto-fill)', 'Audit Defense Package (one-click)'],
   },
   fleet: {
     name: 'Fleet',
