@@ -127,7 +127,7 @@ export default function EmployeesPage() {
             <Badge color="blue">{employees.length}</Badge>
           </span>
         }
-        description={`${employees.length} / ${planTier && planTier in PLAN_LIMITS ? (PLAN_LIMITS[planTier as PlanTier] === Infinity ? 'Unlimited' : PLAN_LIMITS[planTier as PlanTier]) : 10} employees`}
+        description={`${employees.length} / ${planTier && planTier in PLAN_LIMITS ? (PLAN_LIMITS[planTier as PlanTier] === Infinity ? 'Unlimited' : PLAN_LIMITS[planTier as PlanTier]) : 50} employees`}
         actions={
           <>
             <Dialog open={csvOpen} onOpenChange={(nextOpen) => { if (canManage) setCsvOpen(nextOpen) }}>
