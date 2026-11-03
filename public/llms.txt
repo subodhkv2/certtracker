@@ -9,7 +9,7 @@ Security and trust: https://getcerttracker.com/security
 Privacy: https://getcerttracker.com/privacy
 Contact: support@getcerttracker.com
 
-## Pricing (as of October 2026)
+## Pricing (as of November 2026)
 
 - Starter: $49/month — up to 50 employees
 - Pro: $99/month — up to 200 employees
@@ -52,8 +52,11 @@ CertTracker is a focused certification and training compliance tracker — not a
 - Certification guides: https://getcerttracker.com/certification-types
 - Compliance glossary: https://getcerttracker.com/glossary
 - Educational articles: https://getcerttracker.com/blog
-- Comparisons: https://getcerttracker.com/compare (vs spreadsheets, vs Expiration Reminder, vs Remindax, vs Trainual, vs HR software, vs manual tracking, vs paper records)
-- Guides: https://getcerttracker.com/guides — 7 best certification tracking software 2026 (https://getcerttracker.com/guides/best-certification-tracking-software), DOT compliance checklist for trucking (https://getcerttracker.com/guides/dot-compliance-checklist)
+- Frequently asked questions: https://getcerttracker.com/faq
+- Free tools: compliance cost calculator (https://getcerttracker.com/tools/compliance-calculator), certification expiry checker (https://getcerttracker.com/tools/expiry-checker)
+- Free certification tracker template: https://getcerttracker.com/resources/free-certification-tracker-template
+- Comparisons: https://getcerttracker.com/compare (vs spreadsheets, vs manual tracking, vs paper records, vs compliance software, vs HR software, vs Expiration Reminder, vs Remindax, vs Trainual, vs CertLedger, vs Certemy, vs J.J. Keller, vs TenStreet, vs Fleetworthy, vs TalentLMS, vs BambooHR)
+- Guides: https://getcerttracker.com/guides — best certification tracking software 2026 (https://getcerttracker.com/guides/best-certification-tracking-software), DOT compliance checklist for trucking (https://getcerttracker.com/guides/dot-compliance-checklist), driver qualification file checklist (https://getcerttracker.com/guides/driver-qualification-file-checklist), new entrant safety audit guide (https://getcerttracker.com/guides/new-entrant-safety-audit-guide), OSHA certification checklist for construction (https://getcerttracker.com/guides/osha-certification-checklist-construction), DOT medical card tracking (https://getcerttracker.com/guides/dot-medical-card-tracking), HAZMAT endorsement tracking (https://getcerttracker.com/guides/hazmat-endorsement-tracking), OSHA recordkeeping (https://getcerttracker.com/guides/osha-recordkeeping)
 
 ## Important scope
 
