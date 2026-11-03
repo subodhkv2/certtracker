@@ -4,13 +4,11 @@ import Link from 'next/link'
  * The one canonical CertTracker logo, used everywhere (navbar, footer,
  * dashboard sidebar, auth pages).
  *
- * IMPORTANT: This must be the user's exact icon image — NOT a redrawn
- * SVG approximation. Since 2026-11-03 the canonical icon is the user's
- * uploaded shield icon (Nov 2026 upload): gradient circle + white
- * shield-check, shadow below the circle removed by ellipse mask, circle
- * pixels untouched (no redraw); icon served at native
- * resolution (no upscaling). The lockup PNGs (/logo.png, /logo-dark.png) pair that icon
- * with the previous lockup's wordmark, unchanged. Do not re-create
+ * IMPORTANT: The one canonical CertTracker logo, approved by the user
+ * on 2026-11-03: Soft 3D glossy C-ring + check mark in a rounded-square
+ * tile (blue-to-violet gradient). /logo-icon.png is the tile (square,
+ * transparent corners, 512px); /logo.png pairs the tile with a dark
+ * wordmark, /logo-dark.png with a white wordmark. Do not re-create
  * ad-hoc logo blocks elsewhere — use this component.
  */
 
