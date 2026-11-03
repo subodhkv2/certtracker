@@ -1,6 +1,7 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import { createClient } from '@/lib/supabase/client'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { Check, ArrowRight, Sparkles } from 'lucide-react'
@@ -12,6 +13,11 @@ const order: PlanKey[] = ['starter', 'pro', 'business', 'fleet']
 
 export function PricingCards() {
   const [interval, setInterval] = useState<'monthly' | 'annual'>('monthly')
+  const [isLoggedIn, setIsLoggedIn] = useState(false)
+
+  useEffect(() => {
+    createClient().auth.getSession().then(({ data }) => setIsLoggedIn(!!data.session)).catch(() => {})
+  }, [])
 
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-white via-blue-50/50 to-white dark:from-slate-950 dark:via-blue-950/20 dark:to-slate-950 py-24 sm:py-32">
@@ -105,7 +111,8 @@ export function PricingCards() {
                     ))}
                   </ul>
                   <Link
-                    href={`/signup?plan=${key}&interval=${interval}`}
+                    href={isLoggedIn ? '/settings#billing' : `/signup?plan=${key}&interval=${interval}`}
+                    onClick={isLoggedIn ? () => { try { window.localStorage.setItem('certtracker-intended-plan', key); window.localStorage.setItem('certtracker-intended-interval', interval) } catch {} } : undefined}
                     className={cn(
                       'mt-8 inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold transition-transform hover:-translate-y-0.5',
                       popular
@@ -113,7 +120,7 @@ export function PricingCards() {
                         : 'border border-slate-200 dark:border-white/15 bg-slate-50 dark:bg-white/5 text-slate-800 dark:text-slate-100 hover:border-slate-300 dark:hover:border-white/25'
                     )}
                   >
-                    Start free trial
+                    {isLoggedIn ? 'Continue to billing' : 'Start free trial'}
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
