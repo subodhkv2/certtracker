@@ -9,7 +9,7 @@ import { CheckCircle, ArrowRight, AlertTriangle, Clock } from 'lucide-react'
 export const metadata: Metadata = {
   title: 'OSHA 10 Card Expiration Tracking for Construction Crews (2026)',
   description:
-    'Do OSHA 10 cards expire? Learn what employers actually need to track — state renewal rules, employer policies, and how to automate OSHA 10 card reminders across crews and jobsites.',
+    'Do OSHA 10 cards expire? State renewal rules, employer policies, and NYC SST explained — plus how to automate card reminders across crews and jobsites.',
   alternates: {
     canonical: 'https://getcerttracker.com/construction/osha-10-card-tracking',
   },
@@ -137,6 +137,14 @@ export default function Osha10TrackingPage() {
 
         <section className="mx-auto max-w-4xl px-4 sm:px-6 pb-16">
           <FaqSection faqs={faqs} />
+        </section>
+
+        <section className="mx-auto max-w-4xl px-4 sm:px-6 pb-16">
+          <div className="flex flex-wrap gap-3">
+            <Link href="/pricing" className="inline-flex items-center gap-1.5 text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:underline">Plans from $49/mo</Link>
+            <Link href="/construction/forklift-certification-tracking" className="inline-flex items-center gap-1.5 text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:underline">forklift certification tracking</Link>
+            <Link href="/guides/osha-recordkeeping" className="inline-flex items-center gap-1.5 text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:underline">OSHA recordkeeping</Link>
+          </div>
         </section>
 
         <PageCTA
