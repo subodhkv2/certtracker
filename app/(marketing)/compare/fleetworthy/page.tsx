@@ -169,14 +169,7 @@ export default function FleetworthyPage() {
                   <tr className="bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 text-white">
                     <th className="px-6 py-5 text-left text-sm font-bold">Feature</th>
                     <th className="px-6 py-5 text-left text-sm font-bold">Fleetworthy</th>
-                    <th className="px-6 py-5 text-left text-sm font-bold">
-                      <span className="inline-flex items-center gap-2.5">
-                        CertTracker
-                        <span className="rounded-full bg-white/20 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider">
-                          Recommended
-                        </span>
-                      </span>
-                    </th>
+                    <th className="px-6 py-5 text-left text-sm font-bold">CertTracker</th>
                   </tr>
                 </thead>
                 <tbody>
