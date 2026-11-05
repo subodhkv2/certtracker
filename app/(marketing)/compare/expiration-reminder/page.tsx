@@ -7,14 +7,14 @@ import { FaqSection, FaqJsonLd } from '@/components/marketing/faq-section'
 import { CheckCircle, XCircle, ArrowRight } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'CertTracker vs Expiration Reminder: Which Certification Tracker Fits?',
+  title: 'CertTracker vs Expiration Reminder: Which Fits Your Team?',
   description:
-    'Compare CertTracker vs Expiration Reminder on pricing, features, and ease of use. Same $49 starting price — see why compliance teams pick focused certification tracking with free data import.',
+    'Same $49 starting price. Compare CertTracker vs Expiration Reminder on features, trial, and setup — plus AI cert scanning, training tracking, free 48-hour import.',
   alternates: {
     canonical: 'https://getcerttracker.com/compare/expiration-reminder',
   },
   openGraph: {
-    title: 'CertTracker vs Expiration Reminder: Which Certification Tracker Fits?',
+    title: 'CertTracker vs Expiration Reminder: Which Fits Your Team?',
     description: 'Same $49 starting price. Compare features, trial terms, and setup — then pick the certification tracker your team will actually use.',
     url: 'https://getcerttracker.com/compare/expiration-reminder',
   },
@@ -48,7 +48,7 @@ const comparisonRows = [
   {
     feature: 'Expiry reminders',
     competitor: 'Email, SMS & WhatsApp reminders',
-    certtracker: 'Email & SMS reminders at 90, 60, 30, 7, and 1 day before expiry',
+    certtracker: 'Email & SMS reminders at 90, 60, 30, 7, and 1 day before expiry (SMS on Pro and up)',
     competitorHas: true,
   },
   {
@@ -125,7 +125,7 @@ const faqs = [
   },
   {
     q: 'Does CertTracker send SMS reminders like Expiration Reminder?',
-    a: 'Yes. CertTracker sends email and SMS reminders at 90, 60, 30, 7, and 1 day before a certification expires, so nothing slips through the cracks.',
+    a: 'Yes. CertTracker sends email reminders at 90, 60, 30, 7, and 1 day before a certification expires on all plans, and SMS reminders on Pro and up, so nothing slips through the cracks.',
   },
 ]
 
@@ -162,14 +162,7 @@ export default function ExpirationReminderPage() {
                   <tr className="bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 text-white">
                     <th className="px-6 py-5 text-left text-sm font-bold">Feature</th>
                     <th className="px-6 py-5 text-left text-sm font-bold">Expiration Reminder</th>
-                    <th className="px-6 py-5 text-left text-sm font-bold">
-                      <span className="inline-flex items-center gap-2.5">
-                        CertTracker
-                        <span className="rounded-full bg-white/20 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider">
-                          Recommended
-                        </span>
-                      </span>
-                    </th>
+                    <th className="px-6 py-5 text-left text-sm font-bold">CertTracker</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -249,6 +242,19 @@ export default function ExpirationReminderPage() {
                 <ArrowRight className="h-4 w-4" />
               </Link>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-white pb-20 dark:bg-slate-950 sm:pb-24">
+        <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
+          <p className="text-sm font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+            Compare more tools
+          </p>
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+            <Link href="/compare/remindax" className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 shadow-soft transition-colors hover:border-indigo-300 hover:text-indigo-700 dark:border-white/10 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-indigo-400/40 dark:hover:text-indigo-300">CertTracker vs Remindax <ArrowRight className="h-4 w-4" /></Link>
+            <Link href="/guides/best-certification-tracking-software" className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 shadow-soft transition-colors hover:border-indigo-300 hover:text-indigo-700 dark:border-white/10 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-indigo-400/40 dark:hover:text-indigo-300">best certification tracking software <ArrowRight className="h-4 w-4" /></Link>
+            <Link href="/resources/employee-certification-tracker-template" className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 shadow-soft transition-colors hover:border-indigo-300 hover:text-indigo-700 dark:border-white/10 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-indigo-400/40 dark:hover:text-indigo-300">free employee certification tracker template <ArrowRight className="h-4 w-4" /></Link>
           </div>
         </div>
       </section>
