@@ -6,8 +6,8 @@ import { PageHero, PageCTA, SectionHead, SoftCard, Pill } from '@/components/mar
 import { ArrowRight, BellRing, BookOpenCheck, CheckCircle2, ClipboardCheck, FileDown, FileText, ShieldCheck, Upload, Users } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Why CertTracker | Certification & Training Management',
-  description: 'See how CertTracker brings employee certifications, required training, classes, reminders, documents, and compliance records into one focused workspace.',
+  title: 'Why CertTracker? Certification Tracking From $49/mo',
+  description: 'Why teams pick CertTracker: employee certifications, training, reminders, and audit-ready records in one workspace. Free 48-hour import. 14-day free trial.',
   alternates: { canonical: 'https://getcerttracker.com/why-certtracker' },
   openGraph: {
     title: 'Why CertTracker — One Clear View of Qualifications and Training',
@@ -31,7 +31,7 @@ const checks = [
   ['Can it support day-to-day training?', 'Courses, scheduled classes, assignments, and completion records sit beside certifications.'],
   ['Can your data leave the platform?', 'Reports and exports support operational review and reduce dependence on one interface.'],
   ['Are security practices explained?', 'The Security & Trust Center documents current controls, subprocessors, and product limitations.'],
-  ['Can you evaluate it before paying?', 'Use the interactive demo and the 14-day Starter trial without entering a credit card.'],
+  ['Can you evaluate it before paying?', 'Use the interactive demo and the 14-day free trial without entering a credit card.'],
 ]
 
 export default function WhyCertTrackerPage() {
@@ -46,7 +46,7 @@ export default function WhyCertTrackerPage() {
           primaryCta={{ label: <>Explore the demo <ArrowRight className="h-4 w-4" /></>, href: '/demo' }}
           secondaryCta={{ label: 'View plans and limits', href: '/pricing' }}
         >
-          <p className="mt-4 text-sm font-medium text-slate-400 dark:text-slate-500">Interactive sample data · No booking required · No credit card for the Starter trial</p>
+          <p className="mt-4 text-sm font-medium text-slate-400 dark:text-slate-500">Interactive sample data · No booking required · No credit card for the free trial</p>
         </PageHero>
 
         <section className="bg-white py-20 sm:py-28 dark:bg-slate-950">
@@ -104,6 +104,8 @@ export default function WhyCertTrackerPage() {
                   <li><Link href="/demo" className="font-bold text-white hover:underline">Open the interactive demo</Link> and inspect the main workflows.</li>
                   <li><Link href="/security" className="font-bold text-white hover:underline">Read the Security &amp; Trust Center</Link> for controls and limitations.</li>
                   <li><Link href="/pricing" className="font-bold text-white hover:underline">Compare plan limits</Link> before starting a trial.</li>
+                  <li><Link href="/compare/expiration-reminder" className="font-bold text-white hover:underline">CertTracker vs Expiration Reminder</Link> — see how we compare on features and setup.</li>
+                  <li><Link href="/resources/employee-certification-tracker-template" className="font-bold text-white hover:underline">free employee certification tracker template</Link> — try the free CSV before you buy.</li>
                 </ul>
               </div>
             </div>
@@ -112,7 +114,7 @@ export default function WhyCertTrackerPage() {
 
         <PageCTA
           title="See whether it fits your process"
-          copy="Explore the product with sample data, or start a 14-day Starter trial and test it with your own workflow."
+          copy="Explore the product with sample data, or start a 14-day free trial and test it with your own workflow."
         />
       </main>
       <Footer />
