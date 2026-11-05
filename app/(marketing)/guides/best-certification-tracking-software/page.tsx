@@ -9,7 +9,7 @@ import { CheckCircle, ArrowRight, Star } from 'lucide-react'
 export const metadata: Metadata = {
   title: '7 Best Certification Tracking Software in 2026 (Honest Comparison)',
   description:
-    'Compare the 7 best certification tracking software options for 2026 — CertTracker, Expiration Reminder, Remindax, Trainual, TalentLMS, BambooHR, and spreadsheets. Honest pros, cons, and pricing.',
+    '7 best certification tracking software options for 2026, compared honestly: features, pros, cons, pricing. CertTracker from $49/mo, 14-day free trial.',
   alternates: {
     canonical: 'https://getcerttracker.com/guides/best-certification-tracking-software',
   },
@@ -49,6 +49,8 @@ const tools = [
   },
   {
     name: 'Expiration Reminder',
+    compareHref: '/compare/expiration-reminder',
+    compareLabel: 'CertTracker vs Expiration Reminder',
     badge: 'Best general expiration tracker',
     price: 'From $49/month · 14-day free trial',
     pros: [
@@ -66,6 +68,8 @@ const tools = [
   },
   {
     name: 'Remindax',
+    compareHref: '/compare/remindax',
+    compareLabel: 'CertTracker vs Remindax',
     badge: 'Document & worker compliance reminders',
     price: 'See vendor site for current pricing',
     pros: [
@@ -243,6 +247,11 @@ export default function BestCertificationSoftwarePage() {
                     {tool.verdict}
                   </p>
                 </div>
+                {tool.compareHref && (
+                  <Link href={tool.compareHref} className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400">
+                    {tool.compareLabel} <ArrowRight className="h-4 w-4" />
+                  </Link>
+                )}
               </SoftCard>
             ))}
           </div>
@@ -287,6 +296,12 @@ export default function BestCertificationSoftwarePage() {
               className="inline-flex items-center gap-2 text-sm font-extrabold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400"
             >
               See head-to-head comparisons <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
+              href="/resources/employee-certification-tracker-template"
+              className="ml-6 inline-flex items-center gap-2 text-sm font-extrabold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400"
+            >
+              free employee certification tracker template <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>
