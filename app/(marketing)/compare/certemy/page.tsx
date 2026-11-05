@@ -127,7 +127,7 @@ const faqs = [
   },
   {
     q: 'Can a small business just buy Certemy directly?',
-    a: 'Certemy\u2019s buying process is sales-led with a required demo, which is designed for enterprise evaluation cycles. Small businesses that want self-serve signup, transparent pricing, and same-day setup typically find that friction hard to justify.',
+    a: 'Certemy\u2019s buying process is sales-led, which is designed for enterprise evaluation cycles. Small businesses that want self-serve signup, transparent pricing, and same-day setup typically find that friction hard to justify.',
   },
   {
     q: 'How do I switch from Certemy to CertTracker?',
