@@ -29,13 +29,13 @@ export const metadata: Metadata = {
 const comparisonRows = [
   {
     feature: 'Starting price',
-    competitor: 'Enterprise pricing — third-party listings cite ~$5,000/year',
+    competitor: 'Public rates: Standard $3.00/user/mo ($2.40 billed yearly); Enterprise $6.00/user/mo ($4.80 billed yearly); PSV $1.00 ($0.80 yearly). Third-party listings cite ~$5,000/year enterprise minimums',
     certtracker: '$49/month (Starter: 50 employees, unlimited certifications)',
     competitorHas: true,
   },
   {
     feature: 'How you buy',
-    competitor: 'Demo required, sales-led process',
+    competitor: 'Sales-led process',
     certtracker: 'Self-serve signup — start in minutes',
     competitorHas: false,
   },
@@ -119,7 +119,7 @@ const faqs = [
   },
   {
     q: 'How much does Certemy cost compared to CertTracker?',
-    a: 'Certemy does not publish pricing; third-party software listings cite approximately $5,000 per year. CertTracker publishes its pricing: $49/month Starter (50 employees), $99/month Pro (200 employees), and $149/month Business (unlimited) — all with a 14-day free trial and no credit card required. Pricing data as of October 2026.',
+    a: 'Certemy publishes public per-user pricing: Standard Track $3.00/user/month ($2.40 billed yearly) and Enterprise Track & Manage $6.00/user/month ($4.80 billed yearly), plus Primary Source Verification at $1.00 per PSV ($0.80 yearly); third-party listings cite ~$5,000/year enterprise minimums. CertTracker publishes its pricing: $49/month Starter (50 employees), $99/month Pro (200 employees), and $149/month Business (unlimited) — all with a 14-day free trial and no credit card required. Pricing data as of November 2026.',
   },
   {
     q: 'When is Certemy the better choice?',
@@ -159,7 +159,7 @@ export default function CertemyPage() {
           <SectionHead
             pill="Side by side"
             title="Feature Comparison"
-            lede="Based on public pricing listings and feature pages as of October 2026."
+            lede="Based on public pricing listings and feature pages as of November 2026."
           />
           <div className="mt-12 overflow-hidden rounded-[1.75rem] border border-slate-100 bg-white shadow-soft-lg dark:border-white/10 dark:bg-slate-900">
             <div className="overflow-x-auto">
@@ -168,14 +168,7 @@ export default function CertemyPage() {
                   <tr className="bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 text-white">
                     <th className="px-6 py-5 text-left text-sm font-bold">Feature</th>
                     <th className="px-6 py-5 text-left text-sm font-bold">Certemy</th>
-                    <th className="px-6 py-5 text-left text-sm font-bold">
-                      <span className="inline-flex items-center gap-2.5">
-                        CertTracker
-                        <span className="rounded-full bg-white/20 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider">
-                          Recommended
-                        </span>
-                      </span>
-                    </th>
+                    <th className="px-6 py-5 text-left text-sm font-bold">CertTracker</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -209,7 +202,7 @@ export default function CertemyPage() {
             </div>
           </div>
           <p className="mt-4 text-center text-xs text-slate-400 dark:text-slate-500">
-            Competitor details based on publicly available listings as of October 2026 and may change.
+            Competitor details based on publicly available listings as of November 2026 and may change.
           </p>
         </div>
       </section>
