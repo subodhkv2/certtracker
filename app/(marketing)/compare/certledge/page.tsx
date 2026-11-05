@@ -48,7 +48,7 @@ const comparisonRows = [
   {
     feature: 'Expiry reminders',
     competitor: 'Email alerts at 90, 30, and 7 days',
-    certtracker: 'Email & SMS reminders at 90, 60, 30, 7, and 1 day before expiry',
+    certtracker: 'Email & SMS reminders at 90, 60, 30, 7, and 1 day before expiry (SMS on Pro and up)',
     competitorHas: true,
   },
   {
@@ -106,9 +106,9 @@ const switchReasons = [
       'CertTracker\u2019s AI cert scanner reads a photo of a certificate and auto-fills issue dates, expiry dates, and the certification type. No more typing dates from crumpled cards in the break room.',
   },
   {
-    title: 'More employees per dollar, plus SMS',
+    title: 'More employees per dollar',
     description:
-      'CertTracker\u2019s $49 Starter covers 50 employees with unlimited certifications and SMS reminders at five intervals. If your team is growing past 15 people, the math favors CertTracker quickly.',
+      'CertTracker\u2019s $49 Starter covers 50 employees with unlimited certifications and email reminders at five intervals. SMS reminders are available on Pro and up. If your team is growing past 15 people, the math favors CertTracker quickly.',
   },
 ]
 
@@ -168,14 +168,7 @@ export default function CertLedgePage() {
                   <tr className="bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 text-white">
                     <th className="px-6 py-5 text-left text-sm font-bold">Feature</th>
                     <th className="px-6 py-5 text-left text-sm font-bold">CertLedge</th>
-                    <th className="px-6 py-5 text-left text-sm font-bold">
-                      <span className="inline-flex items-center gap-2.5">
-                        CertTracker
-                        <span className="rounded-full bg-white/20 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider">
-                          Recommended
-                        </span>
-                      </span>
-                    </th>
+                    <th className="px-6 py-5 text-left text-sm font-bold">CertTracker</th>
                   </tr>
                 </thead>
                 <tbody>
