@@ -57,12 +57,12 @@ export default function TermsPage() {
 
               <section>
                 <h2 className="mb-3 text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">6. Refund Policy</h2>
-                <p>We offer a 30-day money-back guarantee on all paid plans. If you are not satisfied with the Service within the first 30 days of your paid subscription, contact us at support@getcerttracker.com for a full refund. Refunds are not available after the 30-day period.</p>
+                <p>We offer a 30-day money-back guarantee on new subscriptions only. If you are not satisfied with the Service within the first 30 days of your paid subscription, contact us at support@getcerttracker.com for a full refund. Refunds are not available after the 30-day period.</p>
               </section>
 
               <section>
                 <h2 className="mb-3 text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">7. Cancellation</h2>
-                <p>You may cancel your subscription at any time from the Settings page. Upon cancellation, your account will be downgraded to the trial tier at the end of the current billing period. You will retain access to your data. To delete your account and all data, contact support.</p>
+                <p>You may cancel your subscription at any time from the Settings page. Upon cancellation, you will retain full access until the end of the current billing period. After that, your account will become read-only, and your data will be preserved for 90 days after cancellation. To delete your account and all data, contact support.</p>
               </section>
 
               <section>
