@@ -16,8 +16,8 @@ import { faqs } from '@/lib/faq-data'
 import { ArrowRight, Clock, CreditCard, CheckCircle } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'CertTracker - Employee Certification & Training Management',
-  description: 'Track employee certifications, required training, classes, renewals, and audit-ready compliance records in one place. Free 48-hour done-for-you import. Audit-ready in 30 days — or we work free. Try free for 14 days.',
+  title: 'CertTracker | Employee Certification Tracking Software',
+  description: 'Track employee certifications, training, and renewals with automatic reminders and audit-ready records. Plans from $49/mo. 14-day free trial, no card required.',
   alternates: {
     canonical: 'https://getcerttracker.com',
   },
