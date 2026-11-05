@@ -1,13 +1,17 @@
 'use client'
 
-import { useState, useMemo } from 'react'
+import { useState, useMemo, Fragment } from 'react'
+import { useRouter } from 'next/navigation'
 import {
   Building2, Users, Award, AlertTriangle, DollarSign, TrendingUp,
   Clock, Search, Download, ChevronDown, ChevronUp, ArrowUpDown,
   UserPlus, FileCheck, Activity, BarChart3, PieChart as PieChartIcon,
   Target, Globe, ShieldCheck,
-  Layers, CreditCard, CalendarDays, Hash
+  Layers, CreditCard, CalendarDays, Hash, Server, RefreshCw,
+  ExternalLink, Copy, Check, Mail, Bell, Inbox, Settings
 } from 'lucide-react'
+import { PLANS } from '@/lib/plans'
+import type { PaddleAdminData } from '@/lib/paddle'
 import {
   AreaChart, Area, BarChart, Bar, PieChart, Pie, Cell,
   XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
@@ -55,14 +59,36 @@ type Certification = {
   created_at: string
 }
 
+type ReminderLog = {
+  sent_at: string
+  channel: string
+  certification_id: string
+}
+
+type Lead = {
+  id: string
+  name: string
+  email: string
+  company: string
+  source: string
+  created_at: string
+}
+
 type SortField = 'name' | 'plan_tier' | 'employees' | 'certs' | 'created_at'
 type SortDir = 'asc' | 'desc'
-type Tab = 'overview' | 'customers' | 'revenue' | 'activity'
+type Tab = 'overview' | 'customers' | 'revenue' | 'activity' | 'system'
 
-const PLAN_PRICES: Record<string, number> = {
-  starter: 49,
-  pro: 99,
-  business: 149,
+// Single source of truth: prices come from lib/plans.ts (cents) so the admin
+// can never drift from the public pricing page. Tiers without a list price
+// (e.g. legacy "enterprise") render as "Custom" instead of a wrong number.
+function planMonthlyPrice(tier: string): number {
+  const plan = (PLANS as Record<string, { price?: number } | undefined>)[tier]
+  return plan?.price ? plan.price / 100 : 0
+}
+
+function planPriceLabel(tier: string): string {
+  const price = planMonthlyPrice(tier)
+  return price > 0 ? `$${price}/mo` : 'Custom'
 }
 
 const TIER_COLORS: Record<string, string> = {
@@ -126,12 +152,24 @@ export function AdminDashboard({
   profiles,
   employees,
   certifications,
+  reminderLogs,
+  leads,
+  paddle,
+  fetchedAt,
+  deployedCommit,
 }: {
   companies: Company[]
   profiles: Profile[]
   employees: Employee[]
   certifications: Certification[]
+  reminderLogs: ReminderLog[]
+  leads: Lead[]
+  paddle: PaddleAdminData
+  fetchedAt: string
+  deployedCommit: string | null
 }) {
+  const router = useRouter()
+  const [copiedId, setCopiedId] = useState<string | null>(null)
   const [activeTab, setActiveTab] = useState<Tab>('overview')
   const [search, setSearch] = useState('')
   const [tierFilter, setTierFilter] = useState<string>('all')
@@ -187,8 +225,18 @@ export function AdminDashboard({
   })
   const expiredCerts = certifications.filter(c => new Date(c.expiry_date) < now)
 
-  const mrr = paidCustomers.reduce((sum, c) => sum + (PLAN_PRICES[c.plan_tier] || 0), 0)
-  const arr = mrr * 12
+  // MRR is GROSS list-price MRR (excludes Paddle fees of 5% + $0.50 and tax;
+  // annual plans are counted at their monthly list price — the companies
+  // table stores no billing interval). "Confirmed" counts only
+  // billing_status active/trialing; anything else stays unverified until the
+  // Paddle reconciliation cron or a live Paddle lookup confirms it.
+  const mrr = paidCustomers.reduce((sum, c) => sum + planMonthlyPrice(c.plan_tier), 0)
+  const confirmedMrr = confirmedPaidCustomers.reduce((sum, c) => sum + planMonthlyPrice(c.plan_tier), 0)
+  const netMrr = confirmedPaidCustomers.reduce(
+    (sum, c) => sum + Math.max(planMonthlyPrice(c.plan_tier) * 0.95 - 0.5, 0),
+    0
+  )
+  const arr = confirmedMrr * 12
 
   const newSignupsLast30Days = companies.filter(c => new Date(c.created_at) >= thirtyDaysAgo).length
   const newEmployeesLast30Days = employees.filter(e => new Date(e.created_at) >= thirtyDaysAgo).length
@@ -235,7 +283,7 @@ export function AdminDashboard({
       .map(([tier, count]) => ({
         name: tier.charAt(0).toUpperCase() + tier.slice(1),
         value: count,
-        revenue: (PLAN_PRICES[tier] || 0) * count,
+        revenue: planMonthlyPrice(tier) * count,
       })),
   [planDistribution])
 
@@ -294,11 +342,58 @@ export function AdminDashboard({
         const created = new Date(c.created_at)
         return ['starter', 'pro', 'business', 'enterprise', 'fleet'].includes(c.plan_tier) && created <= monthEnd
       })
-      const revenue = paidAtTime.reduce((sum, c) => sum + (PLAN_PRICES[c.plan_tier] || 0), 0)
+      const revenue = paidAtTime.reduce((sum, c) => sum + planMonthlyPrice(c.plan_tier), 0)
       months.push({ label, revenue, customers: paidAtTime.length })
     }
     return months
   }, [companies, now])
+
+  // --- Live Paddle (real money, not estimates) ---
+  const paddleAvailable = !paddle.error
+  const paddleMrr = paddle.subscriptions.reduce((sum, s) => sum + s.monthlyAmount, 0)
+  const paddleCash30d = useMemo(() => {
+    const cutoff = now.getTime() - 30 * 24 * 60 * 60 * 1000
+    return paddle.transactions
+      .filter(t => t.currency === 'USD' && new Date(t.createdAt).getTime() >= cutoff)
+      .reduce((sum, t) => sum + t.total, 0)
+  }, [paddle, now])
+  const paddleMonthlyCash = useMemo(() => {
+    const months: { label: string; revenue: number; customers: number }[] = []
+    for (let i = 5; i >= 0; i--) {
+      const d = new Date(now.getFullYear(), now.getMonth() - i, 1)
+      const label = d.toLocaleDateString('en-US', { month: 'short' })
+      const revenue = paddle.transactions
+        .filter(t => {
+          const td = new Date(t.createdAt)
+          return t.currency === 'USD' && td.getFullYear() === d.getFullYear() && td.getMonth() === d.getMonth()
+        })
+        .reduce((sum, t) => sum + t.total, 0)
+      months.push({ label, revenue, customers: 0 })
+    }
+    return months
+  }, [paddle, now])
+  const paddleHasCashHistory = paddleMonthlyCash.some(m => m.revenue > 0)
+  const revenueChartData = paddleHasCashHistory ? paddleMonthlyCash : monthlyRevenue
+  const revenueChartEstimated = !paddleHasCashHistory
+
+  // --- Reminder delivery (last 30 days) ---
+  const reminderStats = useMemo(() => {
+    const cutoff = now.getTime() - 30 * 24 * 60 * 60 * 1000
+    const recent = reminderLogs.filter(r => new Date(r.sent_at).getTime() >= cutoff)
+    return {
+      total: recent.length,
+      email: recent.filter(r => r.channel === 'email').length,
+      sms: recent.filter(r => r.channel === 'sms').length,
+      lastSentAt: reminderLogs.length > 0 ? reminderLogs[0].sent_at : null,
+    }
+  }, [reminderLogs, now])
+
+  // --- Leads ---
+  const leadsLast7d = leads.filter(l => new Date(l.created_at).getTime() >= now.getTime() - 7 * 24 * 60 * 60 * 1000).length
+  const leadsLast30d = leads.filter(l => new Date(l.created_at).getTime() >= thirtyDaysAgo.getTime()).length
+
+  // --- Founder attention: billing that needs a human ---
+  const pastDueCompanies = companies.filter(c => c.billing_status === 'past_due' || c.billing_status === 'canceled')
 
   const certStatusData = useMemo(() => {
     const valid = certifications.filter(c => new Date(c.expiry_date) > thirtyDaysFromNow).length
@@ -372,11 +467,13 @@ export function AdminDashboard({
     { id: 'customers', label: 'Customers', icon: Building2 },
     { id: 'revenue', label: 'Revenue', icon: DollarSign },
     { id: 'activity', label: 'Activity', icon: Activity },
+    { id: 'system', label: 'System', icon: Server },
   ]
 
   return (
     <div className="space-y-6">
-      {/* Tab Navigation */}
+      {/* Tab Navigation + freshness */}
+      <div className="flex items-center justify-between gap-4 flex-wrap">
       <div className="flex items-center gap-1 bg-slate-800/50 backdrop-blur-sm border border-white/5 rounded-xl p-1.5 w-fit">
         {tabs.map(tab => (
           <button
@@ -393,6 +490,16 @@ export function AdminDashboard({
           </button>
         ))}
       </div>
+      <div className="flex items-center gap-3">
+        <span className="text-xs text-slate-500">Updated {new Date(fetchedAt).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}</span>
+        <button
+          onClick={() => router.refresh()}
+          className="flex items-center gap-1.5 px-3 py-2 bg-white/5 border border-white/10 text-white rounded-lg text-sm hover:bg-white/10 transition-colors"
+        >
+          <RefreshCw className="h-3.5 w-3.5" /> Refresh
+        </button>
+      </div>
+      </div>
 
       <AnimatePresence mode="wait">
         <motion.div
@@ -404,13 +511,48 @@ export function AdminDashboard({
         >
           {activeTab === 'overview' && (
             <div className="space-y-6">
+              {/* Needs attention today */}
+              {(() => {
+                const items: { label: string; count: number; detail: string; tab: Tab; tone: string }[] = []
+                if (trialExpiringIn7Days.length > 0) items.push({ label: 'Trials expiring in 7 days', count: trialExpiringIn7Days.length, detail: 'Follow up before they lapse — open Customers →', tab: 'customers', tone: 'text-amber-400 border-amber-500/20 bg-amber-500/5' })
+                if (activationRisks.length > 0) items.push({ label: 'Paid / active trials never activated', count: activationRisks.length, detail: 'No employees or no certifications yet — open Customers →', tab: 'customers', tone: 'text-blue-400 border-blue-500/20 bg-blue-500/5' })
+                if (pastDueCompanies.length > 0) items.push({ label: 'Past due / canceled billing', count: pastDueCompanies.length, detail: 'Needs a human check — open Customers →', tab: 'customers', tone: 'text-red-400 border-red-500/20 bg-red-500/5' })
+                if (unverifiedPaidCustomers.length > 0) items.push({ label: 'Paid tier, billing unverified', count: unverifiedPaidCustomers.length, detail: 'Reconcile against Paddle — open Revenue →', tab: 'revenue', tone: 'text-amber-400 border-amber-500/20 bg-amber-500/5' })
+                if (leadsLast7d > 0) items.push({ label: 'New leads (7 days)', count: leadsLast7d, detail: 'From the free template — see Recent leads below', tab: 'overview', tone: 'text-emerald-400 border-emerald-500/20 bg-emerald-500/5' })
+                if (items.length === 0) return (
+                  <div className="bg-emerald-500/5 border border-emerald-500/20 rounded-2xl px-6 py-4 flex items-center gap-3">
+                    <Check className="h-5 w-5 text-emerald-400" />
+                    <p className="text-sm text-emerald-300 font-medium">All clear — nothing needs attention today.</p>
+                  </div>
+                )
+                return (
+                  <div className="bg-slate-800/40 border border-white/5 rounded-2xl p-5">
+                    <h3 className="text-sm font-semibold text-white flex items-center gap-2 mb-3">
+                      <Bell className="h-4 w-4 text-amber-400" /> Needs attention today ({items.reduce((s, i) => s + i.count, 0)})
+                    </h3>
+                    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                      {items.map(item => (
+                        <button key={item.label} onClick={() => setActiveTab(item.tab)} className={`text-left rounded-xl border px-4 py-3 ${item.tone} hover:opacity-90 transition-opacity`}>
+                          <div className="flex items-baseline gap-2">
+                            <span className="text-2xl font-bold">{item.count}</span>
+                            <span className="text-sm font-medium text-white">{item.label}</span>
+                          </div>
+                          <p className="text-xs text-slate-400 mt-1">{item.detail}</p>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )
+              })()}
+              <p className="text-xs text-slate-500 -mt-2">MRR is gross list-price MRR (excludes Paddle fees of 5% + $0.50 and tax; annual plans counted at monthly list). “Confirmed” counts only billing_status active / trialing.</p>
+
               {/* Hero Stats */}
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                 <HeroStat
                   icon={DollarSign}
-                  label="Estimated MRR"
-                  value={`$${mrr.toLocaleString()}`}
-                  subtext={unverifiedPaidCustomers.length > 0 ? `${unverifiedPaidCustomers.length} needs Paddle reconciliation` : `$${arr.toLocaleString()} ARR`}
+                  label="Confirmed MRR"
+                  value={`$${confirmedMrr.toLocaleString()}`}
+                  subtext={unverifiedPaidCustomers.length > 0 ? `${unverifiedPaidCustomers.length} unverified · gross $${mrr.toLocaleString()}` : `Net (est.) $${Math.round(netMrr).toLocaleString()} · $${arr.toLocaleString()} ARR`}
                   gradient="from-emerald-500 to-teal-500"
                 />
                 <HeroStat
@@ -785,6 +927,41 @@ export function AdminDashboard({
                   </div>
                 </GlassCard>
               </div>
+
+              {/* Recent leads (free template) */}
+              <GlassCard>
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="text-sm font-semibold text-white flex items-center gap-2">
+                    <Inbox className="h-4 w-4 text-cyan-400" /> Recent Leads
+                  </h3>
+                  <span className="text-xs text-slate-500">{leads.length} total · {leadsLast30d} last 30d</span>
+                </div>
+                {leads.length === 0 ? (
+                  <p className="text-sm text-slate-500 py-6 text-center">No leads yet.</p>
+                ) : (
+                  <div className="space-y-2">
+                    {leads.slice(0, 8).map(l => (
+                      <div key={l.id} className="flex items-center justify-between py-2 border-b border-white/5 last:border-0">
+                        <div className="flex items-center gap-3">
+                          <div className="h-8 w-8 rounded-full bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-white text-xs font-bold">
+                            {l.name.charAt(0).toUpperCase()}
+                          </div>
+                          <div>
+                            <span className="text-sm font-medium text-white">{l.name} · {l.company}</span>
+                            <p className="text-xs text-slate-400">{l.email} · {l.source}</p>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <a href={`mailto:${l.email}`} className="flex items-center gap-1 px-2.5 py-1 bg-white/5 border border-white/10 rounded-lg text-xs text-white hover:bg-white/10">
+                            <Mail className="h-3 w-3" /> Email
+                          </a>
+                          <span className="text-xs text-slate-500">{timeAgo(l.created_at)}</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </GlassCard>
             </div>
           )}
 
@@ -876,8 +1053,8 @@ export function AdminDashboard({
                         const trialExpired = isTrial && new Date(c.trial_ends_at) <= now
                         const isExpanded = expandedCompany === c.id
                         return (
+                          <Fragment key={c.id}>
                           <tr
-                            key={c.id}
                             className="hover:bg-white/[0.02] cursor-pointer transition-colors"
                             onClick={() => setExpandedCompany(isExpanded ? null : c.id)}
                           >
@@ -920,6 +1097,67 @@ export function AdminDashboard({
                             </td>
                             <td className="px-4 py-3 text-slate-500 text-xs">{timeAgo(c.created_at)}</td>
                           </tr>
+                          {isExpanded && (
+                            <tr key={`${c.id}-detail`}>
+                              <td colSpan={9} className="px-4 py-5 bg-slate-800/30">
+                                <div className="grid md:grid-cols-3 gap-5">
+                                  <div>
+                                    <p className="text-xs font-medium text-slate-500 uppercase tracking-wider mb-2">Contact</p>
+                                    <p className="text-sm text-white font-medium">{profile?.full_name || '—'}</p>
+                                    <p className="text-sm text-slate-400">{profile?.email || '—'}</p>
+                                    <div className="flex items-center gap-2 mt-2">
+                                      {profile?.email && (
+                                        <a href={`mailto:${profile.email}`} className="flex items-center gap-1 px-2.5 py-1 bg-white/5 border border-white/10 rounded-lg text-xs text-white hover:bg-white/10">
+                                          <Mail className="h-3 w-3" /> Email owner
+                                        </a>
+                                      )}
+                                      <button
+                                        onClick={e => {
+                                          e.stopPropagation()
+                                          navigator.clipboard?.writeText(c.id)
+                                          setCopiedId(c.id)
+                                          setTimeout(() => setCopiedId(null), 1500)
+                                        }}
+                                        className="flex items-center gap-1 px-2.5 py-1 bg-white/5 border border-white/10 rounded-lg text-xs text-white hover:bg-white/10"
+                                      >
+                                        {copiedId === c.id ? <Check className="h-3 w-3 text-emerald-400" /> : <Copy className="h-3 w-3" />}
+                                        {copiedId === c.id ? 'Copied' : 'Copy company ID'}
+                                      </button>
+                                    </div>
+                                    <p className="text-[11px] text-slate-600 mt-2 font-mono break-all">{c.id}</p>
+                                  </div>
+                                  <div>
+                                    <p className="text-xs font-medium text-slate-500 uppercase tracking-wider mb-2">Billing</p>
+                                    <p className="text-sm text-slate-300">Plan: <span className="text-white font-medium">{c.plan_tier.toUpperCase()}</span> · {planPriceLabel(c.plan_tier)}</p>
+                                    <p className="text-sm text-slate-300">Status: <span className="text-white font-medium">{isTrial ? (trialExpired ? 'Trial expired' : 'Trialing') : BILLING_STATUS_LABELS[c.billing_status || 'unknown']}</span></p>
+                                    {isTrial && <p className="text-sm text-slate-300">Trial ends: <span className="text-white">{new Date(c.trial_ends_at).toLocaleDateString()}</span></p>}
+                                    {c.billing_status_updated_at && <p className="text-sm text-slate-300">Billing updated: <span className="text-white">{new Date(c.billing_status_updated_at).toLocaleDateString()}</span></p>}
+                                    <p className="text-sm text-slate-300">Joined: <span className="text-white">{new Date(c.created_at).toLocaleDateString()}</span> · Source: {c.signup_source || 'direct'}</p>
+                                  </div>
+                                  <div>
+                                    <p className="text-xs font-medium text-slate-500 uppercase tracking-wider mb-2">Links</p>
+                                    <div className="space-y-1.5">
+                                      {c.paddle_customer_id && (
+                                        <a href={`https://vendors.paddle.com/customers/${c.paddle_customer_id}`} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-sm text-blue-400 hover:text-blue-300">
+                                          Paddle customer <ExternalLink className="h-3 w-3" />
+                                        </a>
+                                      )}
+                                      {c.paddle_subscription_id && (
+                                        <a href={`https://vendors.paddle.com/subscriptions/${c.paddle_subscription_id}`} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-sm text-blue-400 hover:text-blue-300">
+                                          Paddle subscription <ExternalLink className="h-3 w-3" />
+                                        </a>
+                                      )}
+                                      <a href="https://supabase.com/dashboard/project/wevetfcezztyltocyebs/database/tables" target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-sm text-blue-400 hover:text-blue-300">
+                                        Open in Supabase <ExternalLink className="h-3 w-3" />
+                                      </a>
+                                      <p className="text-xs text-slate-500 pt-1">{empCount} employees · {certCount} certifications · {expCount} expiring in 30d</p>
+                                    </div>
+                                  </div>
+                                </div>
+                              </td>
+                            </tr>
+                          )}
+                          </Fragment>
                         )
                       })}
                       {filteredCompanies.length === 0 && (
@@ -938,12 +1176,18 @@ export function AdminDashboard({
 
           {activeTab === 'revenue' && (
             <div className="space-y-6">
+              {!paddleAvailable && (
+                <div className="bg-amber-500/5 border border-amber-500/20 rounded-2xl px-6 py-4">
+                  <p className="text-sm text-amber-300 font-medium">Paddle live data unavailable: {paddle.error}</p>
+                  <p className="text-xs text-slate-400 mt-1">Figures below are estimates from signup data, not Paddle transactions. <a href="https://vendors.paddle.com/" target="_blank" rel="noreferrer" className="text-amber-400 underline">Open Paddle dashboard →</a></p>
+                </div>
+              )}
               {/* Revenue Hero */}
               <div className="grid lg:grid-cols-3 gap-4">
-                <RevenueCard label="Paddle Balance (snapshot)" value="-$5.45" icon={DollarSign} gradient="from-rose-500 to-orange-500" />
+                <RevenueCard label={paddleAvailable ? 'Cash collected (30d, Paddle)' : 'Cash collected (30d) — unavailable'} value={paddleAvailable ? `$${Math.round(paddleCash30d).toLocaleString()}` : '—'} icon={DollarSign} gradient="from-rose-500 to-orange-500" />
                 <RevenueCard
                   label="Monthly Recurring Revenue"
-                  value={`$${mrr.toLocaleString()}`}
+                  value={`$${confirmedMrr.toLocaleString()}`}
                   icon={DollarSign}
                   gradient="from-emerald-500 to-teal-500"
                 />
@@ -955,20 +1199,71 @@ export function AdminDashboard({
                 />
                 <RevenueCard
                   label="Avg Revenue/Customer"
-                  value={paidCustomers.length > 0 ? `$${Math.round(mrr / paidCustomers.length)}` : '$0'}
+                  value={confirmedPaidCustomers.length > 0 ? `$${Math.round(confirmedMrr / confirmedPaidCustomers.length)}` : '$0'}
                   icon={Target}
                   gradient="from-purple-500 to-pink-500"
                 />
               </div>
 
+              {paddleAvailable && (
+                <GlassCard>
+                  <div className="flex items-center justify-between mb-4">
+                    <h3 className="text-sm font-semibold text-white flex items-center gap-2">
+                      <CreditCard className="h-4 w-4 text-emerald-400" /> Paddle — live
+                    </h3>
+                    <span className="text-xs text-slate-500">Live MRR ${paddleMrr.toLocaleString()} · {paddle.subscriptions.length} active · fetched {new Date(paddle.fetchedAt).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}</span>
+                  </div>
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <p className="text-xs font-medium text-slate-400 uppercase tracking-wider mb-2">Active subscriptions</p>
+                      {paddle.subscriptions.length === 0 ? <p className="text-sm text-slate-500">None.</p> : paddle.subscriptions.map(s => {
+                        const company = companies.find(c => c.paddle_subscription_id === s.id)
+                        return (
+                          <div key={s.id} className="flex items-center justify-between py-2 border-b border-white/5 last:border-0">
+                            <div>
+                              <span className="text-sm font-medium text-white">{company?.name || s.customerId || s.id}</span>
+                              <p className="text-xs text-slate-400">{s.planKey ? s.planKey.toUpperCase() : 'Unknown plan'} · next bill {s.nextBilledAt ? new Date(s.nextBilledAt).toLocaleDateString() : '—'}</p>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <span className="text-sm font-bold text-emerald-400">${s.monthlyAmount.toLocaleString()}/mo</span>
+                              <a href={`https://vendors.paddle.com/subscriptions/${s.id}`} target="_blank" rel="noreferrer" className="text-slate-500 hover:text-white"><ExternalLink className="h-3.5 w-3.5" /></a>
+                            </div>
+                          </div>
+                        )
+                      })}
+                    </div>
+                    <div>
+                      <p className="text-xs font-medium text-slate-400 uppercase tracking-wider mb-2">Recent payments (completed)</p>
+                      {paddle.transactions.length === 0 ? <p className="text-sm text-slate-500">None yet.</p> : paddle.transactions.slice(0, 8).map(t => {
+                        const company = companies.find(c => c.paddle_customer_id === t.customerId || c.paddle_subscription_id === t.subscriptionId)
+                        return (
+                          <div key={t.id} className="flex items-center justify-between py-2 border-b border-white/5 last:border-0">
+                            <div>
+                              <span className="text-sm font-medium text-white">{company?.name || t.customerId || 'Unknown'}</span>
+                              <p className="text-xs text-slate-400">{new Date(t.createdAt).toLocaleDateString()} · {t.id}</p>
+                            </div>
+                            <span className="text-sm font-bold text-emerald-400">${t.total.toLocaleString()} {t.currency}</span>
+                          </div>
+                        )
+                      })}
+                    </div>
+                  </div>
+                </GlassCard>
+              )}
+
               {/* Revenue Chart */}
               <GlassCard>
-                <h3 className="text-sm font-semibold text-white flex items-center gap-2 mb-4">
-                  <BarChart3 className="h-4 w-4 text-emerald-400" /> Revenue Trend (6 Months)
-                </h3>
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="text-sm font-semibold text-white flex items-center gap-2">
+                    <BarChart3 className="h-4 w-4 text-emerald-400" /> {revenueChartEstimated ? 'Revenue Trend (6 Months)' : 'Cash Collected (6 Months, Paddle)'}
+                  </h3>
+                  <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${revenueChartEstimated ? 'bg-amber-500/10 text-amber-400 border border-amber-500/20' : 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'}`}>
+                    {revenueChartEstimated ? 'Estimated — from signup dates' : 'Live — Paddle transactions'}
+                  </span>
+                </div>
                 <div className="h-72">
                   <ResponsiveContainer width="100%" height="100%">
-                    <AreaChart data={monthlyRevenue}>
+                    <AreaChart data={revenueChartData}>
                       <defs>
                         <linearGradient id="revenueGrad" x1="0" y1="0" x2="0" y2="1">
                           <stop offset="5%" stopColor="#10b981" stopOpacity={0.3} />
@@ -991,18 +1286,18 @@ export function AdminDashboard({
                   <Layers className="h-4 w-4 text-purple-400" /> Revenue by Plan
                 </h3>
                 <div className="space-y-4">
-                  {['starter', 'pro', 'business'].map(tier => {
+                  {['starter', 'pro', 'business', 'fleet'].map(tier => {
                     const count = planDistribution[tier] || 0
-                    const revenue = (PLAN_PRICES[tier] || 0) * count
+                    const revenue = planMonthlyPrice(tier) * count
                     const pct = mrr > 0 ? (revenue / mrr) * 100 : 0
                     return (
                       <div key={tier}>
                         <div className="flex items-center justify-between mb-2">
                           <div className="flex items-center gap-3">
-                            <span className={`px-2.5 py-1 rounded-full text-[10px] font-semibold ${TIER_COLORS[tier]}`}>
+                            <span className={`px-2.5 py-1 rounded-full text-[10px] font-semibold ${TIER_COLORS[tier] || TIER_COLORS.trial}`}>
                               {tier.toUpperCase()}
                             </span>
-                            <span className="text-sm text-slate-300">{count} customers x ${PLAN_PRICES[tier]}/mo</span>
+                            <span className="text-sm text-slate-300">{count} customers x {planPriceLabel(tier)}</span>
                           </div>
                           <span className="text-sm font-bold text-white">${revenue}/mo</span>
                         </div>
@@ -1013,13 +1308,19 @@ export function AdminDashboard({
                             transition={{ duration: 0.8, ease: 'easeOut' }}
                             className="h-2 rounded-full"
                             style={{
-                              background: tier === 'starter' ? '#3b82f6' : tier === 'pro' ? '#8b5cf6' : '#f59e0b'
+                              background: tier === 'starter' ? '#3b82f6' : tier === 'pro' ? '#8b5cf6' : tier === 'fleet' ? '#06b6d4' : '#f59e0b'
                             }}
                           />
                         </div>
                       </div>
                     )
                   })}
+                  {(planDistribution.enterprise || 0) > 0 && (
+                    <div className="flex items-center justify-between pt-1">
+                      <span className="text-sm text-slate-300">{planDistribution.enterprise} enterprise customers — price not in PLANS (custom)</span>
+                      <span className="text-sm font-bold text-white">—</span>
+                    </div>
+                  )}
                 </div>
               </GlassCard>
 
@@ -1049,7 +1350,7 @@ export function AdminDashboard({
                             <span className={`px-2.5 py-1 rounded-full text-[10px] font-semibold ${TIER_COLORS[c.plan_tier]}`}>
                               {c.plan_tier.toUpperCase()}
                             </span>
-                            <span className="text-sm font-bold text-emerald-400">${PLAN_PRICES[c.plan_tier]}/mo</span>
+                            <span className="text-sm font-bold text-emerald-400">{planPriceLabel(c.plan_tier)}</span>
                           </div>
                         </div>
                       )
@@ -1131,6 +1432,99 @@ export function AdminDashboard({
                   </div>
                 </GlassCard>
               </div>
+            </div>
+          )}
+
+          {activeTab === 'system' && (
+            <div className="space-y-6">
+              {/* Scheduled jobs */}
+              <GlassCard>
+                <h3 className="text-sm font-semibold text-white flex items-center gap-2 mb-1">
+                  <Clock className="h-4 w-4 text-blue-400" /> Scheduled jobs (Vercel crons)
+                </h3>
+                <p className="text-xs text-slate-400 mb-4">Times in UTC; IST = UTC + 5:30. “Last evidence” is the newest matching database row — a cron with no stored log can only be checked in Vercel logs.</p>
+                <div className="space-y-3">
+                  {[
+                    { path: '/api/cron/check-expirations', schedule: '0 13 * * *', ist: '18:30 IST', purpose: 'Sends expiry reminders (90/60/30/7/1 days)', evidence: reminderStats.lastSentAt ? `Last reminder sent ${timeAgo(reminderStats.lastSentAt)}` : 'No reminders sent in the last 90 days' },
+                    { path: '/api/cron/trial-drip', schedule: '0 14 * * *', ist: '19:30 IST', purpose: 'Trial drip emails (days 1, 3, 7, 12, 14)', evidence: 'No run log stored — check Vercel logs' },
+                    { path: '/api/cron/reconcile-paddle', schedule: '0 15 * * *', ist: '20:30 IST', purpose: 'Upgrades trial → paid when a Paddle webhook was lost', evidence: 'No run log stored — check Vercel logs' },
+                  ].map(cron => (
+                    <div key={cron.path} className="flex flex-wrap items-center justify-between gap-3 bg-slate-800/30 rounded-xl px-4 py-3 border border-white/5">
+                      <div>
+                        <span className="text-sm font-mono text-white">{cron.path}</span>
+                        <p className="text-xs text-slate-400 mt-0.5">{cron.purpose}</p>
+                      </div>
+                      <div className="text-right">
+                        <p className="text-xs text-slate-300 font-mono">{cron.schedule} UTC · {cron.ist}</p>
+                        <p className="text-xs text-slate-500 mt-0.5">{cron.evidence}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <a href="https://vercel.com/dashboard" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-sm text-blue-400 hover:text-blue-300 mt-4">
+                  Open Vercel logs <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              </GlassCard>
+
+              <div className="grid lg:grid-cols-2 gap-6">
+                {/* Reminder delivery */}
+                <GlassCard>
+                  <h3 className="text-sm font-semibold text-white flex items-center gap-2 mb-4">
+                    <Mail className="h-4 w-4 text-emerald-400" /> Reminder delivery (last 30 days)
+                  </h3>
+                  <div className="grid grid-cols-3 gap-3 mb-4">
+                    <NumberCard label="Sent" value={reminderStats.total} />
+                    <NumberCard label="Email" value={reminderStats.email} accent="green" />
+                    <NumberCard label="SMS" value={reminderStats.sms} accent="amber" />
+                  </div>
+                  <p className="text-xs text-slate-400">Last reminder sent: <span className="text-white">{reminderStats.lastSentAt ? new Date(reminderStats.lastSentAt).toLocaleString() : '—'}</span></p>
+                  <p className="text-xs text-slate-500 mt-2">Known gap: the cron only alerts for certificates expiring exactly on a reminder day (90/60/30/7/1). Already-expired certificates and certificates whose window already passed never alert — a catch-up fix is planned.</p>
+                </GlassCard>
+
+                {/* Deployment */}
+                <GlassCard>
+                  <h3 className="text-sm font-semibold text-white flex items-center gap-2 mb-4">
+                    <Settings className="h-4 w-4 text-cyan-400" /> Deployment
+                  </h3>
+                  <p className="text-sm text-slate-300">Live commit: <span className="text-white font-mono text-xs">{deployedCommit ? deployedCommit.slice(0, 7) : 'Not available (local/dev)'}</span></p>
+                  {deployedCommit && (
+                    <a href={`https://github.com/subodhkv2/certtracker/commit/${deployedCommit}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-sm text-blue-400 hover:text-blue-300 mt-2">
+                      View commit on GitHub <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                  )}
+                  <div className="flex flex-wrap gap-2 mt-4">
+                    <a href="https://github.com/subodhkv2/certtracker" target="_blank" rel="noreferrer" className="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-xs text-white hover:bg-white/10">GitHub repo</a>
+                    <a href="https://vercel.com/dashboard" target="_blank" rel="noreferrer" className="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-xs text-white hover:bg-white/10">Vercel dashboard</a>
+                  </div>
+                  <p className="text-xs text-slate-500 mt-4">Data on this page was fetched at {new Date(fetchedAt).toLocaleString()}. Use Refresh (top right) to re-fetch.</p>
+                </GlassCard>
+              </div>
+
+              {/* Services & accounts */}
+              <GlassCard>
+                <h3 className="text-sm font-semibold text-white flex items-center gap-2 mb-4">
+                  <Server className="h-4 w-4 text-purple-400" /> Services &amp; accounts
+                </h3>
+                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                  {[
+                    { name: 'Paddle (payments)', note: paddleAvailable ? `${paddle.subscriptions.length} active subs · live` : `Unavailable: ${paddle.error}`, href: 'https://vendors.paddle.com/' },
+                    { name: 'Supabase (database)', note: 'Project wevetfcezztyltocyebs · Free tier', href: 'https://supabase.com/dashboard/project/wevetfcezztyltocyebs' },
+                    { name: 'Vercel (hosting + crons)', note: 'Project certtracker-v2 · Hobby', href: 'https://vercel.com/dashboard' },
+                    { name: 'Resend (email)', note: 'Free plan · usage & limits in the Resend dashboard', href: 'https://resend.com/emails' },
+                    { name: 'Twilio (SMS)', note: 'Trial vs paid, balance & A2P status unchecked — verify in console', href: 'https://console.twilio.com/' },
+                    { name: 'Search Console (SEO)', note: 'Check indexing & performance in Search Console', href: 'https://search.google.com/search-console' },
+                    { name: 'Hostinger (domain + mail)', note: 'Auto-renew ON · getcerttracker.com expires 2027-05-06', href: 'https://hpanel.hostinger.com/' },
+                  ].map(svc => (
+                    <a key={svc.name} href={svc.href} target="_blank" rel="noreferrer" className="block rounded-xl border border-white/5 bg-slate-800/30 px-4 py-3 hover:bg-slate-800/50 transition-colors">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-sm font-medium text-white">{svc.name}</span>
+                        <ExternalLink className="h-3.5 w-3.5 text-slate-500 shrink-0" />
+                      </div>
+                      <p className="text-xs text-slate-400 mt-1">{svc.note}</p>
+                    </a>
+                  ))}
+                </div>
+              </GlassCard>
             </div>
           )}
         </motion.div>
