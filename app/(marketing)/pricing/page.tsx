@@ -8,8 +8,8 @@ import { FAQ } from '@/components/marketing/faq'
 import { faqs } from '@/lib/faq-data'
 
 export const metadata: Metadata = {
-  title: 'Pricing - Employee Certification Tracking Software | CertTracker',
-  description: 'CertTracker pricing starts at $49/month (USD). Track employee certifications, training, renewals, classes, and audit-ready records. 14-day Starter trial, no credit card required.',
+  title: 'CertTracker Pricing: Plans From $49/mo | 14-Day Free Trial',
+  description: 'Starter $49, Pro $99, Business $149, Fleet $299 per month. 14-day free trial, no card required. 30-day money-back guarantee on new subscriptions.',
   alternates: {
     canonical: 'https://getcerttracker.com/pricing',
   },
