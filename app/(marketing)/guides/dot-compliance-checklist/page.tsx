@@ -9,7 +9,7 @@ import { CheckCircle, ArrowRight, AlertTriangle } from 'lucide-react'
 export const metadata: Metadata = {
   title: 'DOT Compliance Checklist for Trucking Companies (2026)',
   description:
-    'The complete DOT compliance checklist for trucking companies: driver qualification files, vehicle maintenance, drug & alcohol testing, hours of service, and how to stay audit-ready year-round.',
+    'DOT compliance checklist for trucking companies: driver qualification files, vehicle maintenance, drug & alcohol testing, and hours of service.',
   alternates: {
     canonical: 'https://getcerttracker.com/guides/dot-compliance-checklist',
   },
@@ -30,6 +30,10 @@ export const metadata: Metadata = {
 const checklistSections = [
   {
     title: 'Driver Qualification Files (DQF)',
+    links: [
+      { label: 'how to check a driver\'s CDL status', href: '/blog/how-to-check-cdl-status' },
+      { label: 'DOT medical card tracking', href: '/guides/dot-medical-card-tracking' },
+    ],
     regulation: '49 CFR 391.51',
     items: [
       'Valid CDL with proper endorsements — verified before hire and on renewal',
@@ -173,6 +177,15 @@ export default function DotComplianceChecklistPage() {
                     </li>
                   ))}
                 </ul>
+                {section.links && (
+                  <div className="mt-5 flex flex-wrap gap-3">
+                    {section.links.map((link) => (
+                      <Link key={link.href} href={link.href} className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 shadow-soft transition-colors hover:border-indigo-300 hover:text-indigo-700 dark:border-white/10 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-indigo-400/40 dark:hover:text-indigo-300">
+                        {link.label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
               </SoftCard>
             ))}
           </div>
@@ -221,6 +234,12 @@ export default function DotComplianceChecklistPage() {
               className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-7 py-3.5 text-sm font-extrabold text-slate-700 shadow-soft dark:border-white/10 dark:bg-slate-900 dark:text-slate-200"
             >
               CertTracker for Trucking
+            </Link>
+            <Link
+              href="/pricing"
+              className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-7 py-3.5 text-sm font-extrabold text-slate-700 shadow-soft dark:border-white/10 dark:bg-slate-900 dark:text-slate-200"
+            >
+              Plans from $49/mo
             </Link>
           </div>
           <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">
