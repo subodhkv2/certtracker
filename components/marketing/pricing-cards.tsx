@@ -26,7 +26,7 @@ export function PricingCards() {
           <SectionHead
             pill="Pricing"
             title={<>Simple pricing, <span className="bg-gradient-to-r from-blue-600 to-violet-600 dark:from-blue-400 dark:to-violet-400 bg-clip-text text-transparent">serious savings.</span></>}
-            lede="Start free for 14 days. No credit card. Cancel anytime. Every plan includes unlimited reminders."
+            lede="Start free for 14 days. No credit card. Cancel anytime. Every plan includes automatic reminders at 90, 60, 30, 7 and 1 day."
           />
         </motion.div>
 
