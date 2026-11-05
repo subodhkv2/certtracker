@@ -9,7 +9,7 @@ const url = 'https://getcerttracker.com/resources/employee-certification-tracker
 
 export const metadata: Metadata = {
   title: 'Free Employee Certification Tracker Template (CSV) | CertTracker',
-  description: 'Download a free employee certification tracker template for licenses, training, expiry dates, renewal owners, status, and document links. No email required.',
+  description: 'Free CSV template for employee licenses, certifications, expiry dates, renewal owners, and status. No email required. Pairs with free 48-hour import.',
   alternates: { canonical: url },
   openGraph: {
     title: 'Free Employee Certification Tracker Template',
@@ -89,6 +89,9 @@ export default function EmployeeCertificationTrackerTemplatePage() {
                 <Download className="h-4 w-4" />Download
               </a>
             </div>
+            <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">
+              Using this template with a team? See <Link href="/pricing" className="font-bold text-indigo-600 hover:underline dark:text-indigo-400">Plans from $49/mo</Link> for automatic reminders and audit-ready reports.
+            </p>
             <div className="mt-6 overflow-hidden rounded-2xl border border-slate-100 text-sm dark:border-white/10">
               <div className="grid grid-cols-[1.1fr_1.2fr_.8fr] bg-slate-50 px-4 py-3 font-bold text-slate-500 dark:bg-slate-800 dark:text-slate-300">
                 <span>Employee</span><span>Requirement</span><span>Status</span>
