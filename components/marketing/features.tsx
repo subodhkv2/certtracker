@@ -110,7 +110,7 @@ export function HowItWorks() {
 
 /* ---------- Feature bento ---------- */
 const features = [
-  { icon: BellRing, tint: 'bg-amber-100 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400', title: 'Automatic reminders', copy: 'Email + SMS alerts at 90, 60, 30, 7 and 1 day before anything expires. Nobody slips through.' },
+  { icon: BellRing, tint: 'bg-amber-100 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400', title: 'Automatic reminders', copy: 'Email alerts on all plans; Email + SMS on Pro and up, at 90, 60, 30, 7 and 1 day before anything expires. Nobody slips through.' },
   { icon: FileCheck, tint: 'bg-emerald-100 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400', title: 'Audit-ready reports', copy: 'Generate professional PDF reports in one click when auditors arrive. Filterable by anything.' },
   { icon: UploadCloud, tint: 'bg-blue-100 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400', title: 'Document upload', copy: 'Snap photos or upload PDFs of certificates. Access them anywhere, anytime.' },
   { icon: Users, tint: 'bg-violet-100 text-violet-600 dark:bg-violet-500/15 dark:text-violet-400', title: 'Employee self-portal', copy: 'Employees upload their own certs and complete training. Less admin work for you.' },
