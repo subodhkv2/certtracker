@@ -412,8 +412,8 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: 'how-to-choose-certification-tracking-software',
-    title: 'How to Choose Certification Tracking Software: A Buyer\'s Guide',
-    description: 'A comprehensive buyer\'s guide to choosing the right certification tracking software for your organization, covering key features, pricing, vendor questions, and red flags to watch for.',
+    title: 'How to Choose Certification Tracking Software: A Buyer\'s Guide (2026)',
+    description: 'How to choose certification tracking software: features, pricing questions, vendor red flags, and evaluation criteria. CertTracker from $49/mo, 14-day free trial.',
     date: '2026-01-15',
     readTime: '11 min read',
     category: 'General',
@@ -482,6 +482,9 @@ export const blogPosts: BlogPost[] = [
       { label: 'What is Regulatory Compliance?', href: '/glossary/regulatory-compliance' },
       { label: 'Compare: CertTracker vs Spreadsheets', href: '/compare/spreadsheets' },
       { label: 'Compare: CertTracker vs HR Software', href: '/compare/hr-software' },
+      { label: 'CertTracker pricing', href: '/pricing' },
+      { label: '7 best certification tracking software compared', href: '/guides/best-certification-tracking-software' },
+      { label: 'CertTracker vs Expiration Reminder', href: '/compare/expiration-reminder' },
     ],
   },
   {
@@ -1479,8 +1482,8 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: 'how-to-check-cdl-status',
-    title: 'How to Check Your CDL Status: State-by-State License Lookup Guide (2026)',
-    description: 'Learn how to check your CDL status online, verify your DOT medical card, look up endorsements, and ensure your commercial driver\'s license is current and compliant.',
+    title: 'How to Check My CDL Status: State-by-State Lookup Guide (2026)',
+    description: 'How to check your CDL status online: state-by-state DMV lookup, DOT medical card verification, and endorsement checks for drivers and fleet managers.',
     date: '2026-10-20',
     readTime: '8 min read',
     category: 'Trucking',
@@ -1545,6 +1548,8 @@ export const blogPosts: BlogPost[] = [
       { label: 'How to Survive a DOT Audit', href: '/blog/how-to-survive-dot-audit' },
       { label: 'CertTracker for Trucking', href: '/trucking' },
           { label: 'Driver Qualification File Tracking', href: '/trucking/driver-qualification-file-tracking' },
+      { label: 'CertTracker pricing from $49/mo', href: '/pricing' },
+      { label: 'free employee certification tracker template', href: '/resources/employee-certification-tracker-template' },
 ],
   },
   {
