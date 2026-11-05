@@ -19,14 +19,14 @@ const promises = [
     tint: 'bg-emerald-100 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400',
     title: 'Audit-ready in 30 days — or we work free',
     description:
-      "If your team isn't fully audit-ready within 30 days, we keep working with you free until you are. The risk is ours, not yours.",
+      "If your team isn't fully audit-ready within 30 days, we keep working with you free until you are. We do the setup work — free until you're audit-ready.",
   },
   {
     icon: Undo2,
     tint: 'bg-violet-100 text-violet-600 dark:bg-violet-500/15 dark:text-violet-400',
     title: '30-day money-back guarantee',
     description:
-      "Run it on your real data. If you're not happy in the first 30 days, you get a full refund. No questions, no forms.",
+      "Run it on your real data. If you're not happy in the first 30 days, you get a full refund.",
   },
 ]
 
