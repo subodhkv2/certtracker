@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'CertTracker vs Remindax: Modern Certification Tracking Alternative',
-    description: 'Remindax starts at $12/month. Compare what you get — and why compliance teams upgrade to a modern, focused certification tracker.',
+    description: 'Remindax offers a free plan (15 tracked items); paid plans run from Basic $29/month through Premium $299/month. Compare what you get — and why compliance teams upgrade to a modern, focused certification tracker.',
     url: 'https://getcerttracker.com/compare/remindax',
   },
   keywords: [
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 const comparisonRows = [
   {
     feature: 'Starting price',
-    competitor: 'Free plan (25 tracked items); paid from $12/month',
+    competitor: 'Free plan (15 tracked items); paid from $29/month (Basic) to $299/month (Premium)',
     certtracker: '$49/month (Starter: 50 employees, unlimited certifications)',
     competitorHas: true,
   },
@@ -77,7 +77,7 @@ const comparisonRows = [
   },
   {
     feature: 'Modern interface',
-    competitor: 'Functional but dated UI',
+    competitor: 'Functional interface',
     certtracker: 'Modern dashboard your team will actually enjoy opening',
     competitorHas: false,
   },
@@ -109,7 +109,7 @@ const switchReasons = [
 const faqs = [
   {
     q: 'Is CertTracker more expensive than Remindax?',
-    a: 'Remindax has a lower entry price — a free plan for 25 tracked items and paid plans from $12/month based on public pricing as of October 2026. CertTracker starts at $49/month for 50 employees with unlimited certifications, training tracking, a compliance matrix, and free white-glove data import. Choose based on whether you need simple reminders or full compliance management.',
+    a: 'Remindax has a lower entry price — a free plan for 15 tracked items and paid plans from $29/month (Basic) to $299/month (Premium) based on public pricing as of November 2026. CertTracker starts at $49/month for 50 employees with unlimited certifications, training tracking, a compliance matrix, and free white-glove data import. Choose based on whether you need simple reminders or full compliance management.',
   },
   {
     q: 'What does CertTracker do that Remindax doesn\u2019t?',
@@ -153,7 +153,7 @@ export default function RemindaxPage() {
           <SectionHead
             pill="Side by side"
             title="Feature Comparison"
-            lede="Based on public pricing and feature pages as of October 2026."
+            lede="Based on public pricing and feature pages as of November 2026."
           />
           <div className="mt-12 overflow-hidden rounded-[1.75rem] border border-slate-100 bg-white shadow-soft-lg dark:border-white/10 dark:bg-slate-900">
             <div className="overflow-x-auto">
@@ -162,14 +162,7 @@ export default function RemindaxPage() {
                   <tr className="bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 text-white">
                     <th className="px-6 py-5 text-left text-sm font-bold">Feature</th>
                     <th className="px-6 py-5 text-left text-sm font-bold">Remindax</th>
-                    <th className="px-6 py-5 text-left text-sm font-bold">
-                      <span className="inline-flex items-center gap-2.5">
-                        CertTracker
-                        <span className="rounded-full bg-white/20 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider">
-                          Recommended
-                        </span>
-                      </span>
-                    </th>
+                    <th className="px-6 py-5 text-left text-sm font-bold">CertTracker</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -203,7 +196,7 @@ export default function RemindaxPage() {
             </div>
           </div>
           <p className="mt-4 text-center text-xs text-slate-400 dark:text-slate-500">
-            Competitor details based on publicly available pricing as of October 2026 and may change.
+            Competitor details based on publicly available pricing as of November 2026 and may change.
           </p>
         </div>
       </section>
