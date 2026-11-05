@@ -26,14 +26,14 @@ import {
 export const metadata: Metadata = {
   title: 'About CertTracker — Our Story | getcerttracker.com',
   description:
-    'Meet Subodh Kumar, founder & CEO of CertTracker, and co-founder Shubham Singh. Learn why we built simple certification tracking software for regulated industries.',
+    'Meet Subodh Kumar, founder & CEO of CertTracker. Learn why he built simple certification tracking software for regulated industries.',
   alternates: {
     canonical: 'https://getcerttracker.com/about',
   },
   openGraph: {
     title: 'About CertTracker — Our Story',
     description:
-      'Meet Subodh Kumar, founder & CEO of CertTracker, and co-founder Shubham Singh. Simple certification tracking software for regulated industries.',
+      'Meet Subodh Kumar, founder & CEO of CertTracker. Simple certification tracking software for regulated industries.',
     url: 'https://getcerttracker.com/about',
   },
   keywords: ['CertTracker founder', 'certification tracking company', 'about CertTracker'],
@@ -89,7 +89,7 @@ const differentiators = [
   },
   {
     title: 'Real support from real people',
-    desc: 'When you reach out, you hear back from the team that built the product — not a call center script. We genuinely care about keeping your business safe.',
+    desc: 'When you reach out, you hear back from the founder that built the product — not a call center script. We genuinely care about keeping your business safe.',
   },
 ]
 
@@ -177,6 +177,9 @@ export default function AboutPage() {
               title="Why I Built CertTracker"
               lede="It started with a phone call that changed everything."
             />
+            <p className="mt-6 text-center text-sm text-slate-500 dark:text-slate-400">
+              Note: the stories below are illustrative examples of common situations, not accounts of named real customers.
+            </p>
 
             <div className="mt-14 space-y-6">
               {/* Card 1 */}
@@ -304,7 +307,7 @@ export default function AboutPage() {
             <SectionHead
               pill="Leadership"
               title="The People Behind CertTracker"
-              lede="A lean, focused team driven by one conviction: compliance should protect your business, not burden it."
+              lede="Built and run by its founder, driven by one conviction: compliance should protect your business, not burden it."
             />
 
             <div className="mt-14 space-y-6">
@@ -350,32 +353,7 @@ export default function AboutPage() {
                 </div>
               </SoftCard>
 
-              {/* Shubham — Co-Founder */}
-              <SoftCard hover={false} className="p-8 sm:p-10">
-                <div className="flex flex-col items-center gap-8 sm:flex-row sm:items-start">
-                  <div className="relative shrink-0">
-                    <div className="absolute -inset-1 rounded-[1.4rem] bg-gradient-to-br from-indigo-400 to-violet-500 opacity-40 blur-sm" />
-                    <div className="relative h-40 w-32 overflow-hidden rounded-[1.2rem] shadow-soft sm:h-44 sm:w-36">
-                      <Image src="/cofounder.jpg" alt="Shubham Singh - Co-Founder" width={200} height={224} className="h-full w-full object-cover object-top" />
-                    </div>
-                  </div>
-                  <div className="flex-1 text-center sm:text-left">
-                    <h3 className="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">Shubham Singh</h3>
-                    <span className="mb-5 mt-2 inline-block rounded-full bg-indigo-100 px-3.5 py-1 text-xs font-bold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">Co-Founder</span>
-                    <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                      Shubham spearheads CertTracker&rsquo;s go-to-market strategy, leading
-                      efforts across marketing, brand development, and strategic partnerships.
-                      His focus is ensuring the right businesses discover CertTracker at the
-                      right time — and that every touchpoint builds trust and long-term value.
-                    </p>
-                    <div className="mt-5 flex flex-wrap justify-center gap-2 sm:justify-start">
-                      {['Marketing Strategy', 'Business Development', 'Partnerships'].map((tag) => (
-                        <Pill key={tag} color="violet">{tag}</Pill>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </SoftCard>
+
             </div>
           </div>
         </section>
@@ -448,19 +426,6 @@ export default function AboutPage() {
                 url: 'https://getcerttracker.com',
               },
               sameAs: ['https://www.linkedin.com/company/getcerttracker/'],
-            },
-            {
-              '@context': 'https://schema.org',
-              '@type': 'Person',
-              name: 'Shubham Singh',
-              jobTitle: 'Co-Founder',
-              url: 'https://getcerttracker.com/about',
-              image: 'https://getcerttracker.com/cofounder.jpg',
-              worksFor: {
-                '@type': 'Organization',
-                name: 'CertTracker',
-                url: 'https://getcerttracker.com',
-              },
             },
           ]),
         }}
