@@ -7,7 +7,7 @@ import { RefundRequestForm } from '@/components/marketing/refund-request-form'
 
 export const metadata: Metadata = {
   title: 'Refund Policy | CertTracker',
-  description: 'CertTracker refund policy. 30-day money-back guarantee on all paid plans. Cancel anytime, no questions asked.',
+  description: 'CertTracker refund policy. 30-day money-back guarantee on new subscriptions only. Cancel anytime, no questions asked.',
   alternates: {
     canonical: 'https://getcerttracker.com/refund-policy',
   },
@@ -35,7 +35,7 @@ export default function RefundPage() {
               <section>
                 <h2 className="mb-3 text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">30-Day Money-Back Guarantee</h2>
                 <p>
-                  We offer a <strong className="font-bold text-slate-800 dark:text-slate-200">30-day money-back guarantee</strong> on all paid plans. If you are not satisfied
+                  We offer a <strong className="font-bold text-slate-800 dark:text-slate-200">30-day money-back guarantee</strong> on new subscriptions only. If you are not satisfied
                   with CertTracker for any reason within the first 30 days of your paid subscription, contact us
                   and we will issue a full refund — no questions asked.
                 </p>
@@ -84,8 +84,8 @@ export default function RefundPage() {
                 </p>
                 <ul className="mt-3 list-disc space-y-2 pl-6">
                   <li>You will retain full access to CertTracker until the end of your current billing period.</li>
-                  <li>Your account will be downgraded to the free trial tier after the billing period ends.</li>
-                  <li>Your data (employees, certifications, documents) will be preserved and accessible if you choose to resubscribe.</li>
+                  <li>Your account will become read-only after the billing period ends.</li>
+                  <li>Your data (employees, certifications, documents) will be preserved for 90 days after cancellation, and accessible if you choose to resubscribe within that period.</li>
                 </ul>
               </section>
 
@@ -104,6 +104,9 @@ export default function RefundPage() {
                   Refunds may be denied in cases of abuse, including but not limited to creating multiple accounts
                   to repeatedly claim the money-back guarantee, or using the service in violation of our{' '}
                   <Link href="/terms" className="font-medium text-indigo-600 hover:underline dark:text-indigo-400">Terms of Service</Link>.
+                </p>
+                <p>
+                  Duplicate charges or charges caused by a CertTracker system error are refunded in full.
                 </p>
               </section>
 
