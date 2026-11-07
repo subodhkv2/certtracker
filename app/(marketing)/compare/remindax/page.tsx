@@ -42,7 +42,7 @@ const comparisonRows = [
   {
     feature: 'Expiry reminders',
     competitor: 'Email, SMS & WhatsApp reminders',
-    certtracker: 'Email & SMS reminders at 90, 60, 30, 7, and 1 day before expiry',
+    certtracker: 'Email & SMS reminders (SMS on Pro and up) at 90, 60, 30, 7, and 1 day before expiry',
     competitorHas: true,
   },
   {
@@ -125,7 +125,7 @@ const faqs = [
   },
   {
     q: 'Does CertTracker send WhatsApp reminders like Remindax?',
-    a: 'CertTracker sends expiry reminders by email and SMS at 90, 60, 30, 7, and 1 day before a certification expires. WhatsApp reminders are not currently offered.',
+    a: 'CertTracker sends expiry reminders by email at 90, 60, 30, 7, and 1 day before a certification expires (SMS on Pro and up). WhatsApp reminders are not currently offered.',
   },
 ]
 
