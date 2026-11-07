@@ -35,9 +35,9 @@ const tools = [
     price: 'From $49/month · 14-day free trial, no credit card',
     pros: [
       'Purpose-built for employee certifications, licenses & training records',
-      'Automated 90/60/30/7/1-day expiry reminders by email & SMS',
+      'Automated 90/60/30/7/1-day expiry reminders — email on all plans, email & SMS on Pro and up',
       'Employee × requirement compliance matrix with gap view',
-      'Free white-glove data import — send your spreadsheet, we set it up in 24h',
+      'Free white-glove data import — send your spreadsheet, we set it up in 48 hours',
       'Founder-led support — real replies, not ticket queues',
     ],
     cons: [
@@ -167,7 +167,7 @@ const faqs = [
   },
   {
     q: 'Can certification tracking software send automatic reminders?',
-    a: 'Yes — this is the core feature. CertTracker sends email and SMS reminders at 90, 60, 30, 7, and 1 day before expiry. Most dedicated tools offer multi-stage reminders; make sure yours escalates (not just one email that gets buried).',
+    a: 'Yes — this is the core feature. CertTracker sends email reminders (and SMS on Pro and up) at 90, 60, 30, 7, and 1 day before expiry. Most dedicated tools offer multi-stage reminders; make sure yours escalates (not just one email that gets buried).',
   },
   {
     q: 'Is it easy to switch from spreadsheets to certification tracking software?',
@@ -185,7 +185,7 @@ export default function BestCertificationSoftwarePage() {
       <Navbar />
 
       <PageHero
-        pill="Guide · Updated October 2026"
+        pill="Guide · Updated November 2026"
         title="7 Best Certification Tracking Software in 2026"
         lede="We compared the top certification tracking tools on pricing, features, and who they're actually built for — including where each one falls short. No sponsored rankings."
         secondaryCta={{ label: 'See pricing', href: '/pricing' }}
@@ -197,7 +197,7 @@ export default function BestCertificationSoftwarePage() {
           <SectionHead
             pill="The shortlist"
             title="Every Tool, Honestly Reviewed"
-            lede="Pricing based on public pages as of October 2026. Pros and cons reflect documented features and public user reviews."
+            lede="Pricing based on public pages as of November 2026. Pros and cons reflect documented features and public user reviews."
           />
           <div className="mt-12 space-y-6">
             {tools.map((tool, i) => (
@@ -256,7 +256,7 @@ export default function BestCertificationSoftwarePage() {
             ))}
           </div>
           <p className="mt-6 text-center text-xs text-slate-400 dark:text-slate-500">
-            Competitor details based on publicly available information as of October 2026 and may change. Review quotes paraphrased from public review sites.
+            Competitor details based on publicly available information as of November 2026 and may change. Review quotes paraphrased from public review sites.
           </p>
         </div>
       </section>
