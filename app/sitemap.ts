@@ -5,7 +5,7 @@ import { getAllTerms } from '@/lib/glossary-data'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = 'https://getcerttracker.com'
-  const releaseDate = new Date('2026-09-20')
+  const releaseDate = new Date('2026-11-07')
 
   const blogUrls = blogPosts.map((post) => ({
     url: `${siteUrl}/blog/${post.slug}`,
