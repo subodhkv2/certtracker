@@ -54,7 +54,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                   <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-100 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400">
                     <Mail className="h-7 w-7" />
                   </span>
-                  <h3 className="mt-5 text-lg font-extrabold text-slate-900 dark:text-white">{isDriverComplianceGapCheck ? 'Request your check' : 'Email us'}</h3>
+                  <h3 className="mt-5 text-lg font-bold text-slate-900 dark:text-white">{isDriverComplianceGapCheck ? 'Request your check' : 'Email us'}</h3>
                   <p className="mt-1 text-sm font-bold text-indigo-600 dark:text-indigo-400">support@getcerttracker.com</p>
                   <p className="mt-2 text-xs text-slate-400 dark:text-slate-500">{isDriverComplianceGapCheck ? 'A pre-filled request opens in your email app' : 'Typical response within one business day'}</p>
                 </SoftCard>
@@ -66,23 +66,22 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                 <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-violet-100 text-violet-600 dark:bg-violet-500/15 dark:text-violet-400">
                   <Clock className="h-7 w-7" />
                 </span>
-                <h3 className="mt-5 text-lg font-extrabold text-slate-900 dark:text-white">Business hours</h3>
+                <h3 className="mt-5 text-lg font-bold text-slate-900 dark:text-white">Business hours</h3>
                 <p className="mt-1 text-sm font-semibold text-slate-600 dark:text-slate-300">Monday – Friday</p>
                 <p className="mt-2 text-xs text-slate-400 dark:text-slate-500">Email support for customers and trials</p>
               </SoftCard>
             </div>
 
-            <div className="mesh-cta relative mt-10 overflow-hidden rounded-[2rem] p-10 text-center text-white shadow-soft-lg sm:p-12">
-              <div className="animate-floaty pointer-events-none absolute -left-10 top-6 h-36 w-36 rounded-full bg-white/15 blur-2xl" />
+            <div className="mesh-cta relative mt-10 overflow-hidden rounded-2xl p-10 text-center text-white shadow-md sm:p-12">
               <div className="relative">
                 <Shield className="mx-auto mb-4 h-9 w-9 text-indigo-200" />
-                <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{isDriverComplianceGapCheck ? 'Want to see the workflow first?' : 'Ready to get started?'}</h2>
+                <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">{isDriverComplianceGapCheck ? 'Want to see the workflow first?' : 'Ready to get started?'}</h2>
                 <p className="mx-auto mb-7 mt-3 max-w-md text-indigo-100">
                   {isDriverComplianceGapCheck ? 'Explore the driver certification workflow, then start a 14-day trial when you are ready. No credit card required.' : 'Try the Starter plan free for 14 days. No credit card required.'}
                 </p>
                 <Link
                   href={isDriverComplianceGapCheck ? '/demo?view=certifications&industry=trucking&source=trucking-gap-check' : '/signup'}
-                  className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-extrabold text-indigo-700 shadow-soft-lg transition-transform hover:-translate-y-0.5"
+                  className="inline-flex items-center gap-2 rounded-xl bg-white px-7 py-3.5 text-sm font-bold text-indigo-700 shadow-md transition-transform"
                 >
                   {isDriverComplianceGapCheck ? 'See the driver workflow' : 'Start free trial'} <ArrowRight className="h-4 w-4" />
                 </Link>

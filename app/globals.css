@@ -158,8 +158,10 @@
   .glass-subtle {
     @apply bg-white dark:bg-slate-900 border border-gray-100 dark:border-white/10;
   }
+  /* Site-wide design (2026-11-10): dashboard system — solid indigo text,
+     no gradient. The old blue-gradient text is retired. */
   .gradient-text {
-    @apply bg-gradient-to-r from-blue-600 to-blue-700 dark:from-blue-400 dark:to-blue-500 bg-clip-text text-transparent;
+    @apply text-indigo-600 dark:text-indigo-400;
   }
   .gradient-mesh {
     background: transparent;
@@ -207,26 +209,25 @@
 }
 
 /* ---- Soft 3D / Playful International Style ---- */
+/* NOTE (site-wide design, 2026-11-10): the dashboard design system replaced
+   the Soft 3D look across the whole site. .mesh-hero / .mesh-cta are now
+   FLAT dashboard tones (page bg / solid indigo) — the radial-gradient
+   meshes are retired but the class names are kept so every page that uses
+   them picks up the new look without an edit. .shadow-soft* / .shadow-glow*
+   definitions are kept because the dashboard still uses them (ui.tsx);
+   marketing usage was switched to Tailwind shadow-sm / shadow-md instead. */
 ::selection {
   background: #c7d7fe;
   color: #1e1b4b;
 }
 
-/* Pastel mesh gradient backgrounds */
+/* Flat dashboard page background (was: pastel mesh gradient) */
 .mesh-hero {
-  background:
-    radial-gradient(42rem 30rem at 12% 8%, rgba(191, 219, 254, 0.55), transparent 60%),
-    radial-gradient(36rem 28rem at 88% 12%, rgba(233, 213, 255, 0.5), transparent 60%),
-    radial-gradient(40rem 32rem at 50% 110%, rgba(186, 230, 253, 0.45), transparent 60%),
-    radial-gradient(28rem 24rem at 82% 78%, rgba(254, 215, 170, 0.35), transparent 60%),
-    linear-gradient(180deg, #ffffff 0%, #f8faff 100%);
+  background: #f4f5fa;
 }
 
 .mesh-cta {
-  background:
-    radial-gradient(30rem 22rem at 15% 20%, rgba(255, 255, 255, 0.25), transparent 60%),
-    radial-gradient(34rem 26rem at 85% 80%, rgba(196, 181, 253, 0.5), transparent 60%),
-    linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #a855f7 100%);
+  background: #4f46e5;
 }
 
 /* Soft layered shadows with color tints */
@@ -302,20 +303,13 @@
 .preserve-3d { transform-style: preserve-3d; }
 
 /* ---- Dark mode: Soft 3D ---- */
+/* Site-wide design (2026-11-10): flat dashboard tones in dark mode too. */
 .dark .mesh-hero {
-  background:
-    radial-gradient(42rem 30rem at 12% 8%, rgba(59, 130, 246, 0.16), transparent 60%),
-    radial-gradient(36rem 28rem at 88% 12%, rgba(139, 92, 246, 0.14), transparent 60%),
-    radial-gradient(40rem 32rem at 50% 110%, rgba(56, 189, 248, 0.1), transparent 60%),
-    radial-gradient(28rem 24rem at 82% 78%, rgba(251, 146, 60, 0.08), transparent 60%),
-    linear-gradient(180deg, #020617 0%, #0b1126 100%);
+  background: #020617;
 }
 
 .dark .mesh-cta {
-  background:
-    radial-gradient(30rem 22rem at 15% 20%, rgba(255, 255, 255, 0.14), transparent 60%),
-    radial-gradient(34rem 26rem at 85% 80%, rgba(196, 181, 253, 0.28), transparent 60%),
-    linear-gradient(135deg, #3730a3 0%, #5b21b6 55%, #7e22ce 100%);
+  background: #4338ca;
 }
 
 .dark .shadow-soft {

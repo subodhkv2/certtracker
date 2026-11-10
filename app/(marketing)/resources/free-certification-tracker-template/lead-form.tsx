@@ -40,11 +40,11 @@ export function LeadForm() {
 
   if (status === 'done') {
     return (
-      <div className="rounded-[1.75rem] border border-emerald-200 bg-emerald-50/70 p-8 text-center dark:border-emerald-500/20 dark:bg-emerald-500/10">
+      <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-8 text-center dark:border-emerald-500/20 dark:bg-emerald-500/10">
         <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-600 dark:bg-emerald-500/15">
           <CheckCircle2 className="h-7 w-7" />
         </span>
-        <h3 className="mt-4 text-xl font-extrabold text-slate-900 dark:text-white">Your template is downloading</h3>
+        <h3 className="mt-4 text-xl font-bold text-slate-900 dark:text-white">Your template is downloading</h3>
         <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
           If the download didn&apos;t start,{' '}
           <a href={DOWNLOAD_URL} download className="font-bold text-emerald-700 underline dark:text-emerald-300">
@@ -60,7 +60,7 @@ export function LeadForm() {
           </p>
           <a
             href="/signup"
-            className="mt-4 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-violet-600 px-6 py-3 text-sm font-bold text-white shadow-soft transition-transform hover:-translate-y-0.5"
+ className="mt-4 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 text-sm font-bold text-white shadow-sm transition-transform"
           >
             Try CertTracker free <span aria-hidden>→</span>
           </a>
@@ -71,7 +71,7 @@ export function LeadForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="rounded-[1.75rem] border border-slate-200/80 bg-white p-6 shadow-soft dark:border-white/10 dark:bg-slate-900 sm:p-8">
+    <form onSubmit={onSubmit} className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-slate-900 sm:p-8">
       <div className="flex items-center gap-4">
         <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-600 dark:bg-emerald-500/15">
           <FileSpreadsheet className="h-6 w-6" />
@@ -115,7 +115,7 @@ export function LeadForm() {
 
       <button
         type="submit" disabled={status === 'sending'}
-        className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 px-6 py-4 text-base font-extrabold text-white shadow-soft-lg transition-transform hover:-translate-y-0.5 disabled:opacity-60"
+ className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-6 py-4 text-base font-bold text-white shadow-md transition-transform disabled:opacity-60"
       >
         {status === 'sending' ? <Loader2 className="h-5 w-5 animate-spin" /> : <Download className="h-5 w-5" />}
         {status === 'sending' ? 'Preparing your download…' : 'Download free template'}

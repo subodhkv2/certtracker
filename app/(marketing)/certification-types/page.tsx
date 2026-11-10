@@ -57,7 +57,7 @@ export default function CertificationsPage() {
                     <span className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-bold ${tint}`}>
                       <BadgeCheck className="h-4 w-4" />{industry}
                     </span>
-                    <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">{industry} certifications</h2>
+                    <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">{industry} certifications</h2>
                     <Link
                       href={industryCerts[0].industryPath}
                       className="ml-auto inline-flex items-center gap-1 text-sm font-bold text-blue-700 hover:underline dark:text-blue-400"
@@ -76,14 +76,14 @@ export default function CertificationsPage() {
                           <div className={`w-fit rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider ${tint}`}>
                             {cert.industry}
                           </div>
-                          <h3 className="mt-4 text-lg font-extrabold text-slate-900 transition-colors group-hover:text-blue-700 dark:text-white dark:group-hover:text-blue-400">
+                          <h3 className="mt-4 text-lg font-bold text-slate-900 transition-colors group-hover:text-blue-700 dark:text-white dark:group-hover:text-blue-400">
                             {cert.name}
                           </h3>
                           <p className="mt-2 flex-1 text-sm leading-6 text-slate-500 dark:text-slate-400">{cert.description}</p>
                           <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 text-xs dark:border-white/10">
                             <span className="font-medium text-slate-500 dark:text-slate-400">Renewal: {cert.renewalFrequency}</span>
                             <span className="inline-flex items-center gap-1 font-bold text-blue-700 dark:text-blue-400">
-                              Learn more <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                              Learn more <ArrowRight className="h-3.5 w-3.5 transition-transform" />
                             </span>
                           </div>
                         </SoftCard>
@@ -95,11 +95,11 @@ export default function CertificationsPage() {
             })}
 
             <SoftCard hover={false} className="mt-4 p-8 text-center dark:bg-slate-900 dark:border-white/10 sm:p-10">
-              <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white">Don&apos;t see your certification?</h2>
+              <h2 className="text-2xl font-bold text-slate-900 dark:text-white">Don&apos;t see your certification?</h2>
               <p className="mx-auto mt-3 max-w-xl text-slate-500 dark:text-slate-400">
                 Create custom certification types for any country, issuer, or internal requirement — with your own renewal rules and reminders.
               </p>
-              <Link href="/signup" className="mt-6 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 px-7 py-3.5 text-sm font-bold text-white shadow-glow-blue transition-transform hover:-translate-y-0.5">
+ <Link href="/signup" className="mt-6 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-7 py-3.5 text-sm font-bold text-white shadow-sm transition-transform">
                 Start free trial <ArrowRight className="h-4 w-4" />
               </Link>
             </SoftCard>

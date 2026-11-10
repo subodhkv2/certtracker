@@ -92,11 +92,11 @@ export default function DqfTrackingPage() {
         />
 
         <section className="mx-auto max-w-4xl px-4 sm:px-6 py-16">
-          <div className="rounded-[2rem] border border-amber-200 bg-amber-50 p-6 dark:border-amber-500/20 dark:bg-amber-500/10">
+          <div className="rounded-2xl border border-amber-200 bg-amber-50 p-6 dark:border-amber-500/20 dark:bg-amber-500/10">
             <div className="flex items-start gap-4">
               <AlertTriangle className="h-6 w-6 shrink-0 text-amber-600 dark:text-amber-400" />
               <div>
-                <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">The checklist trap most fleets fall into</h2>
+                <h2 className="text-lg font-bold text-slate-900 dark:text-white">The checklist trap most fleets fall into</h2>
                 <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
                   FMCSA removed the annual certification of violations from §391.51 in 2022 — yet older DQF checklists,
                   including at least one major vendor’s, still list it as required. Fleets waste effort collecting a
@@ -121,7 +121,7 @@ export default function DqfTrackingPage() {
                 <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400">
                   <CheckCircle className="h-5 w-5" />
                 </span>
-                <h3 className="mt-4 text-base font-extrabold text-slate-900 dark:text-white">{item.title}</h3>
+                <h3 className="mt-4 text-base font-bold text-slate-900 dark:text-white">{item.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">{item.description}</p>
               </SoftCard>
             ))}
@@ -129,7 +129,7 @@ export default function DqfTrackingPage() {
               <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-100 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-400">
                 <Clock className="h-5 w-5" />
               </span>
-              <h3 className="mt-4 text-base font-extrabold text-slate-900 dark:text-white">Automate the whole file</h3>
+              <h3 className="mt-4 text-base font-bold text-slate-900 dark:text-white">Automate the whole file</h3>
               <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
                 CertTracker’s DOT compliance pack creates every driver file with the current §391.51 items,
                 reminds at 90, 60, 30, 7, and 1 day before anything lapses, and flags missing documents

@@ -14,7 +14,7 @@ export function RegulatoryBadges() {
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
-        className="mb-8 text-center text-xs font-bold uppercase tracking-[0.2em] text-slate-400 dark:text-slate-500"
+        className="mb-8 text-center font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400"
       >
         Built for regulated industries & standards
       </motion.p>
@@ -25,9 +25,9 @@ export function RegulatoryBadges() {
           {[...regulations, ...regulations].map((r, i) => (
             <span
               key={`${r}-${i}`}
-              className="flex items-center gap-2 whitespace-nowrap rounded-full border border-slate-100 dark:border-white/10 bg-slate-50 dark:bg-white/5 px-6 py-3 text-sm font-extrabold text-slate-600 dark:text-slate-300 shadow-soft"
+              className="flex items-center gap-2 whitespace-nowrap rounded-full border border-slate-100 dark:border-white/10 bg-slate-50 dark:bg-white/5 px-6 py-3 text-sm font-bold text-slate-600 dark:text-slate-300 shadow-sm"
             >
-              <span className="h-2 w-2 rounded-full bg-gradient-to-br from-blue-400 to-violet-500" />
+              <span className="h-2 w-2 rounded-full bg-indigo-600" />
               {r}
             </span>
           ))}

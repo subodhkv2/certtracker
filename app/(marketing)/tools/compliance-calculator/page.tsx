@@ -77,7 +77,7 @@ export default function ComplianceCalculatorPage() {
   }
 
   const inputClass =
-    'w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 shadow-soft outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-100 dark:border-white/15 dark:bg-slate-800 dark:text-white dark:focus:ring-blue-500/20'
+    'w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 shadow-sm outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-100 dark:border-white/15 dark:bg-slate-800 dark:text-white dark:focus:ring-blue-500/20'
 
   return (
     <>
@@ -93,7 +93,7 @@ export default function ComplianceCalculatorPage() {
 
         <section className="bg-white py-16 dark:bg-slate-950 sm:py-20">
           <div className="mx-auto max-w-3xl px-4 sm:px-6">
-            <SoftCard hover={false} className="p-6 shadow-soft-lg dark:bg-slate-900 dark:border-white/10 sm:p-9">
+            <SoftCard hover={false} className="p-6 shadow-md dark:bg-slate-900 dark:border-white/10 sm:p-9">
               <div className="space-y-5">
                 <div>
                   <label htmlFor="calc-industry" className="mb-1.5 block text-sm font-bold text-slate-700 dark:text-slate-200">Industry</label>
@@ -140,7 +140,7 @@ export default function ComplianceCalculatorPage() {
                 <button
                   onClick={calculate}
                   disabled={!industry || !employees}
-                  className="w-full rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 py-4 text-base font-bold text-white shadow-glow-blue transition-all hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0"
+ className="w-full rounded-xl bg-indigo-600 py-4 text-base font-bold text-white shadow-sm transition-all disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0"
                 >
                   Calculate My Risk
                 </button>
@@ -148,14 +148,14 @@ export default function ComplianceCalculatorPage() {
 
               {result && (
                 <div className="mt-8 border-t border-slate-100 pt-8 dark:border-white/10">
-                  <div className="rounded-[1.5rem] border border-rose-200 bg-rose-50 p-6 dark:border-rose-500/20 dark:bg-rose-500/10">
+                  <div className="rounded-2xl border border-rose-200 bg-rose-50 p-6 dark:border-rose-500/20 dark:bg-rose-500/10">
                     <div className="flex items-start gap-4">
                       <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-rose-100 text-rose-600 dark:bg-rose-500/20">
                         <AlertTriangle className="h-5 w-5" />
                       </span>
                       <div>
                         <p className="text-sm font-bold text-rose-700 dark:text-rose-300">Estimated Annual Compliance Risk</p>
-                        <p className="mt-1 text-4xl font-black tracking-tight text-rose-600 dark:text-rose-400">
+                        <p className="mt-1 text-4xl font-bold tracking-tight text-rose-600 dark:text-rose-400">
                           ${result.annualRisk.toLocaleString()}
                         </p>
                       </div>
@@ -163,17 +163,17 @@ export default function ComplianceCalculatorPage() {
                   </div>
 
                   <div className="mb-6 mt-5 grid grid-cols-2 gap-4">
-                    <div className="rounded-[1.5rem] border border-slate-100 bg-slate-50 p-5 text-center dark:border-white/10 dark:bg-slate-800/50">
-                      <div className="text-2xl font-black text-slate-900 dark:text-white">{result.certsAtRisk}</div>
+                    <div className="rounded-2xl border border-slate-100 bg-slate-50 p-5 text-center dark:border-white/10 dark:bg-slate-800/50">
+                      <div className="text-2xl font-bold text-slate-900 dark:text-white">{result.certsAtRisk}</div>
                       <div className="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">Certifications at risk</div>
                     </div>
-                    <div className="rounded-[1.5rem] border border-slate-100 bg-slate-50 p-5 text-center dark:border-white/10 dark:bg-slate-800/50">
-                      <div className="text-2xl font-black text-slate-900 dark:text-white">{result.regulatoryBody}</div>
+                    <div className="rounded-2xl border border-slate-100 bg-slate-50 p-5 text-center dark:border-white/10 dark:bg-slate-800/50">
+                      <div className="text-2xl font-bold text-slate-900 dark:text-white">{result.regulatoryBody}</div>
                       <div className="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">Primary regulator</div>
                     </div>
                   </div>
 
-                  <div className="mesh-cta relative overflow-hidden rounded-[1.5rem] p-6">
+                  <div className="mesh-cta relative overflow-hidden rounded-2xl p-6">
                     <div className="relative flex items-start gap-4">
                       <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/15 text-white">
                         <Shield className="h-5 w-5" />
@@ -185,7 +185,7 @@ export default function ComplianceCalculatorPage() {
                         <p className="mt-1 text-xs leading-5 text-indigo-100">
                           Automatic reminders 90 days before expiry. Audit-ready reports in seconds.
                         </p>
-                        <Link href="/signup" className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-bold text-indigo-700 transition-transform hover:-translate-y-0.5">
+                        <Link href="/signup" className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-sm font-bold text-indigo-700 transition-transform">
                           Start Free 14-Day Trial <ArrowRight className="h-4 w-4" />
                         </Link>
                       </div>

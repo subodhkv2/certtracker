@@ -60,7 +60,7 @@ export default function WhyCertTrackerPage() {
               {capabilities.map((item) => (
                 <SoftCard key={item.title} className="p-7">
                   <span className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl ${item.tint}`}><item.icon className="h-6 w-6" /></span>
-                  <h3 className="mt-5 text-lg font-extrabold text-slate-900 dark:text-white">{item.title}</h3>
+                  <h3 className="mt-5 text-lg font-bold text-slate-900 dark:text-white">{item.title}</h3>
                   <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">{item.description}</p>
                 </SoftCard>
               ))}
@@ -92,14 +92,14 @@ export default function WhyCertTrackerPage() {
 
         <section className="bg-white py-20 sm:py-28 dark:bg-slate-950">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <div className="mesh-cta relative grid overflow-hidden rounded-[2.5rem] shadow-soft-lg lg:grid-cols-2">
+            <div className="mesh-cta relative grid overflow-hidden rounded-2xl shadow-md lg:grid-cols-2">
               <div className="relative p-8 sm:p-12">
                 <Users className="h-9 w-9 text-indigo-200" />
-                <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-white">Built for the person responsible for the records</h2>
+                <h2 className="mt-5 text-3xl font-bold tracking-tight text-white">Built for the person responsible for the records</h2>
                 <p className="mt-4 leading-7 text-indigo-100">CertTracker is designed for operations, HR, safety, training, and compliance managers who need a current answer without assembling it from email, folders, and spreadsheets.</p>
               </div>
               <div className="relative border-t border-white/15 bg-white/10 p-8 backdrop-blur-sm sm:p-12 lg:border-l lg:border-t-0">
-                <h2 className="text-2xl font-extrabold text-white">Verify before you decide</h2>
+                <h2 className="text-2xl font-bold text-white">Verify before you decide</h2>
                 <ul className="mt-6 space-y-4 text-[15px] text-indigo-100">
                   <li><Link href="/demo" className="font-bold text-white hover:underline">Open the interactive demo</Link> and inspect the main workflows.</li>
                   <li><Link href="/security" className="font-bold text-white hover:underline">Read the Security &amp; Trust Center</Link> for controls and limitations.</li>

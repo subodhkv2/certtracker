@@ -54,8 +54,7 @@ export default async function GlossaryTermPage({ params }: Props) {
   return (
     <>
       <Navbar />
-      <header className="mesh-hero relative overflow-hidden pt-32 pb-14 sm:pt-40 sm:pb-16">
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-white dark:to-slate-950" />
+      <header className="mesh-hero relative overflow-hidden pt-16 pb-14 sm:pt-20 sm:pb-16">
         <div className="relative mx-auto max-w-3xl px-4 sm:px-6">
           <nav className="mb-8 flex items-center gap-1.5 text-sm font-medium text-slate-400 dark:text-slate-500" aria-label="Breadcrumb">
             <Link href="/" className="transition-colors hover:text-indigo-600 dark:hover:text-indigo-400">Home</Link>
@@ -67,7 +66,7 @@ export default async function GlossaryTermPage({ params }: Props) {
 
           <Pill color={industryPills[term.industry] || 'blue'}>{term.industry}</Pill>
 
-          <h1 className="mt-5 text-4xl font-black leading-[1.08] tracking-tight text-slate-900 text-balance sm:text-5xl dark:text-white">
+          <h1 className="mt-5 text-4xl font-bold leading-[1.08] tracking-tight text-slate-900 text-balance sm:text-5xl dark:text-white">
             {term.title}
           </h1>
         </div>
@@ -75,7 +74,7 @@ export default async function GlossaryTermPage({ params }: Props) {
 
       <main className="bg-white pb-24 dark:bg-slate-950">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
-          <div className="rounded-[1.75rem] border border-indigo-100 bg-gradient-to-br from-blue-50 to-indigo-50 p-6 shadow-soft sm:p-8 dark:border-indigo-400/20 dark:from-indigo-500/15 dark:to-blue-500/10">
+ <div className="rounded-2xl border border-indigo-100 bg-blue-50 dark:bg-indigo-500/15 p-6 shadow-sm sm:p-8 dark:border-indigo-400/20">
             <p className="text-lg font-medium leading-relaxed text-slate-800 dark:text-slate-100">{term.definition}</p>
           </div>
 
@@ -87,13 +86,13 @@ export default async function GlossaryTermPage({ params }: Props) {
 
           {term.relatedLinks.length > 0 && (
             <div className="mt-12">
-              <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">Learn More</h2>
+              <h2 className="text-lg font-bold text-slate-900 dark:text-white">Learn More</h2>
               <div className="mt-4 flex flex-wrap gap-3">
                 {term.relatedLinks.map((link) => (
                   <Link
                     key={link.href}
                     href={link.href}
-                    className="rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-indigo-700 shadow-soft transition-all hover:-translate-y-0.5 hover:border-indigo-200 dark:border-white/15 dark:bg-slate-800 dark:text-indigo-300 dark:hover:border-indigo-400/40"
+                    className="rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-indigo-700 shadow-sm transition-all hover:border-indigo-200 dark:border-white/15 dark:bg-slate-800 dark:text-indigo-300 dark:hover:border-indigo-400/40"
                   >
                     {link.label} →
                   </Link>
@@ -104,7 +103,7 @@ export default async function GlossaryTermPage({ params }: Props) {
 
           {relatedTerms.length > 0 && (
             <div className="mt-12">
-              <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">Related Terms</h2>
+              <h2 className="text-lg font-bold text-slate-900 dark:text-white">Related Terms</h2>
               <div className="mt-5 grid gap-4 sm:grid-cols-3">
                 {relatedTerms.map((related) => related && (
                   <Link

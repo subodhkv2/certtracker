@@ -164,7 +164,7 @@ export default function FreeCertificationTrackerTemplatePage() {
             ))}
           </div>
           <div className="mt-10 text-center">
-            <Link href="/demo" className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-violet-600 px-8 py-4 text-base font-extrabold text-white shadow-soft-lg transition-transform hover:-translate-y-0.5">
+ <Link href="/demo" className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-8 py-4 text-base font-bold text-white shadow-md transition-transform">
               See CertTracker in action <ArrowRight className="h-4 w-4" />
             </Link>
             <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">14-day free trial · No credit card required</p>

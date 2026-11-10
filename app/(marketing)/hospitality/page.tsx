@@ -44,12 +44,12 @@ export default function HospitalityPage() {
             <Link href="/resources/hotel-training-matrix-template" className="inline-flex items-center gap-2 text-sm font-bold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300"><FileCheck2 className="h-4 w-4" />Download the free hotel training matrix</Link>
             <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-medium text-slate-500 dark:text-slate-400">{['No credit card', 'CSV employee import', 'Setup guidance included'].map((item) => <span key={item} className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-emerald-500" />{item}</span>)}</div>
           </div>
-          <div className="mx-auto mt-12 max-w-3xl rounded-[2rem] border border-slate-100 bg-white p-6 text-left shadow-soft-lg dark:border-white/10 dark:bg-slate-900 sm:p-7">
+          <div className="mx-auto mt-12 max-w-3xl rounded-2xl border border-slate-100 bg-white p-6 text-left shadow-md dark:border-white/10 dark:bg-slate-900 sm:p-7">
             <div className="flex items-center justify-between">
-              <div><p className="text-xs font-bold uppercase tracking-[0.16em] text-indigo-500 dark:text-indigo-400">Today&rsquo;s compliance · Fictional example</p><h2 className="mt-1 text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">Harborlight Bay Hotel</h2></div>
+              <div><p className="text-xs font-bold uppercase tracking-[0.16em] text-indigo-500 dark:text-indigo-400">Today&rsquo;s compliance · Fictional example</p><h2 className="mt-1 text-xl font-bold tracking-tight text-slate-900 dark:text-white">Harborlight Bay Hotel</h2></div>
               <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-100 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-400"><Building2 className="h-6 w-6" /></span>
             </div>
-            <div className="mt-5 grid grid-cols-3 gap-3">{[['92%', 'Current'], ['7', 'Need action'], ['3', 'Classes']].map(([value, label]) => <div key={label} className="rounded-2xl bg-slate-50 p-4 dark:bg-white/5"><p className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">{value}</p><p className="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">{label}</p></div>)}</div>
+            <div className="mt-5 grid grid-cols-3 gap-3">{[['92%', 'Current'], ['7', 'Need action'], ['3', 'Classes']].map(([value, label]) => <div key={label} className="rounded-2xl bg-slate-50 p-4 dark:bg-white/5"><p className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">{value}</p><p className="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">{label}</p></div>)}</div>
             <div className="mt-4 space-y-2">{[['Food Manager Certification', 'Expires in 42 days', 'amber'], ['Annual Safety Training', '18 of 20 complete', 'blue'], ['Guest Privacy', 'All current', 'green']].map(([title, copy, color]) => <div key={title} className="flex items-center gap-3 rounded-2xl border border-slate-100 p-3.5 dark:border-white/10"><span className={`h-2.5 w-2.5 rounded-full ${color === 'amber' ? 'bg-amber-400' : color === 'blue' ? 'bg-blue-500' : 'bg-emerald-500'}`} /><div><p className="text-sm font-bold text-slate-900 dark:text-white">{title}</p><p className="text-xs text-slate-500 dark:text-slate-400">{copy}</p></div></div>)}</div>
           </div>
         </PageHero>
@@ -65,7 +65,7 @@ export default function HospitalityPage() {
               {departments.map((dept) => (
                 <SoftCard key={dept.name} className="p-7">
                   <span className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl ${dept.tint}`}><ShieldCheck className="h-6 w-6" /></span>
-                  <h3 className="mt-5 text-lg font-extrabold text-slate-900 dark:text-white">{dept.name}</h3>
+                  <h3 className="mt-5 text-lg font-bold text-slate-900 dark:text-white">{dept.name}</h3>
                   <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">{dept.description}</p>
                 </SoftCard>
               ))}
@@ -89,7 +89,7 @@ export default function HospitalityPage() {
                 {workflow.map((item, index) => (
                   <SoftCard key={item.title} hover={false} className="flex gap-5 p-6">
                     <span className={`flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl ${item.tint} p-3.5`}><item.icon className="h-6 w-6" /></span>
-                    <div><p className="text-xs font-bold uppercase tracking-wider text-indigo-500 dark:text-indigo-400">Step {index + 1}</p><h3 className="mt-1 text-lg font-extrabold text-slate-900 dark:text-white">{item.title}</h3><p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">{item.copy}</p></div>
+                    <div><p className="text-xs font-bold uppercase tracking-wider text-indigo-500 dark:text-indigo-400">Step {index + 1}</p><h3 className="mt-1 text-lg font-bold text-slate-900 dark:text-white">{item.title}</h3><p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">{item.copy}</p></div>
                   </SoftCard>
                 ))}
               </div>
@@ -116,7 +116,7 @@ export default function HospitalityPage() {
               { q: 'How long does it take to set up CertTracker for a hotel?', a: 'Most hotels import their employee list via CSV in under an hour. The free hotel training matrix template maps your departments to required training, and the team offers free done-for-you import: send a spreadsheet, it is usually imported within 48 hours.' },
               { q: 'Does CertTracker work for hotel groups with multiple properties?', a: 'Yes. Multi-location support lets you track certifications per property, filter reports by location, and roll up group-wide compliance — on Business and Fleet plans.' },
             ].map((item) => (
-              <details key={item.q} className="group rounded-2xl border border-slate-100 bg-white p-5 shadow-soft dark:border-white/10 dark:bg-slate-900">
+              <details key={item.q} className="group rounded-2xl border border-slate-100 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-slate-900">
                 <summary className="cursor-pointer text-base font-bold text-slate-900 dark:text-white">{item.q}</summary>
                 <p className="mt-3 text-sm leading-6 text-slate-500 dark:text-slate-400">{item.a}</p>
               </details>

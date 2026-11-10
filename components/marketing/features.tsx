@@ -23,7 +23,7 @@ export function ProblemSection() {
         <motion.div initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.7 }}>
           <SectionHead
             pill="The cost of inaction"
-            title={<>Expired certifications <span className="bg-gradient-to-r from-rose-500 to-orange-500 bg-clip-text text-transparent">cost real money.</span></>}
+            title={<>Expired certifications <span className="text-rose-600 dark:text-rose-400">cost real money.</span></>}
             lede="One missed expiration date can mean massive fines, shutdowns, or worse. Most businesses track this in spreadsheets — until it's too late."
           />
         </motion.div>
@@ -31,8 +31,8 @@ export function ProblemSection() {
           {problems.map((p, i) => (
             <motion.div
               key={p.industry}
-              initial={{ opacity: 0, y: 32, rotate: i % 2 === 0 ? -1.5 : 1.5 }}
-              whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+              initial={{ opacity: 0, y: 32 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.6, delay: i * 0.08 }}
             >
@@ -41,7 +41,7 @@ export function ProblemSection() {
                   <span className={`rounded-full px-3 py-1 text-xs font-bold ${p.tint}`}>{p.industry}</span>
                   <span className="text-2xl">{p.emoji}</span>
                 </div>
-                <p className="mt-4 flex items-center gap-2 text-3xl font-black tracking-tight text-slate-900 dark:text-white">
+                <p className="mt-4 flex items-center gap-2 text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
                   <TrendingDown className="h-6 w-6 text-rose-400" />
                   {p.fine}
                 </p>
@@ -64,7 +64,7 @@ const steps = [
 
 export function HowItWorks() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-indigo-50/60 via-white to-white dark:from-indigo-950/20 dark:via-slate-950 dark:to-slate-950 py-24 sm:py-32">
+    <section className="relative overflow-hidden bg-[#f4f5fa] dark:bg-slate-950 py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <motion.div initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.7 }}>
           <SectionHead
@@ -88,16 +88,15 @@ export function HowItWorks() {
               <SoftCard className="h-full p-8 text-center">
                 <div className="relative mx-auto w-fit">
                   <motion.span
-                    whileHover={{ rotate: 10, scale: 1.1 }}
-                    className={`inline-flex h-16 w-16 items-center justify-center rounded-[1.4rem] ${s.tint} shadow-soft`}
+                    className={`inline-flex h-16 w-16 items-center justify-center rounded-2xl ${s.tint} shadow-sm`}
                   >
                     <s.icon className="h-7 w-7" />
                   </motion.span>
-                  <span className="absolute -right-3 -top-3 flex h-8 w-8 items-center justify-center rounded-full bg-slate-900 dark:bg-white text-sm font-black text-white dark:text-slate-900 shadow-soft">
+                  <span className="absolute -right-3 -top-3 flex h-8 w-8 items-center justify-center rounded-full bg-slate-900 dark:bg-white text-sm font-bold text-white dark:text-slate-900 shadow-sm">
                     {i + 1}
                   </span>
                 </div>
-                <h3 className="mt-6 text-xl font-extrabold text-slate-900 dark:text-white">{s.title}</h3>
+                <h3 className="mt-6 text-xl font-bold text-slate-900 dark:text-white">{s.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{s.copy}</p>
               </SoftCard>
             </motion.div>
@@ -125,7 +124,7 @@ export function FeaturesGrid() {
         <motion.div initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.7 }}>
           <SectionHead
             pill="Capabilities"
-            title={<>Everything you need to <span className="bg-gradient-to-r from-blue-600 to-violet-600 dark:from-blue-400 dark:to-violet-400 bg-clip-text text-transparent">stay compliant.</span></>}
+            title={<>Everything you need to <span className="text-indigo-600 dark:text-indigo-400">stay compliant.</span></>}
             lede="Simple tools that save you time and protect your business."
           />
         </motion.div>
@@ -139,10 +138,10 @@ export function FeaturesGrid() {
               transition={{ duration: 0.55, delay: (i % 3) * 0.08 }}
             >
               <SoftCard className="group h-full p-7">
-                <motion.span whileHover={{ y: -4, rotate: -6 }} className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl ${f.tint}`}>
+ <motion.span className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl ${f.tint}`}>
                   <f.icon className="h-6 w-6" />
                 </motion.span>
-                <h3 className="mt-5 text-lg font-extrabold text-slate-900 dark:text-white">{f.title}</h3>
+                <h3 className="mt-5 text-lg font-bold text-slate-900 dark:text-white">{f.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{f.copy}</p>
               </SoftCard>
             </motion.div>
@@ -155,16 +154,16 @@ export function FeaturesGrid() {
 
 /* ---------- Industries ---------- */
 const industries = [
-  { name: 'Hospitality & Hotels', href: '/hospitality', emoji: '🏨', tags: 'Food Safety, CPR, Guest Privacy', grad: 'from-amber-100 to-orange-50', darkGrad: 'dark:from-amber-500/15 dark:to-orange-500/10' },
-  { name: 'Trucking & DOT', href: '/trucking', emoji: '🚚', tags: 'CDL, DOT Medical, HAZMAT', grad: 'from-blue-100 to-sky-50', darkGrad: 'dark:from-blue-500/15 dark:to-sky-500/10' },
-  { name: 'Construction & OSHA', href: '/construction', emoji: '🏗️', tags: 'OSHA 10/30, Fall Protection', grad: 'from-orange-100 to-amber-50', darkGrad: 'dark:from-orange-500/15 dark:to-amber-500/10' },
-  { name: 'Healthcare', href: '/healthcare', emoji: '🏥', tags: 'BLS, ACLS, RN License', grad: 'from-rose-100 to-pink-50', darkGrad: 'dark:from-rose-500/15 dark:to-pink-500/10' },
-  { name: 'Food Service', href: '/food-service', emoji: '🍽️', tags: 'ServSafe, Food Handler', grad: 'from-emerald-100 to-teal-50', darkGrad: 'dark:from-emerald-500/15 dark:to-teal-500/10' },
+  { name: 'Hospitality & Hotels', href: '/hospitality', emoji: '🏨', tags: 'Food Safety, CPR, Guest Privacy', grad: 'bg-amber-100', darkGrad: 'dark:bg-amber-500/15' },
+  { name: 'Trucking & DOT', href: '/trucking', emoji: '🚚', tags: 'CDL, DOT Medical, HAZMAT', grad: 'bg-blue-100', darkGrad: 'dark:bg-blue-500/15' },
+  { name: 'Construction & OSHA', href: '/construction', emoji: '🏗️', tags: 'OSHA 10/30, Fall Protection', grad: 'bg-orange-100', darkGrad: 'dark:bg-orange-500/15' },
+  { name: 'Healthcare', href: '/healthcare', emoji: '🏥', tags: 'BLS, ACLS, RN License', grad: 'bg-rose-100', darkGrad: 'dark:bg-rose-500/15' },
+  { name: 'Food Service', href: '/food-service', emoji: '🍽️', tags: 'ServSafe, Food Handler', grad: 'bg-emerald-100', darkGrad: 'dark:bg-emerald-500/15' },
 ]
 
 export function Industries() {
   return (
-    <section className="bg-gradient-to-b from-white to-indigo-50/50 dark:from-slate-950 dark:to-indigo-950/20 py-24 sm:py-32">
+    <section className="bg-[#f4f5fa] dark:bg-slate-950 py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <motion.div initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.7 }}>
           <SectionHead
@@ -183,11 +182,11 @@ export function Industries() {
               transition={{ duration: 0.55, delay: (i % 3) * 0.08 }}
             >
               <Link href={ind.href} className="group block">
-                <div className={`h-full rounded-[1.75rem] border border-white dark:border-white/10 bg-gradient-to-br ${ind.grad} ${ind.darkGrad} p-7 shadow-soft transition-all duration-300 group-hover:-translate-y-1.5 group-hover:shadow-card-hover`}>
-                  <span className="text-4xl transition-transform duration-300 group-hover:scale-110 inline-block">{ind.emoji}</span>
-                  <h3 className="mt-4 flex items-center justify-between text-lg font-extrabold text-slate-900 dark:text-white">
+                <div className={`h-full rounded-2xl border border-slate-200/70 dark:border-white/10 ${ind.grad} ${ind.darkGrad} p-7 shadow-sm`}>
+                  <span className="text-4xl inline-block">{ind.emoji}</span>
+                  <h3 className="mt-4 flex items-center justify-between text-lg font-bold text-slate-900 dark:text-white">
                     {ind.name}
-                    <ArrowUpRight className="h-5 w-5 text-slate-400 dark:text-slate-500 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-indigo-600 dark:group-hover:text-indigo-400" />
+                    <ArrowUpRight className="h-5 w-5 text-slate-400 dark:text-slate-500 group-hover:text-indigo-600 dark:group-hover:text-indigo-400" />
                   </h3>
                   <p className="mt-1.5 text-sm text-slate-500 dark:text-slate-400">{ind.tags}</p>
                 </div>
@@ -200,11 +199,11 @@ export function Industries() {
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.55, delay: 0.16 }}
           >
-            <Link href="/demo" className="group flex h-full min-h-[190px] flex-col justify-center rounded-[1.75rem] bg-slate-900 dark:bg-white p-7 shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:shadow-card-hover">
+            <Link href="/demo" className="group flex h-full min-h-[190px] flex-col justify-center rounded-2xl bg-slate-900 dark:bg-white p-7 shadow-sm">
               <Pill color="violet" className="w-fit border-white/15 bg-white/10 text-indigo-200">Custom</Pill>
-              <h3 className="mt-4 flex items-center justify-between text-lg font-extrabold text-white dark:text-slate-900">
+              <h3 className="mt-4 flex items-center justify-between text-lg font-bold text-white dark:text-slate-900">
                 Another industry?
-                <ArrowRight className="h-5 w-5 text-indigo-300 dark:text-indigo-600 transition-transform group-hover:translate-x-1" />
+                <ArrowRight className="h-5 w-5 text-indigo-300 dark:text-indigo-600" />
               </h3>
               <p className="mt-1.5 text-sm text-slate-400 dark:text-slate-500">Create custom certification types for any requirement.</p>
             </Link>

@@ -60,7 +60,7 @@ export default function BlogPage() {
           {featured && (
             <Link href={`/blog/${featured.slug}`} className="group block">
               <SoftCard className="relative overflow-hidden p-8 sm:p-12">
-                <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-gradient-to-br from-blue-100 to-violet-100 blur-2xl dark:from-blue-500/20 dark:to-violet-500/20" />
+ <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-xl bg-blue-100 dark:bg-blue-500/20 blur-2xl" />
                 <div className="relative">
                   <div className="flex flex-wrap items-center gap-3">
                     <Pill color={categoryPills[featured.category] || 'blue'}>{featured.category}</Pill>
@@ -68,7 +68,7 @@ export default function BlogPage() {
                       Featured
                     </span>
                   </div>
-                  <h2 className="mt-5 max-w-3xl text-3xl font-black tracking-tight text-slate-900 transition-colors group-hover:text-indigo-700 dark:text-white dark:group-hover:text-indigo-400 sm:text-4xl">
+                  <h2 className="mt-5 max-w-3xl text-3xl font-bold tracking-tight text-slate-900 transition-colors group-hover:text-indigo-700 dark:text-white dark:group-hover:text-indigo-400 sm:text-4xl">
                     {featured.title}
                   </h2>
                   <p className="mt-4 max-w-2xl text-lg leading-relaxed text-slate-500 dark:text-slate-400">
@@ -78,7 +78,7 @@ export default function BlogPage() {
                     <PostMeta post={featured} />
                     <span className="inline-flex items-center gap-1.5 text-sm font-bold text-indigo-600 dark:text-indigo-400">
                       Read article
-                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                      <ArrowRight className="h-4 w-4 transition-transform" />
                     </span>
                   </div>
                 </div>
@@ -91,7 +91,7 @@ export default function BlogPage() {
               <Link key={post.slug} href={`/blog/${post.slug}`} className="group block h-full">
                 <SoftCard className="flex h-full flex-col p-7">
                   <Pill color={categoryPills[post.category] || 'blue'}>{post.category}</Pill>
-                  <h2 className="mt-4 text-xl font-extrabold tracking-tight text-slate-900 transition-colors group-hover:text-indigo-700 dark:text-white dark:group-hover:text-indigo-400">
+                  <h2 className="mt-4 text-xl font-bold tracking-tight text-slate-900 transition-colors group-hover:text-indigo-700 dark:text-white dark:group-hover:text-indigo-400">
                     {post.title}
                   </h2>
                   <p className="mt-3 flex-1 text-[15px] leading-relaxed text-slate-500 dark:text-slate-400">
@@ -101,7 +101,7 @@ export default function BlogPage() {
                     <PostMeta post={post} />
                     <span className="inline-flex items-center gap-1 text-sm font-bold text-indigo-600 dark:text-indigo-400">
                       Read
-                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                      <ArrowRight className="h-4 w-4 transition-transform" />
                     </span>
                   </div>
                 </SoftCard>

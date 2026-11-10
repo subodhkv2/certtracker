@@ -40,11 +40,11 @@ export function SectionHead({
       <div className={cn('flex', align === 'center' ? 'justify-center' : 'justify-start')}>
         {typeof pill === 'string' ? <Pill>{pill}</Pill> : pill}
       </div>
-      <h2 className={cn('mt-5 text-4xl sm:text-5xl font-extrabold tracking-tight text-balance', dark ? 'text-white' : 'text-slate-900 dark:text-white')}>
+      <h2 className={cn('mt-5 text-3xl sm:text-4xl font-bold tracking-tight text-balance', dark ? 'text-white' : 'text-slate-900 dark:text-white')}>
         {title}
       </h2>
       {lede && (
-        <p className={cn('mt-5 text-lg leading-relaxed text-pretty', dark ? 'text-indigo-100/80' : 'text-slate-500 dark:text-slate-400')}>
+        <p className={cn('mt-5 text-base leading-relaxed text-pretty', dark ? 'text-indigo-100/80' : 'text-slate-500 dark:text-slate-400')}>
           {lede}
         </p>
       )}
@@ -52,7 +52,7 @@ export function SectionHead({
   )
 }
 
-/** White card with soft 3D shadow + playful hover lift */
+/** Dashboard card: flat white, 16px radius, subtle shadow — no hover lift */
 export function SoftCard({
   children,
   className,
@@ -62,18 +62,17 @@ export function SoftCard({
   className?: string
   hover?: boolean
 }) {
+  void hover // kept for API compatibility; the dashboard system has no hover lift
   return (
     <motion.div
-      whileHover={hover ? { y: -6, scale: 1.01 } : undefined}
-      transition={{ type: 'spring', stiffness: 300, damping: 22 }}
-      className={cn('rounded-[1.75rem] border border-slate-100 bg-white shadow-soft dark:border-white/10 dark:bg-slate-900', className)}
+      className={cn('rounded-2xl border border-slate-200/70 bg-white shadow-sm dark:border-white/10 dark:bg-slate-900', className)}
     >
       {children}
     </motion.div>
   )
 }
 
-/** Gradient CTA button */
+/** Solid-indigo CTA button (dashboard DashButton) */
 export function GradientButton({
   children,
   href = '/signup',
@@ -89,10 +88,8 @@ export function GradientButton({
     return (
       <motion.a
         href={href}
-        whileHover={{ y: -2 }}
-        whileTap={{ scale: 0.97 }}
         className={cn(
-          'inline-flex items-center justify-center gap-2 rounded-full border border-slate-200 bg-white/80 px-7 py-3.5 text-sm font-bold text-slate-800 shadow-soft backdrop-blur transition-colors hover:border-slate-300 dark:border-white/15 dark:bg-slate-900/80 dark:text-slate-100 dark:hover:border-white/25',
+          'inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-7 py-3.5 text-sm font-bold text-slate-800 shadow-sm transition-colors hover:bg-slate-50 dark:border-white/15 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800',
           className
         )}
       >
@@ -103,10 +100,8 @@ export function GradientButton({
   return (
     <motion.a
       href={href}
-      whileHover={{ y: -2, scale: 1.02 }}
-      whileTap={{ scale: 0.97 }}
       className={cn(
-        'inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 px-7 py-3.5 text-sm font-bold text-white shadow-glow-blue',
+        'inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-7 py-3.5 text-sm font-bold text-white shadow-sm hover:bg-indigo-700',
         className
       )}
     >
@@ -115,7 +110,7 @@ export function GradientButton({
   )
 }
 
-/** Consistent inner-page hero: pastel mesh, pill, title, lede, CTAs. Use on every marketing subpage. */
+/** Consistent inner-page hero: flat dashboard tint, pill, title, lede, CTAs. Use on every marketing subpage. */
 export function PageHero({
   pill,
   title,
@@ -132,8 +127,7 @@ export function PageHero({
   children?: ReactNode
 }) {
   return (
-    <section className="mesh-hero relative overflow-hidden pt-32 pb-16 sm:pt-40 sm:pb-20">
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-white dark:to-slate-950" />
+    <section className="mesh-hero relative overflow-hidden pt-16 pb-16 sm:pt-20 sm:pb-20">
       <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -147,7 +141,7 @@ export function PageHero({
           initial={{ opacity: 0, y: 26 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.08 }}
-          className="mt-6 text-4xl font-black leading-[1.06] tracking-tight text-slate-900 dark:text-white sm:text-5xl lg:text-6xl text-balance"
+          className="mt-6 text-4xl font-bold leading-[1.06] tracking-tight text-slate-900 dark:text-white sm:text-5xl lg:text-6xl text-balance"
         >
           {title}
         </motion.h1>
@@ -169,14 +163,14 @@ export function PageHero({
         >
           <Link
             href={primaryCta.href}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 px-8 py-4 text-base font-bold text-white shadow-glow-blue transition-transform hover:-translate-y-0.5 sm:w-auto"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-8 py-4 text-base font-bold text-white shadow-sm hover:bg-indigo-700 sm:w-auto"
           >
             {primaryCta.label}
           </Link>
           {secondaryCta && (
             <Link
               href={secondaryCta.href}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-slate-200 bg-white/80 px-8 py-4 text-base font-bold text-slate-800 shadow-soft backdrop-blur transition-colors hover:border-slate-300 dark:border-white/15 dark:bg-slate-900/80 dark:text-slate-100 dark:hover:border-white/25 sm:w-auto"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-8 py-4 text-base font-bold text-slate-800 shadow-sm transition-colors hover:bg-slate-50 dark:border-white/15 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800 sm:w-auto"
             >
               {secondaryCta.label}
             </Link>
@@ -196,7 +190,7 @@ export function PageHero({
   )
 }
 
-/** Gradient CTA band for the bottom of inner pages. */
+/** Solid-indigo CTA band for the bottom of inner pages. */
 export function PageCTA({
   title,
   copy,
@@ -213,19 +207,17 @@ export function PageCTA({
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-80px' }}
         transition={{ duration: 0.7 }}
-        className="mesh-cta relative mx-auto max-w-5xl overflow-hidden rounded-[2.5rem] px-6 py-16 text-center shadow-soft-lg sm:px-12 sm:py-20"
+        className="mesh-cta relative mx-auto max-w-5xl overflow-hidden rounded-2xl px-6 py-16 text-center shadow-md sm:px-12 sm:py-20"
       >
-        <div className="animate-floaty pointer-events-none absolute -left-10 top-8 h-40 w-40 rounded-full bg-white/15 blur-2xl" />
-        <div className="animate-floaty-slow pointer-events-none absolute -right-12 bottom-6 h-56 w-56 rounded-full bg-white/10 blur-2xl" />
         <div className="relative">
-          <h2 className="mx-auto max-w-2xl text-3xl font-black leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl text-balance">
+          <h2 className="mx-auto max-w-2xl text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl text-balance">
             {title}
           </h2>
           {copy && <p className="mx-auto mt-5 max-w-xl text-lg text-indigo-100">{copy}</p>}
           <div className="mt-9">
             <Link
               href="/signup"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 text-base font-extrabold text-indigo-700 shadow-soft-lg transition-transform hover:-translate-y-0.5 hover:scale-[1.02]"
+              className="inline-flex items-center gap-2 rounded-xl bg-white px-8 py-4 text-base font-bold text-indigo-700 shadow-md"
             >
               {primaryLabel}
             </Link>

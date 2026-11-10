@@ -58,19 +58,19 @@ const values = [
     icon: Heart,
     title: 'Simplicity First',
     desc: "Compliance is already complicated. Your tools shouldn't be. If it's not simple enough to use without training, we haven't done our job.",
-    tile: 'bg-gradient-to-br from-rose-100 to-rose-200 text-rose-500 dark:from-rose-500/20 dark:to-rose-500/10 dark:text-rose-400',
+ tile: 'bg-rose-100 dark:bg-rose-500/20 text-rose-500 dark:text-rose-400',
   },
   {
     icon: Target,
     title: 'Prevention Over Panic',
     desc: 'We give you 90 days of warning, not a frantic email the day before. Catching problems early means they never become emergencies — or fines.',
-    tile: 'bg-gradient-to-br from-amber-100 to-amber-200 text-amber-500 dark:from-amber-500/20 dark:to-amber-500/10 dark:text-amber-400',
+ tile: 'bg-amber-100 dark:bg-amber-500/20 text-amber-500 dark:text-amber-400',
   },
   {
     icon: Users,
     title: 'Built for Real Businesses',
     desc: 'Not Fortune 500 companies with compliance departments. We serve the 10-person fleet, the growing construction crew, the local clinic.',
-    tile: 'bg-gradient-to-br from-emerald-100 to-emerald-200 text-emerald-500 dark:from-emerald-500/20 dark:to-emerald-500/10 dark:text-emerald-400',
+ tile: 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-500 dark:text-emerald-400',
   },
 ]
 
@@ -100,15 +100,15 @@ export default function AboutPage() {
       <main id="main-content">
         <PageHero
           pill={<Pill><Zap className="h-3.5 w-3.5" />Meet the founder</Pill>}
-          title={<>Protecting businesses,<br /><span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 bg-clip-text text-transparent dark:from-blue-400 dark:via-indigo-400 dark:to-violet-400">one cert at a time.</span></>}
+ title={<>Protecting businesses,<br /><span className="text-indigo-600 dark:text-indigo-400">one cert at a time.</span></>}
           lede={<>I&rsquo;m <strong className="font-bold text-slate-900 dark:text-white">Subodh Kumar</strong> — software engineer turned entrepreneur. I built CertTracker because I saw too many good businesses get crushed by a problem that should have been solved years ago.</>}
           primaryCta={{ label: <>Try CertTracker free <ArrowRight className="h-4 w-4" /></>, href: '/signup' }}
           secondaryCta={{ label: <><Mail className="h-4 w-4" />Get in touch</>, href: '/contact' }}
         >
           <div className="mx-auto mt-14 max-w-sm">
             <div className="relative">
-              <div className="absolute -inset-1.5 rounded-[2.2rem] bg-gradient-to-br from-blue-500 via-indigo-500 to-violet-500 opacity-40 blur-md" />
-              <div className="relative overflow-hidden rounded-[2rem] shadow-soft-lg">
+ <div className="absolute -inset-1.5 rounded-2xl bg-indigo-600 opacity-40 blur-md" />
+              <div className="relative overflow-hidden rounded-2xl shadow-md">
                 <Image
                   src="/founder.jpg"
                   alt="Subodh Kumar - Founder & CEO of CertTracker"
@@ -119,7 +119,7 @@ export default function AboutPage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
                 <div className="absolute bottom-0 left-0 right-0 p-6 text-left">
-                  <p className="text-2xl font-extrabold tracking-tight text-white">Subodh Kumar</p>
+                  <p className="text-2xl font-bold tracking-tight text-white">Subodh Kumar</p>
                   <span className="mt-2 inline-block rounded-full bg-white/90 px-3.5 py-1 text-xs font-bold uppercase tracking-wide text-indigo-700">Founder & CEO</span>
                 </div>
               </div>
@@ -136,7 +136,7 @@ export default function AboutPage() {
                   <span className={`mx-auto flex h-12 w-12 items-center justify-center rounded-2xl ${stat.tint}`}>
                     <stat.icon className="h-6 w-6" />
                   </span>
-                  <p className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">{stat.value}</p>
+                  <p className="mt-4 text-3xl font-bold tracking-tight text-slate-900 dark:text-white">{stat.value}</p>
                   <p className="mt-1 text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">{stat.label}</p>
                 </SoftCard>
               ))}
@@ -160,7 +160,7 @@ export default function AboutPage() {
                     <span className={`flex h-11 w-11 items-center justify-center rounded-2xl ${item.tint}`}>
                       <item.icon className="h-5 w-5" />
                     </span>
-                    <h3 className="mt-4 text-sm font-extrabold text-slate-900 dark:text-white">{item.title}</h3>
+                    <h3 className="mt-4 text-sm font-bold text-slate-900 dark:text-white">{item.title}</h3>
                     <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">{item.desc}</p>
                   </SoftCard>
                 ))}
@@ -189,7 +189,7 @@ export default function AboutPage() {
                     <Building2 className="h-5 w-5" />
                   </span>
                   <div>
-                    <h3 className="font-extrabold text-slate-900 dark:text-white">The $16,000 Wake-Up Call</h3>
+                    <h3 className="font-bold text-slate-900 dark:text-white">The $16,000 Wake-Up Call</h3>
                     <p className="mt-0.5 text-xs font-medium text-slate-400 dark:text-slate-500">A family trucking company&rsquo;s story</p>
                   </div>
                 </div>
@@ -259,7 +259,7 @@ export default function AboutPage() {
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-blue-100 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400">
                     <Lightbulb className="h-5 w-5" />
                   </span>
-                  <h3 className="pt-2 font-extrabold text-slate-900 dark:text-white">The Same Story, Every Time</h3>
+                  <h3 className="pt-2 font-bold text-slate-900 dark:text-white">The Same Story, Every Time</h3>
                 </div>
                 <p className="leading-[1.85] text-slate-600 dark:text-slate-300">
                   Good people, running honest businesses, doing their best — buried under a
@@ -276,13 +276,12 @@ export default function AboutPage() {
             </div>
 
             {/* Quote */}
-            <div className="mesh-cta relative mt-10 overflow-hidden rounded-[2rem] p-8 shadow-soft-lg sm:p-10">
-              <div className="animate-floaty pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/15 blur-2xl" />
+            <div className="mesh-cta relative mt-10 overflow-hidden rounded-2xl p-8 shadow-md sm:p-10">
               <div className="relative">
                 <svg className="mb-4 h-8 w-8 text-white/30" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983z" />
                 </svg>
-                <p className="text-xl font-extrabold leading-relaxed text-white sm:text-2xl">
+                <p className="text-xl font-bold leading-relaxed text-white sm:text-2xl">
                   No business should lose everything because someone forgot to check a
                   spreadsheet. No owner should lie awake at night wondering if a certification
                   expired. That&rsquo;s the problem we exist to solve.
@@ -316,14 +315,14 @@ export default function AboutPage() {
                 <span className="absolute right-8 top-6 hidden text-xs font-bold uppercase tracking-[0.2em] text-indigo-200 sm:block">Founder</span>
                 <div className="flex flex-col items-center gap-8 sm:flex-row sm:items-start">
                   <div className="relative shrink-0">
-                    <div className="absolute -inset-1.5 rounded-[1.4rem] bg-gradient-to-br from-blue-500 via-indigo-500 to-violet-600 opacity-40 blur-md" />
-                    <div className="relative h-44 w-36 overflow-hidden rounded-[1.2rem] shadow-soft sm:h-52 sm:w-40">
+ <div className="absolute -inset-1.5 rounded-2xl bg-indigo-600 opacity-40 blur-md" />
+                    <div className="relative h-44 w-36 overflow-hidden rounded-2xl shadow-sm sm:h-52 sm:w-40">
                       <Image src="/founder.jpg" alt="Subodh Kumar - Founder & CEO" width={220} height={264} className="h-full w-full object-cover object-top" />
                     </div>
                   </div>
                   <div className="flex-1 text-center sm:text-left">
-                    <h3 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">Subodh Kumar</h3>
-                    <span className="mb-5 mt-2 inline-block rounded-full bg-gradient-to-r from-blue-600 to-violet-600 px-3.5 py-1 text-xs font-bold uppercase tracking-wide text-white">Founder & CEO</span>
+                    <h3 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Subodh Kumar</h3>
+ <span className="mb-5 mt-2 inline-block rounded-full bg-indigo-600 px-3.5 py-1 text-xs font-bold uppercase tracking-wide text-white">Founder & CEO</span>
                     <p className="text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">
                       A technologist at heart with an entrepreneur&rsquo;s drive, Subodh
                       identified a critical gap in how regulated industries manage workforce
@@ -372,7 +371,7 @@ export default function AboutPage() {
                   <span className={`flex h-13 w-13 items-center justify-center rounded-2xl ${value.tile} p-3.5`}>
                     <value.icon className="h-6 w-6" />
                   </span>
-                  <h3 className="mt-5 text-lg font-extrabold text-slate-900 dark:text-white">{value.title}</h3>
+                  <h3 className="mt-5 text-lg font-bold text-slate-900 dark:text-white">{value.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{value.desc}</p>
                 </SoftCard>
               ))}
@@ -392,7 +391,7 @@ export default function AboutPage() {
                 <SoftCard key={item.title} hover={false} className="flex gap-4 p-6">
                   <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-emerald-500" />
                   <div>
-                    <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">{item.title}</h3>
+                    <h3 className="text-sm font-bold text-slate-900 dark:text-white">{item.title}</h3>
                     <p className="mt-1 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{item.desc}</p>
                   </div>
                 </SoftCard>

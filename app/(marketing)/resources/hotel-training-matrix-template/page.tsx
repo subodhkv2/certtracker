@@ -102,7 +102,7 @@ export default function HotelTrainingMatrixTemplatePage() {
                 <a
                   href="/hotel-training-matrix-template.csv"
                   download
-                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 px-6 py-3 text-sm font-bold text-white shadow-glow-blue transition-transform hover:-translate-y-0.5"
+ className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 text-sm font-bold text-white shadow-sm transition-transform"
                 >
                   <Download className="h-4 w-4" />Download
                 </a>
@@ -180,17 +180,16 @@ export default function HotelTrainingMatrixTemplatePage() {
         {/* Upgrade panel */}
         <section className="bg-slate-50/60 py-20 dark:bg-slate-900/40 sm:py-24">
           <div className="mx-auto max-w-5xl px-4 sm:px-6">
-            <div className="mesh-cta relative overflow-hidden rounded-[2rem] p-8 text-white shadow-soft-lg sm:p-12">
-              <div className="animate-floaty pointer-events-none absolute -left-10 top-10 h-40 w-40 rounded-full bg-white/15 blur-2xl" />
+            <div className="mesh-cta relative overflow-hidden rounded-2xl p-8 text-white shadow-md sm:p-12">
               <div className="relative grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
                 <div>
                   <Pill color="blue" className="border-white/20 bg-white/10 text-indigo-100">When the spreadsheet becomes difficult to maintain</Pill>
-                  <h2 className="mt-4 text-3xl font-extrabold tracking-tight">Turn the template into an automated compliance matrix</h2>
+                  <h2 className="mt-4 text-3xl font-bold tracking-tight">Turn the template into an automated compliance matrix</h2>
                   <p className="mt-4 max-w-2xl leading-7 text-indigo-100">CertTracker adds reminders, documents, training records, employee histories, filters, and audit exports while keeping the same clear employee-to-requirement structure.</p>
                 </div>
                 <div className="flex flex-col gap-3">
-                  <Link href="/demo?view=matrix" className="rounded-full bg-white px-6 py-3.5 text-center text-sm font-bold text-indigo-700 shadow-soft transition-transform hover:-translate-y-0.5">Explore interactive demo</Link>
-                  <Link href="/signup" className="rounded-full border border-white/25 px-6 py-3.5 text-center text-sm font-bold text-white transition-colors hover:bg-white/10">Start free trial</Link>
+                  <Link href="/demo?view=matrix" className="rounded-xl bg-white px-6 py-3.5 text-center text-sm font-bold text-indigo-700 shadow-sm transition-transform">Explore interactive demo</Link>
+                  <Link href="/signup" className="rounded-xl border border-white/25 px-6 py-3.5 text-center text-sm font-bold text-white transition-colors hover:bg-white/10">Start free trial</Link>
                 </div>
               </div>
             </div>

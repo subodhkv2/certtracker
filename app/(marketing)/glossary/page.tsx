@@ -47,7 +47,7 @@ export default function GlossaryPage() {
               <a
                 key={letter}
                 href={`#letter-${letter}`}
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-sm font-extrabold text-slate-600 shadow-soft transition-all hover:-translate-y-0.5 hover:border-indigo-300 hover:text-indigo-700 dark:border-white/15 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-indigo-400/40 dark:hover:text-indigo-300"
+                className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-sm font-bold text-slate-600 shadow-sm transition-all hover:border-indigo-300 hover:text-indigo-700 dark:border-white/15 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-indigo-400/40 dark:hover:text-indigo-300"
               >
                 {letter}
               </a>
@@ -61,10 +61,10 @@ export default function GlossaryPage() {
             return (
               <div key={letter} id={`letter-${letter}`} className="mb-12 scroll-mt-28">
                 <div className="mb-6 flex items-center gap-4">
-                  <span className="flex h-13 w-13 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-600 to-violet-600 p-3 text-2xl font-black text-white shadow-glow-blue">
+ <span className="flex h-13 w-13 items-center justify-center rounded-2xl bg-indigo-600 p-3 text-2xl font-bold text-white shadow-sm">
                     {letter}
                   </span>
-                  <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                  <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
                     {letter}
                   </h2>
                 </div>

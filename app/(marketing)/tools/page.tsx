@@ -52,15 +52,15 @@ export default function ToolsPage() {
             {tools.map((tool) => (
               <Link key={tool.href} href={tool.href} className="group block">
                 <SoftCard className="h-full p-8 dark:bg-slate-900 dark:border-white/10">
-                  <span className={`inline-flex h-14 w-14 items-center justify-center rounded-2xl ${tool.tint} transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110`}>
+                  <span className={`inline-flex h-14 w-14 items-center justify-center rounded-2xl ${tool.tint} transition-transform duration-300 group-hover:-rotate-6`}>
                     <tool.icon className="h-7 w-7" />
                   </span>
-                  <h2 className="mt-6 text-xl font-extrabold text-slate-900 transition-colors group-hover:text-blue-700 dark:text-white">
+                  <h2 className="mt-6 text-xl font-bold text-slate-900 transition-colors group-hover:text-blue-700 dark:text-white">
                     {tool.name}
                   </h2>
                   <p className="mt-2.5 text-sm leading-6 text-slate-500 dark:text-slate-400">{tool.description}</p>
                   <span className="mt-5 inline-flex items-center text-sm font-bold text-blue-700 dark:text-blue-400">
-                    Try it free <ArrowRight className="ml-1.5 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    Try it free <ArrowRight className="ml-1.5 h-4 w-4 transition-transform" />
                   </span>
                 </SoftCard>
               </Link>

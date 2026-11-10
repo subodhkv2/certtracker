@@ -84,12 +84,12 @@ export function IndustryLanding({
           <StaggerContainer className="mt-12 grid gap-5 md:grid-cols-3" staggerDelay={0.1}>
             {painPoints.map((point, i) => (
               <StaggerItem key={i}>
-                <motion.div whileHover={{ y: -6, rotate: i % 2 === 0 ? -0.6 : 0.6 }} transition={{ duration: 0.25 }} className="h-full">
-                  <div className="h-full rounded-[1.75rem] border border-rose-100 bg-gradient-to-b from-rose-50/60 to-white p-7 text-center shadow-soft dark:border-rose-500/20 dark:from-rose-950/30 dark:to-slate-900">
+                <motion.div className="h-full">
+                  <div className="h-full rounded-2xl border border-rose-100 bg-rose-50 p-7 text-center shadow-sm dark:border-rose-500/20 dark:bg-rose-500/10">
                     <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-100 dark:bg-rose-500/15">
                       <AlertTriangle className="h-6 w-6 text-rose-500 dark:text-rose-400" />
                     </span>
-                    <p className="mt-4 bg-gradient-to-r from-rose-500 to-orange-500 bg-clip-text text-3xl font-black tracking-tight text-transparent">{point.stat}</p>
+                    <p className="mt-4 text-3xl font-bold tracking-tight text-rose-600 dark:text-rose-400">{point.stat}</p>
                     <p className="mt-3 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{point.description}</p>
                   </div>
                 </motion.div>
@@ -100,7 +100,7 @@ export function IndustryLanding({
       </section>
 
       {/* Cert types */}
-      <section className="bg-gradient-to-b from-indigo-50/50 to-white py-20 sm:py-24 dark:from-indigo-950/40 dark:to-slate-950">
+      <section className="bg-[#f4f5fa] dark:bg-slate-950 py-20 sm:py-24">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <ScrollReveal>
             <SectionHead
@@ -112,7 +112,7 @@ export function IndustryLanding({
           <StaggerContainer className="mt-10 flex flex-wrap justify-center gap-3" staggerDelay={0.03}>
             {certTypes.map((cert) => (
               <StaggerItem key={cert}>
-                <span className="inline-flex cursor-default items-center gap-2 rounded-full border border-slate-100 bg-white px-5 py-2.5 text-sm font-bold text-slate-600 shadow-soft transition-all hover:-translate-y-0.5 hover:border-indigo-200 dark:border-white/10 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-indigo-400/40">
+                <span className="inline-flex cursor-default items-center gap-2 rounded-xl border border-slate-200/70 bg-white px-5 py-2.5 text-sm font-bold text-slate-600 shadow-sm hover:border-indigo-200 dark:border-white/10 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-indigo-400/40">
                   <Shield className="h-4 w-4 text-indigo-500 dark:text-indigo-400" />
                   {cert}
                 </span>
@@ -139,7 +139,7 @@ export function IndustryLanding({
                     <CheckCircle className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
                   </span>
                   <div>
-                    <h3 className="font-extrabold text-slate-900 dark:text-white">{feature.title}</h3>
+                    <h3 className="font-bold text-slate-900 dark:text-white">{feature.title}</h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{feature.description}</p>
                   </div>
                 </SoftCard>
@@ -150,7 +150,7 @@ export function IndustryLanding({
       </section>
 
       {/* Value highlights */}
-      <section className="bg-gradient-to-b from-white to-blue-50/50 py-20 sm:py-24 dark:from-slate-950 dark:to-indigo-950/25">
+      <section className="bg-[#f4f5fa] dark:bg-slate-950 py-20 sm:py-24">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <ScrollReveal>
             <SectionHead
@@ -165,12 +165,11 @@ export function IndustryLanding({
                 <StaggerItem key={h.title}>
                   <SoftCard className="h-full p-6 text-center">
                     <motion.span
-                      whileHover={{ rotate: -8, scale: 1.1 }}
                       className={`inline-flex h-14 w-14 items-center justify-center rounded-2xl ${h.tint}`}
                     >
                       <Icon className="h-6 w-6" />
                     </motion.span>
-                    <h3 className="mt-4 text-sm font-extrabold text-slate-900 dark:text-white">{h.title}</h3>
+                    <h3 className="mt-4 text-sm font-bold text-slate-900 dark:text-white">{h.title}</h3>
                     <p className="mt-2 text-xs leading-relaxed text-slate-500 dark:text-slate-400">{h.description}</p>
                   </SoftCard>
                 </StaggerItem>
@@ -196,12 +195,12 @@ export function IndustryLanding({
                 <Link key={page.href} href={page.href} className="group block">
                   <SoftCard className="flex h-full items-start justify-between gap-4 p-7">
                     <div>
-                      <h3 className="text-lg font-extrabold text-slate-900 transition-colors group-hover:text-indigo-700 dark:text-white dark:group-hover:text-indigo-400">
+                      <h3 className="text-lg font-bold text-slate-900 transition-colors group-hover:text-indigo-700 dark:text-white dark:group-hover:text-indigo-400">
                         {page.label}
                       </h3>
                       <p className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{page.description}</p>
                     </div>
-                    <span className="mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-indigo-600 transition-transform group-hover:translate-x-1 dark:bg-indigo-500/15 dark:text-indigo-400">
+                    <span className="mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-100 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-400">
                       <ArrowRight className="h-4 w-4" />
                     </span>
                   </SoftCard>

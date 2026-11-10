@@ -93,7 +93,7 @@ export function PricingComparison() {
         <motion.div initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.7 }}>
           <SectionHead
             pill="Compare plans"
-            title={<>Every plan, <span className="bg-gradient-to-r from-blue-600 to-violet-600 dark:from-blue-400 dark:to-violet-400 bg-clip-text text-transparent">side by side.</span></>}
+            title={<>Every plan, <span className="text-indigo-600 dark:text-indigo-400">side by side.</span></>}
             lede="All plans include a 14-day free trial, no credit card required, and a 30-day money-back guarantee."
           />
         </motion.div>
@@ -103,7 +103,7 @@ export function PricingComparison() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.6 }}
-          className="mt-12 overflow-x-auto rounded-[1.75rem] border border-slate-200/80 bg-white shadow-soft dark:border-white/10 dark:bg-slate-900"
+          className="mt-12 overflow-x-auto rounded-2xl border border-slate-200/70 bg-white shadow-sm dark:border-white/10 dark:bg-slate-900"
         >
           <table className="w-full min-w-[720px] border-collapse text-left">
             <thead>
@@ -111,7 +111,7 @@ export function PricingComparison() {
                 <th className="px-6 py-5 text-sm font-bold text-slate-400 dark:text-slate-500">Feature</th>
                 {order.map((key) => (
                   <th key={key} className={cn('px-4 py-5 text-center', key === 'pro' && 'bg-indigo-50/60 dark:bg-indigo-500/10')}>
-                    <div className="text-base font-black text-slate-900 dark:text-white">{PLANS[key].name}</div>
+                    <div className="text-base font-bold text-slate-900 dark:text-white">{PLANS[key].name}</div>
                     <div className="mt-1 text-sm font-bold text-indigo-600 dark:text-indigo-400">
                       ${PLANS[key].price / 100}
                       <span className="font-semibold text-slate-400">/mo</span>

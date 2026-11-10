@@ -89,7 +89,7 @@ export default function GuidesPage() {
         lede="No fluff, no gated PDFs. Just the checklists and comparisons operations teams actually use."
       />
 
-      <section className="bg-gradient-to-b from-white to-indigo-50/50 py-20 dark:from-slate-950 dark:to-indigo-950/30 sm:py-24">
+ <section className="bg-[#f4f5fa] dark:bg-slate-950 py-20 sm:py-24">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <SectionHead
             pill="All guides"
@@ -101,18 +101,18 @@ export default function GuidesPage() {
               <Link key={guide.href} href={guide.href}>
                 <SoftCard className="group h-full p-7 transition-transform hover:scale-[1.01]">
                   <div className="flex items-center gap-3">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white">
+ <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-600 text-white">
                       <guide.icon className="h-5 w-5" />
                     </span>
-                    <span className="text-xs font-black uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                    <span className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
                       {guide.pill}
                     </span>
                   </div>
-                  <h2 className="mt-4 text-xl font-extrabold text-slate-900 dark:text-white">{guide.title}</h2>
+                  <h2 className="mt-4 text-xl font-bold text-slate-900 dark:text-white">{guide.title}</h2>
                   <p className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{guide.lede}</p>
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-extrabold text-indigo-600 dark:text-indigo-400">
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-indigo-600 dark:text-indigo-400">
                     Read guide
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    <ArrowRight className="h-4 w-4 transition-transform" />
                   </span>
                 </SoftCard>
               </Link>

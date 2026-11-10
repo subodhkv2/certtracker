@@ -27,13 +27,13 @@ export function StickyCTA() {
           transition={{ type: 'spring', stiffness: 300, damping: 28 }}
           className="fixed bottom-5 left-1/2 z-50 -translate-x-1/2"
         >
-          <div className="flex items-center gap-3 rounded-full border border-white/50 bg-slate-900/90 py-2 pl-5 pr-2 shadow-soft-lg backdrop-blur-xl">
+          <div className="flex items-center gap-3 rounded-full border border-white/50 bg-slate-900/90 py-2 pl-5 pr-2 shadow-md backdrop-blur-xl">
             <span className="hidden text-sm font-semibold text-white sm:block">
               Ready to ditch the spreadsheet?
             </span>
             <Link
               href="/signup"
-              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-blue-500 to-violet-500 px-5 py-2.5 text-sm font-bold text-white shadow-glow-blue"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-indigo-700"
             >
               Start free
               <ArrowRight className="h-4 w-4" />
@@ -41,7 +41,7 @@ export function StickyCTA() {
             <button
               onClick={() => setDismissed(true)}
               aria-label="Dismiss"
-              className="flex h-8 w-8 items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-white/10 hover:text-white"
+              className="flex h-8 w-8 items-center justify-center rounded-xl text-slate-400 transition-colors hover:bg-white/10 hover:text-white"
             >
               <X className="h-4 w-4" />
             </button>

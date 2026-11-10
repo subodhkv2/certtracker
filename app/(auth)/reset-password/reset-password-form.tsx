@@ -69,19 +69,17 @@ export function ResetPasswordForm() {
     <div className="flex min-h-screen">
       {/* Left panel - branding */}
       <div className="mesh-hero relative hidden w-1/2 items-center justify-center overflow-hidden p-12 lg:flex">
-        <div className="animate-blob pointer-events-none absolute -left-20 top-20 h-72 w-72 bg-blue-200/50 blur-3xl" />
-        <div className="animate-blob pointer-events-none absolute -right-16 bottom-16 h-72 w-72 bg-violet-200/50 blur-3xl" style={{ animationDelay: '5s' }} />
         <motion.div
           className="relative max-w-md"
           initial={{ opacity: 0, x: -30 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
         >
-          <Logo iconSize={48} wordmarkClassName="text-3xl font-serif font-bold tracking-tight text-slate-900 dark:text-white" />
+          <Logo iconSize={48} wordmarkClassName="text-3xl font-sans font-bold tracking-tight text-slate-900 dark:text-white" />
 
-          <h1 className="mt-10 text-4xl font-black leading-tight tracking-tight text-slate-900 dark:text-white">
+          <h1 className="mt-10 text-4xl font-bold leading-tight tracking-tight text-slate-900 dark:text-white">
             Choose a fresh{' '}
-            <span className="bg-gradient-to-r from-blue-600 to-violet-600 bg-clip-text text-transparent">
+ <span className="text-indigo-600 dark:text-indigo-400">
               start.
             </span>
           </h1>
@@ -91,7 +89,7 @@ export function ResetPasswordForm() {
 
           <div className="mt-8 flex gap-3">
             {miniFeatures.map((f) => (
-              <div key={f.label} className="flex items-center gap-2 rounded-2xl border border-white/70 dark:border-white/10 bg-white/80 dark:bg-slate-900/80 px-4 py-2.5 shadow-soft backdrop-blur">
+              <div key={f.label} className="flex items-center gap-2 rounded-2xl border border-white/70 dark:border-white/10 bg-white/80 dark:bg-slate-900/80 px-4 py-2.5 shadow-sm backdrop-blur">
                 <span className={`flex h-8 w-8 items-center justify-center rounded-xl ${f.tint}`}>
                   <f.icon className="h-4 w-4" />
                 </span>
@@ -123,7 +121,7 @@ export function ResetPasswordForm() {
       <div className="flex flex-1 items-center justify-center bg-white dark:bg-slate-950 p-6 sm:p-8">
         <div className="w-full max-w-md">
           <motion.div variants={itemVariants} initial="hidden" animate="visible" custom={0} className="mb-8 flex justify-center lg:hidden">
-            <Logo iconSize={40} wordmarkClassName="text-2xl font-serif font-bold tracking-tight text-slate-900 dark:text-white" />
+            <Logo iconSize={40} wordmarkClassName="text-2xl font-sans font-bold tracking-tight text-slate-900 dark:text-white" />
           </motion.div>
 
           <motion.div
@@ -131,7 +129,7 @@ export function ResetPasswordForm() {
             initial="hidden"
             animate="visible"
             custom={1}
-            className="rounded-[2rem] border border-slate-100 dark:border-white/10 bg-white dark:bg-slate-900 p-8 shadow-soft-lg sm:p-10"
+            className="rounded-2xl border border-slate-100 dark:border-white/10 bg-white dark:bg-slate-900 p-8 shadow-md sm:p-10"
           >
             {updated ? (
               <div className="text-center">
@@ -143,13 +141,13 @@ export function ResetPasswordForm() {
                 >
                   <CheckCircle className="h-9 w-9 text-emerald-500 dark:text-emerald-400" />
                 </motion.div>
-                <h2 className="text-3xl font-black tracking-tight text-slate-900 dark:text-white">Password updated</h2>
+                <h2 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Password updated</h2>
                 <p className="mt-3 text-slate-500 dark:text-slate-400">Taking you to your dashboard…</p>
               </div>
             ) : (
               <>
                 <div className="mb-8 text-center">
-                  <h2 className="text-3xl font-black tracking-tight text-slate-900 dark:text-white">Choose a new password</h2>
+                  <h2 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Choose a new password</h2>
                   <p className="mt-2 text-slate-500 dark:text-slate-400">Use at least 8 characters</p>
                 </div>
 
@@ -203,10 +201,8 @@ export function ResetPasswordForm() {
 
                   <motion.button
                     type="submit"
-                    whileHover={{ y: -1 }}
-                    whileTap={{ scale: 0.98 }}
                     disabled={loading}
-                    className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 font-bold text-white shadow-glow-blue transition-opacity disabled:opacity-70"
+ className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 font-bold text-white shadow-sm transition-opacity disabled:opacity-70"
                   >
                     {loading ? (
                       <>

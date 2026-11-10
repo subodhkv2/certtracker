@@ -20,38 +20,38 @@ export function PricingCards() {
   }, [])
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-white via-blue-50/50 to-white dark:from-slate-950 dark:via-blue-950/20 dark:to-slate-950 py-24 sm:py-32">
+    <section className="relative overflow-hidden bg-white dark:bg-slate-950 py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <motion.div initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.7 }}>
           <SectionHead
             pill="Pricing"
-            title={<>Simple pricing, <span className="bg-gradient-to-r from-blue-600 to-violet-600 dark:from-blue-400 dark:to-violet-400 bg-clip-text text-transparent">serious savings.</span></>}
+            title={<>Simple pricing, <span className="text-indigo-600 dark:text-indigo-400">serious savings.</span></>}
             lede="Built for trucking fleets and DOT compliance first, construction second. Start free for 14 days — no credit card, cancel anytime. Every plan includes automatic reminders at 90, 60, 30, 7 and 1 day, and a free 48-hour done-for-you import."
           />
         </motion.div>
 
         {/* interval toggle */}
         <div className="mt-10 flex justify-center">
-          <div className="relative flex rounded-full border border-slate-200 dark:border-white/15 bg-white dark:bg-slate-900 p-1.5 shadow-soft">
+          <div className="relative flex rounded-xl border border-slate-200 dark:border-white/15 bg-white dark:bg-slate-900 p-1.5 shadow-sm">
             {(['monthly', 'annual'] as const).map((v) => (
               <button
                 key={v}
                 onClick={() => setInterval(v)}
                 className={cn(
-                  'relative z-10 rounded-full px-6 py-2.5 text-sm font-bold transition-colors',
+                  'relative z-10 rounded-xl px-6 py-2.5 text-sm font-bold transition-colors',
                   interval === v ? 'text-white' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100'
                 )}
               >
                 {interval === v && (
                   <motion.span
                     layoutId="billing-pill"
-                    className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-blue-600 to-violet-600 shadow-glow-blue"
+                    className="absolute inset-0 -z-10 rounded-xl bg-indigo-600 shadow-sm"
                     transition={{ type: 'spring', stiffness: 400, damping: 32 }}
                   />
                 )}
                 {v === 'monthly' ? 'Monthly' : 'Annual'}
                 {v === 'annual' && (
-                  <span className={cn('ml-1.5 rounded-full px-2 py-0.5 text-[10px] font-black', interval === 'annual' ? 'bg-white/20 text-white' : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400')}>
+                  <span className={cn('ml-1.5 rounded-full px-2 py-0.5 text-[10px] font-bold', interval === 'annual' ? 'bg-white/20 text-white' : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400')}>
                     -17%
                   </span>
                 )}
@@ -76,7 +76,7 @@ export function PricingCards() {
               >
                 {popular && (
                   <div className="absolute -top-4 left-1/2 z-10 -translate-x-1/2">
-                    <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-blue-600 to-violet-600 px-4 py-1.5 text-xs font-black uppercase tracking-wide text-white shadow-glow-blue">
+                    <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-indigo-600 px-4 py-1.5 text-xs font-bold uppercase tracking-wide text-white shadow-sm">
                       <Sparkles className="h-3.5 w-3.5" />
                       Most popular
                     </span>
@@ -84,16 +84,16 @@ export function PricingCards() {
                 )}
                 <div
                   className={cn(
-                    'flex h-full flex-col rounded-[2rem] p-8 transition-transform duration-300 hover:-translate-y-1.5',
+                    'flex h-full flex-col rounded-2xl p-8',
                     popular
-                      ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-soft-lg'
-                      : 'border border-slate-100 dark:border-white/10 bg-white dark:bg-slate-900 shadow-soft'
+                      ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-md'
+                      : 'border border-slate-200/70 dark:border-white/10 bg-white dark:bg-slate-900 shadow-sm'
                   )}
                 >
-                  <h3 className={cn('text-lg font-extrabold', popular ? 'text-white dark:text-slate-900' : 'text-slate-900 dark:text-white')}>{plan.name}</h3>
+                  <h3 className={cn('text-lg font-bold', popular ? 'text-white dark:text-slate-900' : 'text-slate-900 dark:text-white')}>{plan.name}</h3>
                   <p className={cn('mt-1 text-sm', popular ? 'text-slate-400 dark:text-slate-500' : 'text-slate-500 dark:text-slate-400')}>{plan.description}</p>
                   <div className="mt-6 flex items-end gap-1.5">
-                    <span className={cn('text-5xl font-black tracking-tight', popular ? 'text-white dark:text-slate-900' : 'text-slate-900 dark:text-white')}>${price}</span>
+                    <span className={cn('text-5xl font-bold tracking-tight', popular ? 'text-white dark:text-slate-900' : 'text-slate-900 dark:text-white')}>${price}</span>
                     <span className={cn('pb-1.5 text-sm font-semibold', popular ? 'text-slate-400 dark:text-slate-500' : 'text-slate-400 dark:text-slate-500')}>/mo</span>
                   </div>
                   <p className={cn('mt-1 text-xs font-semibold', popular ? 'text-indigo-300 dark:text-indigo-600' : 'text-indigo-600 dark:text-indigo-400')}>
@@ -114,10 +114,10 @@ export function PricingCards() {
                     href={isLoggedIn ? '/settings#billing' : `/signup?plan=${key}&interval=${interval}`}
                     onClick={isLoggedIn ? () => { try { window.localStorage.setItem('certtracker-intended-plan', key); window.localStorage.setItem('certtracker-intended-interval', interval) } catch {} } : undefined}
                     className={cn(
-                      'mt-8 inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold transition-transform hover:-translate-y-0.5',
+                      'mt-8 inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-bold shadow-sm',
                       popular
-                        ? 'bg-gradient-to-r from-blue-500 to-violet-500 text-white shadow-glow-blue'
-                        : 'border border-slate-200 dark:border-white/15 bg-slate-50 dark:bg-white/5 text-slate-800 dark:text-slate-100 hover:border-slate-300 dark:hover:border-white/25'
+                        ? 'bg-indigo-600 text-white hover:bg-indigo-700'
+                        : 'border border-slate-200 dark:border-white/15 bg-white dark:bg-white/5 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800'
                     )}
                   >
                     {isLoggedIn ? 'Continue to billing' : 'Start free trial'}

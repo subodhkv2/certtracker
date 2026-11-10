@@ -70,7 +70,7 @@ export default function ExpiryCheckerPage() {
   }
 
   const inputClass =
-    'w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 shadow-soft outline-none transition focus:border-emerald-400 focus:ring-4 focus:ring-emerald-100 dark:border-white/15 dark:bg-slate-800 dark:text-white dark:focus:ring-emerald-500/20'
+    'w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 shadow-sm outline-none transition focus:border-emerald-400 focus:ring-4 focus:ring-emerald-100 dark:border-white/15 dark:bg-slate-800 dark:text-white dark:focus:ring-emerald-500/20'
 
   return (
     <>
@@ -86,7 +86,7 @@ export default function ExpiryCheckerPage() {
 
         <section className="bg-white py-16 dark:bg-slate-950 sm:py-20">
           <div className="mx-auto max-w-3xl px-4 sm:px-6">
-            <SoftCard hover={false} className="p-6 shadow-soft-lg dark:bg-slate-900 dark:border-white/10 sm:p-9">
+            <SoftCard hover={false} className="p-6 shadow-md dark:bg-slate-900 dark:border-white/10 sm:p-9">
               <div className="space-y-5">
                 <div>
                   <label htmlFor="cert-type" className="mb-1.5 block text-sm font-bold text-slate-700 dark:text-slate-200">Certification Type</label>
@@ -119,7 +119,7 @@ export default function ExpiryCheckerPage() {
                 <button
                   onClick={check}
                   disabled={certIndex === '' || !issueDate}
-                  className="w-full rounded-full bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 py-4 text-base font-bold text-white shadow-soft transition-all hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0"
+ className="w-full rounded-xl bg-emerald-600 py-4 text-base font-bold text-white shadow-sm transition-all disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0"
                 >
                   Check Expiry Date
                 </button>
@@ -130,12 +130,12 @@ export default function ExpiryCheckerPage() {
                 const StatusIcon = config.icon
                 return (
                   <div className="mt-8 border-t border-slate-100 pt-8 dark:border-white/10">
-                    <div className={`rounded-[1.5rem] border p-6 ${config.panel}`}>
+                    <div className={`rounded-2xl border p-6 ${config.panel}`}>
                       <div className="flex items-start gap-4">
                         <StatusIcon className={`h-7 w-7 ${config.text} mt-0.5 shrink-0`} />
                         <div>
                           <p className={`text-sm font-bold ${config.text}`}>{result.certName} · {config.label}</p>
-                          <p className={`mt-1 text-3xl font-black tracking-tight ${config.text}`}>
+                          <p className={`mt-1 text-3xl font-bold tracking-tight ${config.text}`}>
                             {result.status === 'expired'
                               ? `Expired ${Math.abs(result.daysUntil)} days ago`
                               : `Expires in ${result.daysUntil} days`
@@ -146,21 +146,21 @@ export default function ExpiryCheckerPage() {
                     </div>
 
                     <div className="mb-6 mt-5 grid grid-cols-2 gap-4">
-                      <div className="rounded-[1.5rem] border border-slate-100 bg-slate-50 p-5 text-center dark:border-white/10 dark:bg-slate-800/50">
-                        <div className="text-sm font-black text-slate-900 dark:text-white">
+                      <div className="rounded-2xl border border-slate-100 bg-slate-50 p-5 text-center dark:border-white/10 dark:bg-slate-800/50">
+                        <div className="text-sm font-bold text-slate-900 dark:text-white">
                           {result.expiryDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
                         </div>
                         <div className="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">Expiration date</div>
                       </div>
-                      <div className="rounded-[1.5rem] border border-slate-100 bg-slate-50 p-5 text-center dark:border-white/10 dark:bg-slate-800/50">
-                        <div className="text-sm font-black text-slate-900 dark:text-white">
+                      <div className="rounded-2xl border border-slate-100 bg-slate-50 p-5 text-center dark:border-white/10 dark:bg-slate-800/50">
+                        <div className="text-sm font-bold text-slate-900 dark:text-white">
                           {result.renewByDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
                         </div>
                         <div className="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">Start renewal by</div>
                       </div>
                     </div>
 
-                    <div className="mesh-cta relative overflow-hidden rounded-[1.5rem] p-6">
+                    <div className="mesh-cta relative overflow-hidden rounded-2xl p-6">
                       <div className="relative flex items-start gap-4">
                         <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/15 text-white">
                           <Bell className="h-5 w-5" />
@@ -172,7 +172,7 @@ export default function ExpiryCheckerPage() {
                           <p className="mt-1 text-xs leading-5 text-indigo-100">
                             CertTracker sends alerts at 90, 60, 30, 7, and 1 day before expiry for all your employee certifications.
                           </p>
-                          <Link href="/signup" className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-bold text-indigo-700 transition-transform hover:-translate-y-0.5">
+                          <Link href="/signup" className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-sm font-bold text-indigo-700 transition-transform">
                             Start Free 14-Day Trial <ArrowRight className="h-4 w-4" />
                           </Link>
                         </div>

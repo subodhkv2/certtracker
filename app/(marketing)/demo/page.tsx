@@ -24,13 +24,13 @@ export default async function DemoPage({ searchParams }: { searchParams: Promise
       <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-2 px-4 pt-6 sm:px-6 lg:px-8">
         <a
           href="/demo"
-          className={isHotel ? 'rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 shadow-soft dark:border-white/10 dark:bg-slate-900 dark:text-slate-200' : 'rounded-full bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white shadow-soft'}
+          className={isHotel ? 'rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 shadow-sm dark:border-white/10 dark:bg-slate-900 dark:text-slate-200' : 'rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm'}
         >
           Trucking demo
         </a>
         <a
           href="/demo?industry=hotel"
-          className={isHotel ? 'rounded-full bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white shadow-soft' : 'rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 shadow-soft dark:border-white/10 dark:bg-slate-900 dark:text-slate-200'}
+          className={isHotel ? 'rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm' : 'rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 shadow-sm dark:border-white/10 dark:bg-slate-900 dark:text-slate-200'}
         >
           Hotel demo
         </a>

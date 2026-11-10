@@ -192,7 +192,7 @@ export default function BestCertificationSoftwarePage() {
       />
 
       {/* Tool cards */}
-      <section className="bg-gradient-to-b from-white to-indigo-50/50 py-20 dark:from-slate-950 dark:to-indigo-950/30 sm:py-24">
+ <section className="bg-[#f4f5fa] dark:bg-slate-950 py-20 sm:py-24">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <SectionHead
             pill="The shortlist"
@@ -203,15 +203,15 @@ export default function BestCertificationSoftwarePage() {
             {tools.map((tool, i) => (
               <SoftCard key={tool.name} className={`p-7 sm:p-8 ${tool.recommended ? 'ring-2 ring-indigo-500/60' : ''}`}>
                 <div className="flex flex-wrap items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 text-lg font-black text-white">
+ <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-indigo-600 text-lg font-bold text-white">
                     {i + 1}
                   </span>
                   <div>
-                    <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">{tool.name}</h2>
+                    <h2 className="text-xl font-bold text-slate-900 dark:text-white">{tool.name}</h2>
                     <p className="text-sm font-bold text-indigo-600 dark:text-indigo-400">{tool.badge}</p>
                   </div>
                   {tool.recommended && (
-                    <span className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-indigo-600 px-3 py-1.5 text-[11px] font-black uppercase tracking-wider text-white">
+                    <span className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-indigo-600 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white">
                       <Star className="h-3.5 w-3.5" /> Our pick
                     </span>
                   )}
@@ -219,7 +219,7 @@ export default function BestCertificationSoftwarePage() {
                 <p className="mt-4 text-sm font-bold text-slate-700 dark:text-slate-200">{tool.price}</p>
                 <div className="mt-5 grid gap-6 md:grid-cols-2">
                   <div>
-                    <p className="text-xs font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Pros</p>
+                    <p className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Pros</p>
                     <ul className="mt-2 space-y-2">
                       {tool.pros.map((pro) => (
                         <li key={pro} className="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-300">
@@ -230,7 +230,7 @@ export default function BestCertificationSoftwarePage() {
                     </ul>
                   </div>
                   <div>
-                    <p className="text-xs font-black uppercase tracking-wider text-rose-500 dark:text-rose-400">Cons</p>
+                    <p className="text-xs font-bold uppercase tracking-wider text-rose-500 dark:text-rose-400">Cons</p>
                     <ul className="mt-2 space-y-2">
                       {tool.cons.map((con) => (
                         <li key={con} className="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-300">
@@ -243,7 +243,7 @@ export default function BestCertificationSoftwarePage() {
                 </div>
                 <div className="mt-5 rounded-2xl bg-indigo-50/70 p-4 dark:bg-indigo-500/10">
                   <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-200">
-                    <span className="font-extrabold">Verdict: </span>
+                    <span className="font-bold">Verdict: </span>
                     {tool.verdict}
                   </p>
                 </div>
@@ -285,7 +285,7 @@ export default function BestCertificationSoftwarePage() {
               },
             ].map((item) => (
               <SoftCard key={item.title} className="p-7">
-                <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">{item.title}</h3>
+                <h3 className="text-lg font-bold text-slate-900 dark:text-white">{item.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{item.body}</p>
               </SoftCard>
             ))}
@@ -293,13 +293,13 @@ export default function BestCertificationSoftwarePage() {
           <div className="mt-10 text-center">
             <Link
               href="/compare"
-              className="inline-flex items-center gap-2 text-sm font-extrabold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400"
+              className="inline-flex items-center gap-2 text-sm font-bold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400"
             >
               See head-to-head comparisons <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href="/resources/employee-certification-tracker-template"
-              className="ml-6 inline-flex items-center gap-2 text-sm font-extrabold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400"
+              className="ml-6 inline-flex items-center gap-2 text-sm font-bold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400"
             >
               free employee certification tracker template <ArrowRight className="h-4 w-4" />
             </Link>

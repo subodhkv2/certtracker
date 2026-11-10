@@ -21,8 +21,8 @@ export function IndustryFAQ({ faqs }: { faqs: IndustryFAQItem[] }) {
           <div
             key={i}
             className={cn(
-              'overflow-hidden rounded-3xl border transition-all duration-300',
-              open ? 'border-indigo-100 bg-indigo-50/40 shadow-soft dark:border-indigo-500/25 dark:bg-indigo-500/10' : 'border-slate-100 bg-white hover:border-slate-200 hover:shadow-soft dark:border-white/10 dark:bg-slate-900 dark:hover:border-white/20 dark:hover:shadow-soft'
+              'overflow-hidden rounded-2xl border transition-all duration-300',
+              open ? 'border-indigo-100 bg-indigo-50/40 shadow-sm dark:border-indigo-500/25 dark:bg-indigo-500/10' : 'border-slate-100 bg-white hover:border-slate-200 hover:shadow-sm dark:border-white/10 dark:bg-slate-900 dark:hover:border-white/20 dark:hover:shadow-sm'
             )}
           >
             <button
@@ -35,8 +35,8 @@ export function IndustryFAQ({ faqs }: { faqs: IndustryFAQItem[] }) {
                 animate={{ rotate: open ? 45 : 0 }}
                 transition={{ duration: 0.25 }}
                 className={cn(
-                  'flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors',
-                  open ? 'bg-gradient-to-br from-blue-600 to-violet-600 text-white' : 'bg-slate-100 text-slate-500 dark:bg-white/10 dark:text-slate-400'
+                  'flex h-8 w-8 shrink-0 items-center justify-center rounded-xl transition-colors',
+                  open ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-500 dark:bg-white/10 dark:text-slate-400'
                 )}
               >
                 <Plus className="h-4 w-4" strokeWidth={2.5} />

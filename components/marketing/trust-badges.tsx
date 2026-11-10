@@ -19,7 +19,7 @@ export function TrustBadges() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.6 }}
-          className="flex flex-col items-center justify-between gap-6 rounded-[2rem] border border-slate-100 dark:border-white/10 bg-gradient-to-br from-slate-50 to-indigo-50/50 dark:from-white/5 dark:to-indigo-950/20 px-8 py-7 shadow-soft sm:flex-row"
+          className="flex flex-col items-center justify-between gap-6 rounded-2xl border border-slate-200/70 dark:border-white/10 bg-white dark:bg-slate-900 px-8 py-7 shadow-sm sm:flex-row"
         >
           <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
             {badges.map((b) => (

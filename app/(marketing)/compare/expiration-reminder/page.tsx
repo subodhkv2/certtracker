@@ -148,18 +148,18 @@ export default function ExpirationReminderPage() {
       />
 
       {/* Comparison Table */}
-      <section className="bg-gradient-to-b from-white to-indigo-50/50 py-20 dark:from-slate-950 dark:to-indigo-950/30 sm:py-24">
+ <section className="bg-[#f4f5fa] dark:bg-slate-950 py-20 sm:py-24">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <SectionHead
             pill="Side by side"
             title="Feature Comparison"
             lede="Based on public pricing and feature pages as of October 2026."
           />
-          <div className="mt-12 overflow-hidden rounded-[1.75rem] border border-slate-100 bg-white shadow-soft-lg dark:border-white/10 dark:bg-slate-900">
+          <div className="mt-12 overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-md dark:border-white/10 dark:bg-slate-900">
             <div className="overflow-x-auto">
               <table className="w-full min-w-[640px]">
                 <thead>
-                  <tr className="bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 text-white">
+ <tr className="bg-indigo-600 text-white">
                     <th className="px-6 py-5 text-left text-sm font-bold">Feature</th>
                     <th className="px-6 py-5 text-left text-sm font-bold">Expiration Reminder</th>
                     <th className="px-6 py-5 text-left text-sm font-bold">CertTracker</th>
@@ -212,7 +212,7 @@ export default function ExpirationReminderPage() {
           <div className="mt-12 grid gap-5 md:grid-cols-2">
             {switchReasons.map((reason) => (
               <SoftCard key={reason.title} className="p-7">
-                <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">{reason.title}</h3>
+                <h3 className="text-lg font-bold text-slate-900 dark:text-white">{reason.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{reason.description}</p>
               </SoftCard>
             ))}
@@ -236,7 +236,7 @@ export default function ExpirationReminderPage() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 shadow-soft transition-colors hover:border-indigo-300 hover:text-indigo-700 dark:border-white/10 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-indigo-400/40 dark:hover:text-indigo-300"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 shadow-sm transition-colors hover:border-indigo-300 hover:text-indigo-700 dark:border-white/10 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-indigo-400/40 dark:hover:text-indigo-300"
               >
                 {link.label}
                 <ArrowRight className="h-4 w-4" />
@@ -252,9 +252,9 @@ export default function ExpirationReminderPage() {
             Compare more tools
           </p>
           <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
-            <Link href="/compare/remindax" className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 shadow-soft transition-colors hover:border-indigo-300 hover:text-indigo-700 dark:border-white/10 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-indigo-400/40 dark:hover:text-indigo-300">CertTracker vs Remindax <ArrowRight className="h-4 w-4" /></Link>
-            <Link href="/guides/best-certification-tracking-software" className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 shadow-soft transition-colors hover:border-indigo-300 hover:text-indigo-700 dark:border-white/10 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-indigo-400/40 dark:hover:text-indigo-300">best certification tracking software <ArrowRight className="h-4 w-4" /></Link>
-            <Link href="/resources/employee-certification-tracker-template" className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 shadow-soft transition-colors hover:border-indigo-300 hover:text-indigo-700 dark:border-white/10 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-indigo-400/40 dark:hover:text-indigo-300">free employee certification tracker template <ArrowRight className="h-4 w-4" /></Link>
+            <Link href="/compare/remindax" className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 shadow-sm transition-colors hover:border-indigo-300 hover:text-indigo-700 dark:border-white/10 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-indigo-400/40 dark:hover:text-indigo-300">CertTracker vs Remindax <ArrowRight className="h-4 w-4" /></Link>
+            <Link href="/guides/best-certification-tracking-software" className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 shadow-sm transition-colors hover:border-indigo-300 hover:text-indigo-700 dark:border-white/10 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-indigo-400/40 dark:hover:text-indigo-300">best certification tracking software <ArrowRight className="h-4 w-4" /></Link>
+            <Link href="/resources/employee-certification-tracker-template" className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 shadow-sm transition-colors hover:border-indigo-300 hover:text-indigo-700 dark:border-white/10 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-indigo-400/40 dark:hover:text-indigo-300">free employee certification tracker template <ArrowRight className="h-4 w-4" /></Link>
           </div>
         </div>
       </section>

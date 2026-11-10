@@ -33,8 +33,8 @@ export function FAQ() {
                   viewport={{ once: true, margin: '-40px' }}
                   transition={{ duration: 0.5, delay: i * 0.04 }}
                   className={cn(
-                    'overflow-hidden rounded-3xl border transition-all duration-300',
-                    open ? 'border-indigo-100 dark:border-indigo-500/20 bg-indigo-50/40 dark:bg-indigo-500/10 shadow-soft' : 'border-slate-100 dark:border-white/10 bg-white dark:bg-slate-900 hover:border-slate-200 dark:hover:border-white/20 hover:shadow-soft'
+                    'overflow-hidden rounded-2xl border transition-all duration-300',
+                    open ? 'border-indigo-100 dark:border-indigo-500/20 bg-indigo-50/40 dark:bg-indigo-500/10 shadow-sm' : 'border-slate-100 dark:border-white/10 bg-white dark:bg-slate-900 hover:border-slate-200 dark:hover:border-white/20 hover:shadow-sm'
                   )}
                 >
                   <button
@@ -47,8 +47,8 @@ export function FAQ() {
                       animate={{ rotate: open ? 45 : 0 }}
                       transition={{ duration: 0.25 }}
                       className={cn(
-                        'flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors',
-                        open ? 'bg-gradient-to-br from-blue-600 to-violet-600 text-white' : 'bg-slate-100 dark:bg-white/10 text-slate-500 dark:text-slate-400'
+                        'flex h-8 w-8 shrink-0 items-center justify-center rounded-xl transition-colors',
+                        open ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-white/10 text-slate-500 dark:text-slate-400'
                       )}
                     >
                       <Plus className="h-4 w-4" strokeWidth={2.5} />
@@ -77,17 +77,17 @@ export function FAQ() {
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.6, delay: 0.15 }}
           >
-            <div className="rounded-[1.75rem] bg-gradient-to-br from-indigo-500 via-blue-600 to-violet-600 p-8 text-white shadow-soft-lg">
+            <div className="rounded-2xl bg-indigo-600 p-8 text-white shadow-md">
               <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15">
                 <MessageCircle className="h-6 w-6" />
               </span>
-              <h3 className="mt-5 text-xl font-extrabold">Still have questions?</h3>
+              <h3 className="mt-5 text-xl font-bold">Still have questions?</h3>
               <p className="mt-2 text-sm leading-relaxed text-indigo-100">
                 Talk to a human — we answer every email personally, usually within a day.
               </p>
               <a
                 href="mailto:support@getcerttracker.com"
-                className="mt-6 inline-flex rounded-full bg-white px-5 py-2.5 text-sm font-bold text-indigo-700 shadow-soft transition-transform hover:-translate-y-0.5"
+                className="mt-6 inline-flex rounded-xl bg-white px-5 py-2.5 text-sm font-bold text-indigo-700 shadow-sm"
               >
                 support@getcerttracker.com
               </a>

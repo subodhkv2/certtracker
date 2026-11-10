@@ -92,11 +92,11 @@ export default function DotMedicalCardTrackingPage() {
         />
 
         <section className="mx-auto max-w-4xl px-4 sm:px-6 py-16">
-          <div className="rounded-[2rem] border border-amber-200 bg-amber-50 p-6 dark:border-amber-500/20 dark:bg-amber-500/10">
+          <div className="rounded-2xl border border-amber-200 bg-amber-50 p-6 dark:border-amber-500/20 dark:bg-amber-500/10">
             <div className="flex items-start gap-4">
               <AlertTriangle className="h-6 w-6 shrink-0 text-amber-600 dark:text-amber-400" />
               <div>
-                <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">The expiry is not the deadline — the exam is</h2>
+                <h2 className="text-lg font-bold text-slate-900 dark:text-white">The expiry is not the deadline — the exam is</h2>
                 <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
                   A medical certificate does not renew itself on its expiry date. The driver has to book an exam with a
                   National Registry-listed examiner, and a borderline blood-pressure or vision result can mean a short
@@ -121,7 +121,7 @@ export default function DotMedicalCardTrackingPage() {
                 <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400">
                   <CheckCircle className="h-5 w-5" />
                 </span>
-                <h3 className="mt-4 text-base font-extrabold text-slate-900 dark:text-white">{item.title}</h3>
+                <h3 className="mt-4 text-base font-bold text-slate-900 dark:text-white">{item.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">{item.description}</p>
               </SoftCard>
             ))}
@@ -129,7 +129,7 @@ export default function DotMedicalCardTrackingPage() {
               <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-100 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-400">
                 <Clock className="h-5 w-5" />
               </span>
-              <h3 className="mt-4 text-base font-extrabold text-slate-900 dark:text-white">Automate the reminders</h3>
+              <h3 className="mt-4 text-base font-bold text-slate-900 dark:text-white">Automate the reminders</h3>
               <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
                 Set each driver’s certificate date once. CertTracker reminds the driver and your team at 90, 60, 30,
                 7, and 1 day — by email and SMS — and flags anything lapsed on the dashboard until it is renewed.

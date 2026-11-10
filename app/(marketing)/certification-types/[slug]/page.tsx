@@ -72,14 +72,14 @@ export default async function CertificationPage({ params }: Props) {
                 <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-100 text-blue-600 dark:bg-blue-500/10 dark:text-blue-400">
                   <Users className="h-6 w-6" />
                 </span>
-                <h2 className="mt-4 text-lg font-extrabold text-slate-900 dark:text-white">Who needs this</h2>
+                <h2 className="mt-4 text-lg font-bold text-slate-900 dark:text-white">Who needs this</h2>
                 <p className="mt-2.5 text-sm leading-6 text-slate-600 dark:text-slate-300">{cert.whoNeeds}</p>
               </SoftCard>
               <SoftCard className="border-rose-100 p-7 dark:border-rose-500/20 dark:bg-slate-900">
                 <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-100 text-rose-600 dark:bg-rose-500/10 dark:text-rose-400">
                   <AlertTriangle className="h-6 w-6" />
                 </span>
-                <h2 className="mt-4 text-lg font-extrabold text-slate-900 dark:text-white">Penalties for non-compliance</h2>
+                <h2 className="mt-4 text-lg font-bold text-slate-900 dark:text-white">Penalties for non-compliance</h2>
                 <p className="mt-2.5 text-sm leading-6 text-slate-600 dark:text-slate-300">{cert.penalties}</p>
               </SoftCard>
             </div>
@@ -95,7 +95,7 @@ export default async function CertificationPage({ params }: Props) {
             <div className="mt-10 space-y-4">
               {cert.requirements.map((req, i) => (
                 <SoftCard key={i} hover={false} className="flex items-start gap-4 p-5 dark:bg-slate-900 dark:border-white/10">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-violet-600 text-sm font-black text-white shadow-soft">
+ <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white shadow-sm">
                     {i + 1}
                   </span>
                   <p className="pt-1.5 text-slate-700 dark:text-slate-200">{req}</p>
@@ -107,10 +107,9 @@ export default async function CertificationPage({ params }: Props) {
 
         <section className="bg-white py-16 dark:bg-slate-950 sm:py-20">
           <div className="mx-auto max-w-4xl px-4 sm:px-6">
-            <div className="mesh-cta relative overflow-hidden rounded-[2rem] p-8 text-white shadow-soft-lg sm:p-10">
-              <div className="animate-floaty pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/15 blur-2xl" />
+            <div className="mesh-cta relative overflow-hidden rounded-2xl p-8 text-white shadow-md sm:p-10">
               <div className="relative">
-                <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
+                <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
                   How CertTracker automates {cert.shortName} tracking
                 </h2>
                 <div className="mt-7 space-y-4">
@@ -144,7 +143,7 @@ export default async function CertificationPage({ params }: Props) {
                   >
                     <SoftCard className="h-full p-5 dark:bg-slate-900 dark:border-white/10">
                       <div className="text-[11px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400">{related.industry}</div>
-                      <div className="mt-1.5 font-extrabold text-slate-900 transition-colors group-hover:text-blue-700 dark:text-white">{related.shortName}</div>
+                      <div className="mt-1.5 font-bold text-slate-900 transition-colors group-hover:text-blue-700 dark:text-white">{related.shortName}</div>
                       <div className="mt-1 text-xs text-slate-500 dark:text-slate-400">Renewal: {related.renewalFrequency}</div>
                     </SoftCard>
                   </Link>

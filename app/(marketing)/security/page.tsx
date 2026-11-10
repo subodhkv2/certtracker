@@ -70,7 +70,7 @@ export default function SecurityPage() {
               {controls.map(({ icon: Icon, tint, title, copy }) => (
                 <SoftCard key={title} className="p-7">
                   <span className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl ${tint}`}><Icon className="h-6 w-6" /></span>
-                  <h2 className="mt-5 text-xl font-extrabold text-slate-900 dark:text-white">{title}</h2>
+                  <h2 className="mt-5 text-xl font-bold text-slate-900 dark:text-white">{title}</h2>
                   <p className="mt-2 leading-7 text-slate-500 dark:text-slate-400">{copy}</p>
                 </SoftCard>
               ))}
@@ -83,7 +83,7 @@ export default function SecurityPage() {
                 title="Current subprocessors"
                 lede="These providers may process limited data to deliver CertTracker. Payment card information is collected and processed by Paddle, not stored by CertTracker."
               />
-              <div className="overflow-hidden rounded-[1.75rem] border border-slate-100 bg-white shadow-soft dark:border-white/10 dark:bg-slate-900">
+              <div className="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm dark:border-white/10 dark:bg-slate-900">
                 <div className="divide-y divide-slate-100 dark:divide-white/10">
                   {providers.map(([name, purpose, href]) => (
                     <a key={name} href={href} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between gap-4 px-6 py-4 transition hover:bg-indigo-50/50 dark:hover:bg-white/5">
@@ -100,13 +100,13 @@ export default function SecurityPage() {
         <section className="bg-slate-50/70 py-20 sm:py-28 dark:bg-slate-900/40">
           <div className="mx-auto grid max-w-6xl gap-6 px-4 sm:px-6 lg:grid-cols-2">
             <SoftCard hover={false} className="p-8">
-              <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">Data practices</h2>
+              <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Data practices</h2>
               <ul className="mt-6 space-y-4 text-[15px] leading-6 text-slate-600 dark:text-slate-300">
                 {['Customers control the employee and training records they enter.', 'Account owners can export records and request account deletion.', 'Certification files are stored in customer-scoped paths with access policies.', 'Customer data is not sold for advertising.', 'Patient health information should not be stored in CertTracker.'].map(item => <li key={item} className="flex gap-3"><CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-500" />{item}</li>)}
               </ul>
             </SoftCard>
             <SoftCard hover={false} className="border-amber-100 bg-amber-50/60 p-8 dark:border-amber-500/20 dark:bg-amber-500/5">
-              <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">Compliance scope</h2>
+              <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Compliance scope</h2>
               <p className="mt-4 leading-7 text-slate-600 dark:text-slate-300">CertTracker helps organize records; it does not certify an organization&rsquo;s compliance or replace legal, regulatory, or security advice. CertTracker does not currently claim SOC 2, ISO 27001, or HIPAA certification. We will publish evidence here as our assurance program develops.</p>
               <p className="mt-4 leading-7 text-slate-600 dark:text-slate-300">Templates are operational starting points. Customers should confirm applicable requirements with their regulator, counsel, insurer, or accrediting body.</p>
             </SoftCard>
@@ -121,10 +121,10 @@ export default function SecurityPage() {
               lede="Report a suspected vulnerability or request security information by email. Please include enough detail for us to reproduce and investigate the issue."
             />
             <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-              <a href="mailto:support@getcerttracker.com?subject=Security%20question" className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 px-7 py-3.5 text-sm font-bold text-white shadow-glow-blue transition-transform hover:-translate-y-0.5">
+ <a href="mailto:support@getcerttracker.com?subject=Security%20question" className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-7 py-3.5 text-sm font-bold text-white shadow-sm transition-transform">
                 <Mail className="h-4 w-4" />Email security contact
               </a>
-              <Link href="/privacy" className="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white/80 px-7 py-3.5 text-sm font-bold text-slate-800 shadow-soft transition-colors hover:border-slate-300 dark:border-white/15 dark:bg-slate-900/80 dark:text-slate-100 dark:hover:border-white/25">
+              <Link href="/privacy" className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white/80 px-7 py-3.5 text-sm font-bold text-slate-800 shadow-sm transition-colors hover:border-slate-300 dark:border-white/15 dark:bg-slate-900/80 dark:text-slate-100 dark:hover:border-white/25">
                 Read privacy policy
               </Link>
             </div>

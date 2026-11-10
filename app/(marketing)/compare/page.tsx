@@ -168,13 +168,13 @@ export default function ComparePage() {
                     <comparison.icon className="h-6 w-6" />
                   </span>
                   <div className="min-w-0 flex-1">
-                    <h2 className="text-xl font-extrabold text-slate-900 transition-colors group-hover:text-indigo-700 dark:text-white dark:group-hover:text-indigo-400">
+                    <h2 className="text-xl font-bold text-slate-900 transition-colors group-hover:text-indigo-700 dark:text-white dark:group-hover:text-indigo-400">
                       {comparison.title}
                     </h2>
                     <p className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{comparison.description}</p>
                     <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-indigo-600 dark:text-indigo-400">
                       Read comparison
-                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                      <ArrowRight className="h-4 w-4 transition-transform" />
                     </span>
                   </div>
                 </SoftCard>

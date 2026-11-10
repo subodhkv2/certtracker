@@ -118,13 +118,6 @@ const manualMethods = [
   },
 ]
 
-const numGrads = [
-  'from-blue-500 to-indigo-500',
-  'from-violet-500 to-purple-500',
-  'from-emerald-500 to-teal-500',
-  'from-amber-500 to-orange-500',
-]
-
 export default function ManualTrackingPage() {
   return (
     <>
@@ -151,7 +144,7 @@ export default function ManualTrackingPage() {
                 <span className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl ${method.tint}`}>
                   <method.icon className="h-6 w-6" />
                 </span>
-                <h3 className="mt-4 text-lg font-extrabold text-slate-900 dark:text-white">{method.name}</h3>
+                <h3 className="mt-4 text-lg font-bold text-slate-900 dark:text-white">{method.name}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{method.problem}</p>
               </SoftCard>
             ))}
@@ -160,18 +153,18 @@ export default function ManualTrackingPage() {
       </section>
 
       {/* Comparison Table */}
-      <section className="bg-gradient-to-b from-white to-indigo-50/50 py-20 dark:from-slate-950 dark:to-indigo-950/30 sm:py-24">
+ <section className="bg-[#f4f5fa] dark:bg-slate-950 py-20 sm:py-24">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <SectionHead
             pill="Side by side"
             title="Feature Comparison"
             lede="What automation gives you that sticky notes never will."
           />
-          <div className="mt-12 overflow-hidden rounded-[1.75rem] border border-slate-100 bg-white shadow-soft-lg dark:border-white/10 dark:bg-slate-900">
+          <div className="mt-12 overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-md dark:border-white/10 dark:bg-slate-900">
             <div className="overflow-x-auto">
               <table className="w-full min-w-[640px]">
                 <thead>
-                  <tr className="bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 text-white">
+ <tr className="bg-indigo-600 text-white">
                     <th className="px-6 py-5 text-left text-sm font-bold">Feature</th>
                     <th className="px-6 py-5 text-left text-sm font-bold">Manual Tracking</th>
                     <th className="px-6 py-5 text-left text-sm font-bold">CertTracker</th>
@@ -217,10 +210,10 @@ export default function ManualTrackingPage() {
           <div className="mt-12 grid gap-5 md:grid-cols-2">
             {painPoints.map((point, i) => (
               <SoftCard key={point.title} className="p-7">
-                <span className={`inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br ${numGrads[i % numGrads.length]} text-sm font-black text-white`}>
+                <span className={`inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-indigo-600 text-sm font-bold text-white`}>
                   {i + 1}
                 </span>
-                <h3 className="mt-4 text-lg font-extrabold text-slate-900 dark:text-white">{point.title}</h3>
+                <h3 className="mt-4 text-lg font-bold text-slate-900 dark:text-white">{point.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{point.description}</p>
               </SoftCard>
             ))}

@@ -32,7 +32,7 @@ const promises = [
 
 export function OfferGuarantee() {
   return (
-    <section className="bg-gradient-to-b from-indigo-50/60 via-white to-white py-20 sm:py-28 dark:from-indigo-950/40 dark:via-slate-950 dark:to-slate-950">
+    <section className="bg-[#f4f5fa] dark:bg-slate-950 py-20 sm:py-28">
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <ScrollReveal>
           <SectionHead
@@ -46,12 +46,12 @@ export function OfferGuarantee() {
             const Icon = p.icon
             return (
               <StaggerItem key={p.title} className="h-full">
-                <motion.div whileHover={{ y: -6 }} transition={{ duration: 0.25 }} className="h-full">
+                <motion.div className="h-full">
                   <SoftCard className="h-full p-7">
                     <span className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl ${p.tint}`}>
                       <Icon className="h-6 w-6" />
                     </span>
-                    <h3 className="mt-5 text-base font-extrabold text-slate-900 dark:text-white">
+                    <h3 className="mt-5 text-base font-bold text-slate-900 dark:text-white">
                       {p.title}
                     </h3>
                     <p className="mt-2.5 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
@@ -67,14 +67,14 @@ export function OfferGuarantee() {
           <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
               href="/signup"
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-violet-600 px-8 py-4 text-base font-extrabold text-white shadow-soft-lg transition-transform hover:-translate-y-0.5 hover:scale-[1.02]"
+              className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-8 py-4 text-base font-bold text-white shadow-sm hover:bg-indigo-700"
             >
               Start free — we handle the setup
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href="/contact?intent=migration-help"
-              className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-8 py-4 text-base font-bold text-slate-700 shadow-soft transition-colors hover:border-indigo-300 hover:text-indigo-700 dark:border-white/10 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-indigo-400/40 dark:hover:text-indigo-300"
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-8 py-4 text-base font-bold text-slate-700 shadow-sm transition-colors hover:bg-slate-50 dark:border-white/10 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
             >
               Ask about migration help
             </Link>

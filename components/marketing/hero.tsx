@@ -1,11 +1,8 @@
 'use client'
 
-import dynamic from 'next/dynamic'
 import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion'
 import { ArrowRight, Play, BellRing, BadgeCheck, Users, Sparkles, Check } from 'lucide-react'
 import { GradientButton } from './soft'
-
-const Shapes3D = dynamic(() => import('./shapes3d').then((m) => m.Shapes3D), { ssr: false })
 
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
@@ -37,7 +34,7 @@ function TiltDashboard() {
     >
       {/* Floating card: reminder */}
       <motion.div
-        className="animate-floaty absolute -left-4 top-16 z-20 hidden w-60 rounded-3xl border border-white/70 dark:border-white/10 bg-white/90 dark:bg-slate-900/90 p-4 shadow-soft-lg backdrop-blur md:block lg:-left-16"
+        className="absolute -left-4 top-16 z-20 hidden w-60 rounded-2xl border border-white/70 dark:border-white/10 bg-white/90 dark:bg-slate-900/90 p-4 shadow-md backdrop-blur md:block lg:-left-16"
         initial={{ opacity: 0, x: -30 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay: 0.9, duration: 0.7 }}
@@ -55,8 +52,7 @@ function TiltDashboard() {
 
       {/* Floating card: valid badge */}
       <motion.div
-        className="animate-floaty-slow absolute -right-4 top-40 z-20 hidden w-52 rounded-3xl border border-white/70 dark:border-white/10 bg-white/90 dark:bg-slate-900/90 p-4 shadow-soft-lg backdrop-blur md:block lg:-right-14"
-        style={{ animationDelay: '1.2s' }}
+        className="absolute -right-4 top-40 z-20 hidden w-52 rounded-2xl border border-white/70 dark:border-white/10 bg-white/90 dark:bg-slate-900/90 p-4 shadow-md backdrop-blur md:block lg:-right-14"
         initial={{ opacity: 0, x: 30 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay: 1.05, duration: 0.7 }}
@@ -74,8 +70,7 @@ function TiltDashboard() {
 
       {/* Floating card: team */}
       <motion.div
-        className="animate-floaty absolute -bottom-8 left-10 z-20 hidden w-56 rounded-3xl border border-white/70 dark:border-white/10 bg-white/90 dark:bg-slate-900/90 p-4 shadow-soft-lg backdrop-blur lg:block"
-        style={{ animationDelay: '2s' }}
+        className="absolute -bottom-8 left-10 z-20 hidden w-56 rounded-2xl border border-white/70 dark:border-white/10 bg-white/90 dark:bg-slate-900/90 p-4 shadow-md backdrop-blur lg:block"
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay: 1.2, duration: 0.7 }}
@@ -100,7 +95,7 @@ function TiltDashboard() {
       >
         <motion.div
           style={{ rotateX, rotateY }}
-          className="overflow-hidden rounded-[2rem] border border-white/70 dark:border-white/10 bg-white dark:bg-slate-900 shadow-soft-lg"
+          className="overflow-hidden rounded-2xl border border-white/70 dark:border-white/10 bg-white dark:bg-slate-900 shadow-md"
         >
           {/* window bar */}
           <div className="flex items-center gap-2 border-b border-slate-100 dark:border-white/10 px-5 py-3.5">
@@ -115,11 +110,11 @@ function TiltDashboard() {
             {/* sidebar */}
             <div className="col-span-3 hidden border-r border-slate-100 dark:border-white/10 bg-slate-50/60 dark:bg-white/5 p-4 sm:block">
               <div className="mb-4 flex items-center gap-2 px-2">
-                <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-violet-500 text-[10px] font-black text-white">C</span>
-                <span className="text-xs font-extrabold text-slate-800 dark:text-slate-100">Acme Co.</span>
+                <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-indigo-600 text-[10px] font-bold text-white">C</span>
+                <span className="text-xs font-bold text-slate-800 dark:text-slate-100">Acme Co.</span>
               </div>
               {['Dashboard', 'Employees', 'Certifications', 'Training', 'Reports'].map((item, i) => (
-                <div key={item} className={`mb-1 rounded-xl px-3 py-2 text-xs font-semibold ${i === 0 ? 'bg-white dark:bg-slate-800 text-indigo-700 dark:text-indigo-300 shadow-soft' : 'text-slate-400 dark:text-slate-500'}`}>
+                <div key={item} className={`mb-1 rounded-xl px-3 py-2 text-xs font-semibold ${i === 0 ? 'bg-white dark:bg-slate-800 text-indigo-700 dark:text-indigo-300 shadow-sm' : 'text-slate-400 dark:text-slate-500'}`}>
                   {item}
                 </div>
               ))}
@@ -128,20 +123,20 @@ function TiltDashboard() {
             <div className="col-span-12 p-5 sm:col-span-9 sm:p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-widest text-indigo-500 dark:text-indigo-400">Overview</p>
-                  <p className="mt-1 text-xl font-extrabold text-slate-900 dark:text-white">Good morning, Sarah 👋</p>
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Overview</p>
+                  <p className="mt-1 text-xl font-bold text-slate-900 dark:text-white">Good morning, Sarah 👋</p>
                 </div>
                 <span className="rounded-full bg-emerald-50 dark:bg-emerald-500/15 px-3 py-1.5 text-[11px] font-bold text-emerald-700 dark:text-emerald-400">All systems go</span>
               </div>
               <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {[
-                  { n: '48', l: 'Employees', c: 'from-blue-500 to-sky-400' },
-                  { n: '132', l: 'Active certs', c: 'from-violet-500 to-purple-400' },
-                  { n: '6', l: 'Expiring soon', c: 'from-amber-500 to-orange-400' },
-                  { n: '0', l: 'Expired', c: 'from-emerald-500 to-teal-400' },
+                  { n: '48', l: 'Employees', c: 'bg-blue-100 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400' },
+                  { n: '132', l: 'Active certs', c: 'bg-violet-100 text-violet-600 dark:bg-violet-500/15 dark:text-violet-400' },
+                  { n: '6', l: 'Expiring soon', c: 'bg-amber-100 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400' },
+                  { n: '0', l: 'Expired', c: 'bg-emerald-100 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400' },
                 ].map((s) => (
-                  <div key={s.l} className="rounded-2xl border border-slate-100 dark:border-white/10 bg-white dark:bg-slate-800 p-3.5 shadow-soft">
-                    <div className={`inline-flex rounded-xl bg-gradient-to-br ${s.c} px-2.5 py-1 text-lg font-black text-white`}>{s.n}</div>
+                  <div key={s.l} className="rounded-2xl border border-slate-100 dark:border-white/10 bg-white dark:bg-slate-800 p-3.5 shadow-sm">
+                    <div className={`inline-flex rounded-xl ${s.c} px-2.5 py-1 text-lg font-bold`}>{s.n}</div>
                     <p className="mt-2 text-[11px] font-semibold text-slate-500 dark:text-slate-400">{s.l}</p>
                   </div>
                 ))}
@@ -154,7 +149,7 @@ function TiltDashboard() {
                 ].map((r) => (
                   <div key={r.name} className="flex items-center justify-between border-b border-slate-50 dark:border-white/5 px-4 py-3 last:border-0">
                     <div className="flex items-center gap-3">
-                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-indigo-100 to-blue-100 dark:from-indigo-500/20 dark:to-blue-500/20 text-[11px] font-black text-indigo-700 dark:text-indigo-300">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-indigo-100 dark:bg-indigo-500/20 text-[11px] font-bold text-indigo-700 dark:text-indigo-300">
                         {r.name.split(' ').map((w) => w[0]).join('')}
                       </span>
                       <div>
@@ -178,18 +173,13 @@ function TiltDashboard() {
 
 export function Hero() {
   return (
-    <header className="mesh-hero relative overflow-hidden pt-36 pb-20 sm:pt-44">
-      {/* 3D shapes layer — always behind the text (z-0 vs content z-10),
-          so a floating shape can never paint over a heading or pill letter. */}
-      <Shapes3D className="pointer-events-none absolute inset-0 z-0 opacity-90" />
-      {/* soft bottom fade into page */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-white dark:to-slate-950" />
+    <header className="mesh-hero relative overflow-hidden pt-16 pb-20 sm:pt-20">
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
         <div className="mx-auto max-w-3xl text-center">
           <motion.div variants={fadeUp} initial="hidden" animate="visible" custom={0} className="flex justify-center">
-            <span className="inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-full border border-indigo-100 dark:border-white/10 bg-white/80 dark:bg-slate-900/80 py-1.5 pl-2 pr-4 text-center text-xs font-bold text-slate-700 dark:text-slate-200 shadow-soft backdrop-blur">
-              <span className="rounded-full bg-gradient-to-r from-blue-600 to-violet-600 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wide text-white">For trucking fleets</span>
+            <span className="inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-full border border-indigo-100 dark:border-white/10 bg-white dark:bg-slate-900 py-1.5 pl-2 pr-4 text-center text-xs font-bold text-slate-700 dark:text-slate-200 shadow-sm">
+              <span className="rounded-full bg-indigo-600 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">For trucking fleets</span>
               Built for trucking & DOT compliance — CDL, medical cards, HAZMAT
               <Sparkles className="h-3.5 w-3.5 text-violet-500" />
             </span>
@@ -200,10 +190,10 @@ export function Hero() {
             initial="hidden"
             animate="visible"
             custom={1}
-            className="mt-7 text-balance text-5xl font-black leading-[1.04] tracking-tight text-slate-900 dark:text-white sm:text-6xl lg:text-7xl"
+            className="mt-7 text-balance text-5xl font-bold leading-[1.04] tracking-tight text-slate-900 dark:text-white sm:text-6xl lg:text-7xl"
           >
             Never be caught with an{' '}
-            <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 dark:from-blue-400 dark:via-indigo-400 dark:to-violet-400 bg-clip-text text-transparent">
+            <span className="text-indigo-600 dark:text-indigo-400">
               expired cert
             </span>{' '}
             again.

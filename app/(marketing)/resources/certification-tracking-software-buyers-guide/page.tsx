@@ -61,7 +61,7 @@ export default function BuyersGuidePage() {
                 title="Start with the operational problem"
                 lede="The right system depends on what must stay current and who acts when it does not. List the certifications, licenses, training courses, classes, recurring requirements, and documents your team manages today. Then identify the people who add records, approve evidence, receive alerts, and make scheduling decisions."
               />
-              <div className="mt-8 rounded-[1.75rem] border border-amber-200 bg-amber-50 p-7 dark:border-amber-500/20 dark:bg-amber-500/10">
+              <div className="mt-8 rounded-2xl border border-amber-200 bg-amber-50 p-7 dark:border-amber-500/20 dark:bg-amber-500/10">
                 <div className="flex items-center gap-3">
                   <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-amber-100 text-amber-600 dark:bg-amber-500/20">
                     <Lightbulb className="h-5 w-5" />
@@ -115,7 +115,7 @@ export default function BuyersGuidePage() {
             <div className="mt-12 space-y-5">
               {workflow.map((item) => (
                 <SoftCard key={item.step} className="grid gap-5 p-6 dark:bg-slate-900 dark:border-white/10 sm:grid-cols-[64px_1fr] sm:p-7">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-violet-600 text-lg font-black text-white shadow-soft">{item.step}</div>
+ <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-600 text-lg font-bold text-white shadow-sm">{item.step}</div>
                   <div>
                     <h3 className="text-lg font-bold text-slate-950 dark:text-white">{item.title}</h3>
                     <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">{item.body}</p>
@@ -133,7 +133,7 @@ export default function BuyersGuidePage() {
               <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-100 text-blue-600 dark:bg-blue-500/10">
                 <ShieldCheck className="h-6 w-6" />
               </span>
-              <h2 className="mt-5 text-2xl font-extrabold text-slate-950 dark:text-white">Security questions to record</h2>
+              <h2 className="mt-5 text-2xl font-bold text-slate-950 dark:text-white">Security questions to record</h2>
               <ul className="mt-5 space-y-3 text-sm leading-6 text-slate-600 dark:text-slate-300">
                 <li>How are data encrypted in transit and at rest?</li>
                 <li>Which subprocessors store or process customer data?</li>
@@ -147,7 +147,7 @@ export default function BuyersGuidePage() {
               <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-600 dark:bg-emerald-500/10">
                 <Download className="h-6 w-6" />
               </span>
-              <h2 className="mt-5 text-2xl font-extrabold text-slate-950 dark:text-white">Try the process with a spreadsheet first</h2>
+              <h2 className="mt-5 text-2xl font-bold text-slate-950 dark:text-white">Try the process with a spreadsheet first</h2>
               <p className="mt-5 text-sm leading-6 text-slate-600 dark:text-slate-300">If your workflow is still unclear, use the free employee certification tracker template to define fields and ownership before selecting software.</p>
               <Link href="/resources/employee-certification-tracker-template" className="mt-6 inline-flex items-center font-bold text-blue-700 hover:underline dark:text-blue-400">Get the free template <ArrowRight className="ml-2 h-4 w-4" /></Link>
             </SoftCard>

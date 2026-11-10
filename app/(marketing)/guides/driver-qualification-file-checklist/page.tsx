@@ -129,7 +129,7 @@ export default function DqfChecklistGuidePage() {
       />
 
       {/* Checklist */}
-      <section className="bg-gradient-to-b from-white to-indigo-50/50 py-20 dark:from-slate-950 dark:to-indigo-950/30 sm:py-24">
+ <section className="bg-[#f4f5fa] dark:bg-slate-950 py-20 sm:py-24">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <SectionHead
             pill="The checklist"
@@ -140,11 +140,11 @@ export default function DqfChecklistGuidePage() {
             {checklistSections.map((section, i) => (
               <SoftCard key={section.title} className="p-7 sm:p-8">
                 <div className="flex flex-wrap items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 text-lg font-black text-white">
+ <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-indigo-600 text-lg font-bold text-white">
                     {i + 1}
                   </span>
                   <div>
-                    <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">{section.title}</h2>
+                    <h2 className="text-xl font-bold text-slate-900 dark:text-white">{section.title}</h2>
                     <p className="text-sm font-bold text-indigo-600 dark:text-indigo-400">{section.regulation}</p>
                   </div>
                 </div>
@@ -175,7 +175,7 @@ export default function DqfChecklistGuidePage() {
               <SoftCard key={trap.title} className="p-7">
                 <div className="flex items-center gap-2.5">
                   <AlertTriangle className="h-5 w-5 shrink-0 text-amber-500" />
-                  <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">{trap.title}</h3>
+                  <h3 className="text-lg font-bold text-slate-900 dark:text-white">{trap.title}</h3>
                 </div>
                 <p className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{trap.body}</p>
               </SoftCard>
@@ -185,7 +185,7 @@ export default function DqfChecklistGuidePage() {
       </section>
 
       {/* System CTA */}
-      <section className="bg-gradient-to-b from-white to-indigo-50/50 py-20 dark:from-slate-950 dark:to-indigo-950/30 sm:py-24">
+ <section className="bg-[#f4f5fa] dark:bg-slate-950 py-20 sm:py-24">
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
           <SectionHead
             pill="The fix"
@@ -195,13 +195,13 @@ export default function DqfChecklistGuidePage() {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/signup"
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 px-7 py-3.5 text-sm font-extrabold text-white shadow-soft-lg transition-transform hover:scale-[1.02]"
+ className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-7 py-3.5 text-sm font-bold text-white shadow-md transition-transform"
             >
               Start Free 14-Day Trial <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href="/trucking/driver-qualification-file-tracking"
-              className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-7 py-3.5 text-sm font-extrabold text-slate-700 shadow-soft dark:border-white/10 dark:bg-slate-900 dark:text-slate-200"
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-7 py-3.5 text-sm font-bold text-slate-700 shadow-sm dark:border-white/10 dark:bg-slate-900 dark:text-slate-200"
             >
               DQ File Tracking
             </Link>

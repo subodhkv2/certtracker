@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 function CookieTable({ rows }: { rows: { cookie: string; purpose: string; duration: string }[] }) {
   return (
-    <div className="mt-4 overflow-x-auto rounded-2xl border border-slate-100 shadow-soft dark:border-white/10">
+    <div className="mt-4 overflow-x-auto rounded-2xl border border-slate-100 shadow-sm dark:border-white/10">
       <table className="w-full text-sm">
         <thead>
           <tr className="bg-slate-50 dark:bg-white/5">
@@ -40,11 +40,10 @@ export default function CookiesPage() {
   return (
     <>
       <Navbar />
-      <div className="mesh-hero relative overflow-hidden pt-32 pb-14 sm:pt-40 sm:pb-16">
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-b from-transparent to-white dark:to-slate-950" />
+      <div className="mesh-hero relative overflow-hidden pt-16 pb-14 sm:pt-20 sm:pb-16">
         <div className="relative mx-auto max-w-3xl px-4 text-center sm:px-6">
           <Pill>Legal</Pill>
-          <h1 className="mt-5 text-4xl font-black tracking-tight text-slate-900 sm:text-5xl dark:text-white">
+          <h1 className="mt-5 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl dark:text-white">
             Cookie Policy
           </h1>
           <p className="mt-4 text-sm font-medium text-slate-400 dark:text-slate-500">Last updated: September 20, 2026</p>
@@ -53,20 +52,20 @@ export default function CookiesPage() {
 
       <main className="bg-white pb-24 dark:bg-slate-950">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
-          <div className="rounded-[2rem] border border-slate-100 bg-white p-8 shadow-soft sm:p-12 dark:border-white/10 dark:bg-slate-900">
+          <div className="rounded-2xl border border-slate-100 bg-white p-8 shadow-sm sm:p-12 dark:border-white/10 dark:bg-slate-900">
             <div className="space-y-9 text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">
               <section>
-                <h2 className="mb-3 text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">1. What Are Cookies</h2>
+                <h2 className="mb-3 text-xl font-bold tracking-tight text-slate-900 dark:text-white">1. What Are Cookies</h2>
                 <p>Cookies are small text files that are stored on your device when you visit a website. They are widely used to make websites work efficiently and to provide information to the site owners.</p>
               </section>
 
               <section>
-                <h2 className="mb-3 text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">2. How We Use Cookies</h2>
+                <h2 className="mb-3 text-xl font-bold tracking-tight text-slate-900 dark:text-white">2. How We Use Cookies</h2>
                 <p>CertTracker uses essential cookies for authentication and Google Analytics cookies to understand how visitors use the website. We do not use advertising, retargeting, or social-media tracking cookies.</p>
               </section>
 
               <section>
-                <h2 className="mb-3 text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">3. Types of Cookies We Use</h2>
+                <h2 className="mb-3 text-xl font-bold tracking-tight text-slate-900 dark:text-white">3. Types of Cookies We Use</h2>
 
                 <h3 className="mb-2 mt-8 text-base font-bold text-slate-900 dark:text-white">Essential Cookies</h3>
                 <p>These cookies are required for the website to function and cannot be switched off. They are set in response to actions you take, such as logging in or filling out forms.</p>
@@ -91,7 +90,7 @@ export default function CookiesPage() {
               </section>
 
               <section>
-                <h2 className="mb-3 text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">4. Cookies We Do NOT Use</h2>
+                <h2 className="mb-3 text-xl font-bold tracking-tight text-slate-900 dark:text-white">4. Cookies We Do NOT Use</h2>
                 <ul className="list-disc space-y-2 pl-6">
                   <li>Advertising or retargeting cookies</li>
                   <li>Social media tracking cookies</li>
@@ -101,7 +100,7 @@ export default function CookiesPage() {
               </section>
 
               <section>
-                <h2 className="mb-3 text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">5. Managing Cookies</h2>
+                <h2 className="mb-3 text-xl font-bold tracking-tight text-slate-900 dark:text-white">5. Managing Cookies</h2>
                 <p>On your first visit, you can accept analytics cookies or continue with essential cookies only. Your choice is stored in your browser. Clearing site data will show the choice again.</p>
                 <p className="mt-3">You can control and manage cookies through your browser settings. Most browsers allow you to:</p>
                 <ul className="mt-3 list-disc space-y-2 pl-6">
@@ -115,12 +114,12 @@ export default function CookiesPage() {
               </section>
 
               <section>
-                <h2 className="mb-3 text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">6. Changes to This Policy</h2>
+                <h2 className="mb-3 text-xl font-bold tracking-tight text-slate-900 dark:text-white">6. Changes to This Policy</h2>
                 <p>We may update this Cookie Policy from time to time. Any changes will be posted on this page with an updated &quot;Last updated&quot; date.</p>
               </section>
 
               <section>
-                <h2 className="mb-3 text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">7. Contact Us</h2>
+                <h2 className="mb-3 text-xl font-bold tracking-tight text-slate-900 dark:text-white">7. Contact Us</h2>
                 <p>If you have questions about our use of cookies, contact us at:</p>
                 <p className="mt-2"><strong className="font-bold text-slate-800 dark:text-slate-200">Email:</strong> <a href="mailto:support@getcerttracker.com" className="font-medium text-indigo-600 hover:underline dark:text-indigo-400">support@getcerttracker.com</a></p>
                 <p className="mt-1"><strong className="font-bold text-slate-800 dark:text-slate-200">Website:</strong> <a href="https://getcerttracker.com" className="font-medium text-indigo-600 hover:underline dark:text-indigo-400">getcerttracker.com</a></p>

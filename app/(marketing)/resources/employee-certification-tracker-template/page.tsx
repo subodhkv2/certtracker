@@ -84,7 +84,7 @@ export default function EmployeeCertificationTrackerTemplatePage() {
               <a
                 href="/employee-certification-tracker-template.csv"
                 download
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 px-6 py-3 text-sm font-bold text-white shadow-soft transition-transform hover:-translate-y-0.5"
+ className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-6 py-3 text-sm font-bold text-white shadow-sm transition-transform"
               >
                 <Download className="h-4 w-4" />Download
               </a>
@@ -145,23 +145,22 @@ export default function EmployeeCertificationTrackerTemplatePage() {
             <ol className="mt-8 space-y-4">
               {['Replace the fictional rows with your active employees.', 'Add one row for each required certification or training item.', 'Confirm renewal rules with the responsible issuer or authority.', 'Review due and expired records on a consistent schedule.', 'Keep document links restricted to authorized team members.'].map((item, index) => (
                 <li key={item} className="flex gap-4">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-violet-600 text-sm font-black text-white shadow-soft">{index + 1}</span>
+ <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white shadow-sm">{index + 1}</span>
                   <span className="pt-1 text-slate-600 dark:text-slate-300">{item}</span>
                 </li>
               ))}
             </ol>
           </div>
-          <div className="mesh-cta relative overflow-hidden rounded-[2rem] p-8 text-white shadow-soft-lg sm:p-10">
-            <div className="animate-floaty pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/15 blur-2xl" />
+          <div className="mesh-cta relative overflow-hidden rounded-2xl p-8 text-white shadow-md sm:p-10">
             <div className="relative">
               <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15">
                 <ShieldCheck className="h-6 w-6" />
               </span>
-              <h2 className="mt-5 text-2xl font-extrabold">When a spreadsheet stops being enough</h2>
+              <h2 className="mt-5 text-2xl font-bold">When a spreadsheet stops being enough</h2>
               <p className="mt-4 leading-7 text-indigo-100">As the team grows, manual reviews, reminders, permissions, file links, and audit exports become harder to maintain. CertTracker automates those workflows while preserving a clear employee-to-requirement view.</p>
               <div className="mt-8 flex flex-col gap-3">
-                <Link href="/demo" className="rounded-full bg-white px-5 py-3.5 text-center text-sm font-bold text-indigo-700 shadow-soft transition-transform hover:-translate-y-0.5">Explore interactive demo</Link>
-                <Link href="/signup" className="rounded-full border border-white/25 px-5 py-3.5 text-center text-sm font-bold text-white transition-colors hover:bg-white/10">Start free trial</Link>
+                <Link href="/demo" className="rounded-xl bg-white px-5 py-3.5 text-center text-sm font-bold text-indigo-700 shadow-sm transition-transform">Explore interactive demo</Link>
+                <Link href="/signup" className="rounded-xl border border-white/25 px-5 py-3.5 text-center text-sm font-bold text-white transition-colors hover:bg-white/10">Start free trial</Link>
               </div>
               <p className="mt-4 text-center text-xs font-medium text-indigo-200">14-day free trial · No credit card required</p>
             </div>
