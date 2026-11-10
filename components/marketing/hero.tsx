@@ -34,7 +34,7 @@ function TiltDashboard() {
     >
       {/* Floating card: reminder */}
       <motion.div
-        className="absolute -left-4 top-16 z-20 hidden w-60 rounded-2xl border border-white/70 dark:border-white/10 bg-white/90 dark:bg-slate-900/90 p-4 shadow-md backdrop-blur md:block lg:-left-16"
+        className="absolute left-4 top-16 z-20 hidden w-60 rounded-2xl border border-white/70 dark:border-white/10 bg-white/90 dark:bg-slate-900/90 p-4 shadow-md backdrop-blur md:block lg:left-8"
         initial={{ opacity: 0, x: -30 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay: 0.9, duration: 0.7 }}
@@ -52,7 +52,7 @@ function TiltDashboard() {
 
       {/* Floating card: valid badge */}
       <motion.div
-        className="absolute -right-4 top-40 z-20 hidden w-52 rounded-2xl border border-white/70 dark:border-white/10 bg-white/90 dark:bg-slate-900/90 p-4 shadow-md backdrop-blur md:block lg:-right-14"
+        className="absolute right-4 top-40 z-20 hidden w-52 rounded-2xl border border-white/70 dark:border-white/10 bg-white/90 dark:bg-slate-900/90 p-4 shadow-md backdrop-blur md:block lg:right-8"
         initial={{ opacity: 0, x: 30 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay: 1.05, duration: 0.7 }}
