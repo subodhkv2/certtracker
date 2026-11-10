@@ -86,7 +86,7 @@ export function SecuritySection({ profile, lastSignIn }: Props) {
             <div>
               <p className="text-xs text-slate-500 dark:text-slate-400">Last Sign In</p>
               <p className="font-medium text-slate-900 dark:text-white">
-                {lastSignIn ? format(new Date(lastSignIn), 'MMM d, yyyy h:mm a') : 'Current session'}
+                {lastSignIn ? format(new Date(lastSignIn), 'MMM d, yyyy h:mm a zzz') : 'Current session'}
               </p>
             </div>
             <div>
