@@ -12,7 +12,7 @@ export async function GET(request: NextRequest) {
   const redirectTo = `${origin}${next}`
   const errorRedirect = `${origin}/login?error=auth`
 
-  function makeSupabase(response?: NextResponse) {
+  function makeSupabase(response: NextResponse) {
     return createServerClient(
       process.env.NEXT_PUBLIC_SUPABASE_URL!,
       process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
@@ -25,11 +25,9 @@ export async function GET(request: NextRequest) {
             cookiesToSet.forEach(({ name, value }) =>
               request.cookies.set(name, value)
             )
-            if (response) {
-              cookiesToSet.forEach(({ name, value, options }) => {
-                response.cookies.set(name, value, options)
-              })
-            }
+            cookiesToSet.forEach(({ name, value, options }) => {
+              response.cookies.set(name, value, options)
+            })
           },
         },
       }
@@ -37,32 +35,26 @@ export async function GET(request: NextRequest) {
   }
 
   if (code) {
-    const supabase = makeSupabase()
+    // Create the redirect response FIRST so the exchanged session is
+    // written onto it as cookies. (Bug: the exchange used to run on a
+    // client with no response, so the session never reached the browser
+    // and /reset-password failed with "Auth session missing!".)
+    const response = NextResponse.redirect(redirectTo)
+    const supabase = makeSupabase(response)
     const { error } = await supabase.auth.exchangeCodeForSession(code)
-
-    if (!error) {
-      const response = NextResponse.redirect(redirectTo)
-      const supabaseWithResponse = makeSupabase(response)
-      await supabaseWithResponse.auth.getUser()
-      return response
-    }
+    if (!error) return response
   }
 
   if (token_hash && type) {
-    const supabase = makeSupabase()
+    const target =
+      type === 'recovery' ? `${origin}/reset-password` : redirectTo
+    const response = NextResponse.redirect(target)
+    const supabase = makeSupabase(response)
     const { error } = await supabase.auth.verifyOtp({
       token_hash,
       type: (['signup', 'email', 'recovery', 'invite'].includes(type!) ? type : 'email') as 'signup' | 'email' | 'recovery' | 'invite',
     })
-
-    if (!error) {
-      const response = NextResponse.redirect(
-        type === 'recovery' ? `${origin}/reset-password` : redirectTo
-      )
-      const supabaseWithResponse = makeSupabase(response)
-      await supabaseWithResponse.auth.getUser()
-      return response
-    }
+    if (!error) return response
   }
 
   return NextResponse.redirect(errorRedirect)
