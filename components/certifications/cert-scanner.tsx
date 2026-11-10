@@ -1,7 +1,7 @@
 'use client'
 
 import { useRef, useState } from 'react'
-import { ScanLine, Loader2, CheckCircle2, AlertTriangle, X } from 'lucide-react'
+import { ScanLine, Loader2, CheckCircle2, AlertTriangle } from 'lucide-react'
 import { DashButton, DashGhostButton } from '@/components/dashboard/ui'
 import { cn } from '@/lib/utils'
 
@@ -15,9 +15,8 @@ export type ScanResult = {
   text: string
 }
 
-export function CertScanner({ onUseResult, onClose }: {
+export function CertScanner({ onUseResult }: {
   onUseResult: (result: ScanResult) => void
-  onClose: () => void
 }) {
   const fileRef = useRef<HTMLInputElement>(null)
   const [scanning, setScanning] = useState(false)
@@ -85,23 +84,19 @@ export function CertScanner({ onUseResult, onClose }: {
 
   return (
     <div className="space-y-5">
-      <div className="flex items-start justify-between">
-        <div>
-          <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <ScanLine className="h-5 w-5 text-blue-500" />
-            Scan Certificate
-          </h3>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-            Take a photo of any certificate — we&apos;ll read the dates and cert type for you.
-          </p>
-        </div>
-        <button
-          onClick={onClose}
-          className="rounded-full p-1.5 text-slate-400 hover:text-slate-600 hover:bg-slate-100 dark:hover:bg-white/10"
-          aria-label="Close scanner"
-        >
-          <X className="h-5 w-5" />
-        </button>
+      {/* No close button here: DialogContent renders its own top-right X
+          (components/ui/dialog.tsx, showCloseButton defaults to true). A
+          second X here duplicated it — two close buttons side by side
+          (round-3 defect 1). The dialog's own close button is the only
+          close control; it closes via the Dialog's onOpenChange. */}
+      <div>
+        <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+          <ScanLine className="h-5 w-5 text-blue-500" />
+          Scan Certificate
+        </h3>
+        <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
+          Take a photo of any certificate — we&apos;ll read the dates and cert type for you.
+        </p>
       </div>
 
       {!result && !scanning && (

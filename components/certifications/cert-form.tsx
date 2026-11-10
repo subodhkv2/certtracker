@@ -25,14 +25,17 @@ interface CertFormProps {
     issueDate: string | null
     expiryDate: string | null
   } | null
+  /** Pre-select a certification type (Compliance Packs "Add now" banner:
+      ?add=1&certType=<id>). Precedence after an edit / a scan result. */
+  initialCertTypeId?: string | null
 }
 
-export function CertForm({ companyId, certification, onClose, initialScan }: CertFormProps) {
+export function CertForm({ companyId, certification, onClose, initialScan, initialCertTypeId }: CertFormProps) {
   const [employees, setEmployees] = useState<Employee[]>([])
   const [certTypes, setCertTypes] = useState<CertType[]>([])
   const [employeeId, setEmployeeId] = useState(certification?.employee_id || '')
   const [certTypeId, setCertTypeId] = useState(
-    certification?.cert_type_id || initialScan?.certTypeId || 'custom'
+    certification?.cert_type_id || initialScan?.certTypeId || initialCertTypeId || 'custom'
   )
   const [customName, setCustomName] = useState(
     certification?.custom_name || (!initialScan?.certTypeId && initialScan?.certTypeName ? initialScan.certTypeName : '')

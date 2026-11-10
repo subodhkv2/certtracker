@@ -421,6 +421,7 @@ export function BillingSection({ company }: Props) {
                   </button>
                   <button
                     onClick={() => setBillingInterval('annual')}
+                    aria-label="Annual billing, save 17%"
                     className={cn('px-4 py-1.5 text-xs font-bold rounded-full transition-all',
                       billingInterval === 'annual' ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-soft' : 'text-slate-500 dark:text-slate-400'
                     )}

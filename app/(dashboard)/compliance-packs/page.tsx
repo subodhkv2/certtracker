@@ -270,8 +270,15 @@ export default function CompliancePacksPage() {
               {isOpen && (
                 <div className="mt-4 border-t border-slate-100 pt-4 dark:border-white/10">
                   {untrackedRequired.length > 0 && (
+                    // Round-3 defect 2: this used to link to the plain
+                    // /certifications list. It now opens the add form
+                    // (?add=1, the existing deep-link mechanism) with the
+                    // first missing required certification pre-selected
+                    // (?certType=). The banner covers several missing
+                    // certs; the first one is pre-selected and the rest
+                    // are picked from the form's dropdown.
                     <Link
-                      href="/certifications"
+                      href={`/certifications?add=1&certType=${untrackedRequired[0].certTypeId}`}
                       className="mb-2 flex items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm transition-colors hover:bg-amber-100/70 dark:border-amber-800 dark:bg-amber-950/40 dark:hover:bg-amber-950/60"
                     >
                       <span className="flex min-w-0 items-center gap-2 font-medium text-amber-800 dark:text-amber-200">

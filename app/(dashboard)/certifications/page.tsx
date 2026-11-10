@@ -50,6 +50,11 @@ export default function CertificationsPage() {
   const [canManage, setCanManage] = useState(false)
   const [scanOpen, setScanOpen] = useState(false)
   const [scanResult, setScanResult] = useState<ScanResult | null>(null)
+  // Round-3 defect 2: the Compliance Packs "Add now" banner links here
+  // with ?add=1&certType=<id> so the add form opens with the first
+  // missing required certification pre-selected. Read + consumed in the
+  // deep-link effect below; cleared when the form closes.
+  const [initialCertTypeId, setInitialCertTypeId] = useState<string | null>(null)
   const PAGE_SIZE = 25
 
   async function fetchData() {
@@ -105,8 +110,13 @@ export default function CertificationsPage() {
       setPage(1)
     }
     if (params.get('add') === '1' && canManage && companyId) {
+      // Round-3 defect 2: ?certType= pre-selects a certification in the
+      // form (from the Compliance Packs "Add now" banner). Consumed with
+      // ?add=1 so a refresh does not reopen the form with a stale type.
+      setInitialCertTypeId(params.get('certType') || null)
       setOpen(true)
       params.delete('add')
+      params.delete('certType')
       const qs = params.toString()
       window.history.replaceState(null, '', qs ? `${window.location.pathname}?${qs}` : window.location.pathname)
     }
@@ -209,7 +219,6 @@ export default function CertificationsPage() {
                     setEditingCert(null)
                     setOpen(true)
                   }}
-                  onClose={() => setScanOpen(false)}
                 />
               </DialogContent>
             </Dialog>
@@ -227,8 +236,9 @@ export default function CertificationsPage() {
               </DialogHeader>
               <CertForm
                 companyId={companyId}
-                onClose={() => { setOpen(false); setScanResult(null); fetchData() }}
+                onClose={() => { setOpen(false); setScanResult(null); setInitialCertTypeId(null); fetchData() }}
                 initialScan={scanResult}
+                initialCertTypeId={initialCertTypeId}
               />
             </DialogContent>
           </Dialog>
