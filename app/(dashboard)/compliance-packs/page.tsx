@@ -16,6 +16,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { IMPORT_REQUEST_MAILTO } from '@/lib/import-request'
 
 type PackItem = {
   certTypeId: string
@@ -265,6 +266,17 @@ export default function CompliancePacksPage() {
                   <ChevronDown className={cn('h-4 w-4 transition-transform', isOpen && 'rotate-180')} />
                 </button>
               </div>
+
+              {/* Import-first (multi-angle review, 10 Nov): once a pack is
+                  applied, the next step is getting the data in — point at
+                  the free 48-hour import (mailto to the same address the
+                  trial drip uses) instead of leaving the user at a bare
+                  "Pack applied" with no next action. */}
+              {pack.appliedAt && (
+                <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  Pack applied. Next: <a href={IMPORT_REQUEST_MAILTO} className="font-semibold text-indigo-600 hover:underline dark:text-indigo-400">send your spreadsheet</a> and we&apos;ll import your certifications free within 48 hours — no typing.
+                </p>
+              )}
 
               {/* Expandable item list */}
               {isOpen && (

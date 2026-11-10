@@ -246,7 +246,7 @@ export function Hero() {
             custom={4}
             className="mt-9 flex flex-wrap items-center justify-center gap-x-7 gap-y-2.5"
           >
-            {['14-day free trial', 'No credit card required', 'Free spreadsheet import', 'Audit-ready in 30 days — or we work free', '30-day money-back guarantee'].map((t) => (
+            {['14-day free trial', 'No credit card required', 'Free spreadsheet import — done for you in 48 hours', 'Audit-ready in 30 days — or we work free', '30-day money-back guarantee'].map((t) => (
               <span key={t} className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 dark:text-slate-400">
                 <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-100 dark:bg-emerald-500/15">
                   <Check className="h-3 w-3 text-emerald-600 dark:text-emerald-400" strokeWidth={3} />

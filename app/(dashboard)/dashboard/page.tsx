@@ -13,11 +13,12 @@ import {
   tableCell,
   tableRow,
 } from '@/components/dashboard/ui'
-import { Plus, AlertTriangle, CheckCircle, ChevronRight } from 'lucide-react'
+import { Plus, AlertTriangle, CheckCircle, ChevronRight, Mail } from 'lucide-react'
 import Link from 'next/link'
 import { format } from 'date-fns'
 import { fetchAllRows } from '@/lib/supabase/fetch-all'
 import { OnboardingChecklist } from '@/components/dashboard/onboarding-checklist'
+import { IMPORT_REQUEST_MAILTO } from '@/lib/import-request'
 
 export const dynamic = 'force-dynamic'
 
@@ -158,21 +159,37 @@ export default async function DashboardPage() {
           // certifications are up to date!" was false praise — there is
           // nothing to be up to date about. A neutral no-data state
           // instead; the success state below only shows once certs exist.
+          // Import-first (multi-angle review, 10 Nov): the primary action
+          // is the free 48-hour done-for-you import — email the spreadsheet
+          // to the same address the trial drip uses (hello@, "reply to this
+          // email"). Manual entry is demoted to a secondary text link.
+          // Title stays neutral ("No certifications tracked yet").
           <EmptyState
             icon="shield-alert"
             tint={statTints.blue}
             title="No certifications tracked yet"
-            copy="Add employees and their certifications to see expirations, renewals, and what needs attention here."
+            copy="Send your spreadsheet and we'll import it free within 48 hours — no typing. Or add employees and certifications yourself to see expirations, renewals, and what needs attention here."
             action={
-              totalEmployees === 0 ? (
-                <DashLinkButton href="/employees?add=1">
-                  Add employees
+              <div className="flex flex-col items-center gap-3">
+                <DashLinkButton href={IMPORT_REQUEST_MAILTO}>
+                  <Mail className="h-4 w-4" /> Send your spreadsheet — we&apos;ll import it free within 48 hours
                 </DashLinkButton>
-              ) : (
-                <DashLinkButton href="/certifications?add=1">
-                  Add certification
-                </DashLinkButton>
-              )
+                {totalEmployees === 0 ? (
+                  <Link
+                    href="/employees?add=1"
+                    className="text-sm font-semibold text-slate-500 transition-colors hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400"
+                  >
+                    Or add employees manually
+                  </Link>
+                ) : (
+                  <Link
+                    href="/certifications?add=1"
+                    className="text-sm font-semibold text-slate-500 transition-colors hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400"
+                  >
+                    Or add a certification manually
+                  </Link>
+                )}
+              </div>
             }
           />
         ) : (
