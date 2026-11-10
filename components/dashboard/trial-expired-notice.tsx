@@ -4,6 +4,12 @@ import { useState, useEffect } from 'react'
 import { Dialog, DialogContent } from '@/components/ui/dialog'
 import { CheckCircle, X, AlertTriangle, Zap } from 'lucide-react'
 
+/**
+ * Trial-expired notice. Copy and behaviour are unchanged (banner + modal,
+ * modal at most once per browser session via sessionStorage).
+ * Redesign: solid amber banner and solid indigo modal header/button
+ * instead of the gradient washes.
+ */
 export function TrialExpiredNotice() {
   const [showPopup, setShowPopup] = useState(false)
   const [bannerDismissed, setBannerDismissed] = useState(false)
@@ -24,7 +30,7 @@ export function TrialExpiredNotice() {
   return (
     <>
       {!showPopup && !bannerDismissed && (
-        <div className="mb-4 flex items-center gap-3 rounded-2xl border border-amber-200/70 bg-gradient-to-r from-amber-50 to-orange-50 px-4 py-3 shadow-soft dark:border-amber-500/20 dark:from-amber-500/10 dark:to-orange-500/10 relative">
+        <div className="mb-4 flex items-center gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 shadow-sm dark:border-amber-500/20 dark:bg-amber-500/10 relative">
           <AlertTriangle className="h-5 w-5 text-amber-500 shrink-0" />
           <p className="text-sm text-amber-900 dark:text-amber-200 flex-1">
             Your Starter trial has expired.{' '}
@@ -46,13 +52,13 @@ export function TrialExpiredNotice() {
       )}
 
       <Dialog open={showPopup} onOpenChange={(open) => { if (!open) dismissPopup() }}>
-        <DialogContent className="max-w-md p-0 overflow-hidden rounded-3xl border-slate-200/70 dark:border-white/10">
-          <div className="bg-gradient-to-br from-blue-600 via-indigo-600 to-violet-600 px-6 py-8 text-white text-center">
-            <div className="h-14 w-14 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-soft-lg">
+        <DialogContent className="max-w-md p-0 overflow-hidden rounded-2xl border-slate-200/70 dark:border-white/10">
+          <div className="bg-indigo-600 px-6 py-8 text-white text-center">
+            <div className="h-14 w-14 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-sm">
               <Zap className="h-7 w-7 text-white" />
             </div>
-            <h2 className="text-xl font-extrabold tracking-tight">Your Starter Trial Has Ended</h2>
-            <p className="text-blue-100 text-sm mt-2">
+            <h2 className="text-xl font-bold tracking-tight">Your Starter Trial Has Ended</h2>
+            <p className="text-indigo-100 text-sm mt-2">
               Choose a plan to keep certifications, training, and audit records active.
             </p>
           </div>
@@ -76,7 +82,7 @@ export function TrialExpiredNotice() {
           <div className="px-6 pb-6 space-y-3 bg-white dark:bg-slate-900">
             <a
               href="/settings#billing"
-              className="flex items-center justify-center w-full rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 px-4 py-3 text-sm font-bold text-white shadow-glow-blue transition-all hover:-translate-y-0.5"
+              className="flex items-center justify-center w-full rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700"
             >
               View Plans & Upgrade
             </a>

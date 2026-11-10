@@ -43,10 +43,14 @@ function DashIcon({ name, className }: { name: DashIconName; className?: string 
   return <Icon className={className} />
 }
 
-/** Soft 3D card for dashboard panels */
+/**
+ * Calm card for dashboard panels.
+ * Redesign: 16px radius and a plain small shadow instead of the old
+ * 24px radius + indigo-tinted layered shadow. Same API as before.
+ */
 export function DashCard({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <div className={cn('rounded-3xl border border-slate-200/70 bg-white shadow-soft dark:border-white/10 dark:bg-slate-900', className)}>
+    <div className={cn('rounded-2xl border border-slate-200/70 bg-white shadow-sm dark:border-white/10 dark:bg-slate-900', className)}>
       {children}
     </div>
   )
@@ -65,7 +69,7 @@ export function PageHeader({
   return (
     <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
       <div>
-        <h1 className="text-2xl font-black tracking-tight text-slate-900 dark:text-white sm:text-3xl">{title}</h1>
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">{title}</h1>
         {description && <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{description}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
@@ -73,32 +77,55 @@ export function PageHeader({
   )
 }
 
-/** Stat card with pastel icon tile */
+/**
+ * Stat card: label on top, large value, supporting line, icon tile top-right.
+ * Redesign: the icon moves from left-of-text to top-right so the number
+ * owns the card; `sub` is now rendered (the dashboard passes one).
+ * Elevation (Stripe/Vercel): the label is a mono micro-label; the value is
+ * tabular so numbers align; an optional `accent` renders a 3px semantic
+ * left bar (rose/amber) — colour is reserved for status, so a risk card
+ * wears its accent only when the count is above zero (stats-cards.tsx
+ * passes it conditionally). Same props as before, plus optional
+ * `className` and `accent`.
+ */
 export function StatCard({
   icon,
   tint,
   label,
   value,
   sub,
+  className,
+  accent,
 }: {
   icon: DashIconName
   tint: string
   label: string
   value: ReactNode
   sub?: ReactNode
+  className?: string
+  accent?: 'amber' | 'rose'
 }) {
   return (
-    <DashCard className="p-5">
-      <div className="flex items-center gap-4">
-        <span className={cn('flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl', tint)}>
-          <DashIcon name={icon} className="h-6 w-6" />
-        </span>
+    <DashCard className={cn('p-5', accent && 'relative overflow-hidden', className)}>
+      {accent && (
+        <span
+          aria-hidden="true"
+          className={cn(
+            'absolute left-0 top-0 h-full w-[3px]',
+            accent === 'amber' ? 'bg-amber-400 dark:bg-amber-500' : 'bg-rose-500 dark:bg-rose-400'
+          )}
+        />
+      )}
+      <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">{label}</p>
-          <p className="truncate text-2xl font-black tracking-tight text-slate-900 dark:text-white">{value}</p>
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">{label}</p>
+          <p className="mt-1.5 truncate text-3xl font-bold tabular-nums tracking-tight text-slate-900 dark:text-white">{value}</p>
+          {sub && <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">{sub}</p>}
         </div>
+        <span className={cn('flex h-10 w-10 shrink-0 items-center justify-center rounded-xl', tint)}>
+          <DashIcon name={icon} className="h-5 w-5" />
+        </span>
       </div>
-      {sub && <div className="mt-3 text-xs text-slate-500 dark:text-slate-400">{sub}</div>}
     </DashCard>
   )
 }
@@ -133,13 +160,16 @@ export function Badge({
     slate: 'bg-slate-100 text-slate-600 dark:bg-white/10 dark:text-slate-300',
   }
   return (
-    <span className={cn('inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold', colors[color], className)}>
+    <span className={cn('inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-bold', colors[color], className)}>
       {children}
     </span>
   )
 }
 
-/** Primary gradient button */
+/**
+ * Primary button — solid indigo now, not a blue→indigo→violet gradient.
+ * Same API as before.
+ */
 export function DashButton({
   children,
   onClick,
@@ -159,7 +189,7 @@ export function DashButton({
       onClick={onClick}
       disabled={disabled}
       className={cn(
-        'inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 px-5 py-2.5 text-sm font-bold text-white shadow-glow-blue transition-all hover:-translate-y-0.5 disabled:opacity-60 disabled:hover:translate-y-0',
+        'inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:opacity-60',
         className
       )}
     >
@@ -168,13 +198,13 @@ export function DashButton({
   )
 }
 
-/** Gradient link button */
+/** Primary link button — solid indigo now. Same API as before. */
 export function DashLinkButton({ children, href, className }: { children: ReactNode; href: string; className?: string }) {
   return (
     <Link
       href={href}
       className={cn(
-        'inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 px-5 py-2.5 text-sm font-bold text-white shadow-glow-blue transition-all hover:-translate-y-0.5',
+        'inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600',
         className
       )}
     >
@@ -183,7 +213,7 @@ export function DashLinkButton({ children, href, className }: { children: ReactN
   )
 }
 
-/** Secondary ghost button */
+/** Secondary ghost button. Same API as before. */
 export function DashGhostButton({
   children,
   onClick,
@@ -201,7 +231,7 @@ export function DashGhostButton({
       onClick={onClick}
       disabled={disabled}
       className={cn(
-        'inline-flex items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 shadow-soft transition-all hover:-translate-y-0.5 hover:border-slate-300 disabled:opacity-60 disabled:hover:translate-y-0 dark:border-white/15 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-white/25',
+        'inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition-colors hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:opacity-60 dark:border-white/15 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-white/25 dark:hover:bg-white/5',
         className
       )}
     >
@@ -229,7 +259,7 @@ export function EmptyState({
       <span className={cn('flex h-14 w-14 items-center justify-center rounded-2xl', tint)}>
         <DashIcon name={icon} className="h-7 w-7" />
       </span>
-      <h3 className="mt-4 text-lg font-extrabold text-slate-900 dark:text-white">{title}</h3>
+      <h3 className="mt-4 text-lg font-bold text-slate-900 dark:text-white">{title}</h3>
       {copy && <p className="mt-2 max-w-sm text-sm text-slate-500 dark:text-slate-400">{copy}</p>}
       {action && <div className="mt-6">{action}</div>}
     </DashCard>
@@ -240,19 +270,24 @@ export function EmptyState({
 export function CardTitle({ children, action }: { children: ReactNode; action?: ReactNode }) {
   return (
     <div className="mb-4 flex items-center justify-between">
-      <h2 className="text-base font-extrabold tracking-tight text-slate-900 dark:text-white">{children}</h2>
+      <h2 className="text-[15px] font-bold tracking-tight text-slate-900 dark:text-white">{children}</h2>
       {action}
     </div>
   )
 }
 
-/** Shared table wrapper + cell classes */
+/**
+ * Shared table wrapper + cell classes.
+ * UNCHANGED — these are used by ~20 pages across the dashboard app.
+ * (The dashboard home page no longer nests this bordered wrapper inside
+ * its card; see dashboard/page.tsx.)
+ */
 export const tableWrap = 'overflow-x-auto rounded-3xl border border-slate-200/70 bg-white shadow-soft dark:border-white/10 dark:bg-slate-900'
-export const tableHeadCell = 'px-5 py-3.5 text-left text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500'
+export const tableHeadCell = 'px-5 py-3.5 text-left font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500'
 export const tableCell = 'px-5 py-4 text-sm text-slate-700 dark:text-slate-200'
 export const tableRow = 'border-t border-slate-100 transition-colors hover:bg-slate-50/70 dark:border-white/5 dark:hover:bg-white/5'
 
-/** Shared input classes */
+/** Shared input classes — unchanged */
 export const inputClass =
   'h-11 w-full rounded-2xl border border-slate-200 bg-white px-4 text-sm text-slate-900 shadow-soft outline-none transition placeholder:text-slate-400 focus:border-indigo-300 focus:ring-4 focus:ring-indigo-100 dark:border-white/15 dark:bg-slate-800 dark:text-white dark:placeholder:text-slate-500 dark:focus:ring-indigo-500/20'
 export const labelClass = 'mb-1.5 block text-sm font-bold text-slate-700 dark:text-slate-200'

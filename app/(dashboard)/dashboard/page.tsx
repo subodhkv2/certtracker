@@ -9,7 +9,6 @@ import {
   EmptyState,
   DashLinkButton,
   statTints,
-  tableWrap,
   tableHeadCell,
   tableCell,
   tableRow,
@@ -30,9 +29,11 @@ export default async function DashboardPage() {
     .select('company_id, full_name')
     .single()
 
+  // Loading skeleton — the pulse on the skeleton blocks is the only motion
+  // here; the wrapper itself has no entrance animation.
   if (!profile) {
     return (
-      <div className="space-y-6 animate-in fade-in duration-500 fill-mode-both">
+      <div className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="h-8 w-56 bg-slate-200/60 dark:bg-slate-700/60 rounded-xl animate-pulse" />
@@ -41,18 +42,18 @@ export default async function DashboardPage() {
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[...Array(4)].map((_, i) => (
-            <div key={i} className="rounded-3xl border border-slate-200/70 bg-white/60 dark:bg-slate-900/60 shadow-soft p-5">
+            <div key={i} className="rounded-2xl border border-slate-200/70 bg-white/60 dark:bg-slate-900/60 shadow-sm p-5">
               <div className="flex items-center justify-between">
                 <div>
                   <div className="h-3 w-24 bg-slate-200/60 dark:bg-slate-700/60 rounded animate-pulse" />
                   <div className="h-8 w-16 bg-slate-200/60 dark:bg-slate-700/60 rounded animate-pulse mt-2" />
                 </div>
-                <div className="h-12 w-12 bg-slate-100/80 dark:bg-slate-800/80 rounded-2xl animate-pulse" />
+                <div className="h-10 w-10 bg-slate-100/80 dark:bg-slate-800/80 rounded-xl animate-pulse" />
               </div>
             </div>
           ))}
         </div>
-        <div className="rounded-3xl border border-slate-200/70 bg-white/60 dark:bg-slate-900/60 shadow-soft p-6">
+        <div className="rounded-2xl border border-slate-200/70 bg-white/60 dark:bg-slate-900/60 shadow-sm p-6">
           <div className="h-5 w-40 bg-slate-200/60 dark:bg-slate-700/60 rounded animate-pulse mb-4" />
           {[...Array(3)].map((_, i) => (
             <div key={i} className="py-3 flex items-center justify-between border-b border-slate-100 dark:border-white/10 last:border-0">
@@ -71,6 +72,7 @@ export default async function DashboardPage() {
     )
   }
 
+  // Queries unchanged — same data as before the redesign.
   const [employeesRes, certsRes, coursesRes, companyRes] = await Promise.all([
     supabase
       .from('employees')
@@ -111,16 +113,19 @@ export default async function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 fill-mode-both">
+      {/* Header — no entrance animation (Linear/Stripe): this page is
+          opened many times a day, so motion is reserved for state
+          changes (counters, the bell panel, the progress bar), not for
+          re-announcing the page on every visit. */}
+      <div>
         <PageHeader
-          title={<>Welcome back, <span className="bg-gradient-to-r from-blue-600 to-violet-600 bg-clip-text text-transparent">{firstName}</span></>}
+          title={<>Welcome back, <span className="text-indigo-600 dark:text-indigo-400">{firstName}</span></>}
           description={format(new Date(), 'EEEE, MMMM d, yyyy')}
           actions={
             <>
               <Link
                 href="/employees"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 shadow-soft transition-all hover:-translate-y-0.5 hover:border-slate-300 dark:border-white/15 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-white/25"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition-colors hover:border-slate-300 hover:bg-slate-50 dark:border-white/15 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-white/25 dark:hover:bg-white/5"
               >
                 <Plus className="h-4 w-4" /> {isTrucking ? 'Add Driver' : 'Add Employee'}
               </Link>
@@ -142,45 +147,60 @@ export default async function DashboardPage() {
 
       <OnboardingChecklist employees={totalEmployees} certifications={totalCerts} courses={coursesRes.count || 0} industry={companyRes.data?.industry} />
 
-      {/* Attention Required */}
-      <DashCard className="relative overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-500 delay-300 fill-mode-both">
-        {/* Gradient top border */}
-        <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-amber-400 via-amber-500 to-orange-400" />
-        <div className="p-6">
-          <CardTitle
+      {/* Attention Required.
+          Redesign: the empty state is no longer nested inside this card
+          (EmptyState renders its own card), the table no longer sits in a
+          second bordered wrapper inside the card, and expiry shows the day
+          (a compliance deadline needs the day, not just month + year). */}
+      {urgentCerts.length === 0 ? (
+        <div>
+          <EmptyState
+            icon="check"
+            tint={statTints.emerald}
+            title="All certifications are up to date!"
+            copy="No certifications are expiring within 90 days. Great job keeping everything current."
             action={
-              <Link href="/certifications" className="text-sm text-blue-600 dark:text-blue-400 font-semibold flex items-center gap-0.5 hover:text-blue-700 dark:hover:text-blue-300 transition-colors duration-200 group/viewall">
-                View all <ChevronRight className="h-4 w-4 transition-transform duration-200 group-hover/viewall:translate-x-0.5" />
-              </Link>
+              <DashLinkButton href="/certifications">
+                View all certifications
+              </DashLinkButton>
             }
-          >
-            <span className="flex items-center gap-2">
-              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-100 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400">
-                <AlertTriangle className="h-4 w-4" />
+          />
+        </div>
+      ) : (
+        <DashCard className="relative overflow-hidden border-t-4 border-t-amber-400">
+          <div className="p-6">
+            <CardTitle
+              action={
+                <Link href="/certifications" className="text-sm text-indigo-600 dark:text-indigo-400 font-semibold flex items-center gap-0.5 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors duration-200 group/viewall">
+                  View all <ChevronRight className="h-4 w-4 transition-transform duration-200 group-hover/viewall:translate-x-0.5" />
+                </Link>
+              }
+            >
+              <span className="flex items-center gap-2">
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-100 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400">
+                  <AlertTriangle className="h-4 w-4" />
+                </span>
+                Attention Required
+                {/* Count pill (Stripe pattern): the number of items needing
+                    action, beside the heading, so the page answers its one
+                    question in the first glance. */}
+                <span className="rounded-full bg-rose-100 px-2 py-0.5 text-xs font-bold tabular-nums text-rose-600 dark:bg-rose-500/15 dark:text-rose-300">
+                  {urgentCerts.length}
+                </span>
               </span>
-              Attention Required
-            </span>
-          </CardTitle>
-          {urgentCerts.length === 0 ? (
-            <EmptyState
-              icon="check"
-              tint={statTints.emerald}
-              title="All certifications are up to date!"
-              copy="No certifications are expiring within 90 days. Great job keeping everything current."
-            />
-          ) : (
-            <div className={tableWrap}>
+            </CardTitle>
+            <div className="overflow-x-auto">
               <table className="w-full min-w-[500px]">
                 <thead>
                   <tr className="border-b border-slate-100 dark:border-white/10">
-                    <th className={tableHeadCell}>Employee</th>
-                    <th className={`${tableHeadCell} hidden sm:table-cell`}>Certification</th>
-                    <th className={tableHeadCell}>Status</th>
-                    <th className={`${tableHeadCell} text-right hidden sm:table-cell`}>Expiry</th>
+                    <th scope="col" className={tableHeadCell}>Employee</th>
+                    <th scope="col" className={`${tableHeadCell} hidden sm:table-cell`}>Certification</th>
+                    <th scope="col" className={tableHeadCell}>Status</th>
+                    <th scope="col" className={`${tableHeadCell} text-right hidden sm:table-cell`}>Expiry</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {urgentCerts.map((cert, index) => {
+                  {urgentCerts.map((cert) => {
                     const status = getCertStatus(cert.expiry_date)
                     const employee = cert.employee as { first_name: string; last_name: string; job_title?: string } | null
                     const certType = cert.cert_type as { name: string } | null
@@ -188,11 +208,14 @@ export default async function DashboardPage() {
                     return (
                       <tr
                         key={cert.id}
-                        className={`${tableRow}${index % 2 === 1 ? ' bg-slate-50/40 dark:bg-white/5' : ''}`}
+                        // No zebra striping (Linear/Stripe): hairline row
+                        // separators only, so the status badge is the only
+                        // colour on the row and scans cleanly.
+                        className={tableRow}
                       >
                         <td className={tableCell}>
                           <div className="flex items-center gap-3">
-                            <div className="h-8 w-8 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white text-xs font-bold shrink-0 shadow-soft">
+                            <div className="h-8 w-8 rounded-full bg-indigo-600 flex items-center justify-center text-white text-xs font-bold shrink-0 shadow-sm">
                               {initials}
                             </div>
                             <div>
@@ -214,8 +237,8 @@ export default async function DashboardPage() {
                         <td className={tableCell}>
                           <CertStatusBadge status={status} expiryDate={cert.expiry_date} />
                         </td>
-                        <td className={`${tableCell} text-right hidden sm:table-cell font-medium`}>
-                          {format(new Date(cert.expiry_date), 'MMM yyyy')}
+                        <td className={`${tableCell} text-right hidden sm:table-cell font-medium tabular-nums`}>
+                          {format(new Date(cert.expiry_date), 'MMM d, yyyy')}
                         </td>
                       </tr>
                     )
@@ -223,9 +246,9 @@ export default async function DashboardPage() {
                 </tbody>
               </table>
             </div>
-          )}
-        </div>
-      </DashCard>
+          </div>
+        </DashCard>
+      )}
     </div>
   )
 }
