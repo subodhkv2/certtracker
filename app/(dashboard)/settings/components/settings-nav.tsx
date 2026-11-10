@@ -43,11 +43,15 @@ export function SettingsNav({ active, onChange }: SettingsNavProps) {
           ))}
         </div>
       </nav>
-      {/* Item 10: the row already scrolled, but the browser scrollbar
-          showed under it and the last pill clipped mid-word. The
-          scrollbar is hidden now; the half-visible last pill is the
-          scroll affordance, and the row still scrolls by swipe/drag. */}
-      <div className="lg:hidden flex gap-2 overflow-x-auto pb-4 -mx-1 px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      {/* Item 10, round 2: the row used to scroll horizontally with the
+          scrollbar hidden, so at 912px the last pill clipped mid-word
+          ("Danger Z…") on load and only became readable by swiping. The
+          row now WRAPS onto a second line instead: all 8 pills are fully
+          readable on load at every width below lg, with no scroll needed.
+          Measured at 912px (content 864px): the 8 pills need ~962px in
+          one row, so they wrap 7 + 1 — "Danger Zone" lands on its own
+          second line, fully visible. */}
+      <div className="lg:hidden flex flex-wrap gap-2 pb-4">
         {sections.map((s) => (
           <button
             key={s.id}

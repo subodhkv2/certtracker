@@ -13,8 +13,18 @@
      back to the browser default (serif) — the serif titles seen live on
      /compliance-packs, 10 Nov 2026. Geist Sans is loaded by the root
      layout as --font-geist-sans but was never referenced. Point the token
-     at it, with a system sans fallback. */
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+     at it, with a system sans fallback.
+     Round-2 hardening: the token now carries the fallback INSIDE var()
+     (`var(--font-geist-sans, ui-sans-serif)`). A bare
+     `var(--font-geist-sans)` with no fallback invalidates the whole
+     font-family declaration if --font-geist-sans is ever undefined at
+     runtime — and serif persisted live even after the first fix and hard
+     reloads. With the fallback, the declaration stays valid and resolves
+     to a system sans in that case, so the page can never fall back to
+     serif. The same fallback stack is also set explicitly on `html` in
+     @layer base below, so the page font no longer depends on this token
+     propagating at all. */
+  --font-sans: var(--font-geist-sans, ui-sans-serif), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -133,6 +143,11 @@
   }
   html {
     @apply font-sans scroll-smooth;
+    /* Round-2: explicit font-family, not only via the --font-sans theme
+       token. The var() fallback keeps this valid even if
+       --font-geist-sans is undefined at runtime, so the page font can
+       never resolve to the browser serif default. */
+    font-family: var(--font-geist-sans, ui-sans-serif), ui-sans-serif, system-ui, sans-serif;
   }
 }
 
