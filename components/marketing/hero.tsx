@@ -189,8 +189,8 @@ export function Hero() {
         <div className="mx-auto max-w-3xl text-center">
           <motion.div variants={fadeUp} initial="hidden" animate="visible" custom={0} className="flex justify-center">
             <span className="inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-full border border-indigo-100 dark:border-white/10 bg-white/80 dark:bg-slate-900/80 py-1.5 pl-2 pr-4 text-center text-xs font-bold text-slate-700 dark:text-slate-200 shadow-soft backdrop-blur">
-              <span className="rounded-full bg-gradient-to-r from-blue-600 to-violet-600 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wide text-white">New</span>
-              Training & classes tracking is here
+              <span className="rounded-full bg-gradient-to-r from-blue-600 to-violet-600 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wide text-white">For trucking fleets</span>
+              Built for trucking & DOT compliance — CDL, medical cards, HAZMAT
               <Sparkles className="h-3.5 w-3.5 text-violet-500" />
             </span>
           </motion.div>
@@ -216,7 +216,7 @@ export function Hero() {
             custom={2}
             className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-slate-500 dark:text-slate-400 sm:text-xl"
           >
-            CertTracker tracks every certification, training and renewal across your team,
+            CertTracker tracks every certification, training and renewal across your trucking fleet — CDL, DOT medical cards, HAZMAT —
             reminds everyone before deadlines, and keeps you audit-ready. We import your
             records free in 48 hours — and get you audit-ready in 30 days, or we work free
             until you are.

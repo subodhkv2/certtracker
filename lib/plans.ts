@@ -15,7 +15,7 @@ export const PLANS = {
     annualSavings: 19800,
     employeeLimit: 200,
     popular: true,
-    description: 'For growing companies',
+    description: 'For trucking fleets and growing companies',
     features: ['Up to 200 employees', 'Training courses, classes & completion tracking', 'Email + SMS reminders (90, 60, 30, 7, 1 days)', 'Compliance reports (PDF & CSV)', 'Document upload & storage', 'Employee self-upload portal', 'Industry cert templates', 'Product guide & priority email support', 'AI Cert Scanner (photo to auto-fill)', 'Audit Defense Package (one-click)'],
   },
   business: {

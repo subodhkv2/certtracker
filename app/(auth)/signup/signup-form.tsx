@@ -23,7 +23,7 @@ const trustIndicators = [
   '14-day free trial',
   'No credit card required',
   'Cancel anytime',
-  'Guided setup',
+  'Free 48-hour spreadsheet import',
 ]
 
 const itemVariants = {
