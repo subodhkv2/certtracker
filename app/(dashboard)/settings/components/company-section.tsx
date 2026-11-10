@@ -19,6 +19,18 @@ const DATE_FORMATS = [
   { value: 'yyyy-MM-dd', label: 'YYYY-MM-DD' },
 ]
 
+// Display labels for the industry values. Base UI's <Select.Value>
+// renders the raw value by default, which is why the trigger showed
+// lowercase "trucking" instead of the label.
+const INDUSTRY_LABELS: Record<string, string> = {
+  trucking: 'Trucking & Transportation',
+  construction: 'Construction',
+  healthcare: 'Healthcare',
+  food_service: 'Food Service',
+  manufacturing: 'Manufacturing',
+  other: 'Other',
+}
+
 interface Props {
   company: Company
   onUpdate: () => void
@@ -77,7 +89,7 @@ export function CompanySection({ company, onUpdate }: Props) {
         <div>
           <label className={labelClass}>Industry</label>
           <Select value={industry} onValueChange={(v) => setIndustry(v as Company['industry'])}>
-            <SelectTrigger className="rounded-2xl"><SelectValue /></SelectTrigger>
+            <SelectTrigger className="rounded-2xl"><SelectValue>{INDUSTRY_LABELS[industry] ?? industry}</SelectValue></SelectTrigger>
             <SelectContent>
               <SelectItem value="trucking">Trucking & Transportation</SelectItem>
               <SelectItem value="construction">Construction</SelectItem>

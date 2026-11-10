@@ -7,7 +7,14 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
+  /* Was `var(--font-sans)` — a self-reference. Compiled CSS proved it:
+     `--font-sans: var(--font-sans)` is invalid at computed-value time
+     (dependency cycle), so the root `font-family: var(--font-sans)` fell
+     back to the browser default (serif) — the serif titles seen live on
+     /compliance-packs, 10 Nov 2026. Geist Sans is loaded by the root
+     layout as --font-geist-sans but was never referenced. Point the token
+     at it, with a system sans fallback. */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);

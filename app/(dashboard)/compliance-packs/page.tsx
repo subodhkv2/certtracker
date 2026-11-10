@@ -5,12 +5,15 @@ import Link from 'next/link'
 import {
   PageHeader,
   DashCard,
-  CardTitle,
   EmptyState,
+  Badge,
+  DashButton,
 } from '@/components/dashboard/ui'
 import {
-  CheckCircle2, Circle, Sparkles, ChevronDown,
-  Loader2, ShieldCheck, ArrowRight,
+  CheckCircle2, Circle, ChevronDown,
+  Loader2, ShieldCheck, ArrowRight, AlertTriangle, Sparkles,
+  Truck, HardHat, HeartPulse, UtensilsCrossed, Factory, Package, Lightbulb,
+  type LucideIcon,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -36,14 +39,24 @@ type Pack = {
   items: PackItem[]
 }
 
-const industryEmoji: Record<string, string> = {
-  trucking: '🚛',
-  construction: '🏗️',
-  healthcare: '🏥',
-  food_service: '🍽️',
-  manufacturing: '🏭',
-  other: '📦',
+// Lucide icons in fixed tiles — never emoji. The emoji glyphs used to sit
+// half outside the card with their tops cut (the card clips overflow);
+// a 48px tile with a 24px vector icon cannot clip.
+const industryIcon: Record<string, LucideIcon> = {
+  trucking: Truck,
+  construction: HardHat,
+  healthcare: HeartPulse,
+  food_service: UtensilsCrossed,
+  manufacturing: Factory,
+  other: Package,
 }
+
+// The seed (014) stamps every recommended item with exactly this note.
+// It restates the "Recommended" pill word for word, so rendering it as a
+// separate amber line under the item duplicated the status. A note is only
+// shown when it carries information beyond the pill.
+const STANDARD_RECOMMENDED_NOTE =
+  'Recommended — required only for specific operations'
 
 export default function CompliancePacksPage() {
   const [packs, setPacks] = useState<Pack[]>([])
@@ -52,11 +65,22 @@ export default function CompliancePacksPage() {
   const [expanded, setExpanded] = useState<string | null>(null)
   const [error, setError] = useState('')
 
+  // Defect 16 hardening: never let a non-JSON response (e.g. a Next.js
+  // 404 HTML page) surface as a cryptic JSON parse error. Check the
+  // content-type first and throw a readable message instead.
+  const readJson = async (res: Response): Promise<Record<string, unknown>> => {
+    const contentType = res.headers.get('content-type') || ''
+    if (!contentType.includes('application/json')) {
+      throw new Error(`Unexpected server response (HTTP ${res.status}). Please try again.`)
+    }
+    return res.json() as Promise<Record<string, unknown>>
+  }
+
   const fetchPacks = async (): Promise<Pack[]> => {
     const res = await fetch('/api/compliance-packs')
-    const data = await res.json()
-    if (!res.ok) throw new Error(data.error || 'Failed to load packs')
-    return data.packs || []
+    const data = await readJson(res)
+    if (!res.ok) throw new Error((data.error as string) || 'Failed to load packs')
+    return (data.packs as Pack[]) || []
   }
 
   useEffect(() => {
@@ -87,8 +111,8 @@ export default function CompliancePacksPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ packId }),
       })
-      const data = await res.json()
-      if (!res.ok) throw new Error(data.error || 'Failed to apply pack')
+      const data = await readJson(res)
+      if (!res.ok) throw new Error((data.error as string) || 'Failed to apply pack')
       setPacks(await fetchPacks())
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Failed to apply pack')
@@ -101,9 +125,9 @@ export default function CompliancePacksPage() {
     return (
       <div className="space-y-6">
         <PageHeader title="Compliance Packs" description="One-click industry compliance templates" />
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid items-start gap-4 md:grid-cols-2">
           {[0, 1].map(i => (
-            <div key={i} className="rounded-3xl border border-slate-200/70 bg-white/60 dark:bg-slate-900/60 shadow-soft p-6">
+            <div key={i} className="rounded-2xl border border-slate-200/70 bg-white shadow-sm dark:border-white/10 dark:bg-slate-900 p-5">
               <div className="h-6 w-48 bg-slate-200/60 rounded animate-pulse" />
               <div className="h-4 w-full bg-slate-100/80 rounded animate-pulse mt-3" />
               <div className="h-4 w-2/3 bg-slate-100/80 rounded animate-pulse mt-2" />
@@ -115,14 +139,14 @@ export default function CompliancePacksPage() {
   }
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-500">
+    <div className="space-y-6">
       <PageHeader
         title="Compliance Packs"
         description="One-click templates with every certification your industry requires"
       />
 
       {error && (
-        <div className="rounded-2xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 px-4 py-3 text-sm">
+        <div role="alert" className="rounded-2xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 px-4 py-3 text-sm">
           {error}
         </div>
       )}
@@ -135,57 +159,72 @@ export default function CompliancePacksPage() {
         />
       )}
 
-      <div className="grid gap-5 md:grid-cols-2">
+      {/* items-start: every card sizes to its own content. The old grid
+          stretched each row to the tallest card, so a collapsed pack was
+          ~500px of blank card. An open card spans both columns so its
+          list gets the full width instead of leaving a dead panel beside it. */}
+      <div className="grid items-start gap-4 md:grid-cols-2">
         {packs.map(pack => {
           const pct = pack.coverage.requiredTotal > 0
             ? Math.round((pack.coverage.requiredTracked / pack.coverage.requiredTotal) * 100)
             : 0
           const isOpen = expanded === pack.id
           const untrackedRequired = pack.items.filter(i => i.isRequired && !i.tracked)
+          const PackIcon = industryIcon[pack.industry] || Package
 
           return (
             <DashCard key={pack.id} className={cn(
-              'relative overflow-hidden transition-all',
-              pack.isCompanyIndustry && 'ring-2 ring-blue-500/40'
+              'p-5',
+              isOpen && 'md:col-span-2'
             )}>
-              {pack.isCompanyIndustry && (
-                <div className="absolute top-4 right-4 flex items-center gap-1.5 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-600 dark:text-blue-400 px-3 py-1 text-xs font-semibold">
-                  <Sparkles className="h-3.5 w-3.5" />
-                  Your industry
-                </div>
-              )}
-
-              <div className="flex items-start gap-4">
-                <div className="text-4xl">{industryEmoji[pack.industry] || '📦'}</div>
-                <div className="flex-1 pr-24">
-                  <CardTitle>{pack.name}</CardTitle>
-                  <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
+              {/* Heading: icon tile + title with the "Your industry" badge
+                  attached inline. The badge used to float absolute at the
+                  top-right (and wrap awkwardly at 912px); the title used
+                  to carry pr-24 to clear it. Both are gone. */}
+              <div className="flex items-start gap-3.5">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 dark:bg-indigo-500/10 dark:text-indigo-400">
+                  <PackIcon className="h-6 w-6" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <h2 className="text-[15px] font-bold tracking-tight text-slate-900 dark:text-white">{pack.name}</h2>
+                    {pack.isCompanyIndustry && (
+                      <Badge color="blue">
+                        <Sparkles className="h-3 w-3" />
+                        Your industry
+                      </Badge>
+                    )}
+                  </div>
+                  <p className="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                     {pack.description}
                   </p>
                 </div>
               </div>
 
-              {/* Coverage bar */}
-              <div className="mt-5">
-                <div className="flex items-center justify-between text-sm mb-2">
-                  <span className="font-medium text-slate-700 dark:text-slate-300">
+              {/* Coverage — an inset panel with real padding and contrast.
+                  It used to sit flush on the card (the card has no padding
+                  of its own) with a thin bar in dark grey on a near-identical
+                  dark background. The track is now slate-200 / slate-700 and
+                  the fill is a solid semantic colour, never a gradient. */}
+              <div className="mt-4 rounded-xl bg-slate-50 px-4 py-3 dark:bg-white/5">
+                <div className="flex items-baseline justify-between gap-3">
+                  <span className="text-sm font-medium text-slate-700 dark:text-slate-200">
                     {pack.coverage.requiredTracked} of {pack.coverage.requiredTotal} required certs tracked
                   </span>
                   <span className={cn(
-                    'font-bold',
-                    pct === 100 ? 'text-green-600 dark:text-green-400'
+                    'text-sm font-bold tabular-nums',
+                    pct === 100 ? 'text-emerald-600 dark:text-emerald-400'
                     : pct >= 50 ? 'text-amber-600 dark:text-amber-400'
-                    : 'text-slate-500'
+                    : 'text-slate-600 dark:text-slate-400'
                   )}>
                     {pct}%
                   </span>
                 </div>
-                <div className="h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700">
                   <div
                     className={cn(
                       'h-full rounded-full transition-all duration-700',
-                      pct === 100 ? 'bg-gradient-to-r from-green-400 to-emerald-500'
-                      : 'bg-gradient-to-r from-blue-400 to-indigo-500'
+                      pct === 100 ? 'bg-emerald-600 dark:bg-emerald-500' : 'bg-indigo-600 dark:bg-indigo-500'
                     )}
                     style={{ width: `${pct}%` }}
                   />
@@ -193,45 +232,56 @@ export default function CompliancePacksPage() {
               </div>
 
               {/* Actions */}
-              <div className="mt-5 flex flex-wrap items-center gap-3">
+              <div className="mt-4 flex flex-wrap items-center gap-3">
                 {pack.appliedAt ? (
-                  <span className="inline-flex items-center gap-1.5 text-sm font-medium text-green-600 dark:text-green-400">
+                  <span className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-600 dark:text-emerald-400">
                     <CheckCircle2 className="h-4 w-4" />
                     Pack applied
                   </span>
                 ) : (
-                  <button
+                  <DashButton
                     onClick={() => applyPack(pack.id)}
                     disabled={applying === pack.id}
-                    className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-semibold px-5 py-2.5 text-sm shadow-soft hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-60"
                   >
                     {applying === pack.id
                       ? <Loader2 className="h-4 w-4 animate-spin" />
                       : <ShieldCheck className="h-4 w-4" />}
                     Apply this pack
-                  </button>
+                  </DashButton>
                 )}
                 <button
                   onClick={() => setExpanded(isOpen ? null : pack.id)}
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200"
+                  aria-expanded={isOpen}
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 transition-colors hover:text-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:text-slate-400 dark:hover:text-slate-200"
                 >
-                  {pack.items.length} certifications
+                  {/* Toggle names both counts: total items AND the required
+                      subset, so it agrees with the coverage bar ("0 of 5
+                      required certs tracked") instead of contradicting it
+                      ("7 certifications" vs "0 of 5" read as a bug —
+                      sweep item 6). The two numbers legitimately differ:
+                      the toggle counts every item in the pack, the bar
+                      counts only the required subset. */}
+                  {pack.items.length} certifications ({pack.coverage.requiredTotal} required)
                   <ChevronDown className={cn('h-4 w-4 transition-transform', isOpen && 'rotate-180')} />
                 </button>
               </div>
 
               {/* Expandable item list */}
               {isOpen && (
-                <div className="mt-5 pt-5 border-t border-slate-100 dark:border-white/10 space-y-1 animate-in slide-in-from-top-2 duration-300">
+                <div className="mt-4 border-t border-slate-100 pt-4 dark:border-white/10">
                   {untrackedRequired.length > 0 && (
                     <Link
                       href="/certifications"
-                      className="mb-3 flex items-center justify-between rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 px-4 py-3 text-sm hover:shadow-soft transition-all"
+                      className="mb-2 flex items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm transition-colors hover:bg-amber-100/70 dark:border-amber-800 dark:bg-amber-950/40 dark:hover:bg-amber-950/60"
                     >
-                      <span className="font-medium text-amber-800 dark:text-amber-200">
-                        ⚠️ {untrackedRequired.length} required {untrackedRequired.length === 1 ? 'certification' : 'certifications'} not tracked yet
+                      <span className="flex min-w-0 items-center gap-2 font-medium text-amber-800 dark:text-amber-200">
+                        <AlertTriangle className="h-4 w-4 shrink-0" />
+                        <span className="truncate">
+                          {untrackedRequired.length} required {untrackedRequired.length === 1 ? 'certification' : 'certifications'} not tracked yet
+                          <span className="font-normal text-amber-700/80 dark:text-amber-300/80"> (of {pack.items.length} total in this pack)</span>
+                        </span>
                       </span>
-                      <span className="inline-flex items-center gap-1 font-semibold text-amber-700 dark:text-amber-300">
+                      <span className="inline-flex shrink-0 items-center gap-1 font-semibold text-amber-700 dark:text-amber-300">
                         Add now <ArrowRight className="h-4 w-4" />
                       </span>
                     </Link>
@@ -239,37 +289,42 @@ export default function CompliancePacksPage() {
                   {pack.items.map(item => (
                     <div
                       key={item.certTypeId}
-                      className="flex items-start gap-3 py-2.5 px-3 rounded-xl hover:bg-slate-50 dark:hover:bg-white/5"
+                      className="flex items-start gap-3 rounded-xl px-3 py-3 hover:bg-slate-50 dark:hover:bg-white/5"
                     >
                       {item.tracked
-                        ? <CheckCircle2 className="h-5 w-5 text-green-500 shrink-0 mt-0.5" />
-                        : <Circle className="h-5 w-5 text-slate-300 dark:text-slate-600 shrink-0 mt-0.5" />}
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-2 flex-wrap">
-                          <span className={cn(
-                            'text-sm font-medium',
-                            item.tracked ? 'text-slate-700 dark:text-slate-200' : 'text-slate-900 dark:text-white'
-                          )}>
+                        ? <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-500" />
+                        : <Circle className="mt-0.5 h-5 w-5 shrink-0 text-slate-300 dark:text-slate-600" />}
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                          <span className="text-sm font-medium text-slate-900 dark:text-white">
                             {item.name}
                           </span>
-                          {!item.isRequired && (
-                            <span className="text-[11px] font-medium rounded-full bg-slate-100 dark:bg-white/10 text-slate-500 dark:text-slate-400 px-2 py-0.5">
-                              Recommended
-                            </span>
-                          )}
-                          {item.typicalValidityMonths && (
-                            <span className="text-[11px] text-slate-400">
-                              ~{item.typicalValidityMonths}mo validity
-                            </span>
-                          )}
+                          {/* Every row is marked, so the counts can never
+                              look contradictory: the toggle says "7
+                              certifications (5 required)" and the coverage
+                              bar says "0 of 5 required certs tracked" —
+                              total vs required subset, both stated. Before,
+                              required rows carried no mark at all, so "7"
+                              against "0 of 5" read as a bug (sweep item 6).
+                              Required is blue (primary), Recommended stays
+                              the muted slate pill. */}
+                          {item.isRequired
+                            ? <Badge color="blue">Required</Badge>
+                            : <Badge color="slate">Recommended</Badge>}
                         </div>
-                        {item.description && (
-                          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-1">
-                            {item.description}
+                        {(item.description || item.typicalValidityMonths) && (
+                          <p className="mt-0.5 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                            {item.description && <span>{item.description}</span>}
+                            {item.description && item.typicalValidityMonths && (
+                              <span className="mx-1.5 text-slate-300 dark:text-slate-600" aria-hidden="true">·</span>
+                            )}
+                            {item.typicalValidityMonths && (
+                              <span className="tabular-nums">~ {item.typicalValidityMonths} mo validity</span>
+                            )}
                           </p>
                         )}
-                        {item.notes && (
-                          <p className="text-xs text-amber-600 dark:text-amber-400 mt-0.5">{item.notes}</p>
+                        {item.notes && item.notes !== STANDARD_RECOMMENDED_NOTE && (
+                          <p className="mt-0.5 text-xs leading-relaxed text-slate-500 dark:text-slate-400">{item.notes}</p>
                         )}
                       </div>
                     </div>
@@ -281,12 +336,17 @@ export default function CompliancePacksPage() {
         })}
       </div>
 
-      <DashCard className="bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-950/40 dark:to-indigo-950/40 border-blue-200/60 dark:border-blue-800/40">
-        <div className="flex items-start gap-4">
-          <div className="text-3xl">💡</div>
-          <div>
-            <CardTitle>How packs work</CardTitle>
-            <p className="text-sm text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+      {/* Help note, not a fifth card: dashed border, no shadow, no
+          gradient wash. It used to be a full DashCard with a blue
+          gradient, indistinguishable from a pack. */}
+      <div className="rounded-2xl border border-dashed border-slate-300/80 px-5 py-4 dark:border-white/15">
+        <div className="flex items-start gap-3.5">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400">
+            <Lightbulb className="h-5 w-5" />
+          </span>
+          <div className="min-w-0">
+            <h2 className="text-sm font-bold text-slate-900 dark:text-white">How packs work</h2>
+            <p className="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
               Each pack lists every certification your industry typically requires.
               Apply the pack, then add certifications for your employees — the coverage bar
               shows exactly what&apos;s missing. Required items are based on federal regulations
@@ -294,7 +354,7 @@ export default function CompliancePacksPage() {
             </p>
           </div>
         </div>
-      </DashCard>
+      </div>
     </div>
   )
 }

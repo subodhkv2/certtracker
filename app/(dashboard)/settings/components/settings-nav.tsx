@@ -43,7 +43,11 @@ export function SettingsNav({ active, onChange }: SettingsNavProps) {
           ))}
         </div>
       </nav>
-      <div className="lg:hidden flex gap-2 overflow-x-auto pb-4 -mx-1 px-1">
+      {/* Item 10: the row already scrolled, but the browser scrollbar
+          showed under it and the last pill clipped mid-word. The
+          scrollbar is hidden now; the half-visible last pill is the
+          scroll affordance, and the row still scrolls by swipe/drag. */}
+      <div className="lg:hidden flex gap-2 overflow-x-auto pb-4 -mx-1 px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {sections.map((s) => (
           <button
             key={s.id}

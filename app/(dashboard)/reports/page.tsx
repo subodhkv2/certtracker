@@ -3,13 +3,23 @@
 import { useEffect, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { getEffectivePlanTier } from '@/lib/owner'
-import { DashCard, PageHeader, CardTitle, DashButton, DashGhostButton, labelClass, inputClass } from '@/components/dashboard/ui'
+import { DashCard, PageHeader, CardTitle, DashButton, DashGhostButton, DashLinkButton, labelClass, inputClass } from '@/components/dashboard/ui'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { FileText, Download, Loader2, Table2, Lock, ShieldCheck } from 'lucide-react'
 import { toast } from 'sonner'
 import { motion } from 'framer-motion'
 import { fetchAllRows } from '@/lib/supabase/fetch-all'
 import { cn } from '@/lib/utils'
+
+// Display labels for the status filter values. Base UI's <Select.Value>
+// renders the raw value by default ("all", "expired"), so the label is
+// passed explicitly as children instead.
+const statusLabels: Record<string, string> = {
+  all: 'All Status',
+  valid: 'Valid',
+  expiring_soon: 'Expiring Soon',
+  expired: 'Expired',
+}
 
 export default function ReportsPage() {
   const [pdfLoading, setPdfLoading] = useState(false)
@@ -160,7 +170,7 @@ export default function ReportsPage() {
             <div>
               <label className={labelClass}>Status</label>
               <Select value={statusFilter} onValueChange={(v) => setStatusFilter(v ?? 'all')}>
-                <SelectTrigger className="rounded-2xl"><SelectValue /></SelectTrigger>
+                <SelectTrigger className="rounded-2xl"><SelectValue>{statusLabels[statusFilter] ?? 'All Status'}</SelectValue></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">All Status</SelectItem>
                   <SelectItem value="valid">Valid</SelectItem>
@@ -181,7 +191,7 @@ export default function ReportsPage() {
               <div>
                 <label className={labelClass}>Location</label>
                 <Select value={locationFilter} onValueChange={(v) => setLocationFilter(v === 'all' ? '' : (v ?? ''))}>
-                  <SelectTrigger className="rounded-2xl"><SelectValue placeholder="All Locations" /></SelectTrigger>
+                  <SelectTrigger className="rounded-2xl"><SelectValue>{locationFilter || 'All Locations'}</SelectValue></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="all">All Locations</SelectItem>
                     {locations.map(loc => (
@@ -232,12 +242,12 @@ export default function ReportsPage() {
                   )}
                 </DashButton>
               ) : (
-                <DashGhostButton className="pointer-events-none opacity-70">
-                  <span className="bg-slate-200 dark:bg-white/10 p-1 rounded-lg">
-                    <Lock className="h-3 w-3 text-slate-500 dark:text-slate-400" />
+                <DashLinkButton href="/settings#billing">
+                  <span className="bg-white/20 p-1 rounded-lg">
+                    <Lock className="h-3 w-3 text-white" />
                   </span>
-                  Pro Plan Required
-                </DashGhostButton>
+                  Upgrade to Pro
+                </DashLinkButton>
               )}
             </div>
           </DashCard>
@@ -319,12 +329,12 @@ export default function ReportsPage() {
                   )}
                 </DashButton>
               ) : (
-                <DashGhostButton className="pointer-events-none opacity-70">
-                  <span className="bg-slate-200 dark:bg-white/10 p-1 rounded-lg">
-                    <Lock className="h-3 w-3 text-slate-500 dark:text-slate-400" />
+                <DashLinkButton href="/settings#billing">
+                  <span className="bg-white/20 p-1 rounded-lg">
+                    <Lock className="h-3 w-3 text-white" />
                   </span>
-                  Pro Plan Required
-                </DashGhostButton>
+                  Upgrade to Pro
+                </DashLinkButton>
               )}
             </div>
           </DashCard>

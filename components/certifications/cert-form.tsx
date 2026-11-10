@@ -286,7 +286,11 @@ export function CertForm({ companyId, certification, onClose, initialScan }: Cer
         />
       </div>
 
-      <div className="flex gap-3 pt-2">
+      {/* Item 12: the dialog already caps at 90vh with internal scroll,
+          but on a short viewport the submit sat below the fold with no
+          cue. This footer pins to the dialog's bottom edge while the
+          fields scroll above it, so the submit is always reachable. */}
+      <div className="sticky bottom-0 flex gap-3 border-t border-slate-100 bg-white pt-4 dark:border-white/10 dark:bg-slate-900">
         <DashButton type="submit" disabled={loading}>
           {loading ? 'Saving...' : certification ? 'Update Certification' : 'Add Certification'}
         </DashButton>

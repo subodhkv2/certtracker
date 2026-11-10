@@ -3,7 +3,7 @@
 import { useEffect, useState, useMemo } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { CertStatusBadge } from '@/components/dashboard/cert-status-badge'
-import { DashCard, PageHeader, CardTitle, DashGhostButton } from '@/components/dashboard/ui'
+import { DashCard, PageHeader, CardTitle, DashGhostButton, labelClass } from '@/components/dashboard/ui'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { ChevronLeft, ChevronRight, Calendar } from 'lucide-react'
 import { getCertStatus, type Certification, type CertType, type Employee } from '@/types'
@@ -82,6 +82,11 @@ export default function CalendarPage() {
     return [...names].sort()
   }, [certs])
 
+  const selectedEmployee = employees.find((emp) => emp.id === employeeFilter)
+  const selectedEmployeeLabel = selectedEmployee
+    ? `${selectedEmployee.first_name} ${selectedEmployee.last_name}`
+    : 'All Employees'
+
   const monthStart = startOfMonth(currentMonth)
   const monthEnd = endOfMonth(currentMonth)
   const calendarStart = startOfWeek(monthStart)
@@ -125,31 +130,41 @@ export default function CalendarPage() {
         description="Visual overview of certification expirations"
       />
 
+      {/* Item 11: the two filters had no visible labels and, because
+          Base UI's <Select.Value> renders the raw value by default,
+          both triggers showed bare "all". Each filter gets a label above
+          it, and the trigger shows the proper display label. */}
       <div className="flex flex-col sm:flex-row gap-4">
-        <Select value={employeeFilter} onValueChange={(v) => setEmployeeFilter(v ?? 'all')}>
-          <SelectTrigger className="w-full sm:w-56 rounded-2xl focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-200">
-            <SelectValue placeholder="All Employees" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">All Employees</SelectItem>
-            {employees.map((emp) => (
-              <SelectItem key={emp.id} value={emp.id}>
-                {emp.first_name} {emp.last_name}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-        <Select value={certTypeFilter} onValueChange={(v) => setCertTypeFilter(v ?? 'all')}>
-          <SelectTrigger className="w-full sm:w-56 rounded-2xl focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-200">
-            <SelectValue placeholder="All Cert Types" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">All Cert Types</SelectItem>
-            {certTypeNames.map((name) => (
-              <SelectItem key={name} value={name}>{name}</SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        <div>
+          <label className={labelClass}>Employee</label>
+          <Select value={employeeFilter} onValueChange={(v) => setEmployeeFilter(v ?? 'all')}>
+            <SelectTrigger className="w-full sm:w-56 rounded-2xl focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-200">
+              <SelectValue>{selectedEmployeeLabel}</SelectValue>
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All Employees</SelectItem>
+              {employees.map((emp) => (
+                <SelectItem key={emp.id} value={emp.id}>
+                  {emp.first_name} {emp.last_name}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+        <div>
+          <label className={labelClass}>Certification type</label>
+          <Select value={certTypeFilter} onValueChange={(v) => setCertTypeFilter(v ?? 'all')}>
+            <SelectTrigger className="w-full sm:w-56 rounded-2xl focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-200">
+              <SelectValue>{certTypeFilter === 'all' ? 'All Cert Types' : certTypeFilter}</SelectValue>
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All Cert Types</SelectItem>
+              {certTypeNames.map((name) => (
+                <SelectItem key={name} value={name}>{name}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
       </div>
 
       <DashCard>

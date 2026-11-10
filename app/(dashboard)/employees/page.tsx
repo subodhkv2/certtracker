@@ -72,6 +72,21 @@ export default function EmployeesPage() {
     return () => window.clearTimeout(timer)
   }, [])
 
+  // Deep link (item 9): the dashboard "Add Driver" / "Add Employee"
+  // button links here with ?add=1. Open the form once the page knows
+  // the user may manage employees (and the form has a companyId), then
+  // clean the URL so a refresh does not reopen it.
+  useEffect(() => {
+    if (!canManage || !companyId) return
+    const params = new URLSearchParams(window.location.search)
+    if (params.get('add') === '1') {
+      setOpen(true)
+      params.delete('add')
+      const qs = params.toString()
+      window.history.replaceState(null, '', qs ? `${window.location.pathname}?${qs}` : window.location.pathname)
+    }
+  }, [canManage, companyId])
+
   function handleClose() {
     setOpen(false)
     fetchData()
@@ -177,7 +192,7 @@ export default function EmployeesPage() {
           </span>
           <Select value={locationFilter} onValueChange={(v) => setLocationFilter(v ?? 'all')}>
             <SelectTrigger className="w-48 rounded-2xl border-slate-200 dark:border-white/15 dark:bg-slate-800">
-              <SelectValue placeholder="All Locations" />
+              <SelectValue>{locationFilter === 'all' ? 'All Locations' : locationFilter}</SelectValue>
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="all">All Locations</SelectItem>

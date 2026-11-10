@@ -84,7 +84,7 @@ export default async function ComplianceMatrixPage() {
       <div className="grid gap-4 sm:grid-cols-3">
         <StatCard icon="check" tint={statTints.blue} label="Active employees" value={employees.length} />
         <StatCard icon="graduation-cap" tint={statTints.emerald} label="Current records" value={completeCells} />
-        <StatCard icon="alert" tint={statTints.amber} label="Missing or need attention" value={attentionCells} />
+        <StatCard icon="alert" tint={statTints.amber} label="Needs attention" value={attentionCells} />
       </div>
 
       {employees.length === 0 ? (

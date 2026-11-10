@@ -94,7 +94,7 @@ export function TeamSection({ profile, company }: Props) {
                   <div>
                     <label className={labelClass}>Role</label>
                     <Select value={role} onValueChange={(value) => setRole((value || 'viewer') as UserRole)}>
-                      <SelectTrigger className="rounded-2xl"><SelectValue placeholder="Select role" /></SelectTrigger>
+                      <SelectTrigger className="rounded-2xl"><SelectValue>{role === 'admin' ? 'Admin' : 'Viewer'}</SelectValue></SelectTrigger>
                       <SelectContent>
                         <SelectItem value="admin">Admin</SelectItem>
                         <SelectItem value="viewer">Viewer</SelectItem>

@@ -67,7 +67,7 @@ export default async function DashboardLayout({
 
   return (
     <div className={`flex min-h-screen ${dashBg}`}>
-      <Sidebar />
+      <Sidebar companyName={companyName} trialDaysLeft={trialDaysLeft} />
       {/* pt-16 on mobile clears the fixed 64px mobile header bar; on
           desktop the sticky header below is in flow, so no offset. (The
           offset used to live on <main> as pt-20; it moved here so the
@@ -93,8 +93,11 @@ export default async function DashboardLayout({
             sidebar footer, so the notification dropdown always opens
             downward into free space (it used to open from the bottom of
             the sidebar and could run off the viewport). Hidden on mobile,
-            where the fixed header bar already carries the bell. */}
-        <header className="sticky top-0 z-30 hidden h-16 shrink-0 items-center justify-between gap-4 border-b border-slate-200/70 bg-white/85 px-6 backdrop-blur lg:flex dark:border-white/10 dark:bg-slate-900/85">
+            where the fixed header bar already carries the bell.
+            Solid background, no blur: the old translucent header smeared
+            scrolled content (blue "Apply this pack" buttons sliced and
+            blurred behind it) — verified live 10 Nov 2026. */}
+        <header className="sticky top-0 z-30 hidden h-16 shrink-0 items-center justify-between gap-4 border-b border-slate-200/70 bg-white px-6 lg:flex dark:border-white/10 dark:bg-slate-900">
           <div className="flex min-w-0 items-center gap-3">
             {companyName && (
               <p className="truncate text-sm font-semibold text-slate-800 dark:text-slate-100">
@@ -115,7 +118,12 @@ export default async function DashboardLayout({
           </div>
         </header>
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8">
+        {/* pb-24 bottom clearance: the global "Ask CertTracker" floating
+            button sits fixed at bottom-right and used to cover the end of
+            the page's last section (verified live at 912px on
+            /compliance-packs). 96px clears the ~64px the button occupies,
+            on every dashboard page. */}
+        <main className="flex-1 p-4 pb-24 sm:p-6 sm:pb-24 lg:p-8 lg:pb-24">
           <div className="mx-auto w-full max-w-[1200px]">
             {children}
           </div>

@@ -12,6 +12,7 @@ import { cn } from '@/lib/utils'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Logo } from '@/components/logo'
 import { NotificationBell } from '@/components/dashboard/notification-bell'
+import { ThemeToggle } from '@/components/theme-toggle'
 
 const navGroups = [
   {
@@ -146,7 +147,18 @@ function SidebarContent({ onNavigate, userName, userRole }: { onNavigate?: () =>
   )
 }
 
-export function Sidebar() {
+export function Sidebar({
+  companyName,
+  trialDaysLeft,
+}: {
+  // Company + trial context, fetched once by the dashboard layout (server).
+  // Shown in the mobile header bar below the lg breakpoint, where the
+  // desktop top bar (which carries them) is hidden — otherwise a narrow
+  // viewport shows no company name and no trial countdown at all
+  // (verified live at 912px, 10 Nov 2026). Serializable props only.
+  companyName?: string | null
+  trialDaysLeft?: number | null
+}) {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [userName, setUserName] = useState<string | undefined>()
   const [userRole, setUserRole] = useState<string | undefined>()
@@ -171,10 +183,33 @@ export function Sidebar() {
 
   return (
     <>
-      {/* Mobile header bar */}
-      <div className="fixed left-0 right-0 top-0 z-40 flex h-16 items-center justify-between border-b border-slate-200/70 bg-white/90 px-4 shadow-sm backdrop-blur lg:hidden dark:border-white/10 dark:bg-slate-900/90">
+      {/* Mobile header bar — solid background, no blur: the old
+          translucent bar smeared scrolled content the same way the
+          desktop header did. The company name + trial pill show here
+          from 480px up (hidden on phones, where there is no room). */}
+      <div className="fixed left-0 right-0 top-0 z-40 flex h-16 items-center justify-between gap-2 border-b border-slate-200/70 bg-white px-4 shadow-sm lg:hidden dark:border-white/10 dark:bg-slate-900">
         <Logo iconSize={32} />
-        <div className="flex items-center gap-2">
+        {(companyName || trialDaysLeft !== null) && (
+          <div className="hidden min-w-0 flex-1 items-center gap-2 min-[480px]:flex">
+            {companyName && (
+              <p className="truncate text-sm font-semibold text-slate-800 dark:text-slate-100">
+                {companyName}
+              </p>
+            )}
+            {trialDaysLeft !== null && (
+              <span className="shrink-0 rounded-full bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-700 dark:bg-amber-500/15 dark:text-amber-300">
+                {trialDaysLeft === 0
+                  ? 'Trial ends today'
+                  : `Trial · ${trialDaysLeft} ${trialDaysLeft === 1 ? 'day' : 'days'} left`}
+              </span>
+            )}
+          </div>
+        )}
+        <div className="flex shrink-0 items-center gap-2">
+          {/* Item 5: the theme toggle lived only in the desktop top bar,
+              so it vanished below the lg breakpoint. It sits beside the
+              bell in the mobile header now, same 40px hit area. */}
+          <ThemeToggle className="flex h-10 w-10 items-center justify-center" />
           <NotificationBell onNavigate={() => setMobileOpen(false)} />
           <button
             aria-label="Toggle sidebar"

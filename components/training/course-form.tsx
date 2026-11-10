@@ -100,9 +100,15 @@ export function CourseForm({ companyId, course, onSaved }: CourseFormProps) {
           <Input className={inputClass} id="validity-months" type="number" min="1" value={validityMonths} onChange={(event) => setValidityMonths(event.target.value)} placeholder="Leave blank if one-time" />
         </div>
       </div>
-      <DashButton type="submit" className="w-full" disabled={loading || !title.trim()}>
-        {loading ? 'Saving…' : course ? 'Save Course' : 'Create Course'}
-      </DashButton>
+      {/* Item 12: the dialog already caps at 90vh with internal scroll,
+          but on a short viewport the submit sat below the fold with no
+          cue. This footer pins to the dialog's bottom edge while the
+          fields scroll above it, so the submit is always reachable. */}
+      <div className="sticky bottom-0 border-t border-slate-100 bg-white pt-4 dark:border-white/10 dark:bg-slate-900">
+        <DashButton type="submit" className="w-full" disabled={loading || !title.trim()}>
+          {loading ? 'Saving…' : course ? 'Save Course' : 'Create Course'}
+        </DashButton>
+      </div>
     </form>
   )
 }

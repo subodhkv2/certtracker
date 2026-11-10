@@ -124,12 +124,12 @@ export default async function DashboardPage() {
           actions={
             <>
               <Link
-                href="/employees"
+                href="/employees?add=1"
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition-colors hover:border-slate-300 hover:bg-slate-50 dark:border-white/15 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-white/25 dark:hover:bg-white/5"
               >
                 <Plus className="h-4 w-4" /> {isTrucking ? 'Add Driver' : 'Add Employee'}
               </Link>
-              <DashLinkButton href="/certifications">
+              <DashLinkButton href="/certifications?add=1">
                 <Plus className="h-4 w-4" /> {isTrucking ? 'Add Driver Credential' : 'Add Certification'}
               </DashLinkButton>
             </>
@@ -153,19 +153,43 @@ export default async function DashboardPage() {
           second bordered wrapper inside the card, and expiry shows the day
           (a compliance deadline needs the day, not just month + year). */}
       {urgentCerts.length === 0 ? (
-        <div>
+        totalCerts === 0 ? (
+          // Item 7: with zero certifications the old emerald "All
+          // certifications are up to date!" was false praise — there is
+          // nothing to be up to date about. A neutral no-data state
+          // instead; the success state below only shows once certs exist.
           <EmptyState
-            icon="check"
-            tint={statTints.emerald}
-            title="All certifications are up to date!"
-            copy="No certifications are expiring within 90 days. Great job keeping everything current."
+            icon="shield-alert"
+            tint={statTints.blue}
+            title="No certifications tracked yet"
+            copy="Add employees and their certifications to see expirations, renewals, and what needs attention here."
             action={
-              <DashLinkButton href="/certifications">
-                View all certifications
-              </DashLinkButton>
+              totalEmployees === 0 ? (
+                <DashLinkButton href="/employees?add=1">
+                  Add employees
+                </DashLinkButton>
+              ) : (
+                <DashLinkButton href="/certifications?add=1">
+                  Add certification
+                </DashLinkButton>
+              )
             }
           />
-        </div>
+        ) : (
+          <div>
+            <EmptyState
+              icon="check"
+              tint={statTints.emerald}
+              title="All certifications are up to date!"
+              copy="No certifications are expiring within 90 days. Great job keeping everything current."
+              action={
+                <DashLinkButton href="/certifications">
+                  View all certifications
+                </DashLinkButton>
+              }
+            />
+          </div>
+        )
       ) : (
         <DashCard className="relative overflow-hidden border-t-4 border-t-amber-400">
           <div className="p-6">

@@ -24,6 +24,17 @@ const dialogPanelClass =
 const shimmer =
   'bg-gradient-to-r from-slate-100 via-slate-200/70 to-slate-100 dark:from-slate-800 dark:via-slate-700/70 dark:to-slate-800 animate-[shimmer_2s_infinite] bg-[length:200%_100%]'
 
+// Display labels for the status filter values. Base UI's <Select.Value>
+// renders the raw value by default ("all", "expired"), so the label is
+// passed explicitly as children instead.
+const statusLabels: Record<string, string> = {
+  all: 'All Status',
+  valid: 'Valid',
+  expiring_soon: 'Expiring Soon',
+  expired: 'Expired',
+}
+const statusValues = ['all', 'valid', 'expiring_soon', 'expired']
+
 export default function CertificationsPage() {
   const [certs, setCerts] = useState<(Certification & { employee: Employee | null; cert_type: CertType | null })[]>([])
   const [companyId, setCompanyId] = useState('')
@@ -77,6 +88,29 @@ export default function CertificationsPage() {
     const timer = window.setTimeout(() => { void fetchData().catch(console.error) }, 0)
     return () => window.clearTimeout(timer)
   }, [])
+
+  // Deep links (items 8 + 9): the dashboard stat cards link here with
+  // ?status=…, and the dashboard "Add Driver Credential" button links
+  // with ?add=1. Read from the URL directly (no useSearchParams, so no
+  // Suspense boundary is needed). The ?status= param is left in the URL
+  // on purpose — the filtered view stays shareable and survives a
+  // refresh. The ?add=1 param is consumed once the form opens, so a
+  // refresh does not reopen it. The ?add=1 open waits for canManage —
+  // a viewer never gets the form.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const status = params.get('status')
+    if (status && statusValues.includes(status)) {
+      setStatusFilter(status)
+      setPage(1)
+    }
+    if (params.get('add') === '1' && canManage && companyId) {
+      setOpen(true)
+      params.delete('add')
+      const qs = params.toString()
+      window.history.replaceState(null, '', qs ? `${window.location.pathname}?${qs}` : window.location.pathname)
+    }
+  }, [canManage, companyId])
 
   async function handleDelete() {
     if (!deletingCertId || !companyId) return
@@ -215,7 +249,7 @@ export default function CertificationsPage() {
         </div>
         <Select value={statusFilter} onValueChange={(v) => { setStatusFilter(v ?? 'all'); setPage(1) }}>
           <SelectTrigger className="w-full sm:w-44 rounded-2xl border-slate-200 dark:border-white/15 dark:bg-slate-800">
-            <SelectValue />
+            <SelectValue>{statusLabels[statusFilter] ?? 'All Status'}</SelectValue>
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="all">All Status</SelectItem>

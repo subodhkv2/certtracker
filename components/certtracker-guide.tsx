@@ -2,7 +2,7 @@
 
 import { FormEvent, useMemo, useState } from 'react'
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { ChevronRight, MessageCircle, Send, Sparkles, X } from 'lucide-react'
 
 type GuideAnswer = {
@@ -70,6 +70,7 @@ function matchAnswer(input: string): GuideAnswer {
 
 export function CertTrackerGuide() {
   const pathname = usePathname()
+  const router = useRouter()
   const [open, setOpen] = useState(false)
   const [input, setInput] = useState('')
   const [answerKey, setAnswerKey] = useState<string | null>(null)
@@ -78,7 +79,46 @@ export function CertTrackerGuide() {
   const answer = useMemo(() => customAnswer || (answerKey ? answers[answerKey] : null), [answerKey, customAnswer])
   const signedIn = ['/dashboard', '/employees', '/certifications', '/training', '/compliance-matrix', '/reports', '/calendar', '/settings'].some((path) => pathname.startsWith(path))
 
+  // In-app destinations for the guide's topics. The public demo links
+  // (/demo?view=…, /hospitality, /pricing) are only correct for signed-out
+  // visitors; a signed-in user must stay inside the app.
+  const inAppRoutes: Record<string, string> = {
+    certifications: '/certifications',
+    training: '/training',
+    audits: '/compliance-matrix',
+    hospitality: '/compliance-packs',
+    pricing: '/settings#billing',
+  }
+
+  // Item 1: when signed in, the answer card links to the in-app page
+  // instead of the public demo. Hospitality has no in-app page of its
+  // own — the industry packs page is the closest in-app equivalent.
+  const resolvedAnswer = useMemo(() => {
+    if (!answer || !signedIn) return answer
+    const inApp: Record<string, { href: string; action?: string; body?: string }> = {
+      '/demo?view=certifications': { href: '/certifications' },
+      '/demo?view=training': { href: '/training' },
+      '/demo?view=matrix': { href: '/compliance-matrix', action: 'Open the compliance matrix' },
+      '/hospitality': { href: '/compliance-packs', action: 'See industry packs' },
+      '/pricing': { href: '/settings#billing' },
+      '/demo': { href: '/dashboard', action: 'Open your dashboard', body: 'Choose a topic below, open your dashboard, or email support for a question that needs a person.' },
+    }
+    const mapped = answer.href ? inApp[answer.href] : undefined
+    return mapped ? { ...answer, ...mapped } : answer
+  }, [answer, signedIn])
+
   function choose(key: string) {
+    // Item 2: signed-in quick links navigate straight to the in-app
+    // page (and close the panel). Signed-out visitors keep the old
+    // behaviour — the answer card with its public demo link.
+    if (signedIn) {
+      const href = inAppRoutes[key]
+      if (href) {
+        setOpen(false)
+        router.push(href)
+        return
+      }
+    }
     setCustomAnswer(null)
     setAnswerKey(key)
   }
@@ -120,13 +160,13 @@ export function CertTrackerGuide() {
                 : 'What would you like to manage? I can explain the product and show you a working example.'}
             </div>
 
-            {answer && (
+            {resolvedAnswer && (
               <div className="rounded-2xl border border-blue-100 bg-blue-50/70 p-4 dark:border-blue-500/20 dark:bg-blue-500/10">
-                <p className="font-semibold text-slate-900 dark:text-white">{answer.title}</p>
-                <p className="mt-1.5 text-sm leading-6 text-slate-600 dark:text-slate-300">{answer.body}</p>
-                {answer.href && (
-                  <Link href={answer.href} onClick={() => setOpen(false)} className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-blue-700 hover:text-blue-800 dark:text-blue-400">
-                    {answer.action}<ChevronRight className="h-4 w-4" />
+                <p className="font-semibold text-slate-900 dark:text-white">{resolvedAnswer.title}</p>
+                <p className="mt-1.5 text-sm leading-6 text-slate-600 dark:text-slate-300">{resolvedAnswer.body}</p>
+                {resolvedAnswer.href && (
+                  <Link href={resolvedAnswer.href} onClick={() => setOpen(false)} className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-blue-700 hover:text-blue-800 dark:text-blue-400">
+                    {resolvedAnswer.action}<ChevronRight className="h-4 w-4" />
                   </Link>
                 )}
               </div>

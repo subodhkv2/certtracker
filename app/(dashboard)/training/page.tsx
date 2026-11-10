@@ -23,6 +23,7 @@ import {
   inputClass,
 } from '@/components/dashboard/ui'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { toast } from 'sonner'
 import { cn } from '@/lib/utils'
 import type {
   Employee,
@@ -197,6 +198,13 @@ export default function TrainingPage() {
   }
 
   function exportTrainingCsv() {
+    // Item 4: the button used to be dead (pointer-events-none) with no
+    // records and no feedback. It is always clickable now; with no
+    // records it says so instead of silently doing nothing.
+    if (recordRows.length === 0) {
+      toast.info('No learning records to export yet')
+      return
+    }
     const headers = ['Employee', 'Employee ID', 'Course', 'Class date', 'Status', 'Completed date', 'Score']
     const rows = recordRows.map((record) => {
       const course = record.session ? coursesById.get(record.session.course_id) : null
@@ -241,7 +249,7 @@ export default function TrainingPage() {
         description="Manage courses, schedule classes, assign employees, and track completion."
         actions={
           <>
-            <DashGhostButton onClick={exportTrainingCsv} className={cn(recordRows.length === 0 && 'pointer-events-none opacity-50')}><Download className="h-4 w-4" />Export CSV</DashGhostButton>
+            <DashGhostButton onClick={exportTrainingCsv}><Download className="h-4 w-4" />Export CSV</DashGhostButton>
             <DashButton onClick={() => openCourseDialog()} disabled={!canManage}><Plus className="h-4 w-4" />New Course</DashButton>
           </>
         }

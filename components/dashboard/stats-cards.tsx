@@ -17,16 +17,18 @@ export function StatsCards({ totalEmployees, totalCerts, expiringSoon, expired }
   // presentation only; the data and links are unchanged.
   // Colour is reserved for status (Stripe rule): a risk card wears its
   // alarm tint and coloured value only when the count is above zero. At
-  // zero it reads neutral (Expiring Soon) or good (Expired, emerald).
-  // Sub-lines are the existing copy, unchanged.
+  // zero it reads neutral (Expiring Soon) or good (Expired, emerald) —
+  // except when nothing is tracked at all, where Expired reads neutral
+  // (slate) instead of good: zero expired out of zero certs is not a
+  // success. Sub-lines are the existing copy, unchanged.
   const stats: { label: string; value: number; sub: string; icon: DashIconName; tint: string; href: string; accent?: 'amber' | 'rose'; valueClassName?: string }[] = [
     {
       label: 'Expired',
       value: expired,
       sub: 'Needs attention',
       icon: "x-circle",
-      tint: expired > 0 ? statTints.rose : statTints.emerald,
-      href: '/certifications',
+      tint: expired > 0 ? statTints.rose : totalCerts === 0 ? statTints.slate : statTints.emerald,
+      href: '/certifications?status=expired',
       accent: expired > 0 ? 'rose' : undefined,
       valueClassName: expired > 0 ? 'text-rose-600 dark:text-rose-400' : undefined,
     },
@@ -36,7 +38,7 @@ export function StatsCards({ totalEmployees, totalCerts, expiringSoon, expired }
       sub: 'Within the next 90 days',
       icon: "alert",
       tint: expiringSoon > 0 ? statTints.amber : statTints.slate,
-      href: '/certifications',
+      href: '/certifications?status=expiring_soon',
       accent: expiringSoon > 0 ? 'amber' : undefined,
       valueClassName: expiringSoon > 0 ? 'text-amber-600 dark:text-amber-400' : undefined,
     },
@@ -46,7 +48,7 @@ export function StatsCards({ totalEmployees, totalCerts, expiringSoon, expired }
       sub: 'Tracked',
       icon: "award",
       tint: statTints.emerald,
-      href: '/certifications',
+      href: '/certifications?status=valid',
     },
     {
       label: 'Total Employees',
