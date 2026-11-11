@@ -1,39 +1,15 @@
+import fs from 'fs'
+import path from 'path'
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { getCertStatus } from '@/types'
 import { getEffectivePlanTier } from '@/lib/owner'
-import jsPDF from 'jspdf'
-import autoTable from 'jspdf-autotable'
 import { fetchAllRows } from '@/lib/supabase/fetch-all'
+import { buildAuditPackagePdf } from '@/lib/pdf-audit-package'
 
-const NAVY: [number, number, number] = [30, 58, 122]
-
-function addFooter(doc: jsPDF, generatedAt: string) {
-  const pageCount = doc.getNumberOfPages()
-  const pageWidth = doc.internal.pageSize.getWidth()
-  const pageHeight = doc.internal.pageSize.getHeight()
-  const footerY = pageHeight - 12
-  for (let i = 1; i <= pageCount; i++) {
-    doc.setPage(i)
-    doc.setDrawColor(200, 200, 200)
-    doc.line(14, footerY - 5, pageWidth - 14, footerY - 5)
-    doc.setFillColor(...NAVY)
-    doc.roundedRect(14, footerY - 3.5, 4, 4.5, 0.8, 0.8, 'F')
-    doc.setFillColor(255, 255, 255)
-    doc.circle(16, footerY - 1.5, 0.6, 'F')
-    doc.rect(15.6, footerY - 1.5, 0.8, 1.5, 'F')
-    doc.setFontSize(8)
-    doc.setFont('helvetica', 'bold')
-    doc.setTextColor(...NAVY)
-    doc.text('CertTracker', 20, footerY)
-    doc.setFont('helvetica', 'normal')
-    doc.setFontSize(7)
-    doc.setTextColor(120, 120, 120)
-    doc.text(`Audit package generated ${generatedAt}`, 20, footerY + 3.5)
-    doc.setFontSize(8)
-    doc.setTextColor(150, 150, 150)
-    doc.text(`Page ${i} of ${pageCount}`, pageWidth - 14, footerY, { align: 'right' })
-  }
+function readLogoDataUrl(name: string): string {
+  const buf = fs.readFileSync(path.join(process.cwd(), 'public', name))
+  return `data:image/png;base64,${buf.toString('base64')}`
 }
 
 export async function GET() {
@@ -102,179 +78,41 @@ export async function GET() {
     hour: 'numeric', minute: '2-digit',
   })
 
-  const valid = certs.filter(c => getCertStatus(c.expiry_date) === 'valid')
-  const expiring = certs.filter(c => getCertStatus(c.expiry_date) === 'expiring_soon')
-  const expired = certs.filter(c => getCertStatus(c.expiry_date) === 'expired')
-  const complianceRate = certs.length > 0 ? Math.round((valid.length / certs.length) * 100) : 100
-  const completedSessions = sessions.filter(s => s.status === 'completed')
-
-  const doc = new jsPDF()
-  const pageWidth = doc.internal.pageSize.getWidth()
-
-  // ---- Cover ----
-  doc.setFillColor(...NAVY)
-  doc.rect(0, 0, pageWidth, 90, 'F')
-  doc.setTextColor(255, 255, 255)
-  doc.setFontSize(28)
-  doc.setFont('helvetica', 'bold')
-  doc.text('Audit Defense Package', 14, 35)
-  doc.setFontSize(14)
-  doc.setFont('helvetica', 'normal')
-  doc.text(company?.name || 'Company', 14, 50)
-  doc.setFontSize(11)
-  doc.text(`Industry: ${company?.industry || 'N/A'}`, 14, 60)
-  doc.text(`Generated: ${generatedAt}`, 14, 68)
-  doc.text(`Prepared by: ${user.email}`, 14, 76)
-
-  doc.setTextColor(60, 60, 60)
-  doc.setFontSize(11)
-  let y = 105
-  doc.setFont('helvetica', 'bold')
-  doc.text('What is this package?', 14, y)
-  doc.setFont('helvetica', 'normal')
-  doc.setFontSize(10)
-  const introLines = doc.splitTextToSize(
-    'This package contains a point-in-time snapshot of your organization\u2019s certification and training compliance records. ' +
-    'Present it to FMCSA, OSHA, health department, or client auditors as evidence of a controlled compliance program. ' +
-    'Each page carries a generation timestamp for audit-trail integrity.',
-    pageWidth - 28
-  )
-  doc.text(introLines, 14, y + 8)
-
-  // ---- Section 1: Executive summary ----
-  doc.addPage()
-  y = 20
-  doc.setFontSize(16)
-  doc.setFont('helvetica', 'bold')
-  doc.setTextColor(...NAVY)
-  doc.text('1. Executive Compliance Summary', 14, y)
-  y += 10
-
-  autoTable(doc, {
-    startY: y,
-    body: [
-      ['Compliance rate', `${complianceRate}%`],
-      ['Total employees', `${employees.length}`],
-      ['Total certifications on file', `${certs.length}`],
-      ['Valid certifications', `${valid.length}`],
-      ['Expiring within 90 days', `${expiring.length}`],
-      ['Expired certifications', `${expired.length}`],
-      ['Training sessions completed', `${completedSessions.length}`],
-      ['Training sessions on record', `${sessions.length}`],
-    ],
-    styles: { fontSize: 10, cellPadding: 4 },
-    columnStyles: { 0: { fontStyle: 'bold', cellWidth: 70 }, 1: { fontStyle: 'bold' } },
-    theme: 'striped',
-  })
-  // @ts-expect-error jspdf-autotable adds lastAutoTable
-  y = doc.lastAutoTable.finalY + 14
-
-  // ---- Section 2: Certification register ----
-  doc.setFontSize(16)
-  doc.setFont('helvetica', 'bold')
-  doc.setTextColor(...NAVY)
-  doc.text('2. Certification Register', 14, y)
-  y += 4
-
-  autoTable(doc, {
-    startY: y,
-    head: [['Employee', 'Title', 'Certification', 'Issued', 'Expires', 'Status']],
-    body: certs.map(cert => {
-      const employee = cert.employee as { first_name: string; last_name: string; job_title: string | null } | null
-      const certType = cert.cert_type as { name: string } | null
-      const status = getCertStatus(cert.expiry_date)
-      return [
-        employee ? `${employee.first_name} ${employee.last_name}` : 'N/A',
-        employee?.job_title || '-',
-        certType?.name || cert.custom_name || 'N/A',
-        cert.issue_date || '-',
-        cert.expiry_date || '-',
-        status === 'valid' ? 'VALID' : status === 'expiring_soon' ? 'EXPIRING' : 'EXPIRED',
-      ]
-    }),
-    styles: { fontSize: 8, cellPadding: 3 },
-    headStyles: { fillColor: NAVY, textColor: [255, 255, 255] },
-    didParseCell: function (data) {
-      if (data.section === 'body' && data.column.index === 5) {
-        const val = data.cell.raw as string
-        data.cell.styles.textColor = val === 'EXPIRED' ? [220, 38, 38] : val === 'EXPIRING' ? [217, 119, 6] : [22, 163, 74]
-        data.cell.styles.fontStyle = 'bold'
-      }
-    },
-  })
-  // @ts-expect-error jspdf-autotable adds lastAutoTable
-  y = doc.lastAutoTable.finalY + 14
-
-  // ---- Section 3: Action required ----
-  if (y > 240) { doc.addPage(); y = 20 }
-  doc.setFontSize(16)
-  doc.setFont('helvetica', 'bold')
-  doc.setTextColor(...NAVY)
-  doc.text('3. Action Required', 14, y)
-  y += 4
-
-  const actionItems = [...expired, ...expiring]
-  if (actionItems.length === 0) {
-    doc.setFontSize(10)
-    doc.setFont('helvetica', 'normal')
-    doc.setTextColor(22, 163, 74)
-    doc.text('No action required — every certification on file is currently valid.', 14, y + 8)
-    y += 16
-  } else {
-    autoTable(doc, {
-      startY: y,
-      head: [['Employee', 'Certification', 'Expires', 'Status']],
-      body: actionItems.map(cert => {
-        const employee = cert.employee as { first_name: string; last_name: string } | null
+  const doc = buildAuditPackagePdf(
+    {
+      companyName: company?.name || 'Company',
+      industry: company?.industry || 'N/A',
+      generatedAt,
+      preparedBy: user.email || 'N/A',
+      employees: employees.length,
+      certs: certs.map((cert) => {
+        const employee = cert.employee as { first_name: string; last_name: string; job_title: string | null } | null
         const certType = cert.cert_type as { name: string } | null
-        const status = getCertStatus(cert.expiry_date)
-        return [
-          employee ? `${employee.first_name} ${employee.last_name}` : 'N/A',
-          certType?.name || cert.custom_name || 'N/A',
-          cert.expiry_date || '-',
-          status === 'expiring_soon' ? 'EXPIRING' : 'EXPIRED',
-        ]
+        return {
+          employeeName: employee ? `${employee.first_name} ${employee.last_name}` : 'N/A',
+          title: employee?.job_title || '-',
+          certification: certType?.name || cert.custom_name || 'N/A',
+          issued: cert.issue_date || null,
+          expires: cert.expiry_date || null,
+          status: getCertStatus(cert.expiry_date),
+        }
       }),
-      styles: { fontSize: 8, cellPadding: 3 },
-      headStyles: { fillColor: [180, 35, 35], textColor: [255, 255, 255] },
-    })
-    // @ts-expect-error jspdf-autotable adds lastAutoTable
-    y = doc.lastAutoTable.finalY + 14
-  }
-
-  // ---- Section 4: Training records ----
-  if (y > 240) { doc.addPage(); y = 20 }
-  doc.setFontSize(16)
-  doc.setFont('helvetica', 'bold')
-  doc.setTextColor(...NAVY)
-  doc.text('4. Training Records', 14, y)
-  y += 4
-
-  if (sessions.length === 0) {
-    doc.setFontSize(10)
-    doc.setFont('helvetica', 'normal')
-    doc.setTextColor(100, 100, 100)
-    doc.text('No training sessions recorded yet.', 14, y + 8)
-  } else {
-    autoTable(doc, {
-      startY: y,
-      head: [['Course', 'Date', 'Location', 'Instructor', 'Status']],
-      body: sessions.slice(0, 100).map(s => {
+      sessions: sessions.map((s) => {
         const course = (Array.isArray(s.course) ? s.course[0] : s.course) as { name: string } | null
-        return [
-          course?.name || 'N/A',
-          s.starts_at ? new Date(s.starts_at).toLocaleDateString('en-US') : '-',
-          s.location || '-',
-          s.instructor || '-',
-          (s.status || '').toUpperCase(),
-        ]
+        return {
+          course: course?.name || 'N/A',
+          date: s.starts_at || null,
+          location: s.location || '-',
+          instructor: s.instructor || '-',
+          status: s.status || '',
+        }
       }),
-      styles: { fontSize: 8, cellPadding: 3 },
-      headStyles: { fillColor: NAVY, textColor: [255, 255, 255] },
-    })
-  }
-
-  addFooter(doc, generatedAt)
+    },
+    {
+      logo: readLogoDataUrl('logo-pdf.png'),
+      logoIcon: readLogoDataUrl('logo-icon-pdf.png'),
+    },
+  )
 
   const pdfBuffer = doc.output('arraybuffer')
   const dateStr = new Date().toISOString().split('T')[0]
