@@ -98,7 +98,7 @@ export function PricingCards() {
                   <p className={cn('mt-1 text-xs font-semibold', popular ? 'text-indigo-300 dark:text-indigo-600' : 'text-indigo-600 dark:text-indigo-400')}>
                     {interval === 'annual' ? 'Billed annually' : 'Billed monthly'}, plus applicable taxes · 14-day free trial
                   </p>
-                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-300">Cards, PayPal, Apple Pay, Google Pay accepted.</p>
+                  <p className={cn('mt-1 text-xs', popular ? 'text-slate-300 dark:text-slate-600' : 'text-slate-500 dark:text-slate-400')}>Cards, PayPal, Apple Pay, Google Pay accepted.</p>
                   <ul className="mt-6 flex-1 space-y-2.5">
                     {plan.features.map((f) => (
                       <li key={f} className="flex items-start gap-2.5 text-sm">
