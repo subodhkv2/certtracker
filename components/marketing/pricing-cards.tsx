@@ -20,9 +20,9 @@ export function PricingCards() {
   }, [])
 
   return (
-    <section className="relative overflow-hidden bg-white dark:bg-slate-950 py-24 sm:py-32">
+    <section className="relative overflow-hidden bg-white dark:bg-slate-950 pt-16 pb-16 sm:pt-20 sm:pb-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <motion.div initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.7 }}>
+        <motion.div whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.7 }}>
           <SectionHead
             pill="Pricing"
             title={<>Simple pricing, <span className="text-indigo-600 dark:text-indigo-400">serious savings.</span></>}
@@ -68,7 +68,6 @@ export function PricingCards() {
             return (
               <motion.div
                 key={key}
-                initial={{ opacity: 0, y: 36 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-60px' }}
                 transition={{ duration: 0.6, delay: i * 0.1 }}
@@ -84,7 +83,7 @@ export function PricingCards() {
                 )}
                 <div
                   className={cn(
-                    'flex h-full flex-col rounded-2xl p-8',
+                    'flex h-full flex-col rounded-2xl p-7',
                     popular
                       ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-md'
                       : 'border border-slate-200/70 dark:border-white/10 bg-white dark:bg-slate-900 shadow-sm'
@@ -99,8 +98,8 @@ export function PricingCards() {
                   <p className={cn('mt-1 text-xs font-semibold', popular ? 'text-indigo-300 dark:text-indigo-600' : 'text-indigo-600 dark:text-indigo-400')}>
                     {interval === 'annual' ? 'Billed annually' : 'Billed monthly'}, plus applicable taxes · 14-day free trial
                   </p>
-                  <p className="mt-1 text-xs text-slate-400 dark:text-slate-500">Cards, PayPal, Apple Pay, Google Pay accepted.</p>
-                  <ul className="mt-7 flex-1 space-y-3">
+                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Cards, PayPal, Apple Pay, Google Pay accepted.</p>
+                  <ul className="mt-6 flex-1 space-y-2.5">
                     {plan.features.map((f) => (
                       <li key={f} className="flex items-start gap-2.5 text-sm">
                         <span className={cn('mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full', popular ? 'bg-indigo-500/20 dark:bg-indigo-100' : 'bg-emerald-100 dark:bg-emerald-500/15')}>
@@ -114,7 +113,7 @@ export function PricingCards() {
                     href={isLoggedIn ? '/settings#billing' : `/signup?plan=${key}&interval=${interval}`}
                     onClick={isLoggedIn ? () => { try { window.localStorage.setItem('certtracker-intended-plan', key); window.localStorage.setItem('certtracker-intended-interval', interval) } catch {} } : undefined}
                     className={cn(
-                      'mt-8 inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-bold shadow-sm',
+                      'mt-6 inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-bold shadow-sm',
                       popular
                         ? 'bg-indigo-600 text-white hover:bg-indigo-700'
                         : 'border border-slate-200 dark:border-white/15 bg-white dark:bg-white/5 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800'
@@ -129,7 +128,7 @@ export function PricingCards() {
           })}
         </div>
 
-        <p className="mt-10 text-center text-sm text-slate-400 dark:text-slate-500">
+        <p className="mt-8 text-center text-sm text-slate-400 dark:text-slate-500">
           30-day money-back guarantee · Cancel anytime ·{' '}
           <Link href="/security" className="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">Review security practices</Link>
         </p>

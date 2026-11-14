@@ -34,8 +34,7 @@ function TiltDashboard() {
     >
       {/* Floating card: reminder */}
       <motion.div
-        className="absolute left-4 top-16 z-20 hidden w-60 rounded-2xl border border-white/70 dark:border-white/10 bg-white/90 dark:bg-slate-900/90 p-4 shadow-md backdrop-blur md:block lg:left-8"
-        initial={{ opacity: 0, x: -30 }}
+        className="absolute -left-64 top-16 z-20 hidden w-60 rounded-2xl border border-white/70 dark:border-white/10 bg-white/90 dark:bg-slate-900/90 p-4 shadow-md backdrop-blur min-[1600px]:block"
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay: 0.9, duration: 0.7 }}
       >
@@ -52,8 +51,7 @@ function TiltDashboard() {
 
       {/* Floating card: valid badge */}
       <motion.div
-        className="absolute right-4 top-40 z-20 hidden w-52 rounded-2xl border border-white/70 dark:border-white/10 bg-white/90 dark:bg-slate-900/90 p-4 shadow-md backdrop-blur md:block lg:right-8"
-        initial={{ opacity: 0, x: 30 }}
+        className="absolute -right-56 top-40 z-20 hidden w-52 rounded-2xl border border-white/70 dark:border-white/10 bg-white/90 dark:bg-slate-900/90 p-4 shadow-md backdrop-blur min-[1600px]:block"
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay: 1.05, duration: 0.7 }}
       >
@@ -70,9 +68,8 @@ function TiltDashboard() {
 
       {/* Floating card: team */}
       <motion.div
-        className="absolute -bottom-8 left-10 z-20 hidden w-56 rounded-2xl border border-white/70 dark:border-white/10 bg-white/90 dark:bg-slate-900/90 p-4 shadow-md backdrop-blur lg:block"
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, x: 0 }}
+        className="absolute bottom-4 left-8 z-20 hidden w-52 rounded-2xl border border-white/70 dark:border-white/10 bg-white/90 dark:bg-slate-900/90 p-4 shadow-md backdrop-blur lg:block"
+        animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 1.2, duration: 0.7 }}
       >
         <div className="flex items-center gap-3">
@@ -88,7 +85,6 @@ function TiltDashboard() {
 
       {/* Dashboard mockup */}
       <motion.div
-        initial={{ opacity: 0, y: 60, scale: 0.96 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ delay: 0.5, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         className="preserve-3d"
@@ -177,7 +173,7 @@ export function Hero() {
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
         <div className="mx-auto max-w-3xl text-center">
-          <motion.div variants={fadeUp} initial="hidden" animate="visible" custom={0} className="flex justify-center">
+          <motion.div variants={fadeUp} animate="visible" custom={0} className="flex justify-center">
             <span className="inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-full border border-indigo-100 dark:border-white/10 bg-white dark:bg-slate-900 py-1.5 pl-2 pr-4 text-center text-xs font-bold text-slate-700 dark:text-slate-200 shadow-sm">
               <span className="rounded-full bg-indigo-600 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">For trucking fleets</span>
               Built for trucking & DOT compliance — CDL, medical cards, HAZMAT
@@ -187,7 +183,6 @@ export function Hero() {
 
           <motion.h1
             variants={fadeUp}
-            initial="hidden"
             animate="visible"
             custom={1}
             className="mt-7 text-balance text-5xl font-bold leading-[1.04] tracking-tight text-slate-900 dark:text-white sm:text-6xl lg:text-7xl"
@@ -201,7 +196,6 @@ export function Hero() {
 
           <motion.p
             variants={fadeUp}
-            initial="hidden"
             animate="visible"
             custom={2}
             className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-slate-500 dark:text-slate-400 sm:text-xl"
@@ -214,7 +208,6 @@ export function Hero() {
 
           <motion.div
             variants={fadeUp}
-            initial="hidden"
             animate="visible"
             custom={3}
             className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row"
@@ -231,7 +224,6 @@ export function Hero() {
 
           <motion.div
             variants={fadeUp}
-            initial="hidden"
             animate="visible"
             custom={4}
             className="mt-9 flex flex-wrap items-center justify-center gap-x-7 gap-y-2.5"

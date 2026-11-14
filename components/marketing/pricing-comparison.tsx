@@ -88,7 +88,7 @@ function CellValue({ value }: { value: Cell }) {
 
 export function PricingComparison() {
   return (
-    <section className="bg-white px-4 py-16 dark:bg-slate-950 sm:px-6 sm:py-20">
+    <section className="bg-white px-4 pt-10 pb-16 dark:bg-slate-950 sm:px-6 sm:pt-12 sm:pb-20">
       <div className="mx-auto max-w-6xl">
         <motion.div initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.7 }}>
           <SectionHead

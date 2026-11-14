@@ -127,10 +127,9 @@ export function PageHero({
   children?: ReactNode
 }) {
   return (
-    <section className="mesh-hero relative overflow-hidden pt-16 pb-16 sm:pt-20 sm:pb-20">
+    <section className="mesh-hero relative overflow-hidden pt-16 pb-12 sm:pt-20 sm:pb-12">
       <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           className="flex justify-center"
@@ -138,7 +137,6 @@ export function PageHero({
           {typeof pill === 'string' ? <Pill>{pill}</Pill> : pill}
         </motion.div>
         <motion.h1
-          initial={{ opacity: 0, y: 26 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.08 }}
           className="mt-6 text-4xl font-bold leading-[1.06] tracking-tight text-slate-900 dark:text-white sm:text-5xl lg:text-6xl text-balance"
@@ -147,7 +145,6 @@ export function PageHero({
         </motion.h1>
         {lede && (
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.16 }}
             className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-slate-500 dark:text-slate-400 text-pretty"
@@ -156,7 +153,6 @@ export function PageHero({
           </motion.p>
         )}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.24 }}
           className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row"
@@ -177,7 +173,6 @@ export function PageHero({
           )}
         </motion.div>
         <motion.p
-          initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.4 }}
           className="mt-5 text-sm font-medium text-slate-400 dark:text-slate-500"

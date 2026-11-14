@@ -105,8 +105,8 @@ export default function SpreadsheetsPage() {
       />
 
       {/* Comparison Table */}
- <section className="bg-[#f4f5fa] dark:bg-slate-950 py-20 sm:py-24">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6">
+ <section className="bg-[#f4f5fa] dark:bg-slate-950 pt-10 pb-20 sm:pt-14 sm:pb-24">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHead
             pill="Side by side"
             title="Feature Comparison"
