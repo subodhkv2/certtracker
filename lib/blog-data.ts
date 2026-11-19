@@ -1494,6 +1494,12 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
+        heading: 'Do you manage drivers?',
+        paragraphs: [
+          'If you manage a fleet, checking one CDL at a time through state DMV websites does not scale. CertTracker tracks every driver\'s CDL, DOT medical card, endorsements, and drug testing dates in one place — with automatic reminders at 90, 60, 30, 7, and 1 day before anything expires. Start a free 14-day trial (no credit card) and import your driver list in about 30 seconds.',
+        ],
+      },
+      {
         heading: 'Check CDL Status Through Your State DMV',
         paragraphs: [
           'Every state\'s Department of Motor Vehicles (or equivalent agency) maintains CDL records. Most states now offer online lookup tools where you can check your license status, expiration date, endorsements, and any restrictions or suspensions.',
@@ -1542,6 +1548,7 @@ export const blogPosts: BlogPost[] = [
     ],
     relatedLinks: [
       { label: 'CDL Compliance Guide', href: '/blog/cdl-compliance-guide' },
+      { label: 'Best certification tracking software', href: '/guides/best-certification-tracking-software' },
       { label: 'CDL Tracking', href: '/certification-types/cdl-class-a' },
       { label: 'DOT Medical Card Tracking', href: '/certification-types/dot-medical-card' },
       { label: 'DOT Compliance Checklist', href: '/guides/dot-compliance-checklist' },
