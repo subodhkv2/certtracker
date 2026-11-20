@@ -1549,7 +1549,7 @@ export const blogPosts: BlogPost[] = [
     relatedLinks: [
       { label: 'CDL Compliance Guide', href: '/blog/cdl-compliance-guide' },
       { label: 'Best certification tracking software', href: '/guides/best-certification-tracking-software' },
-      { label: 'CDL Tracking', href: '/certification-types/cdl-class-a' },
+      { label: 'CDL Tracking', href: '/certification-types/cdl' },
       { label: 'DOT Medical Card Tracking', href: '/certification-types/dot-medical-card' },
       { label: 'DOT Compliance Checklist', href: '/guides/dot-compliance-checklist' },
       { label: 'How to Survive a DOT Audit', href: '/blog/how-to-survive-dot-audit' },
