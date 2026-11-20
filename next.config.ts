@@ -37,6 +37,13 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        // 404 in Search Console (first detected 7 Nov 2026) — the CDL blog
+        // post linked to this slug; the real certification slug is 'cdl'.
+        source: '/certification-types/cdl-class-a',
+        destination: '/certification-types/cdl',
+        permanent: true,
+      },
+      {
         // 404 in Search Console (crawled 20 Sep 2026, now gone from repo) —
         // send it to the nearest live OSHA page instead of a dead end.
         source: '/blog/osha-cert-requirements-construction',
