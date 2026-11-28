@@ -7,15 +7,15 @@ import { FaqSection, FaqJsonLd } from '@/components/marketing/faq-section'
 import { CheckCircle, XCircle, ArrowRight } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'J. J. Keller Alternative: Compare Price & Features (2026)',
+  title: 'J.J. Keller Pricing? Compare the $49/mo Alternative',
   description:
-    'Compare CertTracker vs J. J. Keller Encompass on pricing, DQ file management, and how you buy. J. J. Keller does not publish Encompass pricing — see the self-serve alternative with published prices and a free trial.',
+    'J.J. Keller does not publish Encompass pricing. Compare it with CertTracker: published plans from $49/mo, DQ file tracking, 14-day free trial, no card.',
   alternates: {
     canonical: 'https://getcerttracker.com/compare/jj-keller',
   },
   openGraph: {
-    title: 'J. J. Keller Alternative: Compare Price & Features (2026)',
-    description: 'Honest head-to-head: published pricing vs custom quotes, self-serve trial vs demo-led sales, focused cert tracking vs a full fleet-compliance platform.',
+    title: 'J.J. Keller Pricing? Compare the $49/mo Alternative',
+    description: 'J.J. Keller does not publish Encompass pricing. Compare it with CertTracker: published plans from $49/mo, DQ file tracking, 14-day free trial, no card.',
     url: 'https://getcerttracker.com/compare/jj-keller',
   },
   keywords: [
