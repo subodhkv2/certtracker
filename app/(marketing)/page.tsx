@@ -16,21 +16,21 @@ import { faqs } from '@/lib/faq-data'
 import { ArrowRight, Clock, CreditCard, CheckCircle } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'CertTracker | Employee Certification Tracking Software',
-  description: 'Track employee certifications, training, and renewals with automatic reminders and audit-ready records. Plans from $49/mo. 14-day free trial, no card required.',
+  title: 'CertTracker: Never Miss a Certification Expiry Again',
+  description: 'Certification expiry tracking with reminders at 90, 60, 30, 7 and 1 days. Free import in 48 hours. Plans from $49/mo. 14-day free trial, no card.',
   alternates: {
     canonical: 'https://getcerttracker.com',
   },
   openGraph: {
-    title: 'CertTracker | Employee Certification & Training Management',
-    description: 'Manage employee certifications, required training, classes, renewals, and audit-ready compliance records in one workspace.',
+    title: 'CertTracker: Never Miss a Certification Expiry Again',
+    description: 'Certification expiry tracking with reminders at 90, 60, 30, 7 and 1 days. Free import in 48 hours. Plans from $49/mo. 14-day free trial, no card.',
     url: 'https://getcerttracker.com',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'CertTracker | Certification & Training Management',
-    description: 'Track employee certifications, training requirements, classes, renewals, and audit-ready compliance records. Try free for 14 days.',
+    title: 'CertTracker: Never Miss a Certification Expiry Again',
+    description: 'Certification expiry tracking with reminders at 90, 60, 30, 7 and 1 days. Free import in 48 hours. Plans from $49/mo. 14-day free trial, no card.',
   },
   keywords: ['employee certification tracking software', 'employee training tracker', 'training compliance software', 'training matrix software', 'certification management system', 'expiry reminders', 'audit-ready compliance reports'],
 }
