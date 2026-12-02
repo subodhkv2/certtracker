@@ -8,7 +8,7 @@ import { ArrowRight, Table2, ClipboardList, Archive, Building2, Users, BellRing,
 export const metadata: Metadata = {
   title: 'CertTracker vs Alternatives | Certification Tracking Comparison',
   description:
-    'Compare CertTracker with spreadsheets, manual tracking, paper records, HR systems, enterprise compliance platforms, Expiration Reminder, Remindax, Trainual, CertLedge, Certemy, J. J. Keller, Tenstreet, Fleetworthy, TalentLMS, and BambooHR.',
+    'Compare CertTracker with spreadsheets, manual tracking, paper records, HR systems, enterprise compliance platforms, Expiration Reminder, Remindax, Trainual, CertLedge, Certemy, J. J. Keller, Tenstreet, Fleetworthy, TalentLMS, BambooHR, TalentGuard, AG5, and Aptien.',
   alternates: {
     canonical: 'https://getcerttracker.com/compare',
   },
@@ -139,6 +139,38 @@ const comparisons = [
     icon: Sprout,
     tint: 'bg-teal-100 text-teal-600 dark:bg-teal-500/15 dark:text-teal-400',
   },
+  {
+    slug: 'talentguard',
+    title: 'CertTracker vs TalentGuard',
+    description:
+      'TalentGuard is enterprise talent management from $25,000/year. See the honest price gap — and when a focused $49/month tracker is the better buy.',
+    icon: Building2,
+    tint: 'bg-violet-100 text-violet-600 dark:bg-violet-500/15 dark:text-violet-400',
+  },
+  {
+    slug: 'ag5',
+    title: 'CertTracker vs AG5',
+    description:
+      'AG5 is a skills-matrix platform priced in euros on annual contracts. Compare it with a USD, month-to-month certification tracker.',
+    icon: Table2,
+    tint: 'bg-emerald-100 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400',
+  },
+  {
+    slug: 'aptien',
+    title: 'CertTracker vs Aptien',
+    description:
+      'Aptien charges $30 per user per month for a general office tool. See the honest math at 50 employees — and why a flat-price tracker wins.',
+    icon: Users,
+    tint: 'bg-blue-100 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400',
+  },
+  {
+    slug: 'remindax-vs-expiration-reminder',
+    title: 'Remindax vs Expiration Reminder',
+    description:
+      'The two best-known generic expiry trackers, head to head — and the purpose-built CertTracker alternative at $49/month.',
+    icon: BellRing,
+    tint: 'bg-cyan-100 text-cyan-600 dark:bg-cyan-500/15 dark:text-cyan-400',
+  },
 ]
 
 export default function ComparePage() {
@@ -156,7 +188,7 @@ export default function ComparePage() {
       <section className="bg-white py-20 dark:bg-slate-950 sm:py-24">
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
           <SectionHead
-            pill="Fifteen head-to-head comparisons"
+            pill="Nineteen head-to-head comparisons"
             title="Pick the method you're using today"
             lede="Honest, practical breakdowns — what works, what breaks, and what CertTracker does differently."
           />
