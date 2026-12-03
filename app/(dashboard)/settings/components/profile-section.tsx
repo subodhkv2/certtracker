@@ -40,7 +40,7 @@ export function ProfileSection({ profile, onUpdate }: Props) {
       .eq('id', profile.id)
     setSaving(false)
     if (err) {
-      setError(err.message)
+      setError('Couldn\'t save your profile. Please try again or contact support@getcerttracker.com.')
       return
     }
     setSuccess(true)
