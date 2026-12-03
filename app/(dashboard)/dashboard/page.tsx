@@ -25,51 +25,34 @@ export const dynamic = 'force-dynamic'
 export default async function DashboardPage() {
   const supabase = await createClient()
 
+  // The profiles SELECT policy lets a user see every profile in their
+  // company ("Company users can view team profiles"), so an unfiltered
+  // .single() errors as soon as the company has 2+ team members (PGRST116)
+  // and the page fell through to the skeleton forever. Scope it to the
+  // signed-in user, like the dashboard layout already does.
+  const { data: { user } } = await supabase.auth.getUser()
   const { data: profile } = await supabase
     .from('profiles')
     .select('company_id, full_name')
+    .eq('id', user?.id ?? '')
     .single()
 
-  // Loading skeleton — the pulse on the skeleton blocks is the only motion
-  // here; the wrapper itself has no entrance animation.
+  // A failed profile fetch used to render the loading skeleton forever
+  // (it looked like the page was still loading). Show a real error with a
+  // retry instead, so a stuck dashboard is diagnosable at a glance.
   if (!profile) {
     return (
-      <div className="space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <div className="h-8 w-56 bg-slate-200/60 dark:bg-slate-700/60 rounded-xl animate-pulse" />
-            <div className="h-4 w-36 bg-slate-100/80 dark:bg-slate-800/80 rounded-lg animate-pulse mt-3" />
-          </div>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {[...Array(4)].map((_, i) => (
-            <div key={i} className="rounded-2xl border border-slate-200/70 bg-white/60 dark:bg-slate-900/60 shadow-sm p-5">
-              <div className="flex items-center justify-between">
-                <div>
-                  <div className="h-3 w-24 bg-slate-200/60 dark:bg-slate-700/60 rounded animate-pulse" />
-                  <div className="h-8 w-16 bg-slate-200/60 dark:bg-slate-700/60 rounded animate-pulse mt-2" />
-                </div>
-                <div className="h-10 w-10 bg-slate-100/80 dark:bg-slate-800/80 rounded-xl animate-pulse" />
-              </div>
-            </div>
-          ))}
-        </div>
-        <div className="rounded-2xl border border-slate-200/70 bg-white/60 dark:bg-slate-900/60 shadow-sm p-6">
-          <div className="h-5 w-40 bg-slate-200/60 dark:bg-slate-700/60 rounded animate-pulse mb-4" />
-          {[...Array(3)].map((_, i) => (
-            <div key={i} className="py-3 flex items-center justify-between border-b border-slate-100 dark:border-white/10 last:border-0">
-              <div className="flex items-center gap-3">
-                <div className="h-8 w-8 rounded-full bg-slate-200/60 dark:bg-slate-700/60 animate-pulse" />
-                <div>
-                  <div className="h-4 w-36 bg-slate-200/60 dark:bg-slate-700/60 rounded animate-pulse" />
-                  <div className="h-3 w-48 bg-slate-100/80 dark:bg-slate-800/80 rounded animate-pulse mt-1" />
-                </div>
-              </div>
-              <div className="h-5 w-24 bg-slate-100/80 dark:bg-slate-800/80 rounded-full animate-pulse" />
-            </div>
-          ))}
-        </div>
-      </div>
+      <EmptyState
+        icon="shield-alert"
+        tint={statTints.blue}
+        title="Couldn't load your workspace"
+        copy="We couldn't load your company's dashboard data. This can happen right after signing up or accepting an invite — try again, and if it still doesn't load, sign out and sign back in."
+        action={
+          <DashLinkButton href="/dashboard">
+            Try again
+          </DashLinkButton>
+        }
+      />
     )
   }
 
