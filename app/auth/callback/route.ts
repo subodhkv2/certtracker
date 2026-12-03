@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServerClient } from '@supabase/ssr'
 
+const LOG_TAG = '[auth-callback]'
+
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = request.nextUrl
   const code = searchParams.get('code')
@@ -42,7 +44,11 @@ export async function GET(request: NextRequest) {
     const response = NextResponse.redirect(redirectTo)
     const supabase = makeSupabase(response)
     const { error } = await supabase.auth.exchangeCodeForSession(code)
-    if (!error) return response
+    if (!error) {
+      console.info(`${LOG_TAG} code exchange succeeded`, { next })
+      return response
+    }
+    console.error(`${LOG_TAG} code exchange failed`, { error: error.message })
   }
 
   if (token_hash && type) {
@@ -54,8 +60,13 @@ export async function GET(request: NextRequest) {
       token_hash,
       type: (['signup', 'email', 'recovery', 'invite'].includes(type!) ? type : 'email') as 'signup' | 'email' | 'recovery' | 'invite',
     })
-    if (!error) return response
+    if (!error) {
+      console.info(`${LOG_TAG} verifyOtp succeeded`, { type, next })
+      return response
+    }
+    console.error(`${LOG_TAG} verifyOtp failed`, { type, error: error.message })
   }
 
+  console.error(`${LOG_TAG} no usable auth params`, { hasCode: !!code, hasTokenHash: !!token_hash, type: type ?? null })
   return NextResponse.redirect(errorRedirect)
 }
