@@ -2,7 +2,7 @@ import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { isOwnerEmail } from '@/lib/owner'
 import Link from 'next/link'
-import { ArrowLeft, Crown } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const supabase = await createClient()
@@ -21,12 +21,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             </Link>
             <div className="h-5 w-px bg-white/10" />
             <div className="flex items-center gap-2.5">
-              <div className="relative">
-                <div className="absolute inset-0 bg-gradient-to-r from-amber-500 to-orange-500 rounded-lg blur-sm opacity-50" />
-                <div className="relative bg-gradient-to-r from-amber-500 to-orange-500 p-1.5 rounded-lg">
-                  <Crown className="h-4 w-4 text-white" />
-                </div>
-              </div>
+              {/* Canonical CertTracker logo (dark variant, for the dark header).
+                  One logo everywhere — no generic stand-in icon. */}
+              <img src="/logo-dark.png" alt="CertTracker" className="h-8 w-8 rounded-lg object-contain" />
               <span className="font-bold text-white tracking-tight">Admin Console</span>
               <span className="px-2 py-0.5 bg-amber-500/10 border border-amber-500/20 rounded-full text-[10px] font-semibold text-amber-400 uppercase tracking-wider">Owner</span>
             </div>
