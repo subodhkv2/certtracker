@@ -63,6 +63,25 @@ function roleLabel(role: 'admin' | 'viewer'): string {
   return role === 'admin' ? 'Admin' : 'Viewer'
 }
 
+/**
+ * Build a direct accept link to the app's auth callback, carrying the
+ * hashed token from generateLink. This bypasses GoTrue's /auth/v1/verify
+ * endpoint: the action_link goes through that endpoint, and invitees were
+ * landing on the login page instead of being signed in — no usable token
+ * reached the callback. The hashed_token is exactly the token_hash the
+ * callback's verifyOtp expects, so linking straight to the callback with
+ * token_hash + type signs the invitee in directly. No password is needed
+ * for that first session; the invite link itself is the credential.
+ */
+function buildDirectAcceptLink(args: { base: string; hashedToken: string; type: 'invite' | 'recovery'; next: string }): string {
+  const params = new URLSearchParams({
+    token_hash: args.hashedToken,
+    type: args.type,
+    next: args.next,
+  })
+  return `${args.base}/auth/callback?${params.toString()}`
+}
+
 function emailShell(title: string, body: string): string {
   return `
     <div style="font-family: Arial, Helvetica, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; color: #1e293b;">
@@ -168,10 +187,16 @@ async function handleExistingProfile(args: {
       email,
       options: { redirectTo },
     })
-    const actionLink = linkData?.properties?.action_link
+    const hashedToken = linkData?.properties?.hashed_token
+    const actionLink = hashedToken
+      ? buildDirectAcceptLink({ base, hashedToken, type: 'recovery', next: '/dashboard' })
+      : linkData?.properties?.action_link
     if (linkError || !actionLink) {
       console.error(`${LOG_TAG} recovery link failed for pending invite`, { email, error: linkError?.message })
       return NextResponse.json({ error: 'This email already has an account. Please ask them to sign in or reset their password.' }, { status: 409 })
+    }
+    if (!hashedToken) {
+      console.error(`${LOG_TAG} recovery link has no hashed_token, falling back to action_link`, { email })
     }
     const { error: sendError } = await getResend().emails.send({
       from: INVITE_FROM,
@@ -355,11 +380,22 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Could not create invitation. Please try again in a few minutes.' }, { status: 400 })
   }
 
-  const actionLink = linkData?.properties?.action_link
+  // Prefer a direct link to the callback carrying the hashed token. The
+  // action_link goes through GoTrue's verify endpoint, and invitees were
+  // landing on the login page instead of being signed in (no usable token
+  // reached the callback). The hashed_token is exactly the token_hash the
+  // callback's verifyOtp expects, so this signs the invitee in directly.
+  const hashedToken = linkData?.properties?.hashed_token
+  const actionLink = hashedToken
+    ? buildDirectAcceptLink({ base, hashedToken, type: 'invite', next: '/dashboard' })
+    : linkData?.properties?.action_link
   if (!actionLink) {
-    console.error(`${LOG_TAG} generateLink returned no action_link`, { email })
+    console.error(`${LOG_TAG} generateLink returned no usable link`, { email })
     await service.from('team_invitations').delete().eq('email', email)
     return NextResponse.json({ error: 'Could not create invitation. Please try again in a few minutes.' }, { status: 400 })
+  }
+  if (!hashedToken) {
+    console.error(`${LOG_TAG} generateLink returned no hashed_token, falling back to action_link`, { email })
   }
 
   const { error: sendError } = await getResend().emails.send({
