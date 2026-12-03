@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useMemo, Fragment } from 'react'
+import { useState, useMemo, Fragment, useEffect, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
 import {
   Building2, Users, Award, AlertTriangle, DollarSign, TrendingUp,
@@ -11,7 +11,7 @@ import {
   ExternalLink, Copy, Check, Mail, Bell, Inbox, Settings
 } from 'lucide-react'
 import { PLANS } from '@/lib/plans'
-import type { PaddleAdminData } from '@/lib/paddle'
+import type { PaddleAdminData, PaddleAdminSubscription, PaddleAdminTransaction } from '@/lib/paddle'
 import {
   AreaChart, Area, BarChart, Bar, PieChart, Pie, Cell,
   XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
@@ -178,6 +178,29 @@ export function AdminDashboard({
   const [sortDir, setSortDir] = useState<SortDir>('desc')
   const [exporting, setExporting] = useState(false)
   const [expandedCompany, setExpandedCompany] = useState<string | null>(null)
+  const [autoRefresh, setAutoRefresh] = useState(true)
+  const [isRefreshing, startRefreshTransition] = useTransition()
+  const [lastUpdatedAt, setLastUpdatedAt] = useState(fetchedAt)
+
+  // Keep the "Updated" clock in sync whenever the server re-renders us
+  // with a newer fetchedAt (manual Refresh or an auto-refresh tick).
+  useEffect(() => { setLastUpdatedAt(fetchedAt) }, [fetchedAt])
+
+  // AUTO-UPDATE: re-fetch the whole page from the database + Paddle every
+  // 60 seconds while this tab is visible, so the numbers never go stale.
+  // No polling while the tab is hidden, and the owner can pause it.
+  useEffect(() => {
+    if (!autoRefresh) return
+    const id = setInterval(() => {
+      if (document.visibilityState !== 'visible') return
+      startRefreshTransition(() => { router.refresh() })
+    }, 60000)
+    return () => clearInterval(id)
+  }, [autoRefresh, router])
+
+  function handleRefresh() {
+    startRefreshTransition(() => { router.refresh() })
+  }
 
   const [now] = useState(() => new Date())
   const thirtyDaysFromNow = useMemo(() => new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000), [now])
@@ -225,18 +248,65 @@ export function AdminDashboard({
   })
   const expiredCerts = certifications.filter(c => new Date(c.expiry_date) < now)
 
-  // MRR is GROSS list-price MRR (excludes Paddle fees of 5% + $0.50 and tax;
-  // annual plans are counted at their monthly list price — the companies
-  // table stores no billing interval). "Confirmed" counts only
-  // billing_status active/trialing; anything else stays unverified until the
-  // Paddle reconciliation cron or a live Paddle lookup confirms it.
+  // MRR is GROSS list-price MRR (annual plans counted at their monthly list
+  // price — the companies table stores no billing interval). "Confirmed"
+  // counts only billing_status active/trialing; anything else stays
+  // unverified until the Paddle reconciliation cron or a live Paddle lookup
+  // confirms it.
   const mrr = paidCustomers.reduce((sum, c) => sum + planMonthlyPrice(c.plan_tier), 0)
   const confirmedMrr = confirmedPaidCustomers.reduce((sum, c) => sum + planMonthlyPrice(c.plan_tier), 0)
-  const netMrr = confirmedPaidCustomers.reduce(
-    (sum, c) => sum + Math.max(planMonthlyPrice(c.plan_tier) * 0.95 - 0.5, 0),
-    0
-  )
   const arr = confirmedMrr * 12
+
+  // NET MRR — Paddle's fee is 5% + $0.50 on the amount actually charged,
+  // which INCLUDES tax. Applying the fee to the list price alone understates
+  // it by 5% of the tax (verified: Pro $99 + $8.29 NY tax = $107.29 gross,
+  // fee $5.86, net $93.14 — the old list-price formula gave $93.55).
+  // So when a live Paddle transaction exists for a subscription, the fee is
+  // computed from that transaction's total (the real gross); an annual
+  // transaction's fee is spread over 12 months. Only when no transaction is
+  // available do we fall back to the list-price estimate, and the UI marks
+  // the net as estimated.
+  const latestTxnBySubscription = useMemo(() => {
+    const map = new Map<string, PaddleAdminTransaction>()
+    // Transactions arrive newest-first (order_by created_at desc), so the
+    // first one seen per subscription is its latest completed payment.
+    for (const t of paddle.transactions) {
+      if (t.subscriptionId && !map.has(t.subscriptionId)) map.set(t.subscriptionId, t)
+    }
+    return map
+  }, [paddle])
+  const paddleSubById = useMemo(() => {
+    const map = new Map<string, PaddleAdminSubscription>()
+    paddle.subscriptions.forEach(s => map.set(s.id, s))
+    return map
+  }, [paddle])
+  const netMrrResult = useMemo(() => {
+    let net = 0
+    let estimated = false
+    for (const c of confirmedPaidCustomers) {
+      const list = planMonthlyPrice(c.plan_tier)
+      if (list <= 0) continue
+      const sub = c.paddle_subscription_id ? paddleSubById.get(c.paddle_subscription_id) : undefined
+      const txn = sub ? latestTxnBySubscription.get(sub.id) : undefined
+      if (sub && txn && txn.currency === 'USD' && txn.total > 0) {
+        const months = sub.interval === 'year' ? 12 : 1
+        const feePerMonth = (txn.total * 0.05 + 0.5) / months
+        net += Math.max(list - feePerMonth, 0)
+      } else {
+        estimated = true
+        net += Math.max(list * 0.95 - 0.5, 0)
+      }
+    }
+    return { net, estimated }
+  }, [confirmedPaidCustomers, paddleSubById, latestTxnBySubscription])
+  const netMrr = netMrrResult.net
+  const netMrrEstimated = netMrrResult.estimated
+
+  // Most recent completed Paddle payment (any customer) — shown in Revenue
+  // so a $0 "cash collected (30d)" is understandable at a glance.
+  const lastPaddlePaymentAt = paddle.transactions.length > 0
+    ? paddle.transactions.reduce((latest, t) => (t.createdAt > latest ? t.createdAt : latest), paddle.transactions[0].createdAt)
+    : null
 
   const newSignupsLast30Days = companies.filter(c => new Date(c.created_at) >= thirtyDaysAgo).length
   const newEmployeesLast30Days = employees.filter(e => new Date(e.created_at) >= thirtyDaysAgo).length
@@ -491,12 +561,24 @@ export function AdminDashboard({
         ))}
       </div>
       <div className="flex items-center gap-3">
-        <span className="text-xs text-slate-500">Updated {new Date(fetchedAt).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}</span>
+        <span className="flex items-center gap-1.5 text-xs text-slate-400">
+          <span className={`h-2 w-2 rounded-full ${autoRefresh ? 'bg-emerald-400 animate-pulse' : 'bg-slate-500'}`} />
+          {autoRefresh ? 'Live · auto-refresh 60s' : 'Auto-refresh paused'}
+        </span>
+        <span className="text-xs text-slate-500">Updated {new Date(lastUpdatedAt).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}</span>
         <button
-          onClick={() => router.refresh()}
-          className="flex items-center gap-1.5 px-3 py-2 bg-white/5 border border-white/10 text-white rounded-lg text-sm hover:bg-white/10 transition-colors"
+          onClick={() => setAutoRefresh(v => !v)}
+          title={autoRefresh ? 'Pause auto-refresh' : 'Resume auto-refresh'}
+          className="px-2.5 py-2 bg-white/5 border border-white/10 text-white rounded-lg text-xs hover:bg-white/10 transition-colors"
         >
-          <RefreshCw className="h-3.5 w-3.5" /> Refresh
+          {autoRefresh ? 'Pause' : 'Resume'}
+        </button>
+        <button
+          onClick={handleRefresh}
+          disabled={isRefreshing}
+          className="flex items-center gap-1.5 px-3 py-2 bg-white/5 border border-white/10 text-white rounded-lg text-sm hover:bg-white/10 disabled:opacity-60 transition-colors"
+        >
+          <RefreshCw className={`h-3.5 w-3.5 ${isRefreshing ? 'animate-spin' : ''}`} /> {isRefreshing ? 'Refreshing…' : 'Refresh'}
         </button>
       </div>
       </div>
@@ -544,7 +626,7 @@ export function AdminDashboard({
                   </div>
                 )
               })()}
-              <p className="text-xs text-slate-500 -mt-2">MRR is gross list-price MRR (excludes Paddle fees of 5% + $0.50 and tax; annual plans counted at monthly list). “Confirmed” counts only billing_status active / trialing.</p>
+              <p className="text-xs text-slate-500 -mt-2">MRR is gross list-price MRR (annual plans counted at monthly list). Net MRR subtracts Paddle&apos;s fee — 5% + $0.50 on the amount actually charged, including tax — using live Paddle transactions when available, otherwise estimated from the list price. “Confirmed” counts only billing_status active / trialing.</p>
 
               {/* Hero Stats */}
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -552,7 +634,7 @@ export function AdminDashboard({
                   icon={DollarSign}
                   label="Confirmed MRR"
                   value={`$${confirmedMrr.toLocaleString()}`}
-                  subtext={unverifiedPaidCustomers.length > 0 ? `${unverifiedPaidCustomers.length} unverified · gross $${mrr.toLocaleString()}` : `Net (est.) $${Math.round(netMrr).toLocaleString()} · $${arr.toLocaleString()} ARR`}
+                  subtext={unverifiedPaidCustomers.length > 0 ? `${unverifiedPaidCustomers.length} unverified · gross $${mrr.toLocaleString()}` : `${netMrrEstimated ? 'Net (est.)' : 'Net'} $${Math.round(netMrr).toLocaleString()} · $${arr.toLocaleString()} ARR`}
                   gradient="from-emerald-500 to-teal-500"
                 />
                 <HeroStat
@@ -1037,7 +1119,7 @@ export function AdminDashboard({
                         <th className="px-4 py-3 text-slate-400 font-medium cursor-pointer select-none" onClick={() => toggleSort('certs')}>
                           <span className="flex items-center gap-1">Certs <SortIndicator field="certs" activeField={sortField} direction={sortDir} /></span>
                         </th>
-                        <th className="px-4 py-3 text-slate-400 font-medium">Expiring</th>
+                        <th className="px-4 py-3 text-slate-400 font-medium">Expiring (30d)</th>
                         <th className="px-4 py-3 text-slate-400 font-medium cursor-pointer select-none" onClick={() => toggleSort('created_at')}>
                           <span className="flex items-center gap-1">Joined <SortIndicator field="created_at" activeField={sortField} direction={sortDir} /></span>
                         </th>
@@ -1183,7 +1265,7 @@ export function AdminDashboard({
                 </div>
               )}
               {/* Revenue Hero */}
-              <div className="grid lg:grid-cols-3 gap-4">
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <RevenueCard label={paddleAvailable ? 'Cash collected (30d, Paddle)' : 'Cash collected (30d) — unavailable'} value={paddleAvailable ? `$${Math.round(paddleCash30d).toLocaleString()}` : '—'} icon={DollarSign} gradient="from-rose-500 to-orange-500" />
                 <RevenueCard
                   label="Monthly Recurring Revenue"
@@ -1204,6 +1286,12 @@ export function AdminDashboard({
                   gradient="from-purple-500 to-pink-500"
                 />
               </div>
+              {paddleAvailable && (
+                <p className="text-xs text-slate-500 -mt-2">
+                  Cash collected counts completed Paddle payments in the last 30 days
+                  {lastPaddlePaymentAt ? ` · Last payment ${new Date(lastPaddlePaymentAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}` : ' · No completed payments on record'}.
+                </p>
+              )}
 
               {paddleAvailable && (
                 <GlassCard>
@@ -1428,7 +1516,7 @@ export function AdminDashboard({
                     <NumberCard label="Expiring (30d)" value={expiringCerts.length} accent="amber" />
                     <NumberCard label="Expired" value={expiredCerts.length} accent="red" />
                     <NumberCard label="New (30d)" value={newSignupsLast30Days} accent="green" />
-                    <NumberCard label="MRR" value={`$${mrr}`} accent="green" />
+                    <NumberCard label="Confirmed MRR" value={`$${confirmedMrr}`} accent="green" />
                   </div>
                 </GlassCard>
               </div>
@@ -1496,7 +1584,7 @@ export function AdminDashboard({
                     <a href="https://github.com/subodhkv2/certtracker" target="_blank" rel="noreferrer" className="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-xs text-white hover:bg-white/10">GitHub repo</a>
                     <a href="https://vercel.com/dashboard" target="_blank" rel="noreferrer" className="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-xs text-white hover:bg-white/10">Vercel dashboard</a>
                   </div>
-                  <p className="text-xs text-slate-500 mt-4">Data on this page was fetched at {new Date(fetchedAt).toLocaleString()}. Use Refresh (top right) to re-fetch.</p>
+                  <p className="text-xs text-slate-500 mt-4">Data on this page was fetched at {new Date(fetchedAt).toLocaleString()}. It auto-refreshes every 60s while this tab is open — or use Refresh (top right) to re-fetch now.</p>
                 </GlassCard>
               </div>
 
