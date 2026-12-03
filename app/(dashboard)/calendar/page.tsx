@@ -30,7 +30,8 @@ export default function CalendarPage() {
   useEffect(() => {
     async function fetchData() {
       const supabase = createClient()
-      const { data: profile } = await supabase.from('profiles').select('company_id').single()
+      const { data: { user } } = await supabase.auth.getUser()
+      const { data: profile } = await supabase.from('profiles').select('company_id').eq('id', user?.id ?? '').single()
       if (!profile) { setLoading(false); return }
 
       const [certsRes, empsRes] = await Promise.all([
