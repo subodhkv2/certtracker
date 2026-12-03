@@ -134,8 +134,9 @@ export function ForgotPasswordForm() {
                 </motion.div>
                 <h2 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Check your email</h2>
                 <p className="mt-3 text-slate-500 dark:text-slate-400">
-                  We&apos;ve sent a password reset link to{' '}
-                  <strong className="text-slate-900 dark:text-white">{email}</strong>.
+                  If an account exists for{' '}
+                  <strong className="text-slate-900 dark:text-white">{email}</strong>, you&apos;ll
+                  receive a password reset link shortly.
                 </p>
                 <Link
                   href="/login"
