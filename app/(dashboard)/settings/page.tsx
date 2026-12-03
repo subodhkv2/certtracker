@@ -47,7 +47,10 @@ export default function SettingsPage() {
 
         setLastSignIn(user.last_sign_in_at || null)
         const { data: prof, error: profileError } = await supabase.from('profiles').select('*').eq('id', user.id).single()
-        if (profileError || !prof) throw new Error(profileError?.message || 'Profile not found.')
+        // Never surface raw database errors (e.g. PostgREST "Cannot coerce
+        // the result to a single JSON object") — a missing profile means
+        // the account was removed or the session is stale.
+        if (profileError || !prof) throw new Error('We couldn\'t find your profile. Please sign out and sign in again. If the problem continues, contact support@getcerttracker.com.')
 
         setProfile(prof)
         const { data: comp, error: companyError } = await supabase
@@ -55,7 +58,7 @@ export default function SettingsPage() {
           .select('*')
           .eq('id', prof.company_id)
           .single()
-        if (companyError || !comp) throw new Error(companyError?.message || 'Company not found.')
+        if (companyError || !comp) throw new Error('We couldn\'t find your company workspace. It may have been removed. Please contact support@getcerttracker.com.')
 
         const effectiveTier = getEffectivePlanTier(comp.plan_tier, user.email)
         setCompany({ ...comp, plan_tier: effectiveTier } as Company)
@@ -135,10 +138,10 @@ export default function SettingsPage() {
                 <ProfileSection profile={profile} onUpdate={handleUpdate} />
               )}
               {activeSection === 'company' && (
-                <CompanySection company={company} onUpdate={handleUpdate} />
+                <CompanySection company={company} onUpdate={handleUpdate} isAdmin={profile.role === 'admin'} />
               )}
               {activeSection === 'notifications' && (
-                <NotificationSection company={company} profileEmail={profile.email} />
+                <NotificationSection company={company} profileEmail={profile.email} isAdmin={profile.role === 'admin'} />
               )}
               {activeSection === 'team' && (
                 <TeamSection profile={profile} company={company} />
