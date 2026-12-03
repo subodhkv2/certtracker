@@ -46,7 +46,7 @@ export default function SettingsPage() {
         if (userError || !user) throw new Error(userError?.message || 'Your session has expired. Please sign in again.')
 
         setLastSignIn(user.last_sign_in_at || null)
-        const { data: prof, error: profileError } = await supabase.from('profiles').select('*').single()
+        const { data: prof, error: profileError } = await supabase.from('profiles').select('*').eq('id', user.id).single()
         if (profileError || !prof) throw new Error(profileError?.message || 'Profile not found.')
 
         setProfile(prof)
