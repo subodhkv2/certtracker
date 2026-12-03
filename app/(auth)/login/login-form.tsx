@@ -31,7 +31,7 @@ const itemVariants = {
   }),
 }
 
-export function LoginForm() {
+export function LoginForm({ authError = false }: { authError?: boolean }) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
@@ -47,7 +47,12 @@ export function LoginForm() {
     const { error } = await supabase.auth.signInWithPassword({ email, password })
 
     if (error) {
-      setError(error.message)
+      // Show plain English instead of Supabase's raw error text.
+      setError(
+        error.message === 'Invalid login credentials'
+          ? 'Incorrect email or password. Please try again.'
+          : error.message
+      )
       setLoading(false)
       return
     }
@@ -128,6 +133,16 @@ export function LoginForm() {
             </div>
 
             <form onSubmit={handleLogin} className="space-y-5">
+              {authError && (
+                <motion.div
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  role="alert"
+                  className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-800"
+                >
+                  That sign-in link didn&apos;t work — it may have expired. If you were just invited and haven&apos;t set a password yet, use &ldquo;Forgot your password?&rdquo; below to set one, then sign in.
+                </motion.div>
+              )}
               {error && (
                 <motion.div
                   initial={{ opacity: 0, y: -10 }}
