@@ -37,7 +37,7 @@ export default function ReportsPage() {
     async function fetchPlan() {
       const supabase = createClient()
       const { data: { user } } = await supabase.auth.getUser()
-      const { data: profile } = await supabase.from('profiles').select('company_id').single()
+      const { data: profile } = await supabase.from('profiles').select('company_id').eq('id', user?.id ?? '').single()
       if (!profile) return
       const { data: company } = await supabase
         .from('companies')
