@@ -24,7 +24,12 @@ const ghostLinkClass = 'inline-flex items-center justify-center gap-2 rounded-fu
 
 export default async function ComplianceMatrixPage() {
   const supabase = await createClient()
-  const { data: profile } = await supabase.from('profiles').select('company_id').single()
+  // Scope to the signed-in user: the profiles SELECT policy returns every
+  // profile in the company, so an unfiltered .single() errors once the
+  // company has 2+ team members (PGRST116) and the page shows its
+  // "Unable to load" fallback.
+  const { data: { user } } = await supabase.auth.getUser()
+  const { data: profile } = await supabase.from('profiles').select('company_id').eq('id', user?.id ?? '').single()
 
   if (!profile) return <div className="rounded-3xl border border-slate-200/70 bg-white p-8 text-center text-slate-500 shadow-soft dark:border-white/10 dark:bg-slate-900 dark:text-slate-400">Unable to load your company workspace.</div>
 
