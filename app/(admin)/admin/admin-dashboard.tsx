@@ -11,6 +11,7 @@ import {
   ExternalLink, Copy, Check, Mail, Bell, Inbox, Settings
 } from 'lucide-react'
 import { PLANS } from '@/lib/plans'
+import { isOwnerEmail } from '@/lib/owner'
 import type { PaddleAdminData, PaddleAdminSubscription, PaddleAdminTransaction } from '@/lib/paddle'
 import {
   AreaChart, Area, BarChart, Bar, PieChart, Pie, Cell,
@@ -202,7 +203,11 @@ export function AdminDashboard({
     startRefreshTransition(() => { router.refresh() })
   }
 
-  const [now] = useState(() => new Date())
+  // The clock must follow the freshest server fetch, not the mount time:
+  // every auto-refresh tick re-renders us with a new fetchedAt, so all
+  // time windows (trials, expiring certs, 30-day stats) stay live too.
+  // (The old mount-time `now` froze every time window at page load.)
+  const now = useMemo(() => new Date(fetchedAt), [fetchedAt])
   const thirtyDaysFromNow = useMemo(() => new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000), [now])
   const sevenDaysFromNow = useMemo(() => new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000), [now])
   const thirtyDaysAgo = useMemo(() => new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000), [now])
@@ -236,8 +241,17 @@ export function AdminDashboard({
     return map
   }, [certifications, now, thirtyDaysFromNow])
 
-  const activeTrials = companies.filter(c => c.plan_tier === 'trial' && new Date(c.trial_ends_at) > now)
-  const expiredTrials = companies.filter(c => c.plan_tier === 'trial' && new Date(c.trial_ends_at) <= now)
+  // The owner's own shell company (getcerttracker) is not a customer: it
+  // sits on an expired trial by design, so counting it as an 'expired
+  // trial' or in the conversion funnel would misstate the real business.
+  const ownerCompanyIds = useMemo(() => {
+    const ids = new Set<string>()
+    profiles.forEach(p => { if (isOwnerEmail(p.email)) ids.add(p.company_id) })
+    return ids
+  }, [profiles])
+  const customerCompanies = useMemo(() => companies.filter(c => !ownerCompanyIds.has(c.id)), [companies, ownerCompanyIds])
+  const activeTrials = customerCompanies.filter(c => c.plan_tier === 'trial' && new Date(c.trial_ends_at) > now)
+  const expiredTrials = customerCompanies.filter(c => c.plan_tier === 'trial' && new Date(c.trial_ends_at) <= now)
   const paidCustomers = companies.filter(c => ['starter', 'pro', 'business', 'enterprise', 'fleet'].includes(c.plan_tier))
   const confirmedPaidCustomers = paidCustomers.filter(c => c.billing_status === 'active' || c.billing_status === 'trialing')
   const unverifiedPaidCustomers = paidCustomers.filter(c => !c.billing_status || c.billing_status === 'unknown')
@@ -316,17 +330,17 @@ export function AdminDashboard({
     ? (certifications.length / activeEmployees.length).toFixed(1)
     : '0'
 
-  const conversionRate = companies.length > 0
-    ? ((paidCustomers.length / companies.length) * 100).toFixed(1)
+  const conversionRate = customerCompanies.length > 0
+    ? ((paidCustomers.length / customerCompanies.length) * 100).toFixed(1)
     : '0'
 
-  const activatedCompanies = companies.filter(c =>
+  const activatedCompanies = customerCompanies.filter(c =>
     (employeeCountByCompany.get(c.id) || 0) > 0 && (certCountByCompany.get(c.id) || 0) > 0
   )
-  const activationRate = companies.length > 0
-    ? ((activatedCompanies.length / companies.length) * 100).toFixed(1)
+  const activationRate = customerCompanies.length > 0
+    ? ((activatedCompanies.length / customerCompanies.length) * 100).toFixed(1)
     : '0'
-  const activationRisks = companies
+  const activationRisks = customerCompanies
     .filter(c => {
       const employeeCount = employeeCountByCompany.get(c.id) || 0
       const certCount = certCountByCompany.get(c.id) || 0
@@ -335,7 +349,7 @@ export function AdminDashboard({
     })
     .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
 
-  const trialExpiringIn7Days = companies.filter(c => {
+  const trialExpiringIn7Days = customerCompanies.filter(c => {
     if (c.plan_tier !== 'trial') return false
     const exp = new Date(c.trial_ends_at)
     return exp > now && exp <= sevenDaysFromNow
