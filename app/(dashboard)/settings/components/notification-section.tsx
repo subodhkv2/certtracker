@@ -20,9 +20,10 @@ const REMINDER_DAYS = [
 interface Props {
   company: Company
   profileEmail: string
+  isAdmin: boolean
 }
 
-export function NotificationSection({ company, profileEmail }: Props) {
+export function NotificationSection({ company, profileEmail, isAdmin }: Props) {
   const [emailEnabled, setEmailEnabled] = useState(company.email_reminders_enabled ?? true)
   const [smsEnabled, setSmsEnabled] = useState(company.sms_reminders_enabled ?? true)
   const [selectedDays, setSelectedDays] = useState<number[]>(company.reminder_days ?? [90, 60, 30, 7, 1])
@@ -36,7 +37,7 @@ export function NotificationSection({ company, profileEmail }: Props) {
       .update(updates)
       .eq('id', company.id)
     if (updateError) {
-      setError(updateError.message)
+      setError('Couldn\'t save notification preferences. Please try again or contact support@getcerttracker.com.')
       return false
     }
     flashSaved()
@@ -80,13 +81,17 @@ export function NotificationSection({ company, profileEmail }: Props) {
         </div>
       </div>
 
+      {!isAdmin && (
+        <p className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-medium text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300">You&apos;re signed in as a Viewer. Only admins can change notification preferences.</p>
+      )}
+
       <div className="space-y-6">
         <div className="flex items-center justify-between">
           <div>
             <Label className="text-sm font-bold text-slate-700 dark:text-slate-200">Email Reminders</Label>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Receive email alerts before certifications expire</p>
           </div>
-          <Switch checked={emailEnabled} onCheckedChange={(checked) => void toggleEmail(checked)} />
+          <Switch checked={emailEnabled} disabled={!isAdmin} onCheckedChange={(checked) => void toggleEmail(checked)} />
         </div>
 
         <div className="flex items-center justify-between">
@@ -96,7 +101,7 @@ export function NotificationSection({ company, profileEmail }: Props) {
               {smsAvailable ? 'Text message alerts for urgent expirations' : 'Available on Pro plan and above'}
             </p>
           </div>
-          <Switch checked={smsAvailable && smsEnabled} disabled={!smsAvailable} onCheckedChange={(checked) => void toggleSms(checked)} />
+          <Switch checked={smsAvailable && smsEnabled} disabled={!smsAvailable || !isAdmin} onCheckedChange={(checked) => void toggleSms(checked)} />
         </div>
 
         <div className="border-t border-slate-100 dark:border-white/5 pt-5">
@@ -107,6 +112,7 @@ export function NotificationSection({ company, profileEmail }: Props) {
               <label key={days} className="flex items-center gap-3 cursor-pointer rounded-2xl px-3 py-2 -mx-3 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
                 <Checkbox
                   checked={selectedDays.includes(days)}
+                  disabled={!isAdmin}
                   onCheckedChange={() => void toggleDay(days)}
                 />
                 <span className="text-sm font-medium text-slate-700 dark:text-slate-200">{label}</span>
