@@ -32,6 +32,10 @@ export type PaddleAdminSubscription = {
   nextBilledAt: string | null
   /** Monthly equivalent in USD (annual prices divided by 12). */
   monthlyAmount: number
+  /** Billing interval of the price ('month' | 'year'). Needed to turn a
+   *  transaction's gross charge into a monthly Paddle fee: an annual
+   *  transaction's fee is spread over 12 months. */
+  interval: 'month' | 'year'
   planKey: PlanKey | null
   priceId: string | null
 }
@@ -94,13 +98,14 @@ export async function fetchPaddleAdminData(): Promise<PaddleAdminData> {
           let monthlyAmount = 0
           let planKey: PlanKey | null = null
           let priceId: string | null = null
+          let interval: 'month' | 'year' = 'month'
           for (const item of items) {
             const price = (item.price ?? {}) as Record<string, unknown>
             const unitPrice = (price.unit_price ?? {}) as Record<string, unknown>
             const billingCycle = (price.billing_cycle ?? {}) as Record<string, unknown>
             const amount = toNumber(unitPrice.amount) / 100
             const qty = toNumber(item.quantity) || 1
-            const interval = typeof billingCycle.interval === 'string' ? billingCycle.interval : 'month'
+            interval = billingCycle.interval === 'year' ? 'year' : 'month'
             monthlyAmount += (amount * qty) / (interval === 'year' ? 12 : 1)
             if (!priceId && typeof price.id === 'string') {
               priceId = price.id
@@ -113,6 +118,7 @@ export async function fetchPaddleAdminData(): Promise<PaddleAdminData> {
             customerId: typeof s.customer_id === 'string' ? s.customer_id : null,
             nextBilledAt: typeof s.next_billed_at === 'string' ? s.next_billed_at : null,
             monthlyAmount: Math.round(monthlyAmount * 100) / 100,
+            interval,
             planKey,
             priceId,
           }
