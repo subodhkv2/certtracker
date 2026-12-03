@@ -49,6 +49,7 @@ export function SignupForm({ initialIndustry = '', initialSource = 'direct', ini
   const [success, setSuccess] = useState(false)
   const [resendSending, setResendSending] = useState(false)
   const [resendMsg, setResendMsg] = useState('')
+  const [alreadyRegistered, setAlreadyRegistered] = useState(false)
 
   async function handleSignup(e: React.FormEvent) {
     e.preventDefault()
@@ -56,7 +57,7 @@ export function SignupForm({ initialIndustry = '', initialSource = 'direct', ini
     setError('')
 
     const supabase = createClient()
-    const { error } = await supabase.auth.signUp({
+    const { data, error } = await supabase.auth.signUp({
       email,
       password,
       options: {
@@ -76,6 +77,17 @@ export function SignupForm({ initialIndustry = '', initialSource = 'direct', ini
       return
     }
 
+    // Supabase returns the existing user with an empty `identities` array (and
+    // sends no confirmation email) when the email is already registered. Show a
+    // clear "account already exists" message instead of the fake "Check your
+    // email" page, which traps the user in a resend loop that never delivers.
+    if (data.user?.identities?.length === 0) {
+      setAlreadyRegistered(true)
+      setSuccess(true)
+      setLoading(false)
+      return
+    }
+
     try {
       if (initialPlan) window.localStorage.setItem('certtracker-intended-plan', initialPlan)
       if (initialInterval) window.localStorage.setItem('certtracker-intended-interval', initialInterval)
@@ -88,6 +100,13 @@ export function SignupForm({ initialIndustry = '', initialSource = 'direct', ini
   }
 
   async function handleResend() {
+    // The email is already registered (signUp returned the empty-identities
+    // signal), so Supabase sends no confirmation email for it. Say so instead
+    // of the misleading "Confirmation email resent" message.
+    if (alreadyRegistered) {
+      setResendMsg('This email already has an account. Please sign in instead.')
+      return
+    }
     setResendSending(true)
     setResendMsg('')
     try {
@@ -104,11 +123,54 @@ export function SignupForm({ initialIndustry = '', initialSource = 'direct', ini
     setResendSending(false)
   }
 
+  if (success && alreadyRegistered) {
+    return (
+      <div className="mesh-hero flex min-h-screen items-center justify-center px-4">
+        <motion.div
+          className="w-full max-w-md rounded-[2rem] border border-slate-100 dark:border-white/10 bg-white dark:bg-slate-900 p-10 text-center shadow-soft-lg"
+          initial={{ opacity: 0, scale: 0.92 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <motion.div
+            initial={{ scale: 0 }}
+            animate={{ scale: 1 }}
+            transition={{ delay: 0.2, type: 'spring', stiffness: 200, damping: 15 }}
+          >
+            <span className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-indigo-100">
+              <User className="h-9 w-9 text-indigo-600" />
+            </span>
+          </motion.div>
+          <h2 className="text-2xl font-black tracking-tight text-slate-900 dark:text-white">Account already exists</h2>
+          <p className="mt-2 leading-relaxed text-slate-500 dark:text-slate-400">
+            The email <strong className="text-slate-900 dark:text-white">{email}</strong> already has a CertTracker
+            account. Please sign in — no confirmation email was sent for this address.
+          </p>
+          <Link
+            href="/login"
+            className="mt-6 inline-flex w-full items-center justify-center rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 px-6 py-3 text-sm font-bold text-white shadow-glow-blue transition-opacity hover:opacity-90"
+          >
+            Sign in
+          </Link>
+          <button
+            onClick={() => {
+              setSuccess(false)
+              setAlreadyRegistered(false)
+            }}
+            className="mt-4 text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:underline"
+          >
+            Use a different email
+          </button>
+        </motion.div>
+      </div>
+    )
+  }
+
   if (success) {
     return (
       <div className="mesh-hero flex min-h-screen items-center justify-center px-4">
         <motion.div
-          className="w-full max-w-md rounded-2xl border border-slate-100 dark:border-white/10 bg-white dark:bg-slate-900 p-10 text-center shadow-md"
+          className="w-full max-w-md rounded-[2rem] border border-slate-100 dark:border-white/10 bg-white dark:bg-slate-900 p-10 text-center shadow-soft-lg"
           initial={{ opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
@@ -122,7 +184,7 @@ export function SignupForm({ initialIndustry = '', initialSource = 'direct', ini
               <CheckCircle className="h-9 w-9 text-emerald-500" />
             </span>
           </motion.div>
-          <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Check your email</h2>
+          <h2 className="text-2xl font-black tracking-tight text-slate-900 dark:text-white">Check your email</h2>
           <p className="mt-2 leading-relaxed text-slate-500 dark:text-slate-400">
             We&apos;ve sent a confirmation link to <strong className="text-slate-900 dark:text-white">{email}</strong>.
             Click the link to activate your account. Didn&apos;t get it? Check your spam folder, then resend below.
@@ -130,7 +192,7 @@ export function SignupForm({ initialIndustry = '', initialSource = 'direct', ini
           <button
             onClick={() => void handleResend()}
             disabled={resendSending}
-            className="mt-4 inline-flex items-center justify-center rounded-xl border border-slate-200 dark:border-white/15 px-6 py-2.5 text-sm font-bold text-slate-700 dark:text-slate-200 transition-colors hover:border-slate-300 disabled:opacity-70"
+            className="mt-4 inline-flex items-center justify-center rounded-full border border-slate-200 dark:border-white/15 px-6 py-2.5 text-sm font-bold text-slate-700 dark:text-slate-200 transition-colors hover:border-slate-300 disabled:opacity-70"
           >
             {resendSending ? 'Sending…' : 'Resend confirmation email'}
           </button>
@@ -139,7 +201,7 @@ export function SignupForm({ initialIndustry = '', initialSource = 'direct', ini
           )}
           <Link
             href="/login"
-            className="mt-6 inline-flex w-full items-center justify-center rounded-xl border border-slate-200 dark:border-white/15 px-6 py-3 text-sm font-bold text-slate-700 dark:text-slate-200 transition-colors hover:border-slate-300"
+            className="mt-6 inline-flex w-full items-center justify-center rounded-full border border-slate-200 dark:border-white/15 px-6 py-3 text-sm font-bold text-slate-700 dark:text-slate-200 transition-colors hover:border-slate-300"
           >
             Back to login
           </Link>
@@ -152,17 +214,19 @@ export function SignupForm({ initialIndustry = '', initialSource = 'direct', ini
     <div className="flex min-h-screen">
       {/* Left panel - branding */}
       <div className="mesh-hero relative hidden w-1/2 items-center justify-center overflow-hidden p-12 lg:flex">
+        <div className="animate-blob pointer-events-none absolute -left-20 top-20 h-72 w-72 bg-blue-200/50 blur-3xl" />
+        <div className="animate-blob pointer-events-none absolute -right-16 bottom-16 h-72 w-72 bg-violet-200/50 blur-3xl" style={{ animationDelay: '5s' }} />
         <motion.div
           className="relative max-w-md"
           initial={{ opacity: 0, x: -30 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
         >
-          <Logo iconSize={48} wordmarkClassName="text-3xl font-sans font-bold tracking-tight text-slate-900 dark:text-white" />
+          <Logo iconSize={48} wordmarkClassName="text-3xl font-serif font-bold tracking-tight text-slate-900 dark:text-white" />
 
-          <h1 className="mt-10 text-4xl font-bold leading-tight tracking-tight text-slate-900 dark:text-white">
+          <h1 className="mt-10 text-4xl font-black leading-tight tracking-tight text-slate-900 dark:text-white">
             Start tracking in{' '}
- <span className="text-indigo-600 dark:text-indigo-400">
+            <span className="bg-gradient-to-r from-blue-600 to-violet-600 bg-clip-text text-transparent">
               minutes.
             </span>
           </h1>
@@ -170,7 +234,7 @@ export function SignupForm({ initialIndustry = '', initialSource = 'direct', ini
             Bring certifications, training records, renewal dates, and employee documents into one calm workspace.
           </p>
 
-          <div className="mt-8 rounded-2xl border border-white/70 dark:border-white/10 bg-white/80 dark:bg-slate-900/80 p-5 shadow-sm backdrop-blur">
+          <div className="mt-8 rounded-[1.75rem] border border-white/70 dark:border-white/10 bg-white/80 dark:bg-slate-900/80 p-5 shadow-soft backdrop-blur">
             <div className="flex items-center gap-3">
               <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-violet-100">
                 <PartyPopper className="h-5 w-5 text-violet-600" />
@@ -205,7 +269,7 @@ export function SignupForm({ initialIndustry = '', initialSource = 'direct', ini
       <div className="flex flex-1 items-center justify-center bg-white dark:bg-slate-950 p-6 py-10 sm:p-8">
         <div className="w-full max-w-md">
           <motion.div variants={itemVariants} initial="hidden" animate="visible" custom={0} className="mb-6 flex justify-center lg:hidden">
-            <Logo iconSize={40} wordmarkClassName="text-2xl font-sans font-bold tracking-tight text-slate-900 dark:text-white" />
+            <Logo iconSize={40} wordmarkClassName="text-2xl font-serif font-bold tracking-tight text-slate-900 dark:text-white" />
           </motion.div>
 
           <motion.div
@@ -213,10 +277,10 @@ export function SignupForm({ initialIndustry = '', initialSource = 'direct', ini
             initial="hidden"
             animate="visible"
             custom={1}
-            className="rounded-2xl border border-slate-100 dark:border-white/10 bg-white dark:bg-slate-900 p-8 shadow-md"
+            className="rounded-[2rem] border border-slate-100 dark:border-white/10 bg-white dark:bg-slate-900 p-8 shadow-soft-lg"
           >
             <div className="mb-6 text-center">
-              <h2 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Start your free trial</h2>
+              <h2 className="text-3xl font-black tracking-tight text-slate-900 dark:text-white">Start your free trial</h2>
               <p className="mt-2 text-slate-500 dark:text-slate-400">14 days free. No credit card required.</p>
             </div>
 
@@ -281,8 +345,10 @@ export function SignupForm({ initialIndustry = '', initialSource = 'direct', ini
               <div className="pt-1">
                 <motion.button
                   type="submit"
+                  whileHover={{ y: -1 }}
+                  whileTap={{ scale: 0.98 }}
                   disabled={loading}
- className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 font-bold text-white shadow-sm transition-opacity disabled:opacity-70"
+                  className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 font-bold text-white shadow-glow-blue transition-opacity disabled:opacity-70"
                 >
                   {loading ? (
                     <>
