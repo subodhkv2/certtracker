@@ -63,6 +63,7 @@ export default function CertificationsPage() {
     const { data: profile } = await supabase
       .from('profiles')
       .select('company_id, role')
+      .eq('id', user?.id ?? '')
       .single()
 
     if (profile) {
