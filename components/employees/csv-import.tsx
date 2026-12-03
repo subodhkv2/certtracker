@@ -10,6 +10,9 @@ import { Badge, DashButton, DashGhostButton, DashLinkButton, labelClass, statTin
 import { cn } from '@/lib/utils'
 
 interface ParsedRow {
+  /** Original row number in the uploaded file (header = row 1), so
+      skipped-row messages point at the real spreadsheet row. */
+  rowNumber: number
   first_name: string
   last_name: string
   email: string | null
@@ -78,7 +81,12 @@ export function CsvImport({ companyId, currentCount, onClose }: CsvImportProps) 
     const reader = new FileReader()
     reader.onload = (ev) => {
       const text = ev.target?.result as string
-      const lines = text.split(/\r?\n/).filter(l => l.trim() !== '')
+      // Keep each line's original file row number (header = row 1) even
+      // when blank lines are dropped, so errors name the real row.
+      const lines = text
+        .split(/\r?\n/)
+        .map((line, idx) => ({ line, rowNumber: idx + 1 }))
+        .filter((entry) => entry.line.trim() !== '')
 
       if (lines.length < 2) {
         setHeaderError('CSV must have a header row and at least one data row.')
@@ -86,7 +94,7 @@ export function CsvImport({ companyId, currentCount, onClose }: CsvImportProps) 
         return
       }
 
-      const headers = parseCSVLine(lines[0]).map(h => h.toLowerCase().replace(/\s+/g, '_'))
+      const headers = parseCSVLine(lines[0].line).map(h => h.toLowerCase().replace(/\s+/g, '_'))
 
       const firstNameIdx = headers.indexOf('first_name')
       const lastNameIdx = headers.indexOf('last_name')
@@ -105,7 +113,7 @@ export function CsvImport({ companyId, currentCount, onClose }: CsvImportProps) 
       const rows: ParsedRow[] = []
 
       for (let i = 1; i < lines.length; i++) {
-        const fields = parseCSVLine(lines[i])
+        const fields = parseCSVLine(lines[i].line)
         const firstName = fields[firstNameIdx]?.trim() || ''
         const lastName = fields[lastNameIdx]?.trim() || ''
         const email = emailIdx >= 0 ? fields[emailIdx]?.trim() || '' : ''
@@ -125,6 +133,7 @@ export function CsvImport({ companyId, currentCount, onClose }: CsvImportProps) 
         }
 
         rows.push({
+          rowNumber: lines[i].rowNumber,
           first_name: firstName,
           last_name: lastName,
           email: email || null,
@@ -214,7 +223,7 @@ export function CsvImport({ companyId, currentCount, onClose }: CsvImportProps) 
       setResult({
         imported: validRows.length,
         skipped: skipped.length,
-        errors: skipped.map((r, i) => `Row ${i + 1}: ${r.error}`),
+        errors: skipped.map((r) => `Row ${r.rowNumber}: ${r.error}`),
       })
     }
 
@@ -358,7 +367,7 @@ export function CsvImport({ companyId, currentCount, onClose }: CsvImportProps) 
               <tbody>
                 {parsedRows.slice(0, 20).map((row, i) => (
                   <tr key={i} className={cn('border-t border-slate-100 dark:border-white/5', !row.valid && 'bg-rose-50/60 dark:bg-rose-500/5')}>
-                    <td className="p-2.5 text-slate-400 dark:text-slate-500">{i + 1}</td>
+                    <td className="p-2.5 text-slate-400 dark:text-slate-500">{row.rowNumber}</td>
                     <td className="p-2.5 font-medium text-slate-800 dark:text-slate-100">{row.first_name} {row.last_name}</td>
                     <td className="p-2.5 text-slate-500 dark:text-slate-400">{row.email || '-'}</td>
                     <td className="p-2.5 text-slate-500 dark:text-slate-400">{row.job_title || '-'}</td>
