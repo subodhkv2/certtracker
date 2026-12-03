@@ -34,9 +34,10 @@ const INDUSTRY_LABELS: Record<string, string> = {
 interface Props {
   company: Company
   onUpdate: () => void
+  isAdmin: boolean
 }
 
-export function CompanySection({ company, onUpdate }: Props) {
+export function CompanySection({ company, onUpdate, isAdmin }: Props) {
   const [companyName, setCompanyName] = useState(company.name)
   const [industry, setIndustry] = useState(company.industry)
   const [timezone, setTimezone] = useState(company.timezone || 'UTC')
@@ -61,7 +62,7 @@ export function CompanySection({ company, onUpdate }: Props) {
       .eq('id', company.id)
     setSaving(false)
     if (err) {
-      setError(err.message)
+      setError('Couldn\'t save company settings. Please try again or contact support@getcerttracker.com.')
       return
     }
     setSuccess(true)
@@ -81,15 +82,19 @@ export function CompanySection({ company, onUpdate }: Props) {
         </div>
       </div>
 
+      {!isAdmin && (
+        <p className="mb-4 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-medium text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300">You&apos;re signed in as a Viewer. Only admins can change company settings.</p>
+      )}
+
       <form onSubmit={handleSave} className="space-y-4">
         <div>
           <label htmlFor="company-name" className={labelClass}>Company Name</label>
-          <input id="company-name" value={companyName} onChange={(e) => setCompanyName(e.target.value)} className={inputClass} />
+          <input id="company-name" value={companyName} onChange={(e) => setCompanyName(e.target.value)} disabled={!isAdmin} className={inputClass} />
         </div>
         <div>
           <label className={labelClass}>Industry</label>
           <Select value={industry} onValueChange={(v) => setIndustry(v as Company['industry'])}>
-            <SelectTrigger className="rounded-2xl"><SelectValue>{INDUSTRY_LABELS[industry] ?? industry}</SelectValue></SelectTrigger>
+            <SelectTrigger className="rounded-2xl" disabled={!isAdmin}><SelectValue>{INDUSTRY_LABELS[industry] ?? industry}</SelectValue></SelectTrigger>
             <SelectContent>
               <SelectItem value="trucking">Trucking & Transportation</SelectItem>
               <SelectItem value="construction">Construction</SelectItem>
@@ -108,7 +113,7 @@ export function CompanySection({ company, onUpdate }: Props) {
             <div>
               <label className={labelClass}><span className="flex items-center gap-1.5"><Calendar className="h-3.5 w-3.5" /> Timezone</span></label>
               <Select value={timezone} onValueChange={(v) => v && setTimezone(v)}>
-                <SelectTrigger className="rounded-2xl"><SelectValue /></SelectTrigger>
+                <SelectTrigger className="rounded-2xl" disabled={!isAdmin}><SelectValue /></SelectTrigger>
                 <SelectContent>
                   {TIMEZONES.map(tz => (
                     <SelectItem key={tz} value={tz}>{tz.replace(/_/g, ' ')}</SelectItem>
@@ -119,7 +124,7 @@ export function CompanySection({ company, onUpdate }: Props) {
             <div>
               <label className={labelClass}>Date Format</label>
               <Select value={dateFormat} onValueChange={(v) => v && setDateFormat(v)}>
-                <SelectTrigger className="rounded-2xl"><SelectValue /></SelectTrigger>
+                <SelectTrigger className="rounded-2xl" disabled={!isAdmin}><SelectValue /></SelectTrigger>
                 <SelectContent>
                   {DATE_FORMATS.map(f => (
                     <SelectItem key={f.value} value={f.value}>{f.label}</SelectItem>
@@ -131,7 +136,7 @@ export function CompanySection({ company, onUpdate }: Props) {
         </div>
         {error && <div className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700 dark:border-rose-500/20 dark:bg-rose-500/10 dark:text-rose-300">{error}</div>}
         {success && <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-700 dark:border-emerald-500/20 dark:bg-emerald-500/10 dark:text-emerald-300">Company settings saved.</div>}
-        <DashButton type="submit" disabled={saving}>{saving ? 'Saving...' : 'Save Company Settings'}</DashButton>
+        <DashButton type="submit" disabled={saving || !isAdmin}>{saving ? 'Saving...' : 'Save Company Settings'}</DashButton>
       </form>
     </DashCard>
   )
