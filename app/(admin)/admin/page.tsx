@@ -11,6 +11,13 @@ export const metadata = {
   robots: { index: false, follow: false },
 }
 
+// The owner console must always show live database + Paddle data — never a
+// cached copy. The page reads the user session (cookies), so it is dynamic
+// by default, but these two lines make that explicit and defeat any
+// route-level / RSC-payload caching.
+export const dynamic = 'force-dynamic'
+export const revalidate = 0
+
 export default async function AdminPage() {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
