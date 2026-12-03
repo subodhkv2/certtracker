@@ -15,6 +15,7 @@ import {
   statTints,
   DashButton,
   DashGhostButton,
+  DashLinkButton,
   EmptyState,
   tableWrap,
   tableHeadCell,
@@ -40,6 +41,7 @@ import {
   ClipboardCheck,
   Download,
   GraduationCap,
+  Lock,
   Pencil,
   Plus,
   Search,
@@ -73,6 +75,7 @@ function csvCell(value: string) {
 
 export default function TrainingPage() {
   const [companyId, setCompanyId] = useState('')
+  const [planTier, setPlanTier] = useState('')
   const [courses, setCourses] = useState<TrainingCourse[]>([])
   const [sessions, setSessions] = useState<TrainingSession[]>([])
   const [enrollments, setEnrollments] = useState<TrainingEnrollment[]>([])
@@ -116,8 +119,17 @@ export default function TrainingPage() {
       .single()
     if (company) {
       const tier = getEffectivePlanTier(company.plan_tier, user.email)
+      setPlanTier(tier)
       const trialExpired = tier === 'trial' && new Date(company.trial_ends_at) < new Date()
       setCanManage(profile.role === 'admin' && !trialExpired)
+      // Training is a Pro feature (lib/plans.ts lists it under Pro,
+      // Business and Fleet — not Starter, and a trial is Starter-level).
+      // Trial/Starter companies get an honest upgrade gate instead of a
+      // working training workspace; no training data is loaded for them.
+      if (!['pro', 'business', 'enterprise', 'fleet'].includes(tier)) {
+        setLoading(false)
+        return
+      }
     }
 
     const [courseResult, sessionResult, enrollmentResult, employeeResult] = await Promise.all([
@@ -240,6 +252,37 @@ export default function TrainingPage() {
 
   if (loading) {
     return <div className="space-y-5"><div className="h-9 w-64 animate-pulse rounded-2xl bg-slate-200/70 dark:bg-white/5" /><div className="grid gap-4 md:grid-cols-3">{[1, 2, 3].map((item) => <div key={item} className="h-28 animate-pulse rounded-3xl bg-slate-200/70 dark:bg-white/5" />)}</div><div className="h-80 animate-pulse rounded-3xl bg-slate-200/70 dark:bg-white/5" /></div>
+  }
+
+  // Pro gate: Training is sold as a Pro+ feature. A trial/Starter company
+  // sees an honest "Upgrade to Pro" gate (same pattern as Reports) instead
+  // of a working training workspace. planTier '' means the company lookup
+  // failed — fall through to the normal page rather than locking anyone out.
+  const isTrainingAllowed = planTier === '' || ['pro', 'business', 'enterprise', 'fleet'].includes(planTier)
+
+  if (!isTrainingAllowed) {
+    return (
+      <div className="space-y-6">
+        <PageHeader
+          title={<span className="flex items-center gap-2"><span className="rounded-2xl bg-gradient-to-br from-violet-500 to-indigo-600 p-1.5"><GraduationCap className="h-5 w-5 text-white" /></span>Training & Learning</span>}
+          description="Manage courses, schedule classes, assign employees, and track completion."
+        />
+        <EmptyState
+          icon="graduation-cap"
+          tint={statTints.violet}
+          title="Training is a Pro feature"
+          copy="Training courses, classes, and completion tracking are included with Pro and above. Upgrade to Pro to build courses, schedule classes, and track learning for your team."
+          action={
+            <DashLinkButton href="/settings#billing">
+              <span className="bg-white/20 p-1 rounded-lg">
+                <Lock className="h-3 w-3 text-white" />
+              </span>
+              Upgrade to Pro
+            </DashLinkButton>
+          }
+        />
+      </div>
+    )
   }
 
   return (
