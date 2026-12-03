@@ -1,18 +1,30 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { DashButton, DashGhostButton, inputClass, labelClass } from '@/components/dashboard/ui'
-import { Select, SelectContent, SelectItem, SelectTrigger } from '@/components/ui/select'
+import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger } from '@/components/ui/select'
 import { type Employee, type CertType, type Certification } from '@/types'
 import { addMonths, format } from 'date-fns'
 
 const MAX_DOCUMENT_SIZE = 10 * 1024 * 1024
 const ALLOWED_DOCUMENT_TYPES = new Set(['application/pdf', 'image/jpeg', 'image/png'])
+
+// Human-readable headings for the cert_types.industry slugs, in display
+// order. "all" is the seed for cross-industry certifications.
+const INDUSTRY_LABELS: Record<string, string> = {
+  all: 'General',
+  trucking: 'Trucking',
+  construction: 'Construction',
+  healthcare: 'Healthcare',
+  food_service: 'Food Service',
+  manufacturing: 'Manufacturing',
+}
+const INDUSTRY_ORDER = ['all', 'trucking', 'construction', 'healthcare', 'food_service', 'manufacturing']
 
 interface CertFormProps {
   companyId: string
@@ -170,6 +182,30 @@ export function CertForm({ companyId, certification, onClose, initialScan, initi
   const selectedEmployee = employees.find(emp => emp.id === employeeId)
   const selectedCertType = certTypes.find(certType => certType.id === certTypeId)
 
+  // Cert-type dropdown: the cert_types table seeds the same certification
+  // under several industries (e.g. "Forklift Operator License" under both
+  // Construction and Manufacturing, "First Aid/CPR" under Construction and
+  // "all") and stores internal slugs ("trucking", "all") as industry. Show
+  // human-readable names only, deduplicated by name, grouped under a
+  // readable industry heading. Duplicates share the same validity period,
+  // so keeping the first row per name changes nothing about the saved data.
+  const certTypeGroups = useMemo(() => {
+    const seen = new Set<string>()
+    const groups = new Map<string, CertType[]>()
+    for (const ct of certTypes) {
+      if (seen.has(ct.name)) continue
+      seen.add(ct.name)
+      const list = groups.get(ct.industry) || []
+      list.push(ct)
+      groups.set(ct.industry, list)
+    }
+    return INDUSTRY_ORDER.filter((industry) => groups.has(industry)).map((industry) => ({
+      industry,
+      label: INDUSTRY_LABELS[industry] || industry,
+      types: groups.get(industry) || [],
+    }))
+  }, [certTypes])
+
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       {error && (
@@ -206,16 +242,21 @@ export function CertForm({ companyId, certification, onClose, initialScan, initi
               {certTypeId === 'custom'
                 ? 'Custom (enter name below)'
                 : selectedCertType
-                  ? `[${selectedCertType.industry}] ${selectedCertType.name}`
+                  ? selectedCertType.name
                   : 'Select cert type'}
             </span>
           </SelectTrigger>
           <SelectContent className="rounded-2xl border border-slate-200/70 bg-white p-1.5 shadow-soft-lg dark:border-white/10 dark:bg-slate-900">
             <SelectItem value="custom">Custom (enter name below)</SelectItem>
-            {certTypes.map((ct) => (
-              <SelectItem key={ct.id} value={ct.id}>
-                [{ct.industry}] {ct.name}
-              </SelectItem>
+            {certTypeGroups.map((group) => (
+              <SelectGroup key={group.industry}>
+                <SelectLabel>{group.label}</SelectLabel>
+                {group.types.map((ct) => (
+                  <SelectItem key={ct.id} value={ct.id}>
+                    {ct.name}
+                  </SelectItem>
+                ))}
+              </SelectGroup>
             ))}
           </SelectContent>
         </Select>
